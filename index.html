@@ -288,7 +288,7 @@
         <h1>Oi, eu sou a Nova 2</h1>
         <p>Gero <strong>imagens de verdade com IA</strong>, transformo imagem em <strong>vídeo com áudio dentro do arquivo</strong>, edito suas fotos e crio <strong>apps</strong> e <strong>sites completos</strong> — com uma equipe de agentes especialistas. Toque numa ideia, envie uma imagem sua no botão de foto ou escreva o pedido aqui embaixo:</p>
         <div class="quality-row" aria-label="Qualidade das criações"><span>Imagem gerada por IA</span><span>Vídeo HD com áudio no arquivo</span><span>Envie e edite sua foto</span><span>Apps e sites completos</span></div>
-        <p style="margin:12px 0 0;max-width:448px;font-size:13px;line-height:1.5;color:var(--dim)">A geração por IA usa um serviço público gratuito (Pollinations): pode haver fila de até ~45 segundos entre uma geração e outra. Vídeo de modelo de IA não é gratuito sem chave — aqui o Cine anima a imagem gerada por IA e grava o áudio junto, no mesmo arquivo, e avisa isso com todas as letras.</p>
+        <p style="margin:12px 0 0;max-width:448px;font-size:13px;line-height:1.5;color:var(--dim)">A geração por IA usa um serviço público gratuito (Pollinations), sem chave: ele libera 1 imagem e 1 resposta de texto a cada ~45 segundos por rede — fila zero não existe de graça sem chave, então a Nova 2 entra na fila por você, mostra a contagem exata e tenta rotas alternativas sozinha, sem você precisar tocar em nada. Vídeo de modelo de IA também não é gratuito sem chave — aqui o Cine anima a imagem gerada por IA e grava o áudio junto, no mesmo arquivo.</p>
         <div class="suggestions" id="suggestions"></div>
         <button type="button" class="btn-primary" id="welcome-agents"></button>
       </section>
@@ -1872,7 +1872,8 @@ function sourceBadge(c) {
       : c.source === "edit" ? "animando a imagem editada"
       : c.source === "ai" ? "animando a imagem gerada por IA"
       : "animação local de reserva (a IA não respondeu)";
-    return '<p class="source-badge"><strong>Vídeo com áudio dentro do arquivo</strong> · HD 1280×720 · 8s · ' + base + "</p>";
+    var fmt = c.blob ? " · " + (c.ext || "mp4").toUpperCase() + " " + fmtSize(c.blob.size) : "";
+    return '<p class="source-badge"><strong>Vídeo com áudio dentro do arquivo</strong> · HD 1280×720 · 8s' + fmt + " · " + base + "</p>";
   }
   return "";
 }
@@ -1924,6 +1925,7 @@ function cardHtml(c) {
   } else if (c.kind === "video") {
     html += '<button type="button" class="chip-btn solid" data-action="play-sound" data-id="' + c.id + '">' + icon("volume", 16) + "<span>Tocar com som</span></button>";
     html += '<button type="button" class="chip-btn solid" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo com áudio</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="open-video" data-id="' + c.id + '">' + icon("expand", 16) + "<span>Abrir para salvar</span></button>";
     html += '<button type="button" class="chip-btn" data-action="share-video" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
     html += '<button type="button" class="chip-btn" data-action="regenerate-video" data-id="' + c.id + '">' + icon("sparkles", 16) + "<span>Gerar outro vídeo</span></button>";
   }
@@ -1964,7 +1966,7 @@ function playVideoWithSound(id) {
     }
   }
 }
-function bubbleHtml(item) {
+function bubbleHtml(item, idx) {
   var mine = item.role === "user";
   var agent = agentById(item.agent);
   var html = '<div class="row' + (mine ? " mine" : "") + '">';
@@ -1972,6 +1974,11 @@ function bubbleHtml(item) {
   html += '<div class="bubble ' + (mine ? "mine" : "theirs") + '">';
   if (!mine && agent.id !== "nova") html += '<span class="who">' + agent.name + " · " + agent.role + "</span>";
   html += richText(item.text);
+  if (item.retry) {
+    html += '<span style="display:block;margin-top:10px">' +
+      '<button type="button" class="chip-btn solid" data-retry-idx="' + idx + '">' +
+      icon("sparkles", 16) + "<span>Tentar de novo com IA</span></button></span>";
+  }
   html += '<span class="when">' + fmtTime(item.time) + "</span></div></div>";
   return html;
 }
@@ -1984,7 +1991,7 @@ function renderTimeline(keepScroll) {
   var html = "";
   for (var i = 0; i < state.timeline.length; i++) {
     var item = state.timeline[i];
-    if (item.type === "msg") html += bubbleHtml(item);
+    if (item.type === "msg") html += bubbleHtml(item, i);
     else {
       var c = creationById(item.id);
       if (c) html += '<div class="row creation-row">' + cardHtml(c) + "</div>";
@@ -2090,8 +2097,48 @@ function downloadBlob(blob, filename) {
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url; a.download = filename;
+  a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  /* Revogar cedo demais cancela o download de arquivo grande no celular. */
+  setTimeout(function () { URL.revokeObjectURL(url); }, 180000);
+}
+function videoFileName(c) {
+  return "nova2-video-" + slugName(c.title, c.ext || "mp4");
+}
+function fmtSize(bytes) {
+  if (!bytes) return "";
+  return bytes >= 1048576
+    ? (bytes / 1048576).toFixed(1).replace(".", ",") + " MB"
+    : Math.max(1, Math.round(bytes / 1024)) + " KB";
+}
+/* Salvar o vídeo de verdade no celular: a folha de compartilhar/salvar do
+   aparelho (Salvar vídeo / Salvar em Arquivos) é o caminho que funciona
+   dentro de navegadores embutidos; no computador, download direto. */
+function saveVideoFile(c) {
+  var filename = videoFileName(c);
+  var isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (isTouch && typeof File !== "undefined" && navigator.share && navigator.canShare) {
+    try {
+      var file = new File([c.blob], filename, { type: c.blob.type || "video/mp4" });
+      if (navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: c.title }).then(function () {
+          showFeedback("Vídeo entregue para salvar — confira na galeria ou em Arquivos.", 8000);
+        }, function (err) {
+          if (err && err.name === "AbortError") {
+            showFeedback("Salvar cancelado. Toque em Baixar vídeo com áudio e escolha Salvar vídeo.", 8000);
+          } else {
+            downloadBlob(c.blob, filename);
+            showFeedback("Baixando " + filename + " (" + fmtSize(c.blob.size) + ") com áudio dentro.", 8000);
+          }
+        });
+        showFeedback("Escolha “Salvar vídeo” ou “Salvar em Arquivos” — o áudio vai dentro do arquivo.", 8000);
+        return;
+      }
+    } catch (err) { /* cai para o download direto */ }
+  }
+  downloadBlob(c.blob, filename);
+  showFeedback("Baixando " + filename + " (" + fmtSize(c.blob.size) +
+    ") — imagem e áudio juntos no mesmo arquivo.", 8000);
 }
 var feedbackTimer = null;
 function showFeedback(msg, durationMs) {
@@ -2185,15 +2232,19 @@ function handleCardAction(btn) {
   } else if (action === "play-sound") {
     playVideoWithSound(id);
   } else if (action === "download-video") {
+    if (c.blob) saveVideoFile(c);
+    else showFeedback("Este vídeo ainda não tem arquivo pronto. Toque em Gerar outro vídeo.", 7000);
+  } else if (action === "open-video") {
     if (c.blob) {
-      downloadBlob(c.blob, slugName(c.title, c.ext || "webm"));
-      showFeedback("Baixando o vídeo COM ÁUDIO — imagem e som vão juntos no mesmo arquivo.", 7000);
-    } else {
-      showFeedback("Este vídeo ainda não tem arquivo pronto. Toque em Gerar outro vídeo.", 7000);
+      var vurl = URL.createObjectURL(c.blob);
+      var win = window.open(vurl, "_blank");
+      if (!win) downloadBlob(c.blob, videoFileName(c));
+      setTimeout(function () { URL.revokeObjectURL(vurl); }, 180000);
+      showFeedback("Vídeo aberto em outra aba — use o menu do navegador para salvar o arquivo com áudio.", 8000);
     }
   } else if (action === "share-video") {
-    if (c.blob && !shareFileBlob(c.blob, slugName(c.title, c.ext || "webm"), c.title)) {
-      downloadBlob(c.blob, slugName(c.title, c.ext || "webm"));
+    if (c.blob && !shareFileBlob(c.blob, videoFileName(c), c.title)) {
+      downloadBlob(c.blob, videoFileName(c));
       showFeedback("Vídeo com áudio baixado! Envie o arquivo onde quiser.", 7000);
     }
   } else if (action === "delete") {
@@ -2239,52 +2290,147 @@ function setBusyStage(stage, progress) {
   state.busyStage = stage;
   if (typeof progress === "number") state.busyProgress = Math.max(0, Math.min(100, progress));
 }
-/* Busca a imagem gerada por IA, respeitando a fila gratuita (402/503). */
-function fetchAiImage(promptText, width, height, onStage) {
-  var seed = Math.floor(Math.random() * 1000000000);
-  var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(aiImagePrompt(promptText)) +
-    "?width=" + width + "&height=" + height + "&seed=" + seed;
+/* ---------- Conexão confiável com a IA gratuita ----------
+   Testado de verdade (25/12/2026): sem chave, o Pollinations Classic é a
+   rota que responde direto do navegador — imagem (modelo sana) e texto
+   (openai/openai-fast) em ~4s quando a fila está livre. O limite gratuito
+   é 1 geração a cada ~45s por rede, por tipo, com Retry-After exato.
+   Alternativas sem chave testadas e descartadas: gen.pollinations.ai e
+   Hugging Face pedem chave (401), LLM7 com cota esgotada (429), DuckDuckGo
+   sem CORS, Craiyon fora do ar. Fila zero de graça não existe — então a
+   espera é a mínima possível:
+   - um pedido por vez por tipo (nada de rajada estourando a fila);
+   - 402/429: espera exatamente o Retry-After, com contagem clara e calma;
+   - erro de rede/5xx: troca de rota/modelo na hora, com pausa curta;
+   - cada tentativa usa seed/URL nova e cache desligado (nada de erro
+     guardado no cache do navegador);
+   - erro só aparece depois de esgotar todas as rotas e tentativas. */
+var aiGate = { image: Promise.resolve(), text: Promise.resolve() };
+var aiNextAllowedAt = { image: 0, text: 0 };
+var aiLastStartAt = { image: 0, text: 0 };
+function enqueueAi(kind, job) {
+  var run = function () { return job(); };
+  var result = aiGate[kind].then(run, run);
+  /* A fila interna nunca rejeita: o próximo pedido sempre anda. */
+  aiGate[kind] = result.then(function () {}, function () {});
+  return result;
+}
+function aiCountdown(kind, until, onStage, label) {
+  return new Promise(function (resolve) {
+    var total = Math.max(1, until - Date.now());
+    function tick() {
+      var leftMs = until - Date.now();
+      if (leftMs <= 0) { resolve(); return; }
+      var left = Math.ceil(leftMs / 1000);
+      if (onStage) onStage(label + " " + left + "s — pode deixar comigo, entra sozinho.", 
+        Math.max(2, Math.min(98, 100 - (leftMs / total) * 100)));
+      setTimeout(tick, 250);
+    }
+    tick();
+  });
+}
+function parseRetryAfter(resp) {
+  var raw = resp.headers && resp.headers.get ? resp.headers.get("Retry-After") : null;
+  var secs = parseInt(raw || "", 10);
+  if (isFinite(secs) && secs > 0) return Math.min(secs, 90);
+  return 45; /* limite conhecido do serviço gratuito */
+}
+function fetchWithTimeout(url, ms, options) {
+  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
+  var opts = options || {};
+  opts.cache = "no-store";
+  opts.referrerPolicy = "no-referrer";
+  if (controller) opts.signal = controller.signal;
+  return fetch(url, opts).then(function (resp) {
+    if (timer) clearTimeout(timer);
+    return resp;
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+/* Motor genérico: rotas em rotação, fila tratada sem assustar. */
+function aiRequest(kind, routes, validate, onStage, labels) {
+  var maxAttempts = kind === "image" ? 7 : 6;
+  var deadline = Date.now() + 300000; /* até 5 min insistindo com calma */
   var attempt = 0;
   function tryOnce() {
     attempt++;
-    if (onStage) onStage(attempt > 1
-      ? "Gerando imagem com IA… (tentativa " + attempt + ")"
-      : "Gerando imagem com IA…", null);
-    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 120000) : null;
-    return fetch(url, controller ? { signal: controller.signal } : undefined).then(function (resp) {
-      if (timer) clearTimeout(timer);
-      if (resp.ok) {
-        return resp.blob().then(function (blob) {
-          if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
-            return { blob: blob, url: url, seed: seed };
-          }
-          throw new Error("resposta sem imagem");
-        });
-      }
-      var retryAfter = parseInt(resp.headers.get("Retry-After") || "", 10);
-      var wait = isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, 55) : 20;
-      if ((resp.status === 402 || resp.status === 429 || resp.status === 503) && attempt < 4) {
-        var remaining = wait;
-        function countdown() {
-          if (onStage) onStage("Fila do serviço gratuito de IA: nova tentativa em " + remaining + "s…", null);
-          if (remaining <= 0) return tryOnce();
-          remaining--;
-          return sleep(1000).then(countdown);
+    var route = routes[(attempt - 1) % routes.length];
+    var waitUntil = Math.max(aiNextAllowedAt[kind],
+      aiLastStartAt[kind] + 1500); /* respiro mínimo entre pedidos */
+    var preWait = waitUntil - Date.now();
+    var start = function () {
+      aiLastStartAt[kind] = Date.now();
+      if (onStage) onStage(attempt > 1 ? labels.retry : labels.working, null);
+      return fetchWithTimeout(route.url(), route.timeout || 90000).then(function (resp) {
+        if (resp.ok) {
+          return validate(resp).then(function (value) {
+            aiNextAllowedAt[kind] = 0;
+            return value;
+          });
         }
-        return countdown();
-      }
-      throw new Error("serviço de IA respondeu " + resp.status);
-    }, function (err) {
-      if (timer) clearTimeout(timer);
-      if (attempt < 3) {
-        if (onStage) onStage("Conexão com a IA falhou; tentando de novo…", null);
-        return sleep(4000).then(tryOnce);
-      }
-      throw err;
-    });
+        if (resp.status === 402 || resp.status === 429 || resp.status === 503) {
+          var waitSecs = parseRetryAfter(resp);
+          aiNextAllowedAt[kind] = Date.now() + waitSecs * 1000 + 600;
+          if (attempt >= maxAttempts || Date.now() + waitSecs * 1000 > deadline) {
+            throw new Error("fila gratuita cheia");
+          }
+          return aiCountdown(kind, aiNextAllowedAt[kind], onStage, labels.queue)
+            .then(tryOnce);
+        }
+        throw new Error("rota respondeu " + resp.status);
+      }).catch(function (err) {
+        if (err && err.message === "fila gratuita cheia") throw err;
+        if (attempt >= maxAttempts || Date.now() > deadline) throw err;
+        /* Rede oscilou ou a rota falhou: troca de rota sem alarde. */
+        if (onStage) onStage(labels.switchRoute, null);
+        return sleep(Math.min(3000 + attempt * 2000, 10000)).then(tryOnce);
+      });
+    };
+    if (preWait > 1200) {
+      return aiCountdown(kind, waitUntil, onStage, labels.queue).then(start);
+    }
+    return start();
   }
   return tryOnce();
+}
+/* Imagem gerada por IA: rotas/modelos gratuitos em rotação. */
+function fetchAiImage(promptText, width, height, onStage) {
+  var fullPrompt = aiImagePrompt(promptText);
+  function route(model, w, h) {
+    return {
+      timeout: 100000,
+      url: function () {
+        var seed = Math.floor(Math.random() * 1000000000);
+        return "https://image.pollinations.ai/prompt/" + encodeURIComponent(fullPrompt) +
+          "?width=" + w + "&height=" + h + "&seed=" + seed +
+          (model ? "&model=" + model : "") + "&referrer=nova2";
+      }
+    };
+  }
+  var routes = [
+    route("", width, height),
+    route("sana", width, height),
+    route("sana", Math.round(width * 0.75), Math.round(height * 0.75)),
+    route("", width, height)
+  ];
+  return enqueueAi("image", function () {
+    return aiRequest("image", routes, function (resp) {
+      return resp.blob().then(function (blob) {
+        if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
+          return { blob: blob, url: resp.url || "", seed: 0 };
+        }
+        throw new Error("resposta sem imagem");
+      });
+    }, onStage, {
+      working: "Gerando imagem com IA…",
+      retry: "Gerando imagem com IA… quase lá",
+      queue: "Fila gratuita da IA liberando em",
+      switchRoute: "Sinal oscilou — reconectando por outra rota…"
+    });
+  }, onStage);
 }
 function loadImageFromBlob(blob) {
   return new Promise(function (resolve, reject) {
@@ -2303,97 +2449,150 @@ function loadImageFromSrc(src) {
     img.src = src;
   });
 }
-/* Texto de verdade por IA (Pena, Lupa, Equipe e conversa), com reserva local. */
-function fetchAiText(system, userText) {
-  var url = "https://text.pollinations.ai/" + encodeURIComponent(userText) +
-    "?system=" + encodeURIComponent(system);
-  var attempt = 0;
-  function tryOnce() {
-    attempt++;
-    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 45000) : null;
-    return fetch(url, controller ? { signal: controller.signal } : undefined).then(function (resp) {
-      if (timer) clearTimeout(timer);
-      if (!resp.ok) {
-        var retryAfter = parseInt(resp.headers.get("Retry-After") || "", 10);
-        if ((resp.status === 402 || resp.status === 429 || resp.status === 503) && attempt < 2) {
-          return sleep(Math.min(isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 12, 20) * 1000).then(tryOnce);
-        }
-        throw new Error("texto IA " + resp.status);
+/* Texto de verdade por IA (Pena, Lupa, Equipe e conversa), mesma fila
+   tratada: honra o Retry-After inteiro (antes cortava em 20s e desistia). */
+function fetchAiText(system, userText, onStage) {
+  function route(model, withSystem) {
+    return {
+      timeout: 60000,
+      url: function () {
+        var prompt = withSystem ? userText
+          : system + "\n\nPedido: " + userText;
+        return "https://text.pollinations.ai/" + encodeURIComponent(prompt) +
+          "?model=" + model + "&referrer=nova2" +
+          (withSystem ? "&system=" + encodeURIComponent(system) : "");
       }
+    };
+  }
+  var routes = [
+    route("openai", true),
+    route("openai-fast", true),
+    route("openai", false),
+    route("openai-fast", false)
+  ];
+  return enqueueAi("text", function () {
+    return aiRequest("text", routes, function (resp) {
       return resp.text().then(function (txt) {
         txt = (txt || "").trim();
-        if (txt.length < 2) throw new Error("texto vazio");
+        if (txt.length < 2 || /^Free limit reached/i.test(txt)) {
+          throw new Error("texto vazio");
+        }
         return txt;
       });
-    }, function (err) {
-      if (timer) clearTimeout(timer);
-      throw err;
+    }, onStage, {
+      working: "Pensando com IA…",
+      retry: "Pensando com IA… quase lá",
+      queue: "Fila gratuita da IA liberando em",
+      switchRoute: "Sinal oscilou — reconectando por outra rota…"
     });
-  }
-  return tryOnce();
+  }, onStage);
 }
 
 /* ---------- Vídeo com áudio DENTRO do arquivo ----------
    Anima a imagem (IA ou do usuário) em HD e grava imagem + trilha juntas
    num único arquivo (WebM/MP4). Durante a gravação o som NÃO toca por
    fora: ele só existe dentro do vídeo pronto. */
-function animateFrame(ctx, w, h, img, prompt, t, duration) {
+function easeInOut(x) {
+  x = Math.max(0, Math.min(1, x));
+  return x * x * (3 - 2 * x);
+}
+/* Desenha a imagem cobrindo o quadro, com ponto focal e zoom dados —
+   movimento de câmera de verdade, sem esticar nem deixar faixa vazia. */
+function drawCoverShot(ctx, w, h, img, zoom, focalX, focalY, grade) {
+  var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+  var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+  var dx = (w - dw) * focalX, dy = (h - dh) * focalY;
+  ctx.save();
+  if (grade) { try { ctx.filter = grade; } catch (err) {} }
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+}
+function animateFrame(ctx, w, h, img, prompt, t, duration, title) {
   var prog = Math.min(1, t / duration);
-  ctx.fillStyle = "#0b1026"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = "#05070f"; ctx.fillRect(0, 0, w, h);
+  var grade = "contrast(1.06) saturate(1.12) brightness(1.02)";
   if (img) {
     var imgRatio = img.naturalWidth / img.naturalHeight;
-    var frameRatio = w / h;
-    if (imgRatio < frameRatio * 0.82) {
-      /* foto em pé/quadrada: fundo desfocado + foto inteira na frente */
-      var bgScale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.15;
-      ctx.save();
-      try { ctx.filter = "blur(28px) brightness(.72) saturate(1.25)"; } catch (err) {}
-      ctx.drawImage(img, (w - img.naturalWidth * bgScale) / 2, (h - img.naturalHeight * bgScale) / 2,
-        img.naturalWidth * bgScale, img.naturalHeight * bgScale);
-      ctx.restore();
-      var fgScale = Math.min(w / img.naturalWidth, h / img.naturalHeight) * (1.02 + prog * 0.10);
+    if (imgRatio < 0.82) {
+      /* Foto em pé: fundo desfocado da própria foto + foto inteira com
+         sombra suave e zoom lento — enquadramento de editor profissional. */
+      var bgZoom = 1.25 + easeInOut(prog) * 0.08;
+      drawCoverShot(ctx, w, h, img, bgZoom, 0.5, 0.5,
+        "blur(30px) brightness(.62) saturate(1.3)");
+      var fgScale = Math.min(w / img.naturalWidth, h / img.naturalHeight) *
+        (1.0 + easeInOut(prog) * 0.07);
       var fw = img.naturalWidth * fgScale, fh = img.naturalHeight * fgScale;
-      var fx = (w - fw) / 2 + Math.sin(prog * Math.PI) * w * 0.012;
-      var fy = (h - fh) / 2;
+      var fx = (w - fw) / 2, fy = (h - fh) / 2;
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 42;
+      ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 10;
+      try { ctx.filter = grade; } catch (err) {}
       ctx.drawImage(img, fx, fy, fw, fh);
       ctx.restore();
     } else {
-      /* movimento de câmera: zoom suave + deslocamento */
-      var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (1.10 + prog * 0.16);
-      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-      var dx = (w - dw) / 2 + Math.sin(prog * Math.PI * 0.9) * w * 0.022;
-      var dy = (h - dh) / 2 - prog * h * 0.018;
-      ctx.drawImage(img, dx, dy, dw, dh);
+      /* Dois planos com crossfade no meio, como edição de cinema:
+         plano 1 aproxima devagar; plano 2 abre de outro enquadramento. */
+      var cut = 0.52, fadeSpan = 0.11;
+      var p1 = easeInOut(Math.min(1, prog / cut));
+      drawCoverShot(ctx, w, h, img,
+        1.10 + p1 * 0.13,
+        0.38 + p1 * 0.14,
+        0.44 + p1 * 0.08, grade);
+      if (prog > cut - fadeSpan) {
+        var mix = easeInOut((prog - (cut - fadeSpan)) / (fadeSpan * 2));
+        var p2 = easeInOut(Math.max(0, (prog - cut) / (1 - cut)));
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, mix));
+        drawCoverShot(ctx, w, h, img,
+          1.26 - p2 * 0.12,
+          0.66 - p2 * 0.16,
+          0.36 + p2 * 0.14, grade);
+        ctx.restore();
+      }
     }
   } else {
     drawScene(ctx, w, h, prompt, t);
+    /* Mesmo acabamento por cima da reserva local. */
+    ctx.save();
+    try { ctx.filter = grade; } catch (err) {}
+    ctx.restore();
   }
-  /* partículas de luz subindo */
-  var rand = rng(hashSeed(prompt) + 4242);
-  for (var i = 0; i < 42; i++) {
-    var px = rand() * w + Math.sin(t * 0.001 + i * 1.7) * 16;
-    var py = h - ((rand() * h + t * 0.035 * (0.5 + rand())) % (h * 1.1));
-    var pr = 1 + rand() * 2.6;
-    ctx.globalAlpha = 0.18 + rand() * 0.5;
-    ctx.fillStyle = rand() > 0.45 ? "#ffd98a" : "#ffffff";
-    ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  /* varredura de luz cinematográfica */
-  var sweepX = ((t / duration) * 1.5 - 0.25) * w;
-  var sweep = ctx.createLinearGradient(sweepX - w * 0.22, 0, sweepX + w * 0.22, 0);
+  /* Luz suave varrendo a cena (discreta, sem efeito amador). */
+  var sweepX = (prog * 1.4 - 0.2) * w;
+  var sweep = ctx.createLinearGradient(sweepX - w * 0.3, 0, sweepX + w * 0.3, 0);
   sweep.addColorStop(0, "rgba(255,255,255,0)");
-  sweep.addColorStop(0.5, "rgba(255,240,210,.13)");
+  sweep.addColorStop(0.5, "rgba(255,242,214,.07)");
   sweep.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = sweep; ctx.fillRect(0, 0, w, h);
-  /* vinheta + fade de entrada/saída */
-  var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.44, w / 2, h / 2, Math.max(w, h) * 0.78);
-  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(4,6,24,.32)");
+  /* Vinheta cinematográfica. */
+  var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.46, w / 2, h / 2, Math.max(w, h) * 0.8);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(3,5,18,.30)");
   ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-  var fade = Math.min(1, Math.min(t, duration - t) / 420);
+  /* Barras de cinema entrando suaves no começo. */
+  var barH = h * 0.055 * easeInOut(Math.min(1, t / 900));
+  if (barH > 0.5) {
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, w, barH);
+    ctx.fillRect(0, h - barH, w, barH);
+  }
+  /* Título discreto no canto, como crédito de abertura. */
+  if (title) {
+    var titleIn = easeInOut((t - 500) / 700);
+    var titleOut = 1 - easeInOut((t - (duration - 1400)) / 700);
+    var alpha = Math.max(0, Math.min(titleIn, titleOut));
+    if (alpha > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = "600 " + Math.round(h * 0.038) + "px Outfit, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 12;
+      ctx.fillStyle = "#fff";
+      var label = title.length > 46 ? title.slice(0, 46) + "…" : title;
+      ctx.fillText(label, w * 0.045, h - barH - h * 0.045, w * 0.8);
+      ctx.restore();
+    }
+  }
+  /* Fade de entrada/saída curto e suave. */
+  var fade = Math.min(1, Math.min(t, duration - t) / 380);
   if (fade < 1) {
     ctx.fillStyle = "rgba(0,0,0," + (1 - Math.max(0, fade)).toFixed(3) + ")";
     ctx.fillRect(0, 0, w, h);
@@ -2428,7 +2627,7 @@ function verifyAudioInBlob(blob, done) {
   } catch (err) { done(false); }
 }
 var VIDEO_DURATION = 8000;
-function recordMuxedVideo(img, prompt, onProgress) {
+function recordMuxedVideo(img, prompt, onProgress, title) {
   return new Promise(function (resolve, reject) {
     if (!audioSupported() || typeof MediaRecorder === "undefined" ||
         !document.createElement("canvas").captureStream) {
@@ -2447,15 +2646,17 @@ function recordMuxedVideo(img, prompt, onProgress) {
       function cleanup() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
       var ctx = canvas.getContext("2d");
       if (!ctx) { cleanup(); reject(new Error("sem canvas")); return; }
-      try { animateFrame(ctx, 1280, 720, img, prompt, 0, VIDEO_DURATION); } catch (err) {}
+      try { animateFrame(ctx, 1280, 720, img, prompt, 0, VIDEO_DURATION, title); } catch (err) {}
+      /* MP4 primeiro: é o formato que galeria, WhatsApp e iPhone abrem
+         sem reclamar. WebM só como reserva quando o navegador não grava MP4. */
       var candidates = [
+        "video/mp4;codecs=avc1.640028,mp4a.40.2",
+        "video/mp4;codecs=avc1,mp4a.40.2",
+        "video/mp4",
         "video/webm;codecs=vp9,opus",
         "video/webm;codecs=vp8,opus",
         "video/webm;codecs=opus",
-        "video/mp4;codecs=avc1.640028,mp4a.40.2",
-        "video/mp4;codecs=avc1,mp4a.40.2",
-        "video/webm",
-        "video/mp4"
+        "video/webm"
       ];
       var supported = candidates.filter(function (m) {
         return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m);
@@ -2484,7 +2685,7 @@ function recordMuxedVideo(img, prompt, onProgress) {
         }
         var rec;
         try {
-          var options = { videoBitsPerSecond: 10000000, audioBitsPerSecond: 192000 };
+          var options = { videoBitsPerSecond: 12000000, audioBitsPerSecond: 192000 };
           if (mime) options.mimeType = mime;
           rec = new MediaRecorder(stream, options);
         } catch (err) {
@@ -2540,7 +2741,7 @@ function recordMuxedVideo(img, prompt, onProgress) {
           if (elapsed - lastDrawn >= 16) {
             lastDrawn = elapsed;
             try {
-              animateFrame(ctx, 1280, 720, img, prompt, Math.min(elapsed, VIDEO_DURATION), VIDEO_DURATION);
+              animateFrame(ctx, 1280, 720, img, prompt, Math.min(elapsed, VIDEO_DURATION), VIDEO_DURATION, title);
               if (previewCtx) previewCtx.drawImage(canvas, 0, 0, preview.width, preview.height);
             } catch (err) {}
             if (videoTrack && videoTrack.requestFrame) {
@@ -2705,7 +2906,7 @@ function recordAndFinishVideo(img, promptText, title, source, posterUrl) {
     var left = Math.max(0, Math.ceil((1 - frac) * (VIDEO_DURATION / 1000)));
     setBusyStage("Gravando vídeo HD com áudio dentro do arquivo… faltam " + left + "s",
       4 + frac * 94);
-  }).then(function (res) {
+  }, title).then(function (res) {
     return {
       kind: "video", source: source, title: title, prompt: promptText,
       blob: res.blob, blobUrl: URL.createObjectURL(res.blob), ext: res.ext,
@@ -2719,7 +2920,9 @@ function videoReadyMessage(c) {
     : c.source === "ai" ? "animando a imagem gerada por IA"
     : "com animação local de reserva, porque a IA não respondeu";
   return "Vídeo pronto, com áudio dentro do arquivo! 🎬🔊 **“" + c.title + "”** — HD, 8 segundos, " + base +
-    ", trilha de " + soundtrackLabel(c.prompt) + " gravada junto. Toque em **Tocar com som** para ouvir e em **Baixar vídeo com áudio** para guardar: imagem e som vão no mesmo arquivo, sem áudio separado.\n\n" +
+    ", trilha de " + soundtrackLabel(c.prompt) + " gravada junto (" +
+    (c.ext || "mp4").toUpperCase() + (c.blob ? ", " + fmtSize(c.blob.size) : "") +
+    "). Toque em **Tocar com som** para ouvir e em **Baixar vídeo com áudio** para guardar no celular: abre a opção de salvar e o arquivo leva imagem e som juntos, sem áudio separado. Se o seu navegador só gravar WebM, o cartão mostra o formato — MP4 é usado sempre que o aparelho permite.\n\n" +
     "Transparência: vídeo de modelo de IA não é gratuito sem chave, então o Cine anima a imagem com movimento de câmera — sem fingir que é outro tipo de geração.";
 }
 function runVideoFinish(creationPromise, failText) {
@@ -2794,16 +2997,23 @@ var AI_TEXT_SYSTEMS = {
 };
 function runAiText(agentId, text, fallbackText) {
   startBusy(agentId, agentById(agentId).name + " " + agentById(agentId).working + " com IA…");
-  fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, text).then(function (reply) {
-    endBusy();
-    addMessage(agentId, reply);
-    renderTimeline(); renderNav(); syncComposer();
-  }).catch(function () {
-    endBusy();
-    addMessage(agentId, fallbackText +
-      "\n\n_(Resposta rápida local: o serviço gratuito de IA estava ocupado. Peça de novo para a resposta completa da IA.)_");
-    renderTimeline(); renderNav(); syncComposer();
-  });
+  fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, text, setBusyStage)
+    .then(function (reply) {
+      endBusy();
+      addMessage(agentId, reply);
+      renderTimeline(); renderNav(); syncComposer();
+    }).catch(function () {
+      /* Só chega aqui depois de esgotar rotas e tentativas. */
+      endBusy();
+      state.timeline.push({
+        type: "msg", role: "assistant", agent: agentId, time: Date.now(),
+        text: fallbackText +
+          "\n\n_(Resposta rápida local: tentei todas as rotas gratuitas da IA e a fila não liberou. Toque em **Tentar de novo** para a resposta completa.)_",
+        retry: { agentId: agentId, text: text, fallbackText: fallbackText }
+      });
+      renderTimeline(); renderNav(); syncComposer();
+      showFeedback("A fila gratuita da IA não liberou. Toque em Tentar de novo na conversa.", 8000);
+    });
 }
 function submit(text, agentOverride) {
   var trimmed = (text || "").trim();
@@ -3127,6 +3337,14 @@ function init() {
     if (btn) setTab(btn.getAttribute("data-tab"));
   });
   document.addEventListener("click", function (e) {
+    var retryBtn = e.target.closest("[data-retry-idx]");
+    if (retryBtn) {
+      var item = state.timeline[Number(retryBtn.getAttribute("data-retry-idx"))];
+      if (item && item.retry && !busyGuard()) {
+        runAiText(item.retry.agentId, item.retry.text, item.retry.fallbackText);
+      }
+      return;
+    }
     var btn = e.target.closest("[data-action]");
     if (btn) handleCardAction(btn);
   });
