@@ -357,6 +357,41 @@
   .browser-result h4{margin:0 0 6px}
   .browser-result p{margin:0;color:var(--dim);line-height:1.55}
   .browser-result img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+  /* Emuladores Android e PC */
+  .emu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+  .emu-phone{width:min(370px,100%);margin:0 auto;background:#0b1026;border:3px solid #1f2937;border-radius:38px;padding:12px 10px 8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .emu-phone.landscape{width:min(640px,100%)}
+  .emu-statusbar{display:flex;justify-content:space-between;align-items:center;color:#e5e7eb;font-size:12px;font-weight:700;padding:2px 10px 8px}
+  .emu-screen{position:relative;background:linear-gradient(160deg,#312e81,#0ea5e9 60%,#22c55e);border-radius:26px;overflow:hidden;height:min(620px,72dvh);display:flex;flex-direction:column}
+  .emu-phone.landscape .emu-screen{height:min(380px,60dvh)}
+  .emu-screen iframe{flex:1;width:100%;border:0;background:#fff;display:block}
+  .emu-home{flex:1;overflow-y:auto;padding:22px 16px;color:#fff}
+  .emu-home h4{margin:0 0 4px;font-size:22px}
+  .emu-home p{margin:0 0 18px;opacity:.92;line-height:1.45}
+  .emu-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px}
+  .emu-app{background:none;border:0;color:#fff;font:inherit;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:4px 2px;min-height:64px}
+  .emu-app .emu-ico{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:24px;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .emu-navbar{display:flex;justify-content:space-around;padding:8px 0 2px}
+  .emu-navbar button{background:none;border:0;color:#e5e7eb;font-size:19px;min-width:56px;min-height:44px;cursor:pointer;border-radius:12px}
+  .emu-report{flex:1;overflow-y:auto;background:#111827;color:#e5e7eb;padding:18px;font-size:14px;line-height:1.6}
+  .emu-report h4{margin:0 0 8px;color:#fff}
+  .emu-pc{background:#111827;border:3px solid #1f2937;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+  .emu-desktop{position:relative;background:linear-gradient(150deg,#1e3a8a,#0ea5e9 55%,#134e4a);height:min(540px,68dvh);overflow:hidden}
+  .emu-pc-icons{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:14px;z-index:1}
+  .emu-pc-icons .emu-app{width:76px}
+  .emu-window{position:absolute;inset:26px 22px 58px;background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 44px rgba(0,0,0,.4);z-index:2}
+  .emu-window.max{inset:0 0 48px;border-radius:0}
+  .emu-titlebar{display:flex;align-items:center;gap:8px;background:#f3f4f6;color:#111827;padding:8px 10px;font-weight:700;font-size:13px}
+  .emu-titlebar .emu-win-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .emu-titlebar button{border:0;background:#e5e7eb;border-radius:8px;min-width:38px;min-height:34px;cursor:pointer;font-weight:800}
+  .emu-window iframe{flex:1;width:100%;border:0;background:#fff;display:block}
+  .emu-taskbar{position:absolute;left:0;right:0;bottom:0;height:48px;background:rgba(17,24,39,.92);color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;z-index:3}
+  .emu-start{background:#2563eb;color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:38px}
+  .emu-taskbar .emu-task-app{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:9px;padding:7px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .emu-clock{margin-left:auto;font-size:12px;font-weight:700;text-align:right;line-height:1.25}
+  .emu-controls{display:grid;gap:10px;margin-top:14px}
+  .emu-controls select,.emu-controls input[type="text"]{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;background:var(--surface);color:var(--text);min-height:48px}
+  .emu-file{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
   /* Responsivo celular + PC */
   img,video,iframe,canvas{max-width:100%}
   .yt-frame iframe{width:100%;height:100%;border:0;border-radius:16px;display:block}
@@ -727,7 +762,7 @@
   <div class="view" id="view-navegador" hidden>
     <main class="wrap">
       <h2 class="page-title">Navegador da Nova</h2>
-      <p class="page-sub">Peça um site ou uma pesquisa: ela abre aqui dentro quando o site permite, ou resume a página com fontes e imagens. Muitos sites bloqueiam abrir dentro de outra página — aí use <strong>Abrir no navegador do aparelho</strong>. Login, compra e senha <strong>não</strong> são feitos aqui dentro e nenhuma senha é guardada.</p>
+      <p class="page-sub">Peça um site ou uma pesquisa: ela abre aqui dentro quando o site permite. Se o site bloquear (Google, Meteorostar e outros), nada de tela em branco: a Nova pesquisa e resume <strong>aqui dentro</strong>, com fontes e resultados clicáveis — no Google, vira a pesquisa da Nova; na Meteorostar, o catálogo abre aqui. Login, compra e senha <strong>não</strong> são feitos aqui dentro e nenhuma senha é guardada.</p>
       <div class="perm-row">
         <span class="perm-text"><strong>Permitir acesso à internet</strong> — ligue aqui mesmo para pesquisar com fontes e para a IA acessar e resumir páginas neste navegador. É a mesma chave da conversa.</span>
         <label class="switch" aria-label="Permitir acesso à internet neste navegador">
@@ -754,6 +789,59 @@
       <iframe class="browser-frame" id="browser-frame" title="Página aberta no navegador da Nova"
         sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer" hidden></iframe>
       <div class="browser-results" id="browser-results"></div>
+    </main>
+  </div>
+
+  <div class="view" id="view-emuladores" hidden>
+    <main class="wrap">
+      <h2 class="page-title">Emuladores Android e PC</h2>
+      <p class="page-sub">Teste seus apps aqui dentro: no <strong>celular Android simulado</strong> (tela inicial, tocar, voltar, home e recentes) e no <strong>PC simulado</strong> (área de trabalho, janela, minimizar, maximizar e barra de tarefas). Rode os apps e sites que a Nova gerou, envie um arquivo <strong>HTML</strong> seu ou um <strong>APK</strong> para analisar.</p>
+      <p class="panel-sub"><strong>Limite honesto:</strong> Android completo e APK nativo não rodam dentro de uma página — isso exige emulador de verdade no computador (Android Studio, BlueStacks) ou um celular. Aqui o app web/HTML roda de verdade na tela simulada, e o APK é <strong>analisado por dentro</strong> (pacote, telas, código e bibliotecas) para você conferir antes de instalar. Nada é enviado para fora: o arquivo fica no seu aparelho.</p>
+      <div class="emu-grid">
+        <section class="panel" aria-label="Emulador de Android">
+          <h3>📱 Android</h3>
+          <div class="emu-phone" id="emu-phone">
+            <div class="emu-statusbar"><span id="emu-android-clock">--:--</span><span>📶 🔋 Nova Android</span></div>
+            <div class="emu-screen" id="emu-android-screen"></div>
+            <div class="emu-navbar">
+              <button type="button" id="emu-android-back" aria-label="Voltar no Android">◀</button>
+              <button type="button" id="emu-android-home" aria-label="Home do Android">●</button>
+              <button type="button" id="emu-android-recents" aria-label="Apps recentes do Android">■</button>
+            </div>
+          </div>
+          <div class="emu-controls">
+            <label>App ou site gerado pela Nova
+              <select id="emu-android-select" aria-label="Escolher app para o Android"></select></label>
+            <div class="panel-actions">
+              <button type="button" class="chip-btn solid" id="emu-android-open">Abrir no Android</button>
+              <button type="button" class="chip-btn" id="emu-android-demo">Testar jogo da cobrinha</button>
+              <button type="button" class="chip-btn" id="emu-android-rotate">Girar a tela</button>
+              <label class="chip-btn emu-file">Enviar HTML ou APK
+                <input type="file" id="emu-android-file" accept=".html,.htm,.apk" hidden></label>
+            </div>
+            <p class="store-status" id="emu-android-status" role="status"></p>
+          </div>
+        </section>
+        <section class="panel" aria-label="Emulador de PC">
+          <h3>🖥️ PC</h3>
+          <div class="emu-pc" id="emu-pc">
+            <div class="emu-desktop" id="emu-pc-desktop"></div>
+          </div>
+          <div class="emu-controls">
+            <label>App ou site gerado pela Nova
+              <select id="emu-pc-select" aria-label="Escolher app para o PC"></select></label>
+            <div class="panel-actions">
+              <button type="button" class="chip-btn solid" id="emu-pc-open">Abrir no PC</button>
+              <button type="button" class="chip-btn" id="emu-pc-demo">Testar site de pizzaria</button>
+              <button type="button" class="chip-btn" id="emu-pc-full">Tela cheia</button>
+              <label class="chip-btn emu-file">Enviar HTML
+                <input type="file" id="emu-pc-file" accept=".html,.htm" hidden></label>
+            </div>
+            <p class="store-status" id="emu-pc-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+      <p class="hint">Dica: peça na conversa “crie um app de lista de compras” ou “crie um site para minha loja”, volte aqui e abra a criação no Android e no PC para testar como fica em cada tela.</p>
     </main>
   </div>
 
@@ -823,6 +911,44 @@
           <a class="chip-btn solid" href="https://meteorostar.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir a Meteorostar</a>
           <button type="button" class="chip-btn" data-copy-text="https://meteorostar.com/" data-copy-label="Link da Meteorostar">Copiar link da loja</button>
         </div>
+      </section>
+
+
+      <section class="panel" aria-labelledby="shopify-title">
+        <h3 id="shopify-title">🛍️ Shopify — Nova 2 integrada à sua loja</h3>
+        <p class="panel-sub">Conecte pelo <strong>domínio da loja</strong> (ex.: <strong>minhaloja.myshopify.com</strong>), sem senha e sem token nesta página. A Nova lê os <strong>produtos públicos</strong> da Shopify, atende os clientes sugerindo esses produtos, gera <strong>vídeo de marketing</strong> e te entrega o <strong>widget para colar no tema</strong>.</p>
+        <div class="field-row">
+          <label class="field">Domínio da loja Shopify<input id="shopify-domain" type="text" inputmode="url" autocomplete="off" placeholder="minhaloja.myshopify.com"></label>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="shopify-connect">Conectar e ler produtos</button>
+          <button type="button" class="chip-btn" id="shopify-demo">Testar com a Meteorostar (loja parceira)</button>
+          <button type="button" class="chip-btn" id="shopify-import" hidden>Importar todos para o atendimento</button>
+          <button type="button" class="chip-btn solid" id="shopify-guided">Nova 2, faça a integração por mim</button>
+        </div>
+        <div id="shopify-guide" aria-live="polite"></div>
+        <p class="store-status" id="shopify-status" role="status">Informe o domínio e toque em conectar. Nunca cole senha nem token aqui — a leitura é só dos produtos públicos da loja.</p>
+        <div class="shop-grid" id="shopify-products"></div>
+        <h3 style="margin-top:22px">Passo a passo simples</h3>
+        <ol class="honest-list">
+          <li><strong>Conecte:</strong> digite o domínio <strong>minhaloja.myshopify.com</strong> acima e toque em <strong>Conectar e ler produtos</strong>. Os produtos aparecem aqui com foto e preço da fonte oficial.</li>
+          <li><strong>Importe:</strong> toque em <strong>Importar todos para o atendimento</strong>. Aí a Nova passa a sugerir esses produtos, com preço e link, na conversa e no atendimento abaixo.</li>
+          <li><strong>Teste o atendimento:</strong> desça até <strong>Atendimento aos clientes</strong> e pergunte como um cliente. Nos produtos, toque em <strong>Vídeo de marketing</strong> para gerar o vídeo a partir da foto.</li>
+          <li><strong>Coloque na sua Shopify:</strong> copie o widget abaixo e, no painel da Shopify, vá em <strong>Loja virtual → Temas → Personalizar → Adicionar seção → Liquid personalizado</strong>, cole o código e salve. O botão “Atendimento Nova 2” aparece na loja.</li>
+          <li><strong>Alternativa:</strong> em <strong>Temas → … → Editar código → theme.liquid</strong>, cole o widget antes de fechar o <strong>body</strong> e salve. Faça uma cópia do tema antes, por segurança.</li>
+        </ol>
+        <h3 style="margin-top:22px">Widget para colar no tema da Shopify</h3>
+        <p class="panel-sub">O código já sai com os produtos lidos da sua loja (conecte primeiro para ele vir completo). Ele cria o botão de atendimento, conversa pela API da Nova e sugere os produtos com preço e link; se a API estiver na fila, responde com o catálogo.</p>
+        <pre class="codebox" id="code-shopify-widget"></pre>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" data-copy-target="code-shopify-widget" data-copy-label="Widget da Shopify">Copiar widget da Shopify</button>
+          <button type="button" class="chip-btn" id="shopify-widget-download">Baixar widget (.liquid)</button>
+        </div>
+        <ul class="honest-list">
+          <li><strong>Funciona agora, sem senha:</strong> ler produtos públicos, importar para o atendimento, sugerir com preço/link, vídeo de marketing e widget no tema.</li>
+          <li><strong>Precisa de app/token no servidor (nunca nesta página):</strong> pedidos, estoque em tempo real, checkout e dados de clientes da Shopify.</li>
+          <li><strong>Preço e disponibilidade</strong> valem os da página oficial do produto na sua loja — a Nova não inventa desconto nem prazo.</li>
+        </ul>
       </section>
 
       <section class="panel" aria-labelledby="api-title">
@@ -1480,7 +1606,9 @@ var ICONS = {
   volumeOff: '<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'
 };
 function icon(name, size, width) {
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (width || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>";
@@ -5974,8 +6102,12 @@ var BROWSER_BLOCKERS = [
   /(^|\.)google\./, /(^|\.)facebook\.com$/, /(^|\.)instagram\.com$/,
   /(^|\.)x\.com$/, /(^|\.)twitter\.com$/, /(^|\.)whatsapp\.com$/,
   /(^|\.)netflix\.com$/, /(^|\.)amazon\./, /(^|\.)mercadolivre\./,
-  /(^|\.)magazineluiza\./, /banco|bank|caixa\.gov|itau|bradesco|santander|nubank/
+  /(^|\.)magazineluiza\./, /(^|\.)meteorostar\.com$/,
+  /(^|\.)youtube\.com$/, /(^|\.)tiktok\.com$/,
+  /banco|bank|caixa\.gov|itau|bradesco|santander|nubank/
 ];
+function browserIsGoogle(url) { return /(^|\.)google\./.test(browserHost(url)); }
+function browserIsMeteorostar(url) { return /(^|\.)meteorostar\.com$/.test(browserHost(url)); }
 function normalizeBrowserInput(raw) {
   var text = String(raw || "").trim();
   if (!text) return null;
@@ -6055,6 +6187,11 @@ function renderBrowser() {
     frame.hidden = true;
     frame.removeAttribute("src");
   }
+  var resultsBox = $("browser-results");
+  if (url && resultsBox && !resultsBox.innerHTML.trim()) {
+    if (browserIsGoogle(url)) browserGooglePanel();
+    else if (browserIsMeteorostar(url)) browserMeteorostarPanel(url);
+  }
   $("browser-quick").innerHTML = [
     ["Wikipedia", "https://pt.wikipedia.org/wiki/Capivara"],
     ["Meteorostar", "https://meteorostar.com/"],
@@ -6070,13 +6207,177 @@ function browserNavigate(raw) {
   var target = normalizeBrowserInput(raw);
   if (!target) return;
   if (target.type === "search") { browserSearch(target.query); return; }
-  browserPushHistory(target.url, browserHost(target.url));
-  $("browser-results").innerHTML = "";
-  $("browser-status").textContent = browserBlocked(target.url)
-    ? browserHost(target.url) + " costuma bloquear abrir dentro de outra página. Use “IA: acessar e resumir” para o resumo com fontes, ou abra no navegador do aparelho. Login e compra, só lá fora."
-    : "Abrindo " + browserHost(target.url) + " aqui dentro… Se ficar em branco, o site bloqueou a abertura embutida: use o resumo da IA ou abra no navegador do aparelho.";
+  var url = target.url;
   learnBump(learning().topics, "tecnologia", 0);
+  /* Google bloqueia incorporacao: vira a pesquisa da Nova, aqui dentro. */
+  if (browserIsGoogle(url)) {
+    var q = "";
+    try { q = new URL(url).searchParams.get("q") || ""; } catch (err) {}
+    if (q) { browserSearch(q); return; }
+    browserPushHistory(url, "Pesquisa da Nova (Google bloqueia embutir)");
+    renderBrowser();
+    browserGooglePanel();
+    return;
+  }
+  /* Meteorostar recusa iframe: catalogo completo aqui dentro. */
+  if (browserIsMeteorostar(url)) {
+    browserPushHistory(url, "Meteorostar · catálogo na Nova");
+    renderBrowser();
+    browserMeteorostarPanel(url);
+    return;
+  }
+  browserPushHistory(url, browserHost(url));
+  $("browser-results").innerHTML = "";
   renderBrowser();
+  if (browserBlocked(url)) {
+    /* Site que bloqueia: a IA acessa/resume e pesquisa aqui dentro,
+       sem tela em branco e sem so mandar para fora. */
+    $("browser-status").textContent = browserHost(url) +
+      " bloqueia abrir dentro de outra página — então a IA vai acessar, resumir e trazer as fontes aqui dentro.";
+    if (state.internetAllowed) {
+      browserSummarize();
+    } else {
+      $("browser-results").innerHTML =
+        '<div class="browser-result"><h4>' + esc(browserHost(url)) + ' bloqueia a abertura embutida</h4>' +
+        "<p>Com a permissão de internet ligada, eu acesso a página, resumo com fontes e trago resultados clicáveis aqui dentro — sem tela em branco.</p>" +
+        '<div class="panel-actions"><button type="button" class="chip-btn solid" data-browser-enable-summarize="1">Ligar a internet e resumir aqui</button></div></div>';
+    }
+    return;
+  }
+  $("browser-status").textContent = "Abrindo " + browserHost(url) + " aqui dentro…";
+  /* Reserva visivel: se o site bloquear e ficar em branco, o caminho
+     aqui dentro ja esta na tela, sem precisar sair da Nova. */
+  $("browser-results").innerHTML =
+    '<div class="browser-result"><h4>Se ' + esc(browserHost(url)) + ' ficar em branco, ele bloqueou a abertura embutida</h4>' +
+    "<p>Aí eu resolvo aqui dentro: acesso a página, resumo com fontes e pesquiso o tema com resultados clicáveis.</p>" +
+    '<div class="panel-actions">' +
+    '<button type="button" class="chip-btn solid" data-browser-fallback-summarize="1">IA: acessar e resumir aqui</button>' +
+    '<button type="button" class="chip-btn" data-browser-fallback-search="1">Pesquisar o tema aqui</button></div></div>';
+}
+/* Painel de pesquisa quando o Google bloqueia: pesquisa da Nova com
+   fontes e resultados clicaveis que abrem aqui dentro. */
+function browserGooglePanel() {
+  $("browser-status").textContent =
+    "O Google bloqueia abrir dentro de outra página, então aqui quem pesquisa é a Nova: resultados com fontes, clicáveis e abrindo aqui dentro.";
+  $("browser-results").innerHTML =
+    '<div class="browser-result"><h4>Pesquisa da Nova</h4>' +
+    "<p>O Google não deixa a página dele abrir embutida em outro site — isso é bloqueio dele, não erro da Nova. " +
+    "Pesquise aqui: eu trago resultados com fontes (Wikipedia, DuckDuckGo e imagens creditadas) e cada resultado abre aqui dentro.</p>" +
+    '<form id="browser-google-form" class="browser-bar">' +
+    '<input id="browser-google-q" type="text" placeholder="O que você quer pesquisar?" aria-label="Pesquisar na Nova">' +
+    '<button type="submit" class="chip-btn solid" style="min-height:48px;padding:0 18px">Pesquisar aqui</button></form>' +
+    '<div class="panel-actions">' +
+    ["capivaras", "preço de liquidificador", "filme para assistir", "notícias do Brasil"].map(function (q) {
+      return '<button type="button" class="suggestion" data-browser-google-chip="' + esc(q) + '">' + esc(q) + "</button>";
+    }).join("") + "</div></div>";
+  var form = $("browser-google-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = $("browser-google-q").value.trim();
+    if (q) browserSearch(q);
+  });
+  var input = $("browser-google-q");
+  if (input) input.focus();
+}
+/* Meteorostar dentro da Nova: catalogo, busca, categorias e detalhe do
+   produto aqui dentro, mesmo com o site recusando iframe. Comprar
+   continua na loja oficial (pagamento nunca aqui dentro). */
+var browserShop = { cat: "Todas", q: "", catalog: null, live: false, detailId: null };
+function browserMeteorostarPanel(url) {
+  $("browser-status").textContent =
+    "A Meteorostar recusa abrir embutida, então trouxe a loja para cá: catálogo completo aqui dentro, com busca e categorias. Para comprar, o botão leva à página oficial do produto.";
+  browserShop.detailId = null;
+  var handle = "";
+  try { handle = (new URL(url).pathname.match(/\/products\/([^/?#]+)/) || [])[1] || ""; } catch (err) {}
+  if (handle) {
+    METEOROSTAR_CATALOG.forEach(function (prod) {
+      if (prod.url.indexOf("/products/" + handle) >= 0) browserShop.detailId = prod.id;
+    });
+  }
+  browserRenderShop();
+  if (state.internetAllowed && !browserShop.live) {
+    fetchLiveMeteorostar().then(function (live) {
+      browserShop.catalog = live; browserShop.live = true;
+      if (browserIsMeteorostar(browserCurrentUrl())) browserRenderShop();
+    }).catch(function () {});
+  }
+}
+function browserShopProducts() {
+  var catalog = browserShop.catalog || METEOROSTAR_CATALOG;
+  var q = norm(browserShop.q);
+  return catalog.filter(function (prod) {
+    if (browserShop.cat !== "Todas" && prod.cat !== browserShop.cat) return false;
+    if (q && norm(prod.name + " " + prod.cat).indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function browserRenderShop() {
+  var box = $("browser-results");
+  if (!box) return;
+  var catalog = browserShop.catalog || METEOROSTAR_CATALOG;
+  var priceNote = browserShop.live
+    ? "Preço e disponibilidade conferidos agora na fonte oficial da Meteorostar."
+    : "Preços da foto do catálogo de " + METEOROSTAR_SNAPSHOT_DATE + " — confirme na página oficial antes de comprar.";
+  if (browserShop.detailId != null) {
+    var prod = null;
+    catalog.forEach(function (x) { if (x.id === browserShop.detailId) prod = x; });
+    if (prod) {
+      var img = prod.img || safeHttpsUrl(prod.remoteImg || "");
+      box.innerHTML = '<article class="browser-result">' +
+        (img ? '<img src="' + esc(img) + '" alt="' + esc(prod.name) + '">' : "") +
+        "<h4>" + esc(prod.name) + "</h4>" +
+        '<p><strong style="color:var(--text)">' + fmtBRL(prod.price) + "</strong>" +
+        (prod.compare && prod.compare > prod.price ? " · antes " + fmtBRL(prod.compare) : "") +
+        " · " + esc(prod.cat || "Meteorostar") + "</p>" +
+        "<p>" + richText(meteorostarMarketing(prod)) + "</p>" +
+        "<p>" + esc(priceNote) + " Pagamento e entrega são na loja oficial, nunca aqui dentro.</p>" +
+        '<div class="panel-actions">' +
+        '<a class="chip-btn solid" href="' + esc(safeHttpsUrl(prod.url)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Comprar na Meteorostar (oficial)</a>' +
+        '<button type="button" class="chip-btn" data-browser-shop-back="1">Voltar ao catálogo</button></div></article>';
+      return;
+    }
+    browserShop.detailId = null;
+  }
+  var cats = ["Todas"];
+  METEOROSTAR_CATALOG.forEach(function (prod) {
+    if (cats.indexOf(prod.cat) < 0) cats.push(prod.cat);
+  });
+  var products = browserShopProducts();
+  box.innerHTML =
+    '<div class="browser-result"><h4>Meteorostar · catálogo dentro da Nova</h4>' +
+    "<p>" + esc(priceNote) + " Toque num produto para ver aqui dentro; comprar é na página oficial.</p>" +
+    '<form id="browser-shop-form" class="browser-bar">' +
+    '<input id="browser-shop-q" type="text" placeholder="Buscar produto (ex.: liquidificador, pet, projetor)" aria-label="Buscar produto na Meteorostar" value="' + esc(browserShop.q) + '">' +
+    '<button type="submit" class="chip-btn solid" style="min-height:48px;padding:0 18px">Buscar</button></form>' +
+    '<div class="panel-actions">' + cats.map(function (cat) {
+      return '<button type="button" class="suggestion" data-browser-shop-cat="' + esc(cat) + '"' +
+        (browserShop.cat === cat ? ' aria-pressed="true" style="border-color:var(--accent);color:var(--accent)"' : "") +
+        ">" + esc(cat) + "</button>";
+    }).join("") + "</div>" +
+    (state.internetAllowed || browserShop.live ? "" :
+      '<div class="panel-actions"><button type="button" class="chip-btn" data-browser-shop-live="1">Ligar a internet e conferir preços agora</button></div>') +
+    "</div>" +
+    (products.length
+      ? '<div class="shop-grid">' + products.map(function (prod) {
+          var img = prod.img || safeHttpsUrl(prod.remoteImg || "");
+          return '<article class="shop-item">' +
+            (img ? '<img src="' + esc(img) + '" alt="' + esc(prod.name) + '" loading="lazy">' : "") +
+            '<div class="shop-body"><h4>' + esc(prod.name) + "</h4>" +
+            '<div><span class="shop-price">' + fmtBRL(prod.price) + "</span>" +
+            (prod.compare && prod.compare > prod.price
+              ? '<span class="shop-compare">' + fmtBRL(prod.compare) + "</span>" : "") + "</div>" +
+            "<p class=\"shop-marketing\">" + esc(prod.cat || "Meteorostar") + "</p>" +
+            '<button type="button" class="chip-btn solid" data-browser-shop-open="' + prod.id + '">Ver aqui dentro</button>' +
+            '<a class="chip-btn" href="' + esc(safeHttpsUrl(prod.url)) + '" target="_blank" rel="noopener noreferrer">Comprar na loja oficial</a>' +
+            "</div></article>";
+        }).join("") + "</div>"
+      : '<div class="browser-result"><h4>Nenhum produto com essa busca</h4><p>Tente outra palavra ou escolha a categoria Todas.</p></div>');
+  var form = $("browser-shop-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    browserShop.q = $("browser-shop-q").value.trim();
+    browserRenderShop();
+  });
 }
 function browserSearch(query, opts) {
   opts = opts || {};
@@ -6101,6 +6402,7 @@ function browserSearch(query, opts) {
       return '<article class="browser-result">' +
         (pg.thumb ? '<img src="' + esc(safeHttpsUrl(pg.thumb)) + '" alt="' + esc(pg.title) + '" loading="lazy">' : "") +
         "<h4>" + esc(pg.title) + "</h4><p>" + esc(pg.extract.slice(0, 520)) + "…</p>" +
+        '<p style="margin-top:6px">Fonte: ' + esc(browserHost(pg.url)) + "</p>" +
         '<div class="panel-actions"><button type="button" class="chip-btn solid" data-browser-open="' +
         esc(pg.url) + '">Abrir aqui</button>' +
         '<a class="chip-btn" href="' + esc(safeHttpsUrl(pg.url)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Fonte</a></div></article>';
@@ -6170,6 +6472,8 @@ function aiSummarizePage(title, text, url) {
 }
 function browserSummarize() {
   var url = browserCurrentUrl();
+  if (url && browserIsGoogle(url)) { browserGooglePanel(); return Promise.resolve(); }
+  if (url && browserIsMeteorostar(url)) { browserMeteorostarPanel(url); return Promise.resolve(); }
   if (!url) {
     $("browser-status").textContent = "Abra um site primeiro, depois peça o resumo.";
     return Promise.resolve();
@@ -6315,13 +6619,381 @@ function initBrowser() {
     if (btn) browserNavigate(BROWSER_QUICK[Number(btn.getAttribute("data-browser-quick"))]);
   });
   $("browser-results").addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-browser-open]");
-    if (btn) browserNavigate(btn.getAttribute("data-browser-open"));
+    var open = e.target.closest("[data-browser-open]");
+    if (open) { browserNavigate(open.getAttribute("data-browser-open")); return; }
+    if (e.target.closest("[data-browser-enable-summarize]")) {
+      setInternetAllowed(true, true);
+      browserSummarize();
+      return;
+    }
+    if (e.target.closest("[data-browser-fallback-summarize]")) {
+      if (!state.internetAllowed) setInternetAllowed(true, true);
+      browserSummarize();
+      return;
+    }
+    if (e.target.closest("[data-browser-fallback-search]")) {
+      var host = browserHost(browserCurrentUrl());
+      browserSearch(host.replace(/\.(com|org|net|br|io).*$/, "").replace(/[-.]/g, " "));
+      return;
+    }
+    var chip = e.target.closest("[data-browser-google-chip]");
+    if (chip) { browserSearch(chip.getAttribute("data-browser-google-chip")); return; }
+    var cat = e.target.closest("[data-browser-shop-cat]");
+    if (cat) { browserShop.cat = cat.getAttribute("data-browser-shop-cat"); browserRenderShop(); return; }
+    var prodBtn = e.target.closest("[data-browser-shop-open]");
+    if (prodBtn) {
+      browserShop.detailId = Number(prodBtn.getAttribute("data-browser-shop-open"));
+      browserRenderShop();
+      $("browser-status").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (e.target.closest("[data-browser-shop-back]")) {
+      browserShop.detailId = null;
+      browserRenderShop();
+      return;
+    }
+    if (e.target.closest("[data-browser-shop-live]")) {
+      setInternetAllowed(true, true);
+      $("browser-status").textContent = "Conferindo preço e estoque agora na Meteorostar…";
+      fetchLiveMeteorostar().then(function (live) {
+        browserShop.catalog = live; browserShop.live = true;
+        browserRenderShop();
+        $("browser-status").textContent = "Preços conferidos agora na fonte oficial da Meteorostar, aqui dentro.";
+      }).catch(function () {
+        $("browser-status").textContent = "A loja não respondeu agora; mantive a foto do catálogo com a data, sem inventar preço.";
+      });
+    }
   });
   $("browser-summarize").addEventListener("click", browserSummarize);
   renderBrowser();
 }
 
+
+
+/* ---------- Emuladores Android e PC ----------
+   Celular e computador simulados para testar de verdade os apps/sites
+   gerados e arquivos HTML do usuario, tocando e navegando aqui dentro.
+   APK nativo nao roda em pagina: e analisado por dentro (pacote ZIP),
+   com o limite dito na tela, sem fingir emulacao completa. */
+var emuState = { androidStack: [], androidRecents: [], pcTitle: "", pcHtml: "", pcMin: false, pcMax: false };
+var EMU_DEMOS = [
+  { id: "snake", label: "Cobrinha", ico: "🐍", make: function () { return genApp("crie um jogo da cobrinha completo"); } },
+  { id: "calc", label: "Calculadora", ico: "🧮", make: function () { return genApp("crie um app de calculadora"); } },
+  { id: "lista", label: "Compras", ico: "🛒", make: function () { return genApp("crie um app de lista de compras com soma"); } },
+  { id: "pomo", label: "Pomodoro", ico: "🍅", make: function () { return genApp("crie um app de pomodoro"); } }
+];
+function emuCreations() {
+  return state.creations.filter(function (c) {
+    return (c.kind === "app" || c.kind === "site") && c.html;
+  });
+}
+function emuClockText() {
+  var d = new Date();
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+function emuUpdateClocks() {
+  var a = $("emu-android-clock");
+  if (a) a.textContent = emuClockText();
+  var pc = $("emu-pc-clock");
+  if (pc) pc.innerHTML = emuClockText() + "<br>" +
+    new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+}
+function emuFillSelect(id) {
+  var sel = $(id);
+  if (!sel) return;
+  var current = sel.value;
+  var list = emuCreations();
+  sel.innerHTML = list.length
+    ? list.map(function (c) {
+        return '<option value="' + c.id + '">' + esc(c.title) + " (" +
+          (c.kind === "app" ? "app/jogo" : "site") + ")</option>";
+      }).join("")
+    : '<option value="">Nenhum app/site gerado ainda — use o teste abaixo</option>';
+  if (current && list.some(function (c) { return String(c.id) === current; })) sel.value = current;
+}
+function renderEmulators() {
+  emuFillSelect("emu-android-select");
+  emuFillSelect("emu-pc-select");
+  emuUpdateClocks();
+  var screen = $("emu-android-screen");
+  if (screen && !screen.innerHTML.trim()) emuAndroidHome();
+  var desktop = $("emu-pc-desktop");
+  if (desktop && !desktop.innerHTML.trim()) emuPcDesktop();
+}
+function emuAndroidHome() {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  var apps = EMU_DEMOS.map(function (d) {
+    return '<button type="button" class="emu-app" data-emu-android-demo="' + d.id + '">' +
+      '<span class="emu-ico" aria-hidden="true">' + d.ico + "</span>" + esc(d.label) + "</button>";
+  }).join("");
+  apps += emuCreations().slice(0, 8).map(function (c) {
+    return '<button type="button" class="emu-app" data-emu-android-creation="' + c.id + '">' +
+      '<span class="emu-ico" aria-hidden="true">' + (c.kind === "app" ? "📱" : "🌐") + "</span>" +
+      esc(c.title.slice(0, 18)) + "</button>";
+  }).join("");
+  screen.innerHTML = '<div class="emu-home"><h4>' + emuClockText() + "</h4>" +
+    "<p>" + esc(new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })) +
+    "<br>Toque num app para abrir e usar aqui dentro.</p>" +
+    '<div class="emu-apps">' + apps + "</div></div>";
+  $("emu-android-status").textContent = "Tela inicial do Android simulado. Toque num app, ou abra uma criação sua abaixo.";
+  emuUpdateClocks();
+}
+function emuAndroidOpen(title, html) {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  emuState.androidStack.push({ title: title, html: html });
+  emuState.androidRecents = [{ title: title, html: html }].concat(
+    emuState.androidRecents.filter(function (r) { return r.title !== title; })).slice(0, 6);
+  screen.innerHTML = "";
+  var frame = document.createElement("iframe");
+  frame.title = title + " no Android simulado";
+  frame.setAttribute("sandbox", "allow-scripts allow-modals allow-downloads");
+  frame.srcdoc = html;
+  screen.appendChild(frame);
+  $("emu-android-status").textContent = "“" + title + "” rodando no Android simulado — toque e use normalmente. ◀ volta, ● vai para a tela inicial, ■ mostra os recentes.";
+}
+function emuAndroidBack() {
+  emuState.androidStack.pop();
+  var prev = emuState.androidStack[emuState.androidStack.length - 1];
+  if (prev) {
+    emuState.androidStack.pop();
+    emuAndroidOpen(prev.title, prev.html);
+  } else {
+    emuAndroidHome();
+  }
+}
+function emuAndroidRecents() {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  if (!emuState.androidRecents.length) {
+    $("emu-android-status").textContent = "Nenhum app recente ainda. Abra um app na tela inicial primeiro.";
+    return;
+  }
+  screen.innerHTML = '<div class="emu-home"><h4>Recentes</h4><p>Toque para voltar ao app.</p>' +
+    '<div class="emu-apps">' + emuState.androidRecents.map(function (r, i) {
+      return '<button type="button" class="emu-app" data-emu-android-recent="' + i + '">' +
+        '<span class="emu-ico" aria-hidden="true">📱</span>' + esc(r.title.slice(0, 18)) + "</button>";
+    }).join("") + "</div></div>";
+  $("emu-android-status").textContent = "Apps recentes do Android simulado.";
+}
+/* Analise real do APK: APK e um ZIP; le o diretorio central e lista o
+   que tem dentro, sem executar codigo nativo nenhum. */
+function emuAnalyzeApk(file) {
+  var screen = $("emu-android-screen");
+  $("emu-android-status").textContent = "Analisando o APK por dentro…";
+  file.arrayBuffer().then(function (buf) {
+    var view = new DataView(buf);
+    var names = [];
+    var eocd = -1;
+    for (var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) {
+      if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("não é um pacote APK/ZIP válido");
+    var total = view.getUint16(eocd + 10, true);
+    var offset = view.getUint32(eocd + 16, true);
+    var decoder = new TextDecoder("utf-8");
+    for (var n = 0; n < total && offset + 46 <= buf.byteLength; n++) {
+      if (view.getUint32(offset, true) !== 0x02014b50) break;
+      var nameLen = view.getUint16(offset + 28, true);
+      var extraLen = view.getUint16(offset + 30, true);
+      var commentLen = view.getUint16(offset + 32, true);
+      var nameBytes = new Uint8Array(buf, offset + 46, nameLen);
+      names.push(decoder.decode(nameBytes));
+      offset += 46 + nameLen + extraLen + commentLen;
+    }
+    var dex = names.filter(function (x) { return /(^|\/)classes\d*\.dex$/.test(x); });
+    var res = names.filter(function (x) { return x.indexOf("res/") === 0; });
+    var assets = names.filter(function (x) { return x.indexOf("assets/") === 0; });
+    var abis = {};
+    names.forEach(function (x) {
+      var m = x.match(/^lib\/([^/]+)\//);
+      if (m) abis[m[1]] = true;
+    });
+    var signed = names.some(function (x) { return /^META-INF\/.*\.(RSA|DSA|EC|SF)$/i.test(x); });
+    var hasManifest = names.indexOf("AndroidManifest.xml") >= 0;
+    screen.innerHTML = '<div class="emu-report"><h4>📦 ' + esc(file.name) + "</h4>" +
+      "<p><strong>Tamanho:</strong> " + fmtSize(file.size) + "<br>" +
+      "<strong>Arquivos no pacote:</strong> " + names.length + "<br>" +
+      "<strong>AndroidManifest.xml:</strong> " + (hasManifest ? "presente ✅" : "não encontrado ⚠️") + "<br>" +
+      "<strong>Código (DEX):</strong> " + (dex.length ? dex.join(", ") : "nenhum") + "<br>" +
+      "<strong>Telas/recursos (res/):</strong> " + res.length + " arquivo(s)<br>" +
+      "<strong>Assets:</strong> " + assets.length + " arquivo(s)<br>" +
+      "<strong>Bibliotecas nativas:</strong> " + (Object.keys(abis).join(", ") || "nenhuma (app só em código gerenciado)") + "<br>" +
+      "<strong>Assinatura:</strong> " + (signed ? "presente ✅" : "não encontrada ⚠️") + "</p>" +
+      "<p>Este APK <strong>não foi executado</strong>: código nativo Android não roda dentro de uma página, " +
+      "nem aqui nem em outro site gratuito. Para rodar de verdade, instale num celular Android ou num emulador " +
+      "no computador (Android Studio ou BlueStacks). Se o app também for web/HTML, envie o HTML que eu rodo aqui na tela.</p>" +
+      '<div class="panel-actions"><button type="button" class="chip-btn solid" data-emu-android-home-btn="1">Voltar à tela inicial</button></div></div>';
+    $("emu-android-status").textContent = "APK analisado por dentro (" + names.length + " arquivos). Executar APK nativo exige celular ou emulador no PC — limite dito na tela, sem fingir.";
+  }).catch(function (err) {
+    $("emu-android-status").textContent = "Não consegui analisar esse arquivo: " +
+      (err && err.message ? err.message : "formato não reconhecido") + ".";
+  });
+}
+function emuPcDesktop() {
+  var desktop = $("emu-pc-desktop");
+  if (!desktop) return;
+  var icons = '<div class="emu-pc-icons">' +
+    '<button type="button" class="emu-app" data-emu-pc-demo="site"><span class="emu-ico" aria-hidden="true">🍕</span>Site pizzaria</button>' +
+    '<button type="button" class="emu-app" data-emu-pc-demo="calc"><span class="emu-ico" aria-hidden="true">🧮</span>Calculadora</button>' +
+    emuCreations().slice(0, 4).map(function (c) {
+      return '<button type="button" class="emu-app" data-emu-pc-creation="' + c.id + '">' +
+        '<span class="emu-ico" aria-hidden="true">' + (c.kind === "app" ? "📱" : "🌐") + "</span>" +
+        esc(c.title.slice(0, 18)) + "</button>";
+    }).join("") + "</div>";
+  var win = "";
+  if (emuState.pcHtml && !emuState.pcMin) {
+    win = '<div class="emu-window' + (emuState.pcMax ? " max" : "") + '">' +
+      '<div class="emu-titlebar"><span class="emu-win-title">' + esc(emuState.pcTitle) + "</span>" +
+      '<button type="button" data-emu-pc-min="1" aria-label="Minimizar janela">—</button>' +
+      '<button type="button" data-emu-pc-max="1" aria-label="Maximizar ou restaurar janela">▢</button>' +
+      '<button type="button" data-emu-pc-close="1" aria-label="Fechar janela">✕</button></div>' +
+      '<iframe id="emu-pc-frame" title="' + esc(emuState.pcTitle) + ' no PC simulado" sandbox="allow-scripts allow-modals allow-downloads"></iframe></div>';
+  }
+  desktop.innerHTML = icons + win +
+    '<div class="emu-taskbar"><button type="button" class="emu-start" data-emu-pc-start="1">⊞ Iniciar</button>' +
+    (emuState.pcHtml
+      ? '<button type="button" class="emu-task-app" data-emu-pc-restore="1">' + esc(emuState.pcTitle) + "</button>"
+      : "") +
+    '<span class="emu-clock" id="emu-pc-clock"></span></div>';
+  var frame = $("emu-pc-frame");
+  if (frame) frame.srcdoc = emuState.pcHtml;
+  emuUpdateClocks();
+}
+function emuPcOpen(title, html) {
+  emuState.pcTitle = title;
+  emuState.pcHtml = html;
+  emuState.pcMin = false;
+  emuPcDesktop();
+  $("emu-pc-status").textContent = "“" + title + "” aberto na janela do PC simulado — use, minimize (—), maximize (▢) e feche (✕) como num computador.";
+}
+function emuOpenCreation(target) {
+  var sel = $(target === "android" ? "emu-android-select" : "emu-pc-select");
+  var status = $(target === "android" ? "emu-android-status" : "emu-pc-status");
+  var c = sel && sel.value ? creationById(Number(sel.value)) : null;
+  if (!c || !c.html) {
+    status.textContent = "Ainda não há app/site gerado para abrir. Toque no botão de teste ou peça na conversa: “crie um app de lista de compras”.";
+    return;
+  }
+  if (target === "android") emuAndroidOpen(c.title, c.html);
+  else emuPcOpen(c.title, c.html);
+}
+function initEmulators() {
+  if (!$("emu-android-screen")) return;
+  $("emu-android-home").addEventListener("click", emuAndroidHome);
+  $("emu-android-back").addEventListener("click", emuAndroidBack);
+  $("emu-android-recents").addEventListener("click", emuAndroidRecents);
+  $("emu-android-open").addEventListener("click", function () { emuOpenCreation("android"); });
+  $("emu-pc-open").addEventListener("click", function () { emuOpenCreation("pc"); });
+  $("emu-android-demo").addEventListener("click", function () {
+    var demo = genApp("crie um jogo da cobrinha completo");
+    emuAndroidOpen(demo.title || "Jogo da Cobrinha", demo.html);
+  });
+  $("emu-pc-demo").addEventListener("click", function () {
+    var demo = genSite("crie um site para uma pizzaria chamada Forno Bom, com cardápio e delivery");
+    emuPcOpen(demo.title || "Site da pizzaria", demo.html);
+  });
+  $("emu-android-rotate").addEventListener("click", function () {
+    var phone = $("emu-phone");
+    phone.classList.toggle("landscape");
+    $("emu-android-status").textContent = phone.classList.contains("landscape")
+      ? "Tela girada: Android deitado (paisagem), como virar o celular."
+      : "Tela em pé de novo (retrato).";
+  });
+  $("emu-pc-full").addEventListener("click", function () {
+    var pc = $("emu-pc");
+    if (pc.requestFullscreen) {
+      pc.requestFullscreen().catch(function () {
+        $("emu-pc-status").textContent = "Este navegador não liberou a tela cheia aqui; o PC simulado continua na página.";
+      });
+    }
+  });
+  $("emu-android-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    if (/\.apk$/i.test(file.name)) { emuAnalyzeApk(file); return; }
+    file.text().then(function (html) {
+      emuAndroidOpen(file.name.replace(/\.html?$/i, ""), html);
+    }).catch(function () {
+      $("emu-android-status").textContent = "Não consegui ler esse arquivo HTML.";
+    });
+  });
+  $("emu-pc-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    file.text().then(function (html) {
+      emuPcOpen(file.name.replace(/\.html?$/i, ""), html);
+    }).catch(function () {
+      $("emu-pc-status").textContent = "Não consegui ler esse arquivo HTML.";
+    });
+  });
+  $("emu-android-screen").addEventListener("click", function (e) {
+    var demoBtn = e.target.closest("[data-emu-android-demo]");
+    if (demoBtn) {
+      var demo = EMU_DEMOS.filter(function (d) { return d.id === demoBtn.getAttribute("data-emu-android-demo"); })[0];
+      if (demo) { var app = demo.make(); emuAndroidOpen(app.title || demo.label, app.html); }
+      return;
+    }
+    var creationBtn = e.target.closest("[data-emu-android-creation]");
+    if (creationBtn) {
+      var c = creationById(Number(creationBtn.getAttribute("data-emu-android-creation")));
+      if (c && c.html) emuAndroidOpen(c.title, c.html);
+      return;
+    }
+    var recentBtn = e.target.closest("[data-emu-android-recent]");
+    if (recentBtn) {
+      var r = emuState.androidRecents[Number(recentBtn.getAttribute("data-emu-android-recent"))];
+      if (r) emuAndroidOpen(r.title, r.html);
+      return;
+    }
+    if (e.target.closest("[data-emu-android-home-btn]")) emuAndroidHome();
+  });
+  $("emu-pc-desktop").addEventListener("click", function (e) {
+    if (e.target.closest("[data-emu-pc-min]")) {
+      emuState.pcMin = true; emuPcDesktop();
+      $("emu-pc-status").textContent = "Janela minimizada. Toque no nome dela na barra de tarefas para voltar.";
+      return;
+    }
+    if (e.target.closest("[data-emu-pc-max]")) {
+      emuState.pcMax = !emuState.pcMax; emuPcDesktop();
+      return;
+    }
+    if (e.target.closest("[data-emu-pc-close]")) {
+      emuState.pcHtml = ""; emuState.pcTitle = ""; emuState.pcMin = false; emuPcDesktop();
+      $("emu-pc-status").textContent = "Janela fechada. Área de trabalho do PC simulado pronta para outro app.";
+      return;
+    }
+    if (e.target.closest("[data-emu-pc-restore]")) {
+      emuState.pcMin = false; emuPcDesktop();
+      return;
+    }
+    if (e.target.closest("[data-emu-pc-start]")) {
+      $("emu-pc-status").textContent = "Menu Iniciar do PC simulado: toque num ícone da área de trabalho ou abra uma criação sua nos controles abaixo.";
+      return;
+    }
+    var demoBtn = e.target.closest("[data-emu-pc-demo]");
+    if (demoBtn) {
+      if (demoBtn.getAttribute("data-emu-pc-demo") === "site") {
+        var site = genSite("crie um site para uma pizzaria chamada Forno Bom, com cardápio e delivery");
+        emuPcOpen(site.title || "Site da pizzaria", site.html);
+      } else {
+        var calc = genApp("crie um app de calculadora");
+        emuPcOpen(calc.title || "Calculadora", calc.html);
+      }
+      return;
+    }
+    var creationBtn = e.target.closest("[data-emu-pc-creation]");
+    if (creationBtn) {
+      var c = creationById(Number(creationBtn.getAttribute("data-emu-pc-creation")));
+      if (c && c.html) emuPcOpen(c.title, c.html);
+    }
+  });
+  setInterval(emuUpdateClocks, 30000);
+  renderEmulators();
+}
 
 /* ---------- Instalar (PWA) + pacote offline ----------
    Instalável web completo com manifesto e ícones. APK assinado de loja e
@@ -6692,7 +7364,8 @@ function sourceBadge(c) {
   }
   if (c.kind === "youtube") {
     return '<p class="source-badge"><strong>YouTube</strong> · ' +
-      (c.film ? "trailer e onde assistir legalmente — sem pirataria" : "assistindo aqui dentro da Nova 2") +
+      (c.film ? esc(c.filmLabel || "trailer e onde assistir legalmente — sem pirataria")
+              : "assistindo aqui dentro da Nova 2") +
       (c.channel ? " · canal " + esc(c.channel) : "") + "</p>";
   }
   if (c.kind === "analysis") {
@@ -6767,7 +7440,8 @@ function cardHtml(c) {
           '<img src="https://i.ytimg.com/vi/' + esc(r.videoId) + '/hqdefault.jpg" alt="" loading="lazy">' +
           '<span class="yt-meta"><span class="yt-title">' + esc(r.title) + "</span>" +
           '<span class="yt-channel">' + (r.channel ? esc(r.channel) : "YouTube") +
-          (dur ? " · " + dur : "") + (r.gameplay ? " · gameplay/jogo" : "") + "</span>" +
+          (dur ? " · " + dur : "") + (r.gameplay ? " · gameplay/jogo" : "") +
+          (r.filmLabel ? " · " + esc(r.filmLabel) : "") + "</span>" +
           '<span class="yt-channel"><strong>' + (active ? "▶ Tocando agora" : "Trocar para este") +
           "</strong></span></span></button>";
       }).join("") + "</div>";
@@ -6857,9 +7531,14 @@ function cardHtml(c) {
     }
     html += '<a class="chip-btn" href="' + esc(ytSearch) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("search", 16) + "<span>Busca oficial no YouTube</span></a>";
     if (c.film) {
-      var filmQuery = encodeURIComponent((c.filmTitle || c.title) + " onde assistir streaming oficial");
-      html += '<a class="chip-btn solid" href="https://www.google.com/search?q=' + filmQuery + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("film", 16) + "<span>Onde assistir legalmente</span></a>";
+      html += '<a class="chip-btn solid" href="' + esc(c.justwatchUrl || filmJustWatchUrl(c.filmTitle || c.title)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("film", 16) + "<span>Onde assistir legalmente (JustWatch)</span></a>";
+      (c.providers || []).forEach(function (pr) {
+        if (pr.url) html += '<a class="chip-btn" href="' + esc(pr.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("play", 16) + "<span>" + esc(pr.name) + " · " + esc(pr.kind) + "</span></a>";
+      });
       html += '<a class="chip-btn" href="https://www.youtube.com/results?search_query=' + encodeURIComponent((c.filmTitle || c.title) + " filme completo oficial") + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("play", 16) + "<span>Filme oficial/grátis no YouTube</span></a>";
+      if (c.wikiUrl) {
+        html += '<a class="chip-btn" href="' + esc(safeHttpsUrl(c.wikiUrl)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("globe", 16) + "<span>Fonte: Wikipedia</span></a>";
+      }
     }
   } else if (c.kind === "analysis") {
     html += '<button type="button" class="chip-btn solid" data-action="analysis-recreate" data-id="' + c.id + '">' + icon("sparkles", 16) + "<span>Recriar versão própria</span></button>";
@@ -7093,6 +7772,7 @@ var TABS = [
   { id: "web", label: "Web · sites", icon: "globe" },
   { id: "lupa", label: "Lupa · pesquisa e YouTube", icon: "search" },
   { id: "navegador", label: "Navegador da Nova", icon: "compass" },
+  { id: "emuladores", label: "Emuladores Android e PC", icon: "phone" },
   { id: "pena", label: "Pena · textos", icon: "pen" },
   { id: "reverso", label: "Reverso · código", icon: "code" },
   { id: "som", label: "Som · música, áudio e voz", icon: "music" },
@@ -7123,6 +7803,7 @@ var AGENT_PAGES = {
   lupa: { agent: "lupa", title: "Lupa · pesquisa, YouTube e filme legal", kinds: ["youtube"],
     examples: ["Pesquise sobre capivaras e me mostre uma imagem da fonte",
       "Pesquise um vídeo no YouTube sobre capivaras",
+      "Pesquise um filme para eu assistir e traga aqui",
       "Quero assistir ao filme Interestelar"] },
   pena: { agent: "pena", title: "Pena · textos", kinds: [],
     examples: ["Escreva uma legenda para divulgar minha loja",
@@ -7205,6 +7886,7 @@ function setTab(tab) {
   $("view-agente").hidden = !isAgentPage;
   $("view-relogio").hidden = tab !== "relogio";
   $("view-navegador").hidden = tab !== "navegador";
+  $("view-emuladores").hidden = tab !== "emuladores";
   $("view-instalar").hidden = tab !== "instalar";
   $("view-som").hidden = tab !== "som";
   $("view-loja").hidden = tab !== "loja";
@@ -7216,6 +7898,7 @@ function setTab(tab) {
   else if (isAgentPage) { state.agentId = AGENT_PAGES[tab].agent; renderChips(); renderAgentPage(); }
   else if (tab === "relogio") updateClock();
   else if (tab === "navegador") renderBrowser();
+  else if (tab === "emuladores") renderEmulators();
   else if (tab === "instalar") renderInstall();
   else if (tab === "loja") renderLoja();
   else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap(); }
@@ -8981,8 +9664,38 @@ function webResearch(query) {
       };
     });
   }).catch(function () { return []; });
-  return Promise.all([wikiPromise, imagesPromise]).then(function (res) {
-    return { pages: res[0], images: res[1] };
+  var ddgPromise = fetchWithTimeout(
+    "https://api.duckduckgo.com/?q=" + encodeURIComponent(query) +
+    "&format=json&no_html=1&skip_disambig=1", 15000)
+    .then(function (r) { if (!r.ok) throw new Error("ddg " + r.status); return r.json(); })
+    .then(function (j) {
+      var out = [];
+      if (j && j.AbstractText && j.AbstractURL) {
+        out.push({ title: j.Heading || query, extract: j.AbstractText,
+          url: j.AbstractURL, thumb: "", index: 0 });
+      }
+      ((j && j.RelatedTopics) || []).forEach(function (t) {
+        if (t && t.Text && t.FirstURL && out.length < 5) {
+          out.push({ title: t.Text.split(" - ")[0].slice(0, 90), extract: t.Text,
+            url: t.FirstURL, thumb: "", index: out.length + 2 });
+        }
+        ((t && t.Topics) || []).forEach(function (sub) {
+          if (sub && sub.Text && sub.FirstURL && out.length < 5) {
+            out.push({ title: sub.Text.split(" - ")[0].slice(0, 90), extract: sub.Text,
+              url: sub.FirstURL, thumb: "", index: out.length + 2 });
+          }
+        });
+      });
+      return out;
+    }).catch(function () { return []; });
+  return Promise.all([wikiPromise, imagesPromise, ddgPromise]).then(function (res) {
+    var pages = res[0].slice();
+    var seenUrl = {};
+    pages.forEach(function (pg) { seenUrl[pg.url] = true; });
+    res[2].forEach(function (pg) {
+      if (!seenUrl[pg.url]) { seenUrl[pg.url] = true; pages.push(pg); }
+    });
+    return { pages: pages, images: res[1] };
   });
 }
 function runResearch(agentId, text, fallbackText) {
@@ -10045,6 +10758,7 @@ function renderLoja() {
   }).join("");
   var codeEl = $("code-widget");
   if (codeEl) codeEl.textContent = widgetCode(catalogForWidget());
+  if ($("code-shopify-widget") && typeof renderShopify === "function") renderShopify();
   renderNav();
 }
 function productById(id) {
@@ -10221,7 +10935,254 @@ function buildStoreDemoHtml() {
   return pageShell(storeName, "#4f46e5", body, "") +
     "\n" + widgetCode(catalogForWidget()) + "\n";
 }
+
+/* ---------- Integracao Shopify (sem senha, produtos publicos) ----------
+   Conecta pelo dominio myshopify, le /products.json publico, importa
+   para o atendimento, gera video de marketing e entrega o widget
+   para colar no tema (Liquid personalizado). Pedidos/estoque/clientes
+   exigiriam app/token no servidor: nunca senha nesta pagina. */
+var shopifyState = { domain: "", products: [], connected: false };
+var shopifyGuided = { waitingDomain: false, step: 0 };
+function shopifyRenderGuide(step) {
+  shopifyGuided.step = step;
+  var box = $("shopify-guide");
+  if (!box) return;
+  var steps = [
+    "Você me diz o domínio da loja (minhaloja.myshopify.com) — sem senha",
+    "Eu conecto e puxo os produtos públicos da Shopify",
+    "Eu importo para o atendimento e já sugiro aos clientes",
+    "Você cola meu widget no tema (eu deixo o código pronto e te guio)"
+  ];
+  box.innerHTML = '<ol class="honest-list">' + steps.map(function (label, i) {
+    var mark = i < step ? "✅" : i === step ? "👉" : "⏳";
+    return "<li>" + mark + " <strong>Passo " + (i + 1) + ":</strong> " + esc(label) + "</li>";
+  }).join("") + "</ol>";
+}
+function shopifyNormalizeDomain(raw) {
+  var d = String(raw || "").trim().toLowerCase()
+    .replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\s+/g, "");
+  if (!d) return "";
+  if (d.indexOf(".") < 0) d += ".myshopify.com";
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d) ? d : "";
+}
+function shopifyWidgetCatalog() {
+  var list = shopifyState.products.length ? shopifyState.products : [];
+  return list.map(function (prod) {
+    return { nome: prod.name, preco: fmtBRL(prod.price),
+      descricao: prod.desc || "", link: prod.url || "" };
+  });
+}
+function renderShopify() {
+  var status = $("shopify-status");
+  var grid = $("shopify-products");
+  var codeEl = $("code-shopify-widget");
+  if (codeEl) {
+    codeEl.textContent =
+      "{% comment %} Widget Nova 2 para Shopify: cole em Loja virtual > Temas > Personalizar > Adicionar secao > Liquid personalizado {% endcomment %}\n" +
+      widgetCode(shopifyWidgetCatalog().length ? shopifyWidgetCatalog() : catalogForWidget());
+  }
+  if (!grid) return;
+  $("shopify-import").hidden = !shopifyState.products.length;
+  grid.innerHTML = shopifyState.products.map(function (prod, idx) {
+    var img = safeHttpsUrl(prod.img || "");
+    return '<article class="shop-item">' +
+      (img ? '<img src="' + esc(img) + '" alt="' + esc(prod.name) + '" loading="lazy">' : "") +
+      '<div class="shop-body"><h4>' + esc(prod.name) + "</h4>" +
+      '<div><span class="shop-price">' + fmtBRL(prod.price) + "</span>" +
+      (prod.compare && prod.compare > prod.price
+        ? '<span class="shop-compare">' + fmtBRL(prod.compare) + "</span>" : "") + "</div>" +
+      '<p class="shop-marketing">' + esc(prod.cat || "Shopify") +
+      (prod.available ? " · disponível na loja" : " · confira a disponibilidade") + "</p>" +
+      '<button type="button" class="chip-btn solid" data-shopify-action="video" data-idx="' + idx + '">Vídeo de marketing</button>' +
+      '<button type="button" class="chip-btn" data-shopify-action="attend" data-idx="' + idx + '">Usar no atendimento</button>' +
+      '<a class="chip-btn" href="' + esc(safeHttpsUrl(prod.url)) + '" target="_blank" rel="noopener noreferrer">Ver na Shopify</a>' +
+      "</div></article>";
+  }).join("");
+  if (status && shopifyState.connected) {
+    status.innerHTML = "<strong>Shopify conectada:</strong> " + esc(shopifyState.domain) +
+      " · " + shopifyState.products.length + " produto(s) lido(s) da fonte oficial. " +
+      "Importe para o atendimento, gere vídeo de marketing ou copie o widget para o tema.";
+  }
+}
+function shopifyConnect(rawDomain, opts) {
+  opts = opts || {};
+  var domain = shopifyNormalizeDomain(rawDomain);
+  var status = $("shopify-status");
+  if (!domain) {
+    status.textContent = "Informe o domínio da loja, ex.: minhaloja.myshopify.com — sem senha, só o domínio.";
+    $("shopify-domain").focus();
+    shopifyRenderGuide(0);
+    return Promise.resolve(false);
+  }
+  if (!state.internetAllowed) {
+    if (opts.guided) {
+      setInternetAllowed(true, true);
+      addMessage("lupa", "Liguei minha permissão de internet aqui na página (você pediu para eu fazer a integração) e já vou conectar na sua Shopify. Se quiser desligar depois, é a chave aqui em cima da caixa de mensagem.");
+    } else {
+      status.innerHTML = "Para ler os produtos da Shopify eu preciso da sua permissão de internet, que está desligada. " +
+        '<button type="button" class="chip-btn solid" id="shopify-enable">Ligar a internet e conectar</button>';
+      var btn = $("shopify-enable");
+      if (btn) btn.addEventListener("click", function () {
+        setInternetAllowed(true, true);
+        shopifyConnect(domain, opts);
+      });
+      return Promise.resolve(false);
+    }
+  }
+  shopifyRenderGuide(1);
+  status.textContent = "Conectando em " + domain + " e lendo os produtos públicos…";
+  return fetchWithTimeout("https://" + domain + "/products.json?limit=250", 25000)
+    .then(function (r) {
+      if (!r.ok) throw new Error("shopify " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var products = ((j && j.products) || []).map(function (prod) {
+        var variants = prod.variants || [];
+        var available = variants.filter(function (v) { return v.available; });
+        var pool = available.length ? available : variants;
+        var prices = pool.map(function (v) { return Number(v.price); }).filter(function (v) { return v > 0; });
+        var compare = pool.map(function (v) { return Number(v.compare_at_price); }).filter(function (v) { return v > 0; });
+        var desc = String(prod.body_html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
+        return {
+          name: prod.title || "Produto",
+          price: prices.length ? Math.min.apply(null, prices) : 0,
+          compare: compare.length ? Math.max.apply(null, compare) : 0,
+          url: "https://" + domain + "/products/" + prod.handle,
+          img: prod.images && prod.images[0] ? prod.images[0].src : "",
+          cat: prod.product_type || "Shopify",
+          desc: desc,
+          available: available.length > 0
+        };
+      }).filter(function (prod) { return prod.name && prod.price > 0; });
+      if (!products.length) throw new Error("nenhum produto público encontrado");
+      shopifyState = { domain: domain, products: products, connected: true };
+      state.store = { name: domain, url: "https://" + domain + "/",
+        platform: "Shopify", connected: true };
+      $("store-name").value = domain;
+      $("store-platform").value = "Shopify";
+      $("store-url").value = "https://" + domain + "/";
+      renderShopify();
+      renderLoja();
+      showFeedback("Shopify conectada: " + products.length + " produto(s) lido(s).", 9000);
+      if (opts.guided) {
+        shopifyRenderGuide(2);
+        shopifyImportAll(true);
+        shopifyRenderGuide(3);
+        addMessage("lupa",
+          "Pronto, eu mesma fiz a integração aqui dentro da Nova 2 ✅🛍️\n\n" +
+          "1. Conectei na sua Shopify **" + domain + "** pelo domínio, sem senha.\n" +
+          "2. Puxei **" + products.length + " produto(s)** públicos, com foto e preço da fonte oficial.\n" +
+          "3. Importei para o meu atendimento: já sugiro esses produtos aos clientes, com preço e link, e gero vídeo de marketing de cada um na aba **Loja**.\n\n" +
+          "**Último passo, comigo te guiando:** na aba **Loja**, toque em **Copiar widget da Shopify** e cole na sua loja em " +
+          "**Loja virtual → Temas → Personalizar → Adicionar seção → Liquid personalizado**, depois salve. " +
+          "Aí o botão “Atendimento Nova 2” aparece na sua Shopify e eu atendo seus clientes lá também. " +
+          "Quer que eu gere o vídeo de marketing do primeiro produto agora? É só pedir: “gere o vídeo de marketing do produto” ou tocar no botão dele na aba Loja.");
+        renderTimeline(true);
+      }
+      return true;
+    }).catch(function (err) {
+      shopifyState.connected = false;
+      shopifyRenderGuide(0);
+      status.textContent = "Não consegui ler os produtos de " + domain + " (" +
+        (err && err.message ? err.message : "loja não respondeu") + "). " +
+        "Confira o domínio (ex.: minhaloja.myshopify.com), se a loja está publicada e sem senha de vitrine. " +
+        "Não cole senha nem token aqui: a integração lê só os produtos públicos.";
+      if (opts.guided) {
+        addMessage("lupa",
+          "Tentei conectar na Shopify **" + domain + "** aqui dentro, mas a loja não respondeu (" +
+          (err && err.message ? err.message : "sem resposta") + "). " +
+          "Confere para mim: o domínio está certinho (ex.: **minhaloja.myshopify.com**), a loja está publicada e sem senha de vitrine? " +
+          "Me manda o domínio de novo que eu tento outra vez — sem senha, nunca.");
+        shopifyGuided.waitingDomain = true;
+        renderTimeline(true);
+      }
+      return false;
+    });
+}
+function shopifyImportAll(quiet) {
+  if (!shopifyState.products.length) return;
+  var added = 0;
+  shopifyState.products.forEach(function (prod) {
+    var exists = state.products.some(function (x) { return x.link === prod.url; });
+    if (!exists && addProduct({ name: prod.name, price: prod.price, link: prod.url,
+        imageUrl: safeHttpsUrl(prod.img || ""), desc: prod.desc || "" })) added++;
+  });
+  renderLoja();
+  renderShopify();
+  attendAdd("assistant", "Conectei sua loja Shopify **" + shopifyState.domain + "** e importei " +
+    added + " produto(s) para o atendimento. Agora eu sugiro esses produtos aos clientes, com preço e link da fonte oficial. " +
+    "Pergunte como um cliente aqui embaixo para testar.");
+  showFeedback(added + " produto(s) da Shopify importado(s) para o atendimento!", 9000);
+  if (!quiet) $("attend-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+/* A propria Nova 2 faz a integracao, guiando passo a passo. */
+function shopifyGuideStart(domain) {
+  setTab("loja");
+  var value = domain || $("shopify-domain").value.trim();
+  if (!value) {
+    shopifyGuided.waitingDomain = true;
+    shopifyRenderGuide(0);
+    $("shopify-status").textContent = "Eu faço a integração por você aqui dentro. Primeiro me diz o domínio da loja (minhaloja.myshopify.com) — sem senha. Pode digitar aqui ou responder na conversa.";
+    $("shopify-domain").focus();
+    addMessage("lupa",
+      "Deixa comigo: eu mesma faço a integração com a Shopify aqui dentro da Nova 2, passo a passo 🛍️\n\n" +
+      "**Passo 1:** me diz o domínio da sua loja, ex.: **minhaloja.myshopify.com** — só o domínio, **sem senha**.\n" +
+      "Aí eu conecto, puxo os produtos, importo para o atendimento e deixo o widget pronto para colar no tema, te guiando até o fim. " +
+      "Abri a aba **Loja** para você acompanhar; pode responder o domínio aqui na conversa mesmo.");
+    renderTimeline(true);
+    return;
+  }
+  shopifyGuided.waitingDomain = false;
+  $("shopify-domain").value = value;
+  addMessage("lupa",
+    "Deixa comigo: vou fazer a integração com a Shopify aqui dentro, passo a passo. Conectando em **" +
+    shopifyNormalizeDomain(value) + "** e puxando os produtos…");
+  renderTimeline(true);
+  shopifyConnect(value, { guided: true });
+}
+function initShopify() {
+  if (!$("shopify-connect")) return;
+  $("shopify-connect").addEventListener("click", function () {
+    shopifyConnect($("shopify-domain").value);
+  });
+  $("shopify-domain").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); shopifyConnect(e.target.value); }
+  });
+  $("shopify-demo").addEventListener("click", function () {
+    $("shopify-domain").value = "meteorostar.com";
+    shopifyConnect("meteorostar.com");
+  });
+  $("shopify-import").addEventListener("click", function () { shopifyImportAll(false); });
+  $("shopify-guided").addEventListener("click", function () { shopifyGuideStart(); });
+  $("shopify-widget-download").addEventListener("click", function () {
+    downloadBlob(new Blob([$("code-shopify-widget").textContent], { type: "text/plain;charset=utf-8" }),
+      "nova2-widget-shopify.liquid");
+    showFeedback("Widget da Shopify baixado. Cole em Liquid personalizado no tema da loja.", 8000);
+  });
+  $("shopify-products").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-shopify-action]");
+    if (!btn) return;
+    var prod = shopifyState.products[Number(btn.getAttribute("data-idx"))];
+    if (!prod) return;
+    if (btn.getAttribute("data-shopify-action") === "video") {
+      marketingVideo({ name: prod.name, desc: prod.desc || "", price: prod.price,
+        link: prod.url, imageUrl: safeHttpsUrl(prod.img || ""), blob: null });
+    } else {
+      var exists = state.products.some(function (x) { return x.link === prod.url; });
+      if (!exists) addProduct({ name: prod.name, price: prod.price, link: prod.url,
+        imageUrl: safeHttpsUrl(prod.img || ""), desc: prod.desc || "" });
+      renderLoja();
+      attendAdd("assistant", suggestProducts(
+        [{ name: prod.name, price: prod.price, desc: prod.desc || "", link: prod.url }],
+        "Sugestão para o cliente, direto da sua Shopify:"));
+      $("attend-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+      showFeedback("Produto da Shopify no atendimento, logo abaixo.");
+    }
+  });
+  renderShopify();
+}
 function initLoja() {
+  initShopify();
   document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var el = $(btn.getAttribute("data-copy-target"));
@@ -10468,12 +11429,178 @@ function youtubeQueryClean(text) {
 }
 function filmTitleClean(text) {
   var t = String(text || "").trim()
-    .replace(/^(quero|queria|gostaria de|pode|consegue|me mostra|mostre|traga|traz|pesquise|procure|busque)\s+/i, "")
+    .replace(/^(quero|queria|gostaria de|pode|consegue|me mostra|mostre|traga|traz|pesquise|pesquisa|procure|busque|busca|encontre|me indica|indica|indique|me sugere|sugere|sugira|me recomenda|recomenda|recomende)\s+/i, "")
     .replace(/^(assistir|ver)\s+(ao|a|o|um|uma)?\s*/i, "")
-    .replace(/^(o|a|um|uma)?\s*(filme|série|serie|movie)\s+(chamado|chamada|de|do|da)?\s*/i, "")
-    .replace(/\s+(completo|grátis|gratis|online|dublado|legendado)\s*$/i, "")
+    .replace(/^onde\s+(assistir|ver)\s+(ao|a|o|um|uma)?\s*/i, "")
+    .replace(/^(o|a|um|uma|algum|alguma|qualquer)?\s*(filme|série|serie|movie)(\s+(chamado|chamada|de|do|da))?\s*/i, "")
+    /* "para eu assistir e traga aqui" e instrucao, nunca titulo */
+    .replace(/\s+(para|pra)\s+(eu\s+)?(assistir|ver|ouvir)\b.*$/i, "")
+    .replace(/\s+e\s+(traga|traz|mostre|mostra|coloca|ponha)\b.*$/i, "")
+    .replace(/\s+(aqui|agora|hoje|completo|grátis|gratis|online|dublado|legendado|por favor)\s*$/i, "")
     .replace(/[.!?]+$/, "").trim();
-  return t || String(text || "").trim();
+  return t;
+}
+var FILM_GENERIC_WORDS = { para:1, pra:1, eu:1, assistir:1, ver:1, traga:1, traz:1,
+  aqui:1, algum:1, alguma:1, qualquer:1, bom:1, boa:1, legal:1, filme:1, serie:1,
+  sugestao:1, indica:1, indicacao:1, recomenda:1, quero:1, hoje:1, agora:1,
+  comedia:1, acao:1, drama:1, romance:1, terror:1, suspense:1, animacao:1,
+  desenho:1, familia:1, infantil:1, ficcao:1, aventura:1, policial:1, guerra:1 };
+function filmGenreOf(text) {
+  var p = norm(text);
+  if (/(comedia|engracado|rir)/.test(p)) return "comédia";
+  if (/(animacao|desenho|infantil|familia|crianca)/.test(p)) return "animação/família";
+  if (/(terror|medo|assustador)/.test(p)) return "terror";
+  if (/(romance|romantico|amor)/.test(p)) return "romance";
+  if (/(ficcao|espaco|futuro|robo)/.test(p)) return "ficção científica";
+  if (/(acao|luta|tiro|corrida)/.test(p)) return "ação";
+  if (/(drama|emocionante|chorar)/.test(p)) return "drama";
+  if (/(suspense|misterio|policial)/.test(p)) return "suspense";
+  if (/(aventura)/.test(p)) return "aventura";
+  return "";
+}
+/* Pedido generico ("um filme para eu assistir") = sugestao da Lupa,
+   nunca titulo. Titulo de verdade sobra depois de limpar o generico. */
+function filmIsGeneric(title, text) {
+  var words = norm(title).split(/[^a-z0-9]+/).filter(Boolean);
+  var real = words.filter(function (w) { return !FILM_GENERIC_WORDS[w]; });
+  if (!real.length) return true;
+  return /(sugere|sugira|indica|indique|recomenda|recomende|sugestao|indicacao).{0,30}(filme|serie)/.test(norm(text)) &&
+    real.length <= 2;
+}
+var FILM_SUGGESTIONS = [
+  { title: "Interestelar", year: 2014, genre: "ficção científica",
+    why: "ficção científica emocionante sobre viagem no espaço, tempo e família — daquelas que prendem do começo ao fim" },
+  { title: "Viva – A Vida é uma Festa", year: 2017, genre: "animação/família",
+    why: "animação linda e emocionante sobre música, família e memória, para assistir com qualquer idade" },
+  { title: "O Auto da Compadecida", year: 2000, genre: "comédia",
+    why: "comédia brasileira clássica, engraçada do começo ao fim, com João Grilo e Chicó" },
+  { title: "Mad Max: Estrada da Fúria", year: 2015, genre: "ação",
+    why: "ação sem pausa, perseguição o filme inteiro e visual impressionante" },
+  { title: "Um Sonho de Liberdade", year: 1994, genre: "drama",
+    why: "drama sobre esperança e amizade, um dos filmes mais bem avaliados de todos os tempos" },
+  { title: "Paddington 2", year: 2017, genre: "aventura",
+    why: "aventura leve, divertida e de coração quente, ótima para relaxar" },
+  { title: "Invocação do Mal", year: 2013, genre: "terror",
+    why: "terror de casa assombrada que assusta de verdade, para quem gosta de medo" },
+  { title: "Orgulho e Preconceito", year: 2005, genre: "romance",
+    why: "romance clássico, bonito e bem atuado, para quem quer uma história de amor" },
+  { title: "Garota Exemplar", year: 2014, genre: "suspense",
+    why: "suspense cheio de viradas que prende até o último minuto" }
+];
+function filmSuggestion(genre) {
+  var pool = FILM_SUGGESTIONS.filter(function (f) { return !genre || f.genre === genre; });
+  if (!pool.length) pool = FILM_SUGGESTIONS;
+  var day = Math.floor(Date.now() / 86400000);
+  return pool[day % pool.length];
+}
+/* Canal oficial = distribuidora/estudio/streaming conhecido. Titulo
+   dizendo "oficial" em canal qualquer NAO prova nada; trailer de fa
+   nunca e rotulado como oficial. */
+var FILM_OFFICIAL_CHANNEL = /(warner|universal pictures|disney|pixar|marvel|lucasfilm|sony pictures|paramount|netflix|prime video|amazon mgm|hbo|\bmax\b|diamond films|paris filmes|imagem filmes|downtown filmes|vitrine filmes|o2 play|globo filmes|telecine|a24|neon|lionsgate|20th century|searchlight|studio ghibli|crunchyroll|youtube movies|filmes oficiais|cinema|pictures|studios|entertainment)/;
+function filmChannelOfficial(channel) {
+  return FILM_OFFICIAL_CHANNEL.test(norm(channel || ""));
+}
+function filmFanLike(result) {
+  var t = norm((result.title || "") + " " + (result.channel || ""));
+  return /(fan ?made|fan trailer|fan film|concept trailer|feito por fa|trailer de fa|parodia|unofficial|nao oficial|gerado por ia|ai trailer|deepfake)/.test(t);
+}
+function rankFilmResults(results, title) {
+  var tokens = norm(title).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; });
+  var seen = {};
+  var scored = [];
+  (results || []).forEach(function (r, idx) {
+    if (!r.videoId || seen[r.videoId]) return;
+    seen[r.videoId] = true;
+    var t = norm(r.title || "");
+    var official = filmChannelOfficial(r.channel);
+    var fan = filmFanLike(r);
+    var full = (r.duration || 0) >= 2400;
+    var score = Math.max(0, 10 - idx);
+    tokens.forEach(function (tok) { if (t.indexOf(tok) >= 0) score += 5; });
+    if (official) score += 60;
+    if (fan) score -= 120;
+    if (/trailer/.test(t)) score += 12;
+    if (/oficial/.test(t) && official) score += 15;
+    if (/oficial/.test(t) && !official) score -= 8; /* diz oficial, canal nao confirma */
+    if (full && official) score += 80; /* filme completo legal e gratuito */
+    if (full && !official) score -= 70; /* completo em canal qualquer: nao indico */
+    if (!full && r.duration && r.duration >= 40 && r.duration <= 300) score += 6;
+    if (/(dublado|legendado)/.test(t)) score += 3;
+    r.filmOfficial = official && !fan;
+    r.filmFan = fan;
+    r.filmFullLegal = full && official && !fan;
+    r.filmLabel = r.filmFullLegal ? "Filme completo oficial/grátis no YouTube"
+      : full && !official ? "Filme completo em canal NÃO oficial — não indico"
+      : fan ? "Trailer de fã — NÃO é oficial"
+      : official ? "Trailer oficial · canal da distribuidora/estúdio"
+      : "Trailer · canal não confirmado como oficial";
+    scored.push({ result: r, score: score, idx: idx });
+  });
+  scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+  return scored.map(function (x) { return x.result; });
+}
+function filmJustWatchUrl(title) {
+  return "https://www.justwatch.com/br/busca?q=" + encodeURIComponent(title);
+}
+/* Onde assistir legalmente, com fonte: JustWatch (catalogo muda).
+   Tenta a API publica; se nao responder, entrega o link da fonte
+   sem inventar plataforma nenhuma. */
+function filmWhereToWatch(title) {
+  var query = "query{popularTitles(country:BR,first:3,filter:{searchQuery:" +
+    JSON.stringify(title) + "}){edges{node{content(country:BR,language:\"pt_BR\"){title} " +
+    "offers(country:BR,platform:WEB){monetizationType standardWebURL package{clearName}}}}}}";
+  return fetchWithTimeout("https://apis.justwatch.com/graphql", 9000, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: query })
+  }).then(function (r) { if (!r.ok) throw new Error("justwatch " + r.status); return r.json(); })
+    .then(function (j) {
+      var edges = (j && j.data && j.data.popularTitles && j.data.popularTitles.edges) || [];
+      var want = norm(title);
+      var node = null;
+      edges.forEach(function (e) {
+        var t = e && e.node && e.node.content && norm(e.node.content.title || "");
+        if (t && (t === want || t.indexOf(want) >= 0 || want.indexOf(t) >= 0)) node = e.node;
+      });
+      if (!node && edges.length === 1) node = edges[0].node;
+      var offers = (node && node.offers) || [];
+      var seen = {}, list = [];
+      offers.forEach(function (o) {
+        var name = o && o.package && o.package.clearName;
+        if (!name || seen[name]) return;
+        seen[name] = true;
+        var kind = { FLATRATE: "assinatura", FREE: "grátis", ADS: "grátis com anúncios",
+          RENT: "aluguel", BUY: "compra" }[o.monetizationType] || "online";
+        list.push({ name: name, kind: kind, url: safeHttpsUrl(o.standardWebURL || "") });
+      });
+      return list.slice(0, 6);
+    }).catch(function () { return []; });
+}
+function filmWikiInfo(title) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&generator=search" +
+    "&gsrsearch=" + encodeURIComponent(title + " filme") + "&gsrlimit=3&gsrnamespace=0" +
+    "&prop=extracts%7Cinfo&exintro=1&explaintext=1&exchars=600&inprop=url&format=json&origin=*";
+  return fetchWithTimeout(url, 15000).then(function (r) {
+    if (!r.ok) throw new Error("wiki " + r.status); return r.json();
+  }).then(function (j) {
+    var pages = [];
+    var obj = (j && j.query && j.query.pages) || {};
+    Object.keys(obj).forEach(function (k) { if (obj[k] && obj[k].extract) pages.push(obj[k]); });
+    pages.sort(function (a, b) { return (a.index || 99) - (b.index || 99); });
+    var pg = pages[0];
+    return pg ? { title: pg.title, extract: pg.extract, url: pg.fullurl || "" } : null;
+  }).catch(function () { return null; });
+}
+/* Pedido de filme/YouTube a partir do texto, num lugar so. */
+function filmRequestFromText(text) {
+  var title = filmTitleClean(text);
+  var genre = filmGenreOf(text);
+  if (filmIsGeneric(title, text)) {
+    var sug = filmSuggestion(genre);
+    return { film: true, generic: true, genre: genre, suggestion: sug,
+      title: sug.title, query: sug.title + " trailer oficial dublado" };
+  }
+  return { film: true, generic: false, genre: genre, title: title,
+    query: title + " trailer oficial dublado" };
 }
 var YT_INVIDIOUS = [
   "https://yt.chocolatemoo53.com",
@@ -10597,18 +11724,29 @@ function searchYouTube(query, film) {
   });
   return chain;
 }
-function youtubeCreation(results, query, film, filmTitle) {
-  results = film ? results : rankYouTubeResults(results, query);
+function youtubeCreation(results, query, film, filmTitle, extra) {
+  extra = extra || {};
+  results = film ? rankFilmResults(results, filmTitle || query)
+                 : rankYouTubeResults(results, query);
   var first = results[0] || { videoId: "", title: film ? filmTitle : query, channel: "" };
   return {
     kind: "youtube", title: first.title, prompt: query,
     videoId: first.videoId, channel: first.channel || "",
     results: results.slice(0, 6), query: query,
     film: !!film, filmTitle: filmTitle || "",
+    filmLabel: first.filmLabel || "", filmFullLegal: !!first.filmFullLegal,
+    wikiUrl: extra.wikiUrl || "", providers: extra.providers || [],
+    justwatchUrl: film ? filmJustWatchUrl(filmTitle || query) : "",
     summary: film ? "Trailer e onde assistir legalmente." : "Vídeo do YouTube para assistir aqui."
   };
 }
 function runYouTube(request) {
+  if (typeof request === "string") {
+    var pTxt = norm(request);
+    request = /\b(filme|serie)\b/.test(pTxt)
+      ? filmRequestFromText(request)
+      : { query: youtubeQueryClean(request) };
+  }
   var query = request.query || "";
   if (request.videoId) {
     var direct = youtubeCreation(
@@ -10644,11 +11782,10 @@ function runYouTube(request) {
     showFeedback("Permissão de internet desligada: toque em Ligar e buscar no YouTube.", 8000);
     return;
   }
-  startBusy("lupa", request.film
-    ? "Lupa procurando trailer oficial e onde assistir legalmente…"
-    : "Lupa pesquisando no YouTube…");
-  searchYouTube(query, request.film).then(function (results) {
-    if (!request.film && results.length && youtubeGameplayLike(rankYouTubeResults(results, query)[0] || {}) &&
+  if (request.film) { runFilm(request); return; }
+  startBusy("lupa", "Lupa pesquisando no YouTube…");
+  searchYouTube(query, false).then(function (results) {
+    if (results.length && youtubeGameplayLike(rankYouTubeResults(results, query)[0] || {}) &&
         !youtubeWantsGame(query)) {
       return searchYouTube(query + " animal de verdade natureza documentário", false)
         .then(function (more) { return results.concat(more); })
@@ -10656,14 +11793,9 @@ function runYouTube(request) {
     }
     return results;
   }).then(function (results) {
-    results = request.film ? results : rankYouTubeResults(results, query);
+    results = rankYouTubeResults(results, query);
     endBusy();
-    if (request.film) {
-      addMessage("lupa",
-        "Sobre **" + request.title + "**: eu só trago fonte legal, nunca pirataria. " +
-        "Aqui está o trailer para assistir aqui dentro. Se existir o filme completo gratuito e oficial no YouTube, " +
-        "ele aparece no botão de busca oficial do cartão; para saber em qual streaming está, toque em **Onde assistir legalmente**. " +
-        "Se não houver fonte legal gratuita, é isso que eu te digo — sem site ilegal.");
+    if (false) {
     } else {
       addMessage("lupa", "Achei no YouTube! ▶️ Escolhi o que combina com **“" + query + "”**: **" +
         results[0].title + "**" +
@@ -10671,19 +11803,99 @@ function runYouTube(request) {
         (youtubeWantsGame(query) ? "" : " (evitei gameplay e desenho, porque você pediu o assunto de verdade)") +
         ". Assista aqui dentro e, se não for esse, toque em **Trocar para este** em outra opção do cartão.");
     }
-    addCreation(youtubeCreation(results, query, request.film, request.title));
-    showFeedback(request.film ? "Trailer pronto. Veja também onde assistir legalmente."
-      : "Vídeo do YouTube pronto para assistir aqui.", 8000);
+    addCreation(youtubeCreation(results, query, false, ""));
+    showFeedback("Vídeo do YouTube pronto para assistir aqui.", 8000);
   }).catch(function () {
     endBusy();
     addMessage("lupa",
       "As buscas públicas do YouTube não responderam agora, então não vou inventar um vídeo. " +
       "Deixei o cartão com o botão para abrir a busca oficial do YouTube por **“" + query + "”** — " +
-      "e, se você colar o link de um vídeo aqui, eu embuto ele na hora para assistir sem sair da página." +
-      (request.film ? "\n\nPara o filme, continue só em fonte legal: trailer oficial, YouTube oficial/gratuito quando existir e o botão **Onde assistir legalmente**." : ""));
-    addCreation(youtubeCreation([], query, request.film, request.title));
+      "e, se você colar o link de um vídeo aqui, eu embuto ele na hora para assistir sem sair da página.");
+    addCreation(youtubeCreation([], query, false, ""));
     showFeedback("Busca pública do YouTube indisponível agora. Use o botão do cartão ou cole o link do vídeo.", 9000);
   });
+}
+/* Filme: sugestao quando o pedido e generico, trailer de canal oficial
+   (fa nunca vira "oficial"), filme completo so se for oficial/gratuito,
+   e onde assistir legalmente com fonte (JustWatch + Wikipedia). */
+function runFilm(request) {
+  var title = request.title;
+  startBusy("lupa", request.generic
+    ? "Lupa escolhendo um filme para você e procurando o trailer oficial…"
+    : "Lupa procurando trailer oficial de " + title + " e onde assistir legalmente…");
+  var trailerSearch = searchYouTube(title + " trailer oficial dublado", true)
+    .catch(function () { return searchYouTube(title + " trailer oficial", true); })
+    .catch(function () { return []; });
+  var fullSearch = searchYouTube(title + " filme completo oficial", true)
+    .catch(function () { return []; });
+  Promise.all([trailerSearch, fullSearch, filmWikiInfo(title), filmWhereToWatch(title)])
+    .then(function (res) {
+      var ranked = rankFilmResults(res[0].concat(res[1]), title);
+      var wiki = res[2], providers = res[3];
+      /* Completo legal manda; senao trailer nao-fa; fa so se nao houver outro. */
+      var fullLegal = ranked.filter(function (r) { return r.filmFullLegal; })[0];
+      var nonFan = ranked.filter(function (r) { return !r.filmFan; });
+      var chosen = fullLegal || nonFan[0] || ranked[0] || null;
+      var ordered = chosen
+        ? [chosen].concat(ranked.filter(function (r) { return r !== chosen; }))
+        : ranked;
+      endBusy();
+      var lines = [];
+      if (request.generic && request.suggestion) {
+        lines.push("Você pediu um filme para assistir, então eu escolhi um para você: **" +
+          title + "** (" + request.suggestion.year + ", " + request.suggestion.genre + ") — " +
+          request.suggestion.why + ". Se quiser outro gênero, é só pedir: “me indica um filme de comédia”, por exemplo.");
+      } else {
+        lines.push("Sobre **" + title + "**: só trago fonte legal, nunca pirataria.");
+      }
+      if (wiki && wiki.extract) {
+        lines.push(wiki.extract.slice(0, 420) + "…\nFonte: " + wiki.url);
+      }
+      if (chosen && chosen.filmFullLegal) {
+        lines.push("🎬 Achei o **filme completo oficial e gratuito** no YouTube (canal " +
+          chosen.channel + ") — já está no cartão para assistir aqui dentro, sem sair da Nova 2.");
+      } else if (chosen && chosen.filmOfficial) {
+        lines.push("▶️ Aqui está o **trailer oficial** (canal " + chosen.channel +
+          ", da distribuidora/estúdio), para assistir aqui dentro. Não achei o filme completo gratuito em canal oficial, então não vou indicar cópia pirata.");
+      } else if (chosen && !chosen.filmFan) {
+        lines.push("▶️ Achei este trailer no canal **" + (chosen.channel || "YouTube") +
+          "**, mas **não confirmei que é o canal oficial** da distribuidora — por isso não chamo de trailer oficial. " +
+          "Ele toca aqui dentro; as outras opções estão no cartão, cada uma rotulada.");
+      } else if (chosen && chosen.filmFan) {
+        lines.push("⚠️ Só encontrei trailer feito por fã para **" + title +
+          "** — isso **não é trailer oficial** e eu não vou rotular como se fosse. " +
+          "Deixei no cartão rotulado como de fã, com os botões da busca oficial do YouTube e de onde assistir legalmente.");
+      } else {
+        lines.push("As buscas públicas do YouTube não responderam agora, então não vou inventar um trailer. " +
+          "No cartão ficaram a busca oficial do YouTube e onde assistir legalmente.");
+      }
+      if (providers.length) {
+        lines.push("📺 **Onde assistir legalmente** (fonte: JustWatch, catálogo do Brasil — pode mudar): " +
+          providers.map(function (pr) {
+            return "**" + pr.name + "** (" + pr.kind + ")" + (pr.url ? " " + pr.url : "");
+          }).join(" · ") +
+          "\nConfira preço e disponibilidade na plataforma antes de assinar ou alugar.");
+      } else {
+        lines.push("📺 **Onde assistir legalmente:** confira as plataformas atuais no **JustWatch** (fonte que acompanha o catálogo do Brasil): " +
+          filmJustWatchUrl(title) +
+          " — o catálogo de streaming muda toda hora, então prefiro te dar a fonte a inventar uma plataforma. " +
+          "O botão **Onde assistir legalmente** no cartão abre essa fonte.");
+      }
+      addMessage("lupa", lines.join("\n\n"));
+      addCreation(youtubeCreation(ordered, request.query, true, title,
+        { wikiUrl: wiki ? wiki.url : "", providers: providers }));
+      showFeedback(chosen && chosen.filmFullLegal
+        ? "Filme completo oficial pronto para assistir aqui."
+        : "Filme pronto: trailer rotulado e onde assistir legalmente.", 9000);
+    }).catch(function () {
+      endBusy();
+      addMessage("lupa",
+        "Não consegui pesquisar o filme agora (serviços gratuitos não responderam) e não vou inventar trailer nem plataforma. " +
+        "No cartão ficaram a busca oficial do YouTube por **" + title + "** e onde assistir legalmente no JustWatch: " +
+        filmJustWatchUrl(title));
+      addCreation(youtubeCreation([], request.query, true, title, {}));
+      showFeedback("Pesquisa do filme indisponível agora. Use os botões do cartão.", 9000);
+    });
 }
 
 /* ---------- Engenharia reversa com limites ----------
@@ -11438,6 +12650,7 @@ function initPerfil() {
   applyMode(profileMode(), false);
   renderNotices();
   initBrowser();
+  initEmulators();
   initInstall();
   checkServer();
   $("profile-import-file").addEventListener("change", function (e) {
@@ -12614,12 +13827,12 @@ function detectSpecialIntent(text, chosenAgent) {
     !!speechIntentOf(text);
   var wantsFilm = !generatingVideo &&
     (/(assistir|ver|quero ver).{0,30}(filme|serie)/.test(p) ||
-     /(filme|serie).{0,30}(completo|gratis|online|dublado|legendado|assistir)/.test(p) ||
+     /(filme|serie).{0,40}(completo|gratis|online|dublado|legendado|assistir|traga|aqui)/.test(p) ||
+     /(pesquise|procure|busque|traga|encontre|sugere|sugira|indica|indique|recomenda|recomende).{0,30}(filme|serie)/.test(p) ||
      /onde assistir/.test(p));
   if (wantsFilm) {
-    var title = filmTitleClean(text);
     return { agent: "lupa", special: { type: "youtube",
-      request: { query: title + " trailer oficial", film: true, title: title } } };
+      request: filmRequestFromText(text) } };
   }
   var wantsYouTube = !generatingVideo &&
     (/(youtube|\byt\b)/.test(p) ||
@@ -12629,12 +13842,23 @@ function detectSpecialIntent(text, chosenAgent) {
     return { agent: "lupa", special: { type: "youtube",
       request: { query: youtubeQueryClean(text) } } };
   }
+  var shopifyDomainInText = (text.match(/[a-z0-9-]+(?:\.[a-z0-9-]+)+/i) || [])[0] || "";
+  if (shopifyGuided.waitingDomain && shopifyNormalizeDomain(text)) {
+    return { agent: "lupa", special: { type: "shopify", domain: text.trim() } };
+  }
+  if (/shopify/.test(p) && /(integr|conect|loja|produto|atend|widget|faca|faz|quero|coloca|liga|puxa|importa)/.test(p)) {
+    return { agent: "lupa", special: { type: "shopify",
+      domain: /myshopify\.com/.test(norm(shopifyDomainInText)) ? shopifyDomainInText : "" } };
+  }
   var wantsShopping = !/(crie|cria|gere|gera|faca|faz).{0,24}(app|site|jogo|imagem|video|musica)/.test(p) &&
     (/(quero comprar|onde comprar|comprar (um|uma|o|a)|preco de|quanto custa|vale a pena comprar|loja confiavel|loja segura|meteorostar)/.test(p) ||
      /(sugere|sugira|indica|indicacao).{0,30}(produto|presente|compra)/.test(p) ||
      /(presente para|presente de).{0,30}(comprar|aniversario|natal|mae|pai|namorad|crianca|pet)/.test(p));
   if (wantsShopping) {
     return { agent: "lupa", special: { type: "shop" } };
+  }
+  if (/(emulador|simulador).{0,30}(android|pc|computador|celular)|(android|pc).{0,20}(emulador|simulador)|testar.{0,30}(no android|no pc|emulador)/.test(p)) {
+    return { agent: "dev", special: { type: "emulator" } };
   }
   var wantsCar = /(meu carro|minha placa|carro foi roubado|carro roubado|localizar.{0,24}placa|rastrear.{0,24}(carro|placa))/.test(p);
   if (wantsCar) {
@@ -12678,8 +13902,15 @@ function runSpecialIntent(result, text) {
   }
   if (special.type === "task") { runTask(text); return; }
   if (special.type === "youtube") { runYouTube(special.request); return; }
+  if (special.type === "emulator") {
+    setTab("emuladores");
+    addMessage("dev", "Abri os **Emuladores Android e PC** aqui dentro 📱🖥️ No Android simulado você toca nos apps, usa voltar/home/recentes e gira a tela; no PC simulado abre janela, minimiza, maximiza e usa a barra de tarefas. Rode os apps e sites que eu gerei, envie um HTML seu ou um APK para eu analisar por dentro. Limite honesto: APK nativo não roda em página — para isso é celular ou emulador no computador.");
+    renderTimeline(true);
+    return;
+  }
   if (special.type === "reverse") { runReverse(text); return; }
   if (special.type === "shop") { runShopping(text); return; }
+  if (special.type === "shopify") { shopifyGuideStart(special.domain || ""); return; }
   if (special.type === "music") {
     generateMusicCreation(text, { sung: special.sung, duration: 24 });
     return;
