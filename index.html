@@ -393,6 +393,75 @@
   .emu-controls{display:grid;gap:10px;margin-top:14px}
   .emu-controls select,.emu-controls input[type="text"]{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;background:var(--surface);color:var(--text);min-height:48px}
   .emu-file{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  /* Android REAL remoto (servidor/computador do usuário) */
+  .remote-badge{display:inline-flex;align-items:center;gap:6px;border-radius:9999px;padding:4px 11px;
+    font-size:12px;font-weight:800;letter-spacing:.02em;vertical-align:middle}
+  .remote-badge.real{background:#dcfce7;color:#166534;border:1px solid #86efac}
+  .remote-badge.sim{background:var(--surface-alt);color:var(--dim);border:1px solid var(--border)}
+  .remote-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:12px 0}
+  .remote-flow .step{flex:1 1 150px;border:1px solid var(--border);background:var(--surface-alt);
+    border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .remote-flow .step strong{display:block;margin-bottom:3px}
+  .remote-flow .arrow{align-self:center;font-weight:900;color:var(--accent);font-size:18px}
+  .remote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;align-items:start;margin-top:14px}
+  .remote-form{display:grid;gap:10px}
+  .remote-form label{font-weight:700;font-size:14px;display:grid;gap:6px}
+  .remote-form input,.remote-form select{width:100%;border:1px solid var(--border);border-radius:12px;
+    padding:12px;font:inherit;background:var(--surface);color:var(--text);min-height:50px}
+  .remote-screen{position:relative;background:#05070f;border-radius:26px;overflow:hidden;
+    height:min(620px,72dvh);display:flex;align-items:center;justify-content:center;color:#dbeafe;
+    text-align:center;padding:18px;line-height:1.55;touch-action:none}
+  .remote-screen img,.remote-screen iframe{position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;border:0;background:#000}
+  .remote-keys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .remote-keys button{min-width:52px;min-height:48px;background:rgba(255,255,255,.1);
+    color:#f1f5f9;border-color:rgba(255,255,255,.35)}
+  .remote-apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .remote-steps{margin:10px 0 0;padding-left:20px;line-height:1.65;color:var(--dim)}
+  .remote-steps strong{color:var(--text)}
+  /* Funcoes das IAs: comparativo + ferramentas equivalentes */
+  .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+  .ai-card{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:16px}
+  .ai-card h3{margin:0 0 4px;font-size:18px}
+  .ai-card .ver{color:var(--accent);font-weight:800;font-size:13.5px}
+  .ai-card p,.ai-card li{color:var(--dim);line-height:1.55;font-size:14.5px}
+  .ai-card ul{margin:8px 0;padding-left:18px}
+  .ai-card a{color:var(--accent);font-weight:700}
+  .ai-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  .ai-table th,.ai-table td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top;line-height:1.45}
+  .ai-table th{background:var(--surface-alt)}
+  .ai-tag{display:inline-block;border-radius:9999px;padding:2px 9px;font-size:12px;font-weight:800}
+  .ai-tag.new{background:#dcfce7;color:#166534}
+  .ai-tag.had{background:var(--surface-alt);color:var(--dim);border:1px solid var(--border)}
+  .ai-tag.limit{background:#fef3c7;color:#92400e}
+  @media (max-width:700px){
+    .ai-table thead{display:none}
+    .ai-table tr{display:block;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;padding:6px}
+    .ai-table td{display:block;border:0;padding:6px 8px}
+    .ai-table td::before{content:attr(data-l) ": ";font-weight:800;color:var(--dim)}
+  }
+  .ai-form{display:grid;gap:10px;margin-top:12px}
+  .ai-form label{font-weight:700;font-size:14px;display:grid;gap:6px}
+  .ai-form input,.ai-form select,.ai-form textarea{width:100%;border:1px solid var(--border);
+    border-radius:12px;padding:12px;font:inherit;background:var(--surface);color:var(--text);min-height:50px}
+  .ai-form textarea{min-height:130px;resize:vertical;line-height:1.55}
+  .ai-out{white-space:pre-wrap;word-break:break-word;background:var(--surface-alt);
+    border:1px solid var(--border);border-radius:16px;padding:14px;line-height:1.65;
+    font-size:14.5px;margin-top:12px;max-height:520px;overflow-y:auto}
+  .ai-out:empty{display:none}
+  .ai-list{display:grid;gap:8px;margin-top:12px}
+  .ai-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--border);
+    border-radius:14px;padding:10px 12px;background:var(--surface)}
+  .ai-item .grow{flex:1;min-width:160px;line-height:1.45}
+  .ai-bars{display:grid;gap:7px;margin-top:12px}
+  .ai-bar{display:grid;grid-template-columns:minmax(70px,150px) 1fr auto;gap:9px;align-items:center;font-size:13.5px}
+  .ai-bar .track{height:18px;background:var(--surface-alt);border:1px solid var(--border);border-radius:9999px;overflow:hidden}
+  .ai-bar .fill{height:100%;background:var(--accent);border-radius:9999px}
+  .ai-scroll{overflow-x:auto;margin-top:12px}
+  .ai-scroll table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+  .ai-scroll th,.ai-scroll td{border:1px solid var(--border);padding:7px 9px;text-align:left;white-space:nowrap}
+
+
   /* Responsivo celular + PC */
   img,video,iframe,canvas{max-width:100%}
   .yt-frame iframe{width:100%;height:100%;border:0;border-radius:16px;display:block}
@@ -865,7 +934,7 @@
           </button>
         </div>
         <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps, jogos</strong> e <strong>sites completos</strong> — cada um conforme o seu comando —, com uma equipe de agentes especialistas. Na aba <strong>Loja</strong>, você pega minha <strong>API</strong> para vender na sua loja online: eu atendo os clientes, sugiro produtos e gero vídeo de marketing. Também busco <strong>vídeos no YouTube</strong> para assistir aqui, trago <strong>trailer e onde assistir filme legalmente</strong>, analiso código com <strong>engenharia reversa</strong>, gero <strong>música e áudio</strong>, traduzo áudio falado e cantado, crio projeto de <strong>sistema operacional do zero</strong> e guardo seu <strong>histórico</strong> no seu perfil com ID próprio.</p>
-        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Play Store e Chrome nos emuladores</span><span>Blender 3D: gera modelo p/ jogos</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Atalho do WhatsApp no simulado (sem QR/conversas)</span><span>Android real por servidor, tela ao vivo</span><span>Blender 3D: gera modelo p/ jogos</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
         <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave, e as criações nascem e abrem aqui dentro — nada de link para outro site nem vídeo tirado da internet como se fosse gerado. A imagem tenta primeiro o FLUX em GPU gratuita (sem marca visível); se a cota dele acabar, entra a rota reserva, que põe uma marquinha do serviço no canto, e eu aviso no cartão. O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia — quando a cota de um modelo acaba, troco de rota sozinha e, se todas acabarem, aviso com honestidade em vez de entregar slide ou vídeo mudo.</p>
         <details class="limits">
           <summary>O que eu consigo fazer — e meus limites honestos</summary>
@@ -1038,12 +1107,107 @@
 
   <div class="view" id="view-emuladores" hidden>
     <main class="wrap">
-      <h2 class="page-title">Emuladores Android e PC</h2>
-      <p class="page-sub">Teste seus apps aqui dentro: no <strong>celular Android simulado</strong> (tela inicial, tocar, voltar, home e recentes) e no <strong>PC simulado</strong> (área de trabalho, janela, minimizar, maximizar e barra de tarefas). Na <strong>Play Store do celular</strong> você pesquisa, instala e abre apps de verdade aqui dentro (apps da Nova e versões web oficiais, com ícone na tela inicial). No <strong>Chrome do PC</strong>, abas, barra de endereço e sites reais com leitura universal. Rode também os apps e sites que a Nova gerou, envie um arquivo <strong>HTML</strong> seu ou um <strong>APK</strong> para analisar.</p>
-      <p class="panel-sub"><strong>Limite honesto:</strong> Android completo e APK nativo não rodam dentro de uma página — isso exige emulador de verdade no computador (Android Studio, BlueStacks) ou um celular. Aqui o app web/HTML roda de verdade na tela simulada, a Play Store instala apps da Nova e versões web oficiais (APK nativo da loja real não roda em página — abre a versão web oficial, sem fingir), e o APK enviado é <strong>analisado por dentro</strong> (pacote, telas, código e bibliotecas) para você conferir antes de instalar. Nada é enviado para fora: o arquivo fica no seu aparelho.</p>
+      <h2 class="page-title">Android real, emuladores e PC</h2>
+      <p class="page-sub">Aqui tem duas coisas diferentes, sem mistura: o <strong>Android REAL</strong> (logo abaixo) roda de verdade no <strong>seu computador ou servidor</strong> e a Nova mostra a <strong>tela ao vivo</strong> dele aqui, com toque, teclado e <strong>instalar APK de verdade</strong> nele. Mais abaixo fica o <strong>Android simulado</strong> (loja da Nova (não é a Play Store verdadeira), atalho do WhatsApp sem QR/conversas — WhatsApp de verdade só no Android REAL conectado — e seus apps) e o <strong>PC simulado</strong> com Chrome — esses rodam dentro da página e servem para testar app web/HTML.</p>
+      <p class="panel-sub"><strong>Limite honesto:</strong> Android completo e APK nativo não rodam dentro de uma página, nem aqui nem em outro site gratuito — o Android de verdade precisa rodar num computador/servidor e transmitir a tela, que é exatamente o que a área <strong>Android REAL</strong> abaixo faz. Sem servidor ligado, ela diz o erro de verdade, sem fingir tela. No simulado, APK enviado é <strong>analisado por dentro</strong>; no real, APK enviado pela ponte é <strong>instalado de verdade</strong> no Android conectado.</p>
+
+      <section class="panel" id="remote-android-panel" aria-labelledby="remote-title">
+        <h3 id="remote-title">📡 Android REAL de verdade <span class="remote-badge real">REAL · tela ao vivo</span></h3>
+        <p class="panel-sub">Este é o caminho de verdade: o Android roda <strong>no seu computador ou servidor</strong> (emulador oficial do Android Studio, um celular Android seu, ou Android em Docker no servidor) e a Nova recebe a <strong>tela ao vivo aqui dentro</strong> — você toca, digita, volta/home/recentes e <strong>instala APK de verdade</strong> nesse Android. A página sozinha não vira Android; quem roda o sistema é a sua máquina, e é por isso que funciona de verdade e grátis.</p>
+        <div class="remote-flow" aria-label="Como o Android real chega na Nova">
+          <div class="step"><strong>1 · Android de verdade</strong>Emulador oficial ou celular seu, ligado no computador/servidor.</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><strong>2 · Ponte da Nova</strong>Programa pequeno do pacote baixável: manda a tela e recebe seus toques.</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="step"><strong>3 · Tela aqui na Nova</strong>Você usa o Android real sem sair desta página.</div>
+        </div>
+        <div class="remote-grid">
+          <div>
+            <div class="emu-phone" id="remote-phone">
+              <div class="emu-statusbar"><span id="remote-clock">--:--</span><span id="remote-live-badge">⚪ sem conexão</span></div>
+              <div class="remote-screen" id="remote-screen" aria-label="Tela ao vivo do Android real">
+                <div id="remote-placeholder">📱<br><strong>Tela do Android real</strong><br>
+                Baixe o pacote, ligue o Android no seu computador, rode a ponte e conecte aqui.<br>
+                Sem servidor ligado, nenhuma tela é fingida.</div>
+              </div>
+              <div class="remote-keys" role="group" aria-label="Botões do Android real">
+                <button type="button" class="chip-btn" data-remote-key="back" aria-label="Voltar no Android real">◀ Voltar</button>
+                <button type="button" class="chip-btn" data-remote-key="home" aria-label="Home do Android real">● Home</button>
+                <button type="button" class="chip-btn" data-remote-key="recents" aria-label="Recentes do Android real">■ Recentes</button>
+                <button type="button" class="chip-btn" data-remote-key="power" aria-label="Ligar ou desligar a tela do Android real">⏻ Tela</button>
+                <button type="button" class="chip-btn" data-remote-key="voldown" aria-label="Diminuir volume">🔉</button>
+                <button type="button" class="chip-btn" data-remote-key="volup" aria-label="Aumentar volume">🔊</button>
+              </div>
+            </div>
+            <div class="remote-form" style="margin-top:14px">
+              <label>Digitar no Android real
+                <input type="text" id="remote-text" autocomplete="off" placeholder="Texto para enviar ao campo aberto no Android"></label>
+              <div class="panel-actions" style="margin-top:0">
+                <button type="button" class="chip-btn" id="remote-send-text">Enviar texto</button>
+                <button type="button" class="chip-btn" data-remote-key="enter">Enter</button>
+                <button type="button" class="chip-btn" data-remote-key="backspace">⌫ Apagar</button>
+                <button type="button" class="chip-btn" id="remote-full">Tela cheia</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <form class="remote-form" id="remote-form">
+              <label>Endereço do servidor Android
+                <input type="text" id="remote-url" inputmode="url" autocomplete="off" spellcheck="false"
+                  placeholder="http://localhost:8766" value="http://localhost:8766"></label>
+              <label>Tipo de conexão
+                <select id="remote-mode" aria-label="Tipo de conexão com o Android real">
+                  <option value="ponte">Ponte da Nova (pacote baixável) — tela, toques e instalar APK</option>
+                  <option value="web">Tela web do servidor (ws-scrcpy ou página dele)</option>
+                  <option value="novnc">noVNC (servidor com VNC web)</option>
+                  <option value="ws">WebSocket de quadros (avançado)</option>
+                </select></label>
+              <label>Senha/token da ponte (se você ligou um)
+                <input type="password" id="remote-token" autocomplete="off" placeholder="Fica só nesta aba, não é guardado"></label>
+              <div class="panel-actions" style="margin-top:0">
+                <button type="submit" class="chip-btn solid" id="remote-connect">▶ Conectar tela ao vivo</button>
+                <button type="button" class="chip-btn" id="remote-test">Testar conexão</button>
+                <button type="button" class="chip-btn" id="remote-disconnect" disabled>Desconectar</button>
+              </div>
+            </form>
+            <p class="store-status" id="remote-status" role="status">Nenhum servidor conectado ainda. O caminho grátis: baixe o pacote abaixo, ligue um Android de verdade no seu computador (emulador oficial ou celular seu), rode a ponte e toque em Testar conexão. Se não houver servidor, eu mostro o erro real.</p>
+
+            <h3 style="margin-top:20px">📦 Instalar APK de verdade neste Android</h3>
+            <p class="panel-sub">Com a <strong>Ponte da Nova</strong> conectada, envie um APK e ele é <strong>instalado de verdade</strong> no Android real (comando oficial <code>adb install</code>), depois é só abrir. Use APK de fonte oficial do app. <strong>WhatsApp:</strong> instale pela <strong>Play Store verdadeira</strong> dentro do Android real (botão abaixo; precisa de imagem com Google Play e login só na sua conta Google oficial, dentro dela) ou pelo APK oficial em whatsapp.com/android, e abra pelo botão abaixo — número, código e senha só dentro do WhatsApp oficial, nunca na Nova.</p>
+            <div class="panel-actions">
+              <label class="chip-btn solid emu-file">📦 Enviar APK e instalar no Android real
+                <input type="file" id="remote-apk" accept=".apk" hidden></label>
+              <button type="button" class="chip-btn solid" id="remote-open-playstore">▶️ Abrir a Play Store VERDADEIRA nele</button>
+              <button type="button" class="chip-btn solid" id="remote-open-whatsapp">💬 Abrir WhatsApp no Android real</button>
+              <button type="button" class="chip-btn" id="remote-list-apps">Ver apps instalados nele</button>
+            </div>
+            <form class="remote-form" id="remote-open-form" style="margin-top:12px">
+              <label>Abrir app pelo pacote (ex.: com.whatsapp)
+                <input type="text" id="remote-package" autocomplete="off" spellcheck="false" placeholder="com.whatsapp"></label>
+              <div class="panel-actions" style="margin-top:0">
+                <button type="submit" class="chip-btn">Abrir este app no Android real</button>
+              </div>
+            </form>
+            <div class="remote-apps" id="remote-apps" aria-live="polite"></div>
+
+            <h3 style="margin-top:20px">⬇ Pacote porte: Android real no seu computador/servidor</h3>
+            <p class="panel-sub">ZIP grátis com a <strong>ponte pronta</strong> (Python, sem instalar biblioteca), scripts de iniciar para Windows e Linux/Mac, passo a passo simples e opção de servidor com Docker (redroid). Não compro servidor por você e não finjo Android nativo na página: no seu computador é grátis; servidor na nuvem ligado 24h é o que custaria mensalidade, se um dia você quiser.</p>
+            <div class="panel-actions">
+              <button type="button" class="chip-btn solid" id="remote-porte">⬇ Baixar pacote Android real (ZIP)</button>
+            </div>
+            <ol class="remote-steps">
+              <li><strong>Ligue um Android de verdade:</strong> Android Studio → Device Manager → criar e iniciar um celular virtual (escolha imagem com <strong>Google Play</strong> para ter Play Store e WhatsApp), ou conecte seu celular Android com depuração USB.</li>
+              <li><strong>Rode a ponte</strong> do ZIP no mesmo computador (<code>iniciar-ponte-windows.bat</code> ou <code>iniciar-ponte-linux-mac.sh</code>). Ela mostra o endereço, normalmente <code>http://localhost:8766</code>.</li>
+              <li><strong>Cole o endereço aqui</strong>, toque em <strong>Testar conexão</strong> e depois em <strong>Conectar tela ao vivo</strong>. Toque na tela, use Voltar/Home/Recentes e instale APK.</li>
+              <li><strong>Para usar do celular</strong> (Nova no celular, Android no PC): o <code>localhost</code> do celular é ele mesmo. Use o túnel HTTPS gratuito do passo a passo (Tailscale Serve ou Cloudflare Tunnel) e cole o endereço <code>https://…</code> aqui, com token ligado. Nunca deixe a ponte aberta na internet sem token.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
       <div class="emu-grid">
-        <section class="panel" aria-label="Emulador de Android">
-          <h3>📱 Android</h3>
+        <section class="panel" aria-label="Android simulado">
+          <h3>📱 Android simulado <span class="remote-badge sim">SIMULADO · dentro da página</span></h3>
+          <p class="panel-sub">Tela inicial com <strong>ícone do WhatsApp instalado</strong> — honesto: o WhatsApp Web bloqueia embutir, então no simulado <strong>não há QR nem conversas</strong>; o ícone leva ao site oficial ou ao <strong>Android REAL</strong>, onde o WhatsApp de verdade funciona. Loja da Nova (não é a Play Store verdadeira) e seus apps. Para Android de verdade com APK nativo, use a área <strong>Android REAL</strong> acima.</p>
           <div class="emu-phone" id="emu-phone">
             <div class="emu-statusbar"><span id="emu-android-clock">--:--</span><span>📶 🔋 Nova Android</span></div>
             <div class="emu-screen" id="emu-android-screen"></div>
@@ -1059,7 +1223,7 @@
             <div class="panel-actions">
               <button type="button" class="chip-btn solid" id="emu-android-open">Abrir no Android</button>
               <button type="button" class="chip-btn" id="emu-android-demo">Testar jogo da cobrinha</button>
-              <button type="button" class="chip-btn solid" id="emu-android-play">▶️ Abrir a Play Store</button>
+              <button type="button" class="chip-btn solid" id="emu-android-play">▶️ Abrir a loja da Nova (simulada)</button>
               <button type="button" class="chip-btn" id="emu-android-rotate">Girar a tela</button>
               <label class="chip-btn emu-file">Enviar HTML ou APK
                 <input type="file" id="emu-android-file" accept=".html,.htm,.apk" hidden></label>
@@ -1067,8 +1231,8 @@
             <p class="store-status" id="emu-android-status" role="status"></p>
           </div>
         </section>
-        <section class="panel" aria-label="Emulador de PC">
-          <h3>🖥️ PC</h3>
+        <section class="panel" aria-label="PC simulado">
+          <h3>🖥️ PC simulado <span class="remote-badge sim">SIMULADO · dentro da página</span></h3>
           <div class="emu-pc" id="emu-pc">
             <div class="emu-desktop" id="emu-pc-desktop"></div>
           </div>
@@ -1107,7 +1271,7 @@
           <ul>
             <li><strong>Windows 10:</strong> baixe a ISO oficial da Microsoft com a sua licença, instale o <strong>VirtualBox</strong> (grátis), crie VM Windows 10 64-bit com 4 GB+ de RAM e 40 GB+ de disco, anexe a ISO e instale. O ZIP do porte traz os comandos e o passo a passo.</li>
             <li><strong>Android:</strong> use o <strong>Android Studio</strong> (emulador oficial, grátis) ou <strong>BlueStacks</strong> no computador; ISO Android-x86 também roda no VirtualBox como Linux 64-bit.</li>
-            <li><strong>Conectado à Nova:</strong> com a VM aberta, abra a Nova 2 no navegador da VM ou do computador — conversa, Play Store do emulador e agente continuam aqui, e o sistema pesado roda nativo na VM.</li>
+            <li><strong>Conectado à Nova:</strong> com a VM aberta, abra a Nova 2 no navegador da VM ou do computador — conversa, loja da Nova (simulada) e agente continuam aqui, e o sistema pesado roda nativo na VM.</li>
           </ul>
         </details>
       </section>
@@ -1824,6 +1988,204 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
     </main>
   </div>
 
+
+  <div class="view" id="view-funcoes" hidden>
+    <main class="wrap" style="max-width:1040px">
+      <h2 class="page-title">✨ Funções das IAs · o melhor de cada uma, na Nova</h2>
+      <p class="page-sub">Pesquisei nas <strong>fontes oficiais</strong> em <strong>25/12/2026</strong> as versões e funções atuais de <strong>ChatGPT, Gemini, Claude, Grok e do assistente Muse/Meta AI</strong>, comparei com a Nova e implementei aqui embaixo o <strong>equivalente viável de graça</strong> de cada função importante que faltava. Honesto: a Nova <strong>não é</strong> nenhum deles, não copia marca nem finge modelo pago — onde o original exige servidor pago, conta conectada ou rede social fechada, eu digo o limite e entrego o caminho gratuito mais próximo.</p>
+
+      <div class="ai-grid" aria-label="Comparativo das IAs">
+        <article class="ai-card"><h3>ChatGPT</h3><p class="ver">GPT-6.3 Astra (pago) · GPT-6 Luna (grátis)</p>
+          <ul><li>Pesquisa profunda com citações, busca web</li><li>Canvas, Projetos, GPTs personalizados</li><li>Tarefas agendadas, memória editável</li><li>Análise de dados com código, voz, imagem/vídeo, agente no computador</li></ul>
+          <p><a href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview?silentLogin=done" target="_blank" rel="noopener noreferrer">Fonte oficial OpenAI ↗</a></p></article>
+        <article class="ai-card"><h3>Gemini</h3><p class="ver">Gemini 4 Neon/Omni · Helium · Live 1 · Nano Banana 3</p>
+          <ul><li>Agente contínuo proativo, tarefas em segundo plano</li><li>Live com câmera/tela, Deep Research + Canvas</li><li>Gems, NotebookLM (resumo em áudio), memória</li><li>Conectado a Gmail, Agenda, Drive, Fotos e YouTube</li></ul>
+          <p><a href="https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/" target="_blank" rel="noopener noreferrer">Fonte oficial Google ↗</a></p></article>
+        <article class="ai-card"><h3>Claude</h3><p class="ver">Opus 5.6 · Sonnet 5.6 (grátis) · Duet</p>
+          <ul><li>Artifacts ao lado da conversa (código, site, documento, 3D)</li><li>Projetos com conhecimento e instruções próprias</li><li>Pensamento estendido visível, Claude Code</li><li>Agente proativo e uso do computador</li></ul>
+          <p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Fonte oficial Anthropic ↗</a></p></article>
+        <article class="ai-card"><h3>Grok</h3><p class="ver">Grok 4.7 (documentação oficial) · 4.8 em beta prometido</p>
+          <ul><li>Busca web e busca no X em tempo real</li><li>Raciocínio configurável (low até xhigh), código</li><li>Imagem, vídeo e voz próprios</li><li>Personalidades e tom direto/divertido</li></ul>
+          <p><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener noreferrer">Fonte oficial Grok ↗</a></p></article>
+        <article class="ai-card"><h3>Assistente Muse / Meta AI</h3><p class="ver">Muse Spark · Muse Image 2 · Muse Video 2</p>
+          <ul><li>Agente pessoal que executa tarefas e conecta apps</li><li>Spaces (painéis vivos), memória ativa, voz em tempo real</li><li>Imagem/vídeo com som, compras e reservas assistidas</li><li>Presente no WhatsApp, Instagram e óculos</li></ul>
+          <p><a href="https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/" target="_blank" rel="noopener noreferrer">Fonte oficial Meta ↗</a></p></article>
+        <article class="ai-card"><h3>Nova 2</h3><p class="ver">Grátis, sem fingir modelo pago</p>
+          <ul><li>Conversa com memória, agentes especialistas, voz feminina e ligação</li><li>Imagem, vídeo com som, música, tradutor, Blender 3D</li><li>Android REAL por servidor, loja/API, mapa 2D/3D com rua real</li><li>Agora também: pesquisa profunda, canvas, dados, arquivo, meu agente, projetos, tarefas e resumo em áudio</li></ul>
+          <p>Chave gratuita do Gemini continua opcional, na aba própria.</p></article>
+      </div>
+
+      <section class="panel" aria-labelledby="ai-compare-title">
+        <h3 id="ai-compare-title">Função por função: onde tem e como ficou na Nova</h3>
+        <table class="ai-table"><thead><tr><th>Função</th><th>Quem tem</th><th>Na Nova 2</th></tr></thead>
+        <tbody id="ai-compare-body"></tbody></table>
+        <p class="hint">Versões e funções mudam rápido; o comparativo é a foto de 25/12/2026 das fontes oficiais acima. Função paga dos outros não vira grátis por mágica: o equivalente da Nova usa rotas gratuitas e o seu aparelho, e diz quando para.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="deep-title">
+        <h3 id="deep-title">🔎 Pesquisa profunda com fontes <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Equivalente ao Deep Research: a Nova faz <strong>várias buscas</strong>, junta as fontes, escreve relatório estruturado <strong>citando [1], [2]…</strong> e salva em Criações para baixar. Precisa da permissão de internet ligada.</p>
+        <form class="ai-form" id="deep-form">
+          <label>Tema da pesquisa profunda
+            <input type="text" id="deep-q" autocomplete="off" placeholder="Ex.: vale a pena vender no Mercado Livre em 2026?"></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Pesquisar fundo agora</button></div>
+        </form>
+        <p class="store-status" id="deep-status" role="status"></p>
+        <div class="ai-out" id="deep-out" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="canvas-title">
+        <h3 id="canvas-title">📝 Canvas da Nova · escrever e editar junto <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Documento vivo ao lado da conversa, como Canvas/Artifacts: escreva, peça resumo/melhoria, vire tópicos, salve no seu ID e baixe em Markdown.</p>
+        <div class="ai-form">
+          <label>Título<input type="text" id="canvas-title-input" autocomplete="off" placeholder="Meu documento"></label>
+          <label>Texto<textarea id="canvas-text" placeholder="Cole ou escreva seu texto aqui…"></textarea></label>
+        </div>
+        <p class="hint" id="canvas-count"></p>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="canvas-improve">✨ Melhorar clareza</button>
+          <button type="button" class="chip-btn" id="canvas-summary">Resumir</button>
+          <button type="button" class="chip-btn" id="canvas-bullets">Virar tópicos</button>
+          <button type="button" class="chip-btn" id="canvas-format">Corrigir formatação</button>
+          <button type="button" class="chip-btn" id="canvas-listen">🔊 Ouvir</button>
+          <button type="button" class="chip-btn solid" id="canvas-save">Salvar no meu ID</button>
+          <button type="button" class="chip-btn" id="canvas-download">⬇ Baixar .md</button>
+        </div>
+        <p class="store-status" id="canvas-status" role="status"></p>
+        <div class="ai-list" id="canvas-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="data-title">
+        <h3 id="data-title">📊 Analisar dados (CSV) com gráfico <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Equivalente à análise de dados: cole ou envie um CSV e a Nova calcula soma, média, mínimo, máximo e tendência <strong>no seu aparelho</strong>, com gráfico de barras e relatório baixável.</p>
+        <div class="ai-form">
+          <label>Dados em CSV<textarea id="data-csv" placeholder="produto,vendas&#10;Caneca,120&#10;Camiseta,85"></textarea></label>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="data-run">Analisar agora</button>
+          <button type="button" class="chip-btn" id="data-example">Usar exemplo</button>
+          <label class="chip-btn emu-file">Enviar CSV<input type="file" id="data-file" accept=".csv,.txt" hidden></label>
+          <button type="button" class="chip-btn" id="data-download" disabled>⬇ Baixar relatório</button>
+        </div>
+        <p class="store-status" id="data-status" role="status"></p>
+        <div id="data-chart"></div>
+        <div class="ai-out" id="data-out" aria-live="polite"></div>
+        <div class="ai-scroll" id="data-table"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="fileqa-title">
+        <h3 id="fileqa-title">📄 Perguntar ao arquivo <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Envie texto, Markdown, CSV ou JSON e pergunte: a Nova acha os trechos certos <strong>no aparelho</strong> e responde citando o trecho, sem inventar fora do arquivo.</p>
+        <div class="ai-form">
+          <label>Conteúdo do arquivo<textarea id="fileqa-text" placeholder="Cole o conteúdo ou envie o arquivo abaixo…"></textarea></label>
+          <label>Pergunta<input type="text" id="fileqa-q" autocomplete="off" placeholder="Ex.: qual é o prazo de entrega?"></label>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="fileqa-run">Perguntar</button>
+          <label class="chip-btn emu-file">Enviar arquivo<input type="file" id="fileqa-file" accept=".txt,.md,.csv,.json" hidden></label>
+        </div>
+        <p class="store-status" id="fileqa-status" role="status"></p>
+        <div class="ai-out" id="fileqa-out" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="myagent-title">
+        <h3 id="myagent-title">🤖 Meu agente personalizado <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Equivalente a GPT personalizado/Gem: crie um agente com nome, instruções e tom, guardado no seu ID, e teste conversando com ele aqui.</p>
+        <form class="ai-form" id="myagent-form">
+          <label>Nome do agente<input type="text" id="myagent-name" autocomplete="off" placeholder="Ex.: Vendedor da Meteorostar"></label>
+          <label>Instruções<textarea id="myagent-inst" placeholder="Ex.: Você vende produtos da Meteorostar com alegria, sempre sugere 1 produto e termina com chamada para comprar."></textarea></label>
+          <label>Tom<select id="myagent-tone">
+            <option value="amigável e direto">Amigável e direto</option>
+            <option value="formal e profissional">Formal e profissional</option>
+            <option value="divertido, com humor leve">Divertido (estilo personalidade)</option>
+            <option value="professor paciente, passo a passo">Professor paciente</option>
+            <option value="curto e objetivo, sem rodeio">Curto e objetivo</option>
+          </select></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Salvar meu agente</button></div>
+        </form>
+        <div class="ai-list" id="myagent-list"></div>
+        <form class="ai-form" id="myagent-chat-form">
+          <label>Conversar com o agente escolhido
+            <input type="text" id="myagent-chat" autocomplete="off" placeholder="Escreva para o seu agente…"></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Enviar ao meu agente</button></div>
+        </form>
+        <p class="store-status" id="myagent-status" role="status"></p>
+        <div class="ai-out" id="myagent-out" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="project-title">
+        <h3 id="project-title">🗂️ Projetos com contexto <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Como Projects: agrupe objetivo e notas; o projeto ativo entra como contexto na pesquisa profunda e no seu agente.</p>
+        <form class="ai-form" id="project-form">
+          <label>Nome do projeto<input type="text" id="project-name" autocomplete="off" placeholder="Ex.: Loja Meteorostar 2027"></label>
+          <label>Objetivo e notas<textarea id="project-notes" placeholder="Ex.: vender mais no Instagram; público: donas de casa; foco em cozinha e pets."></textarea></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Salvar projeto</button></div>
+        </form>
+        <p class="store-status" id="project-status" role="status"></p>
+        <div class="ai-list" id="project-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="task-title">
+        <h3 id="task-title">⏰ Tarefas agendadas e lembretes <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Equivalente às tarefas agendadas: a Nova avisa na hora marcada <strong>com a página aberta</strong> (e notificação do aparelho, se você permitir). Sem servidor pago, ela não acorda sozinha com tudo fechado — limite dito, sem fingir.</p>
+        <form class="ai-form" id="task-form">
+          <label>Lembrete<input type="text" id="task-text" autocomplete="off" placeholder="Ex.: postar o produto do dia no Instagram"></label>
+          <label>Quando<input type="datetime-local" id="task-when" aria-label="Data e hora do lembrete"></label>
+          <label>Repetir<select id="task-repeat">
+            <option value="once">Uma vez</option><option value="daily">Todo dia</option><option value="weekly">Toda semana</option>
+          </select></label>
+          <div class="panel-actions" style="margin-top:0">
+            <button type="submit" class="chip-btn solid">Agendar</button>
+            <button type="button" class="chip-btn" id="task-notify">Permitir notificação</button>
+          </div>
+        </form>
+        <p class="store-status" id="task-status" role="status"></p>
+        <div class="ai-list" id="task-list"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="audio-title">
+        <h3 id="audio-title">🎙️ Resumo em áudio com 2 vozes <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Equivalente ao resumo em áudio estilo podcast: cole um texto e a Nova monta uma conversa entre duas apresentadoras e lê em voz alta aqui, com roteiro baixável.</p>
+        <div class="ai-form">
+          <label>Texto para virar conversa<textarea id="audio-text" placeholder="Cole o artigo, relatório ou anotações…"></textarea></label>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="audio-play">▶ Ouvir com 2 vozes</button>
+          <button type="button" class="chip-btn" id="audio-stop">■ Parar</button>
+          <button type="button" class="chip-btn" id="audio-download" disabled>⬇ Baixar roteiro</button>
+        </div>
+        <p class="store-status" id="audio-status" role="status"></p>
+        <div class="ai-out" id="audio-out" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="think-title">
+        <h3 id="think-title">🧠 Raciocínio passo a passo <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Como Think/pensamento estendido: a Nova mostra o plano, resolve por etapas e confere o resultado antes de concluir.</p>
+        <form class="ai-form" id="think-form">
+          <label>Problema ou decisão<textarea id="think-q" placeholder="Ex.: tenho R$ 500 para divulgar a loja; onde invisto primeiro e por quê?"></textarea></label>
+          <label>Esforço<select id="think-effort">
+            <option value="rápido">Rápido</option><option value="profundo" selected>Profundo</option><option value="máximo">Máximo (mais etapas e conferência)</option>
+          </select></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Pensar passo a passo</button></div>
+        </form>
+        <p class="store-status" id="think-status" role="status"></p>
+        <div class="ai-out" id="think-out" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="memory-title">
+        <h3 id="memory-title">🧩 Memória que você controla <span class="ai-tag new">novo</span></h3>
+        <p class="panel-sub">Veja o que a Nova aprendeu com você neste ID, apague fato por fato ou limpe tudo. Memória sua, sob seu controle.</p>
+        <div class="ai-out" id="memory-out"></div>
+        <div class="ai-list" id="memory-list"></div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn" id="memory-refresh">Atualizar memória</button>
+          <button type="button" class="chip-btn" id="memory-clear">Apagar fatos aprendidos</button>
+        </div>
+        <p class="store-status" id="memory-status" role="status"></p>
+      </section>
+    </main>
+  </div>
+
   <div class="view" id="view-publicidade" hidden>
     <main class="wrap">
       <h2 class="page-title">📣 Publicidade na Nova 2</h2>
@@ -2054,7 +2416,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="agent-chip" id="open-history-btn">Histórico guardado</button>
         <button type="button" class="agent-chip" id="open-som-btn">Música e áudio</button>
         <button type="button" class="agent-chip" id="open-filmes-btn">🎬 Filmes e séries</button>
-        <button type="button" class="agent-chip" id="open-emu-btn">▶️ Play Store e Chrome</button>
+        <button type="button" class="agent-chip" id="open-emu-btn">📡 Android real e emuladores</button>
         <button type="button" class="agent-chip" id="open-blender-btn">🧊 Blender 3D · gerar modelo</button>
         <button type="button" class="agent-chip" id="call-mode-btn">📞 Conversar só por áudio</button>
         <button type="button" class="agent-chip" id="notices-btn" aria-label="Avisos da Nova 2">🔔 Avisos <span class="notice-badge" id="notices-badge" hidden>0</span></button>
@@ -2116,12 +2478,6 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
     </div>
     <div class="nav-inner" id="nav-inner"></div>
     <div class="ad-slot ad-slot-menu" id="ad-slot-menu" aria-label="Espaço de publicidade no menu"></div>
-    <div class="side-foot">
-      <button type="button" class="side-share" id="side-share">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg>
-        <span>Compartilhar</span>
-      </button>
-    </div>
   </nav>
 
 </div>
@@ -6935,7 +7291,8 @@ function defaultLearning() {
     topics: {}, agents: {}, styles: {}, facts: [], corrections: [],
     feedback: [], routeModes: {}, destinations: {}, productCats: {},
     creations: {}, speech: { informal: 0, formal: 0, words: 0, msgs: 0 },
-    filmList: [], filmRecents: [], emuInstalled: [], chromeBookmarks: []
+    filmList: [], filmRecents: [], emuInstalled: [], chromeBookmarks: [],
+    customAgents: [], scheduledTasks: [], projects: [], canvasDocs: [], activeProjectId: 0
   };
 }
 function ensureLearning(profile) {
@@ -8875,7 +9232,7 @@ function novaExtensionFiles(browserKind) {
     "    var t = (nodes[i].innerText || '').trim().replace(/\\s+/g, ' ');",
     "    if (t.length >= 40 && parts.indexOf(t) < 0) parts.push(t);",
     "  }",
-    "  return { title: document.title || location.hostname, url: location.href,",
+    "  return { title: document.title || location.hostname, url: document.URL,",
     "    text: parts.join('\\n\\n').slice(0, 9000), hasPassword: hasPassword, checkout: checkout };",
     "}",
     "function fillSearchField(text) {",
@@ -9013,7 +9370,7 @@ function novaExtensionFiles(browserKind) {
     "  badge.style.display = 'none';",
     "  document.documentElement.appendChild(badge);",
     "  function show(on) { badge.style.display = on ? 'flex' : 'none'; }",
-    "  function toPage(msg) { window.postMessage(msg, window.location.origin); }",
+    "  function toPage(msg) { window.postMessage(msg, new URL(document.URL).origin); }",
     "  function toBackground(msg) {",
     "    try { chrome.runtime.sendMessage(Object.assign({ source: 'nova2-extension' }, msg)); } catch (e) {}",
     "  }",
@@ -9184,7 +9541,7 @@ function updateExtensionStatus() {
 function extPost(type, extra) {
   var msg = { source: "nova2-page", type: type };
   if (extra) Object.keys(extra).forEach(function (k) { msg[k] = extra[k]; });
-  window.postMessage(msg, window.location.origin);
+  window.postMessage(msg, new URL(document.URL).origin);
 }
 function initExtensionBridge() {
   window.addEventListener("message", function (event) {
@@ -9608,7 +9965,7 @@ function emuAndroidHome() {
     "<p>" + esc(new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })) +
     "<br>Toque num app para abrir e usar aqui dentro.</p>" +
     '<div class="emu-apps">' + apps + "</div></div>";
-  $("emu-android-status").textContent = "Tela inicial do Android simulado: Play Store para instalar apps, Chrome, seus apps instalados e criações. Toque num ícone para abrir aqui dentro.";
+  $("emu-android-status").textContent = "Tela inicial do Android SIMULADO: ícone do WhatsApp instalado (sem QR/conversas aqui — o WhatsApp Web bloqueia embutir), Loja Nova, Chrome e seus apps. WhatsApp de verdade é no Android REAL acima.";
   emuUpdateClocks();
 }
 function emuAndroidOpen(title, html) {
@@ -9836,6 +10193,7 @@ function initEmulators() {
       if (r) emuAndroidOpen(r.title, r.html);
       return;
     }
+    if (e.target.closest("[data-whatsapp-real]")) { openRemoteAndroidPanel(); return; }
     if (e.target.closest("[data-emu-android-home-btn]")) emuAndroidHome();
   });
   $("emu-pc-desktop").addEventListener("click", function (e) {
@@ -10693,7 +11051,7 @@ var TABS = [
   { id: "lupa", label: "Lupa · pesquisa e YouTube", icon: "search" },
   { id: "navegador", label: "Navegador da Nova", icon: "compass" },
   { id: "filmes", label: "Filmes e séries", icon: "film" },
-  { id: "emuladores", label: "Emuladores · Play Store e Chrome", icon: "phone" },
+  { id: "emuladores", label: "Android real · emuladores e Chrome", icon: "phone" },
   { id: "blender", label: "Blender 3D · modelos p/ jogos", icon: "cube" },
   { id: "pena", label: "Pena · textos", icon: "pen" },
   { id: "reverso", label: "Reverso · código", icon: "code" },
@@ -10702,6 +11060,7 @@ var TABS = [
   { id: "loja", label: "Loja, API e Meteorostar", icon: "bag" },
   { id: "publicidade", label: "Publicidade e anúncios", icon: "megaphone" },
   { id: "gemini", label: "Google AI Studio · Gemini", icon: "key" },
+  { id: "funcoes", label: "Funções das IAs · comparativo", icon: "sparkles" },
   { id: "mapa", label: "Mapa 2D/3D e rotas", icon: "map" },
   { id: "criacoes", label: "Criações", icon: "grid" },
   { id: "perfil", label: "Perfil, ajustes e cores", icon: "user" },
@@ -10829,6 +11188,7 @@ function setTab(tab) {
   $("view-mapa").hidden = tab !== "mapa";
   $("view-perfil").hidden = tab !== "perfil";
   $("view-gemini").hidden = tab !== "gemini";
+  $("view-funcoes").hidden = tab !== "funcoes";
   $("composer").hidden = tab !== "conversa";
   if (tab === "conversa") renderTimeline();
   else if (isAgentPage) { state.agentId = AGENT_PAGES[tab].agent; renderChips(); renderAgentPage(); }
@@ -10848,6 +11208,7 @@ function setTab(tab) {
   else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap(); }
   else if (tab === "perfil") { renderPerfil(); if (state.profile) applyTheme(state.profile.theme || null, false); }
   else if (tab === "gemini") { $("view-gemini").scrollTop = 0; renderGemini(); }
+  else if (tab === "funcoes") renderAiTools();
   else if (tab === "criacoes") renderCreations();
   else stopAnims();
   closeSideMenu();
@@ -14793,25 +15154,6 @@ function initLoja() {
   renderLoja();
 }
 
-/* ---------- Compartilhar ---------- */
-function shareNova() {
-  var text = "Conheça a Nova 2: conversa com memória, pesquisa com fontes, gera imagens e vídeos de verdade com som, lê em voz feminina e cria apps e sites completos. É só pedir!";
-  function feedback(msg) { showFeedback(msg); }
-  if (navigator.share) {
-    navigator.share({ title: "Nova 2", text: text }).catch(function (err) {
-      if (err && err.name === "AbortError") return;
-      copyShare();
-    });
-  } else copyShare();
-  function copyShare() {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () { feedback("Texto copiado! Cole onde quiser compartilhar."); },
-        function () { feedback("Não consegui compartilhar agora. Tente de novo."); }
-      );
-    } else feedback("Não consegui compartilhar agora. Tente de novo.");
-  }
-}
 
 /* ---------- Eventos e início ---------- */
 /* ---------- YouTube dentro da Nova 2 + filme só de fonte legal ----------
@@ -15741,7 +16083,7 @@ var PLAY_CATALOG = [
   { id: "notas", name: "Bloco de Notas", ico: "📝", cat: "Ferramentas", kind: "nova", prompt: "crie um app bloco de notas", desc: "Anote ideias rapidamente, sem complicação.", rating: "4,5", size: "0,2 MB" },
   { id: "youtube", name: "YouTube", ico: "▶️", cat: "Música e vídeo", kind: "web", url: "https://www.youtube.com/", desc: "Versão web oficial do YouTube aberta dentro do celular emulado. O APK nativo não roda em página; aqui abre o site oficial.", rating: "4,1", size: "web" },
   { id: "spotify", name: "Spotify", ico: "🎵", cat: "Música e vídeo", kind: "web", url: "https://open.spotify.com/", desc: "Versão web oficial do Spotify dentro do emulador. Login e assinatura só no site oficial.", rating: "4,3", size: "web" },
-  { id: "whatsapp", name: "WhatsApp", ico: "💬", cat: "Social", kind: "web", url: "https://web.whatsapp.com/", desc: "WhatsApp Web oficial dentro do emulador: a leitura mostra o caminho; conectar sua conta é só no site oficial, nunca senha aqui.", rating: "4,2", size: "web" },
+  { id: "whatsapp", name: "WhatsApp", ico: "💬", cat: "Social", kind: "web", url: "https://web.whatsapp.com/", desc: "Ícone instalado na tela inicial do Android SIMULADO. Honesto: o WhatsApp Web bloqueia abrir embutido, então aqui NÃO aparecem QR nem conversas e o modo leitura não é o app funcionando. WhatsApp de verdade: no Android REAL acima (Play Store verdadeira ou APK oficial) ou no site oficial. Número, código e senha só dentro do WhatsApp oficial, nunca na Nova.", rating: "4,2", size: "web" },
   { id: "instagram", name: "Instagram", ico: "📸", cat: "Social", kind: "web", url: "https://www.instagram.com/", desc: "Versão web oficial do Instagram dentro do emulador, em modo leitura quando ele bloqueia embutir.", rating: "3,9", size: "web" },
   { id: "telegram", name: "Telegram", ico: "✈️", cat: "Social", kind: "web", url: "https://web.telegram.org/", desc: "Telegram Web oficial dentro do emulador. Conta e código só no site oficial.", rating: "4,4", size: "web" },
   { id: "maps", name: "Google Maps", ico: "🗺️", cat: "Ferramentas", kind: "web", url: "https://www.google.com/maps", desc: "Mapas na versão web dentro do emulador. Para rota completa com trânsito e vista da rua, use a aba Mapa da Nova 2.", rating: "4,0", size: "web" },
@@ -15754,6 +16096,12 @@ var playState = { q: "", cat: "Todos", detailId: null };
 function emuInstalled() {
   var L = learning();
   if (!Array.isArray(L.emuInstalled)) L.emuInstalled = [];
+  /* WhatsApp ja vem instalado na tela do Android simulado (pedido do
+     Celso). Se ele desinstalar, respeita: a marca impede reinstalar. */
+  if (!L.emuWhatsappSeeded) {
+    L.emuWhatsappSeeded = true;
+    if (L.emuInstalled.indexOf("whatsapp") < 0) L.emuInstalled.unshift("whatsapp");
+  }
   return L.emuInstalled;
 }
 function playCustomApps() {
@@ -15776,14 +16124,15 @@ function playItem(id) {
 function playIsInstalled(id) { return emuInstalled().indexOf(id) >= 0; }
 function playHomeIconsHtml() {
   var html = '<button type="button" class="emu-app" data-play-open-store="1">' +
-    '<span class="emu-ico" aria-hidden="true" style="background:#fff">▶️</span>Play Store</button>' +
+    '<span class="emu-ico" aria-hidden="true" style="background:#fff">▶️</span>Loja Nova</button>' +
     '<button type="button" class="emu-app" data-emu-android-chrome="1">' +
     '<span class="emu-ico" aria-hidden="true">🌐</span>Chrome</button>';
   html += emuInstalled().map(function (id) {
     var item = playItem(id);
     if (!item) return "";
+    var icoStyle = id === "whatsapp" ? ' style="background:#25d366"' : "";
     return '<button type="button" class="emu-app" data-play-launch="' + esc(id) + '">' +
-      '<span class="emu-ico" aria-hidden="true">' + item.ico + "</span>" +
+      '<span class="emu-ico" aria-hidden="true"' + icoStyle + ">" + item.ico + "</span>" +
       esc(item.name.slice(0, 16)) + "</button>";
   }).join("");
   return html;
@@ -15792,7 +16141,7 @@ function playOpenStore() {
   playState.detailId = null;
   playRenderStore();
   $("emu-android-status").textContent =
-    "Play Store do celular emulado: pesquise, veja a ficha e instale — o ícone vai para a tela inicial e o app abre rodando aqui dentro.";
+    "Loja da Nova no Android SIMULADO — não é a Play Store verdadeira do Google. Aqui instala app da Nova e versão web oficial; a Play Store de verdade fica no Android REAL acima.";
 }
 function playRenderStore() {
   var screen = $("emu-android-screen");
@@ -15808,15 +16157,15 @@ function playRenderStore() {
   });
   screen.innerHTML =
     '<div class="play-app"><div class="play-head">' +
-    "<h4>▶️ Google Play <span style=\"font-size:12px;color:#5b6485;font-weight:700\">no celular da Nova</span></h4>" +
+    "<h4>▶️ Loja da Nova <span style=\"font-size:12px;color:#b91c1c;font-weight:800\">simulada — NÃO é a Play Store verdadeira</span></h4>" +
     '<form class="play-search" id="play-search-form">' +
-    '<input id="play-q" type="search" placeholder="Pesquisar apps e jogos" aria-label="Pesquisar apps na Play Store do emulador" value="' + esc(playState.q) + '">' +
+    '<input id="play-q" type="search" placeholder="Pesquisar apps e jogos" aria-label="Pesquisar apps na Loja da Nova (simulada)" value="' + esc(playState.q) + '">' +
     '<button type="submit">Buscar</button></form>' +
     '<div class="play-cats">' + cats.map(function (cat) {
       return '<button type="button" class="play-cat" data-play-cat="' + esc(cat) + '" aria-pressed="' +
         (playState.cat === cat) + '">' + esc(cat) + "</button>";
     }).join("") + "</div></div>" +
-    '<p class="play-note"><strong>Instala e abre aqui dentro:</strong> apps da Nova e versões web oficiais ganham ícone na tela inicial e rodam neste celular. ' +
+    '<p class="play-note"><strong>Você tem razão: esta NÃO é a Play Store verdadeira.</strong> É a loja da Nova no Android simulado: apps da Nova e versões web oficiais ganham ícone e abrem aqui. A <strong>Play Store de verdade</strong> abre no <strong>Android REAL</strong> (área acima), com login só na sua conta Google oficial dentro dela. ' +
     "APK nativo da Play Store real não roda dentro de página gratuita — nesses casos eu abro a <strong>versão web oficial</strong> do app, sem fingir instalação nativa.</p>" +
     (playState.q.trim().length >= 2
       ? '<div class="play-list"><div class="play-item"><span class="play-ico" aria-hidden="true">🔎</span>' +
@@ -15851,7 +16200,7 @@ function playRenderDetail(item) {
   if (!screen || !item) { playState.detailId = null; playRenderStore(); return; }
   var installed = playIsInstalled(item.id);
   screen.innerHTML =
-    '<div class="play-app"><div class="play-head"><h4>▶️ Google Play</h4></div>' +
+    '<div class="play-app"><div class="play-head"><h4>▶️ Loja da Nova (simulada)</h4></div>' +
     '<div class="play-detail">' +
     '<div class="play-detail-top"><span class="play-ico" aria-hidden="true">' + item.ico + "</span>" +
     "<div><h4>" + esc(item.name) + "</h4>" +
@@ -15882,11 +16231,11 @@ function playSearchReal() {
   if (!state.internetAllowed) {
     $("emu-android-status").textContent =
       "Para buscar o app real “" + q + "” com fontes, ligue a permissão de internet. Sem permissão eu não acesso site nenhum.";
-    showFeedback("Ligue a permissão de internet para buscar o app real na Play Store do emulador.", 9000);
+    showFeedback("Ligue a permissão de internet para buscar o app real na Loja da Nova (simulada).", 9000);
     return;
   }
   if (screen) {
-    screen.innerHTML = '<div class="play-app"><div class="play-head"><h4>▶️ Google Play</h4></div>' +
+    screen.innerHTML = '<div class="play-app"><div class="play-head"><h4>▶️ Loja da Nova (simulada)</h4></div>' +
       '<div class="play-detail"><p role="status" style="font-weight:700">Buscando “' + esc(q) +
       '” como app real, com fontes…</p><div class="play-progress"><span style="width:65%"></span></div></div></div>';
   }
@@ -15962,7 +16311,27 @@ function playLaunch(id) {
     emuAndroidOpen(app.title || item.name, app.html);
     return;
   }
+  if (id === "whatsapp") { emuWhatsappSimulated(); return; }
   if (item.kind === "web") { emuAndroidWeb(item.name, item.url); return; }
+}
+/* WhatsApp no simulado: o web.whatsapp.com bloqueia embutir (sem QR,
+   sem conversas). Nao apresentar modo leitura como app funcionando:
+   tela honesta com caminho para o oficial e para o Android REAL. */
+function emuWhatsappSimulated() {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  screen.innerHTML =
+    '<div class="play-app"><div class="play-head"><h4>💬 WhatsApp <span style="font-size:12px;color:#b91c1c;font-weight:800">no simulado: sem QR e sem conversas</span></h4></div>' +
+    '<div class="play-detail">' +
+    "<p><strong>Erro corrigido e dito na tela:</strong> o WhatsApp Web oficial <strong>bloqueia abrir embutido</strong> dentro de outra página. Por isso aqui no Android <strong>simulado</strong> não aparece o QR code nem suas conversas — e eu não vou apresentar modo leitura como se fosse o WhatsApp funcionando.</p>" +
+    "<p><strong>WhatsApp de verdade</strong> é no <strong>Android REAL</strong> (área acima): Play Store verdadeira ou APK oficial, tela ao vivo aqui na Nova, login só dentro do WhatsApp oficial. Ou abra o WhatsApp Web oficial no navegador do aparelho.</p>" +
+    '<div class="play-actions">' +
+    '<button type="button" class="solid" data-whatsapp-real="1">📡 Ir para o Android REAL</button>' +
+    '<a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Abrir WhatsApp Web oficial ↗</a>' +
+    '<button type="button" data-emu-android-home-btn="1">Voltar à tela inicial</button>' +
+    "</div></div></div>";
+  $("emu-android-status").textContent =
+    "WhatsApp no simulado não mostra QR nem conversas (o site oficial bloqueia embutir). WhatsApp de verdade: Android REAL acima ou site oficial.";
 }
 function playUninstall(id) {
   var item = playItem(id);
@@ -18824,6 +19193,33 @@ function detectSpecialIntent(text, chosenAgent) {
   if (/blender|modelo 3d|objeto 3d|modelagem 3d|gerar (um )?3d|exportar (glb|obj|stl)|arquivo (glb|obj|blend)/.test(p)) {
     return { agent: "dev", special: { type: "blender" } };
   }
+  if (/(comparar|comparativo|funcoes|funções).{0,40}(chatgpt|gemini|claude|grok)|chatgpt|\bgrok\b|claude/.test(p) && !/(crie|gere|faca|faça).{0,24}(app|site|jogo|imagem|video)/.test(p)) {
+    return { agent: "nova", special: { type: "funcoes-ia" } };
+  }
+  if (/pesquisa profunda|deep research|pesquisar fundo/.test(p)) {
+    return { agent: "lupa", special: { type: "funcoes-ia", focus: "deep-q" } };
+  }
+  if (/\bcanvas\b|documento vivo|escrever junto/.test(p)) {
+    return { agent: "pena", special: { type: "funcoes-ia", focus: "canvas-text" } };
+  }
+  if (/analisar (dados|csv|planilha)|analise de dados/.test(p)) {
+    return { agent: "dev", special: { type: "funcoes-ia", focus: "data-csv" } };
+  }
+  if (/meu agente|agente personalizado|gpt personalizado|criar (um )?gem\b/.test(p)) {
+    return { agent: "nova", special: { type: "funcoes-ia", focus: "myagent-name" } };
+  }
+  if (/tarefa agendada|agendar (um )?lembrete|lembra(r)? de mim/.test(p)) {
+    return { agent: "equipe", special: { type: "funcoes-ia", focus: "task-text" } };
+  }
+  if (/resumo em audio|resumo em áudio|podcast do (texto|artigo)|audio overview/.test(p)) {
+    return { agent: "som", special: { type: "funcoes-ia", focus: "audio-text" } };
+  }
+  if (/(android (real|de verdade|remoto)|servidor android|android no servidor|tela ao vivo.*android|android.*tela ao vivo|instalar apk de verdade|apk de verdade|real de verdade.*(android|emulador)|(android|emulador).*real de verdade|funcionando de verdade.*android)/.test(p)) {
+    return { agent: "dev", special: { type: "android-real" } };
+  }
+  if (/whatsapp/.test(p) && /(instala|emulador|android|tela|poe|coloca|abre|abrir)/.test(p)) {
+    return { agent: "dev", special: { type: "whatsapp-emu" } };
+  }
   if (/(play store|playstore|loja de aplicativos|instalar (um )?app no (celular|emulador|android))/.test(p)) {
     return { agent: "dev", special: { type: "playstore" } };
   }
@@ -18931,10 +19327,37 @@ function runSpecialIntent(result, text) {
     return;
   }
   if (special.type === "blender") { b3OpenFromChat(text); return; }
+  if (special.type === "funcoes-ia") {
+    setTab("funcoes");
+    if (special.focus) {
+      var focusEl = $(special.focus);
+      if (focusEl) setTimeout(function () {
+        focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        focusEl.focus({ preventScroll: true });
+      }, 350);
+    }
+    addMessage("nova", "Abri **✨ Funções das IAs**: comparativo pesquisado nas fontes oficiais (ChatGPT, Gemini, Claude, Grok e Muse/Meta AI) e as funções novas funcionando na Nova — **pesquisa profunda com fontes, canvas, analisar dados CSV, perguntar ao arquivo, meu agente personalizado, projetos, tarefas agendadas, resumo em áudio com 2 vozes, raciocínio passo a passo e memória sob seu controle**. Sem copiar marca nem fingir modelo pago: onde o original é pago/conectado, eu digo o limite.");
+    renderTimeline(true);
+    return;
+  }
+  if (special.type === "android-real") {
+    setTab("emuladores");
+    openRemoteAndroidPanel();
+    addMessage("dev", "Abri o **📡 Android REAL de verdade**: ele roda no **seu computador ou servidor** e a **tela ao vivo** aparece aqui dentro, com toque, teclado, Voltar/Home/Recentes e **instalar APK de verdade** nele. Baixe o **pacote porte** na tela, ligue o emulador oficial (ou seu celular), rode a ponte e toque em **Testar conexão** — sem servidor ligado, mostro o erro real, sem fingir. O Android **simulado** continua logo abaixo, separado e identificado.");
+    renderTimeline(true);
+    return;
+  }
+  if (special.type === "whatsapp-emu") {
+    setTab("emuladores");
+    emuAndroidHome();
+    addMessage("dev", "O **💬 ícone do WhatsApp está instalado na tela do Android simulado**, mas honesto: o WhatsApp Web **bloqueia embutir**, então no simulado **não há QR nem conversas** e modo leitura não é o app funcionando. **WhatsApp de verdade** é no **Android REAL** (botão **Abrir WhatsApp no Android real**, depois de instalar pela **Play Store verdadeira** ou APK oficial) ou no site oficial — número, código e senha só dentro do WhatsApp oficial, nunca na Nova.");
+    renderTimeline(true);
+    return;
+  }
   if (special.type === "playstore") {
     setTab("emuladores");
     playOpenStore();
-    addMessage("dev", "Abri a **▶️ Play Store dentro do celular emulado**: pesquise o app, veja a ficha, toque em **Instalar** — o ícone vai para a tela inicial e o app **abre rodando aqui dentro**, guardado no seu ID. Apps da Nova e versões web oficiais instalam de verdade neste emulador; APK nativo da loja real não roda em página gratuita, então nesses casos abre a versão web oficial, sem fingir.");
+    addMessage("dev", "Abri a **▶️ Loja da Nova no Android simulado** (não é a Play Store verdadeira — essa fica no **Android REAL**, com login só na sua conta Google oficial dentro dela): pesquise o app, veja a ficha, toque em **Instalar** — o ícone vai para a tela inicial e o app **abre rodando aqui dentro**, guardado no seu ID. Apps da Nova e versões web oficiais instalam de verdade neste emulador; APK nativo da loja real não roda em página gratuita, então nesses casos abre a versão web oficial, sem fingir.");
     renderTimeline(true);
     return;
   }
@@ -21750,6 +22173,1524 @@ function initIso() {
     $("iso-status").textContent = "Porte baixado (ZIP): passo a passo de VirtualBox, Android Studio/BlueStacks e scripts QEMU. Sistema pesado roda nativo na VM; a Nova continua conectada pelo navegador.";
   });
 }
+
+
+/* ---------- Funcoes das IAs: comparativo + equivalentes gratuitos ----------
+   Pesquisa nas fontes oficiais (25/12/2026) de ChatGPT, Gemini, Claude,
+   Grok e Muse/Meta AI. A Nova nao copia marca nem finge modelo pago:
+   implementa o equivalente viavel de graca (pesquisa profunda, canvas,
+   dados, arquivo, agente personalizado, projetos, tarefas, resumo em
+   audio, raciocinio e memoria editavel) e diz o limite do resto. */
+var AI_COMPARE_ROWS = [
+  ["Pesquisa profunda com citações", "ChatGPT, Gemini, Grok", "new", "Novo: várias buscas + relatório citando [1], [2]…"],
+  ["Canvas / Artifacts (documento vivo)", "ChatGPT, Gemini, Claude", "new", "Novo: Canvas da Nova com salvar/baixar"],
+  ["Projetos com contexto", "ChatGPT, Claude", "new", "Novo: projeto ativo entra no contexto"],
+  ["Agente personalizado (GPT/Gem)", "ChatGPT, Gemini", "new", "Novo: Meu agente com instruções e tom"],
+  ["Tarefas agendadas", "ChatGPT, Gemini, Muse", "limit", "Novo, com limite: avisa com a Nova aberta"],
+  ["Memória editável", "ChatGPT, Gemini, Muse", "new", "Novo: ver/apagar fato por fato"],
+  ["Análise de dados CSV/gráfico", "ChatGPT, Gemini, Claude", "new", "Novo: estatísticas + gráfico no aparelho"],
+  ["Perguntar ao arquivo", "Todos", "new", "Novo: trechos citados, sem sair do arquivo"],
+  ["Resumo em áudio (podcast)", "Gemini/NotebookLM", "new", "Novo: conversa com 2 vozes + roteiro"],
+  ["Raciocínio passo a passo", "Todos (Think/Deep Think)", "new", "Novo: plano, etapas e conferência"],
+  ["Voz ao vivo / ligação", "Todos", "had", "Já tinha: ligação por áudio e voz feminina"],
+  ["Imagem e vídeo gerados", "Todos", "had", "Já tinha: imagem, vídeo com som, edição"],
+  ["Agente no navegador/computador", "ChatGPT, Gemini, Claude, Muse", "had", "Já tinha: agente navegador + extensão; Android REAL por servidor"],
+  ["Modelos 3D / artefatos 3D", "Claude 3D Builds", "had", "Já tinha: Estúdio Blender 3D com GLB/OBJ"],
+  ["Conectores Gmail/Agenda/Drive", "Gemini, Muse, Claude", "limit", "Limite: exige conta conectada; caminho grátis é enviar arquivo ou chave Gemini"],
+  ["Tempo real da rede X", "Grok", "limit", "Limite: rede fechada; Nova pesquisa web pública com fontes"],
+  ["Compras/reservas assistidas", "Muse, Gemini", "had", "Já tinha: loja/API Meteorostar e pesquisa de produtos com fontes"]
+];
+var aiToolsState = { deepReport: "", dataReport: "", audioScript: [], audioPlaying: false,
+  selectedAgentId: 0, taskTimer: 0 };
+function aiStatus(id, msg) { var el = $(id); if (el) el.textContent = msg; }
+function aiProjectContext() {
+  var L = learning();
+  var proj = (L.projects || []).filter(function (p) { return p.id === L.activeProjectId; })[0];
+  return proj ? "Projeto ativo: " + proj.name + ". Objetivo/notas: " + proj.notes : "";
+}
+function aiSentences(text) {
+  return String(text || "").replace(/\s+/g, " ").trim()
+    .split(/(?<=[.!?])\s+/).map(function (x) { return x.trim(); })
+    .filter(function (x) { return x.length > 12; });
+}
+function aiExtractiveSummary(text, max) {
+  var sents = aiSentences(text);
+  if (!sents.length) return "";
+  var freq = {};
+  norm(text).split(/[^a-z0-9]+/).forEach(function (w) {
+    if (w.length > 4) freq[w] = (freq[w] || 0) + 1;
+  });
+  var scored = sents.map(function (sent, i) {
+    var score = 0;
+    norm(sent).split(/[^a-z0-9]+/).forEach(function (w) { score += freq[w] || 0; });
+    return { sent: sent, i: i, score: score / Math.max(6, sent.length / 12) };
+  }).sort(function (a, b) { return b.score - a.score; })
+    .slice(0, max || 5).sort(function (a, b) { return a.i - b.i; });
+  return scored.map(function (x) { return x.sent; }).join(" ");
+}
+function aiFormatText(text) {
+  return String(text || "").replace(/\r\n/g, "\n")
+    .replace(/[ \t]+/g, " ").replace(/ +([,.!?;:])/g, "$1")
+    .replace(/\n{3,}/g, "\n\n").trim()
+    .replace(/(^|[.!?]\s+)([a-zà-ÿ])/g, function (m, pre, ch) { return pre + ch.toUpperCase(); });
+}
+function aiBullets(text) {
+  var parts = String(text || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  if (parts.length < 3) parts = aiSentences(text);
+  return parts.map(function (x) { return "• " + x.replace(/^[•\-*]\s*/, ""); }).join("\n");
+}
+function aiParseCsv(text) {
+  var rows = [], row = [], cell = "", quoted = false;
+  var src = String(text || "").replace(/\r\n/g, "\n");
+  var delim = (src.split("\n")[0].match(/;/g) || []).length >
+    (src.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+  for (var i = 0; i < src.length; i++) {
+    var ch = src[i];
+    if (quoted) {
+      if (ch === '"' && src[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === delim) { row.push(cell.trim()); cell = ""; }
+    else if (ch === "\n") { row.push(cell.trim()); cell = ""; rows.push(row); row = []; }
+    else cell += ch;
+  }
+  row.push(cell.trim()); rows.push(row);
+  rows = rows.filter(function (r) { return r.some(function (c) { return c !== ""; }); });
+  if (rows.length < 2) return { headers: [], rows: [] };
+  return { headers: rows[0], rows: rows.slice(1) };
+}
+function aiNumber(v) {
+  var n = Number(String(v == null ? "" : v).replace(/[R$\s]/g, "")
+    .replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+  return isFinite(n) && String(v).trim() !== "" ? n : null;
+}
+function aiCsvStats(parsed) {
+  var stats = [];
+  parsed.headers.forEach(function (h, col) {
+    var nums = parsed.rows.map(function (r) { return aiNumber(r[col]); })
+      .filter(function (n) { return n !== null; });
+    if (nums.length < 2) return;
+    var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+    var sorted = nums.slice().sort(function (a, b) { return a - b; });
+    var half = Math.floor(nums.length / 2);
+    var firstHalf = nums.slice(0, half), secondHalf = nums.slice(nums.length - half);
+    var avg = function (arr) { return arr.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, arr.length); };
+    stats.push({ header: h, col: col, count: nums.length, sum: sum,
+      mean: sum / nums.length, min: sorted[0], max: sorted[sorted.length - 1],
+      median: sorted[Math.floor(sorted.length / 2)],
+      trend: half ? avg(secondHalf) - avg(firstHalf) : 0 });
+  });
+  return stats;
+}
+function aiFmtNum(n) {
+  return Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 2 });
+}
+function aiChunkAnswer(text, question) {
+  var chunks = String(text || "").split(/\n{2,}|(?<=[.!?])\s+(?=[A-ZÀ-Þ])/)
+    .map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 25; });
+  if (!chunks.length) chunks = [String(text || "").slice(0, 1200)];
+  var stop = { qual: 1, quais: 1, como: 1, onde: 1, quando: 1, para: 1, pelo: 1, pela: 1,
+    sobre: 1, isso: 1, esse: 1, essa: 1, este: 1, esta: 1, voce: 1, arquivo: 1 };
+  var terms = norm(question).split(/[^a-z0-9]+/)
+    .filter(function (w) { return w.length > 2 && !stop[w]; });
+  var scored = chunks.map(function (chunk, i) {
+    var hay = norm(chunk), score = 0;
+    terms.forEach(function (t) {
+      var idx = hay.indexOf(t);
+      while (idx >= 0) { score++; idx = hay.indexOf(t, idx + t.length); }
+    });
+    return { chunk: chunk, i: i, score: score };
+  }).filter(function (x) { return x.score > 0; })
+    .sort(function (a, b) { return b.score - a.score; }).slice(0, 4);
+  return { terms: terms, hits: scored };
+}
+function aiAudioScript(text) {
+  var summary = aiExtractiveSummary(text, 10) || String(text || "").slice(0, 900);
+  var sents = aiSentences(summary);
+  if (!sents.length) return [];
+  var script = [
+    { who: "Ana", line: "Oi! Hoje a gente resume um texto importante de um jeito rápido e direto." },
+    { who: "Beto", line: "Isso aí. Eu vou puxando os pontos principais e a Ana completa. Vamos lá?" }
+  ];
+  sents.forEach(function (sent, i) {
+    script.push({ who: i % 2 ? "Beto" : "Ana", line: sent });
+  });
+  script.push({ who: "Ana", line: "E esse foi o resumo. Se quiser, peça para a Nova detalhar qualquer ponto." });
+  return script;
+}
+function renderAiCompare() {
+  var body = $("ai-compare-body");
+  if (!body || body.innerHTML.trim()) return;
+  body.innerHTML = AI_COMPARE_ROWS.map(function (r) {
+    var tag = r[2] === "new" ? '<span class="ai-tag new">novo na Nova</span>'
+      : r[2] === "had" ? '<span class="ai-tag had">já tinha</span>'
+      : '<span class="ai-tag limit">com limite honesto</span>';
+    return "<tr><td data-l=\"Função\"><strong>" + esc(r[0]) + "</strong></td>" +
+      "<td data-l=\"Quem tem\">" + esc(r[1]) + "</td>" +
+      "<td data-l=\"Na Nova\">" + tag + "<br>" + esc(r[3]) + "</td></tr>";
+  }).join("");
+}
+function aiDeepResearch() {
+  var q = $("deep-q").value.trim();
+  if (!q) { aiStatus("deep-status", "Escreva o tema da pesquisa profunda primeiro."); return; }
+  if (!state.internetAllowed) {
+    aiStatus("deep-status", "Ligue a permissão de internet (na conversa) para a pesquisa profunda buscar fontes de verdade. Sem permissão eu não pesquiso nem invento.");
+    return;
+  }
+  aiStatus("deep-status", "Pesquisa profunda: fazendo várias buscas e juntando fontes…");
+  $("deep-out").textContent = "";
+  var queries = [q, q + " vantagens desvantagens", q + " atual 2026"];
+  Promise.all(queries.map(function (query) {
+    return webResearch(query).catch(function () { return { pages: [], images: [] }; });
+  })).then(function (results) {
+    var seen = {}, pages = [];
+    results.forEach(function (res) {
+      (res.pages || []).forEach(function (pg) {
+        if (pg.url && !seen[pg.url]) { seen[pg.url] = true; pages.push(pg); }
+      });
+    });
+    pages = pages.slice(0, 8);
+    if (!pages.length) {
+      aiStatus("deep-status", "Não achei fonte pública suficiente agora. Tente um tema mais específico; sem fonte eu não invento relatório.");
+      return null;
+    }
+    var sources = pages.map(function (pg, i) {
+      return "[" + (i + 1) + "] " + pg.title + " — " + pg.extract.slice(0, 650) + " (" + pg.url + ")";
+    }).join("\n\n");
+    var fallback = "# Pesquisa profunda: " + q + "\n\n" +
+      pages.map(function (pg, i) {
+        return "## [" + (i + 1) + "] " + pg.title + "\n" + pg.extract.slice(0, 700) + "\nFonte: " + pg.url;
+      }).join("\n\n") +
+      "\n\n## Fontes\n" + pages.map(function (pg, i) { return "[" + (i + 1) + "] " + pg.url; }).join("\n");
+    var prompt = "Tema: " + q + "\n" + aiProjectContext() +
+      "\n\nFontes (use só elas para fatos, cite [n]):\n" + sources +
+      "\n\nEscreva relatório em português com: resumo executivo, o que as fontes concordam, divergências/riscos, recomendação prática e lista de fontes com URLs. Não invente fato fora das fontes.";
+    return fetchAiText("Você é a Nova 2 fazendo pesquisa profunda honesta, com citações.", prompt,
+      function (stage) { aiStatus("deep-status", stage || "Escrevendo o relatório com as fontes…"); }, true)
+      .then(function (report) { return report; })
+      .catch(function () { return fallback; })
+      .then(function (report) {
+        aiToolsState.deepReport = report;
+        $("deep-out").textContent = report;
+        aiStatus("deep-status", "Pesquisa profunda pronta com " + pages.length + " fonte(s). Salvei em Criações para baixar.");
+        addCreation({ kind: "analysis", title: "Pesquisa profunda: " + q.slice(0, 60),
+          prompt: q, report: report, summary: "Relatório de pesquisa profunda com " + pages.length + " fontes citadas." });
+      });
+  }).catch(function () {
+    aiStatus("deep-status", "A pesquisa profunda não completou agora (serviço gratuito ocupado). Tente de novo em instantes.");
+  });
+}
+function aiCanvasCount() {
+  var text = $("canvas-text").value;
+  var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  $("canvas-count").textContent = words + " palavra(s) · " + text.length + " caractere(s) · leitura de ~" +
+    Math.max(1, Math.round(words / 180)) + " min";
+}
+function aiCanvasAi(instruction, doneMsg) {
+  var text = $("canvas-text").value.trim();
+  if (!text) { aiStatus("canvas-status", "Escreva ou cole um texto no Canvas primeiro."); return; }
+  aiStatus("canvas-status", "Trabalhando no seu texto…");
+  fetchAiText("Você edita textos em português com fidelidade ao sentido original.",
+    instruction + "\n\nTexto:\n" + text.slice(0, 7000), null, true)
+    .then(function (out) {
+      $("canvas-text").value = out.trim();
+      aiCanvasCount();
+      aiStatus("canvas-status", doneMsg);
+    }).catch(function () {
+      if (/resum/i.test(instruction)) {
+        $("canvas-text").value = aiExtractiveSummary(text, 5);
+        aiCanvasCount();
+        aiStatus("canvas-status", "Resumo feito no aparelho (rota de IA ocupada).");
+      } else {
+        aiStatus("canvas-status", "A rota gratuita de IA está ocupada agora; seu texto ficou intacto. Tente de novo em instantes.");
+      }
+    });
+}
+function renderCanvasDocs() {
+  var L = learning();
+  var box = $("canvas-list");
+  if (!box) return;
+  box.innerHTML = (L.canvasDocs || []).map(function (doc) {
+    return '<div class="ai-item"><span class="grow"><strong>' + esc(doc.title) + "</strong><br>" +
+      esc(doc.text.slice(0, 110)) + "…</span>" +
+      '<button type="button" class="chip-btn" data-canvas-load="' + doc.id + '">Abrir</button>' +
+      '<button type="button" class="chip-btn" data-canvas-del="' + doc.id + '">Apagar</button></div>';
+  }).join("") || '<p class="hint">Nenhum documento salvo ainda neste ID.</p>';
+}
+function aiAnalyzeData() {
+  var parsed = aiParseCsv($("data-csv").value);
+  if (!parsed.rows.length) {
+    aiStatus("data-status", "Cole um CSV com cabeçalho e pelo menos 2 linhas (ou toque em Usar exemplo).");
+    return;
+  }
+  var stats = aiCsvStats(parsed);
+  if (!stats.length) {
+    aiStatus("data-status", "Não achei coluna numérica para analisar. Confira se os números estão sem texto misturado.");
+    return;
+  }
+  var main = stats[0];
+  var labelCol = main.col === 0 && parsed.headers.length > 1 ? 1 : 0;
+  var pairs = parsed.rows.map(function (r) {
+    return { label: String(r[labelCol] || ""), value: aiNumber(r[main.col]) };
+  }).filter(function (p) { return p.value !== null; }).slice(0, 14);
+  var maxAbs = Math.max.apply(null, pairs.map(function (p) { return Math.abs(p.value); }).concat([1]));
+  $("data-chart").innerHTML = '<h4 style="margin:14px 0 0">' + esc(main.header) + " por " +
+    esc(parsed.headers[labelCol]) + '</h4><div class="ai-bars">' +
+    pairs.map(function (p) {
+      return '<div class="ai-bar"><span>' + esc(p.label.slice(0, 24)) + '</span>' +
+        '<span class="track"><span class="fill" style="display:block;width:' +
+        Math.round(Math.abs(p.value) / maxAbs * 100) + '%"></span></span><strong>' +
+        esc(aiFmtNum(p.value)) + "</strong></div>";
+    }).join("") + "</div>";
+  var best = pairs.slice().sort(function (a, b) { return b.value - a.value; })[0];
+  var lines = ["Análise de dados (" + parsed.rows.length + " linhas, " + parsed.headers.length + " colunas)", ""];
+  stats.forEach(function (st) {
+    lines.push("• " + st.header + ": soma " + aiFmtNum(st.sum) + " · média " + aiFmtNum(st.mean) +
+      " · mediana " + aiFmtNum(st.median) + " · mínimo " + aiFmtNum(st.min) + " · máximo " + aiFmtNum(st.max) +
+      " · tendência " + (st.trend > 0 ? "subindo" : st.trend < 0 ? "caindo" : "estável") +
+      " (" + (st.trend >= 0 ? "+" : "") + aiFmtNum(st.trend) + " entre metades)");
+  });
+  if (best) lines.push("", "Maior " + main.header + ": " + best.label + " (" + aiFmtNum(best.value) + ").");
+  aiToolsState.dataReport = lines.join("\n");
+  $("data-out").textContent = aiToolsState.dataReport;
+  $("data-download").disabled = false;
+  $("data-table").innerHTML = "<table><thead><tr>" +
+    parsed.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
+    "</tr></thead><tbody>" + parsed.rows.slice(0, 12).map(function (r) {
+      return "<tr>" + parsed.headers.map(function (_, i) {
+        return "<td>" + esc(r[i] == null ? "" : r[i]) + "</td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody></table>";
+  aiStatus("data-status", "Dados analisados no seu aparelho: " + stats.length + " coluna(s) numérica(s), gráfico e relatório prontos.");
+}
+function aiFileQa() {
+  var text = $("fileqa-text").value.trim();
+  var q = $("fileqa-q").value.trim();
+  if (!text) { aiStatus("fileqa-status", "Cole o conteúdo ou envie um arquivo primeiro."); return; }
+  if (!q) { aiStatus("fileqa-status", "Escreva a pergunta sobre o arquivo."); return; }
+  var result = aiChunkAnswer(text, q);
+  if (!result.hits.length) {
+    $("fileqa-out").textContent = "Não achei no arquivo trecho que responda isso. Não vou inventar fora do arquivo — tente outras palavras da pergunta.";
+    aiStatus("fileqa-status", "Sem trecho correspondente no arquivo.");
+    return;
+  }
+  var excerpts = result.hits.map(function (hit, i) {
+    return "[trecho " + (hit.i + 1) + "] " + hit.chunk.slice(0, 650);
+  }).join("\n\n");
+  $("fileqa-out").textContent = "Trechos do arquivo que respondem:\n\n" + excerpts;
+  aiStatus("fileqa-status", "Achei " + result.hits.length + " trecho(s) no arquivo. Resposta só com o que está nele.");
+  if (state.internetAllowed) {
+    fetchAiText("Responda só com base nos trechos do arquivo, citando [trecho n]. Se não der, diga que o arquivo não responde.",
+      "Pergunta: " + q + "\n\nTrechos:\n" + excerpts, null, true)
+      .then(function (answer) {
+        $("fileqa-out").textContent = answer.trim() + "\n\n---\nTrechos usados:\n\n" + excerpts;
+      }).catch(function () {});
+  }
+}
+function renderMyAgents() {
+  var L = learning();
+  var box = $("myagent-list");
+  if (!box) return;
+  if (!aiToolsState.selectedAgentId && (L.customAgents || []).length) {
+    aiToolsState.selectedAgentId = L.customAgents[0].id;
+  }
+  box.innerHTML = (L.customAgents || []).map(function (agent) {
+    var active = agent.id === aiToolsState.selectedAgentId;
+    return '<div class="ai-item"><span class="grow"><strong>' + esc(agent.name) + "</strong>" +
+      (active ? ' <span class="ai-tag new">escolhido</span>' : "") + "<br>" +
+      esc(agent.instructions.slice(0, 130)) + "</span>" +
+      '<button type="button" class="chip-btn" data-myagent-use="' + agent.id + '">Usar</button>' +
+      '<button type="button" class="chip-btn" data-myagent-del="' + agent.id + '">Apagar</button></div>';
+  }).join("") || '<p class="hint">Nenhum agente seu ainda. Crie o primeiro acima.</p>';
+}
+function renderProjects() {
+  var L = learning();
+  var box = $("project-list");
+  if (!box) return;
+  box.innerHTML = (L.projects || []).map(function (proj) {
+    var active = proj.id === L.activeProjectId;
+    return '<div class="ai-item"><span class="grow"><strong>' + esc(proj.name) + "</strong>" +
+      (active ? ' <span class="ai-tag new">ativo</span>' : "") + "<br>" + esc(proj.notes.slice(0, 140)) + "</span>" +
+      '<button type="button" class="chip-btn" data-project-use="' + proj.id + '">' +
+      (active ? "Desativar" : "Ativar") + "</button>" +
+      '<button type="button" class="chip-btn" data-project-del="' + proj.id + '">Apagar</button></div>';
+  }).join("") || '<p class="hint">Nenhum projeto ainda neste ID.</p>';
+  aiStatus("project-status", L.activeProjectId
+    ? "Projeto ativo entra como contexto na pesquisa profunda e no seu agente."
+    : "Nenhum projeto ativo no momento.");
+}
+function renderTasks() {
+  var L = learning();
+  var box = $("task-list");
+  if (!box) return;
+  var tasks = (L.scheduledTasks || []).slice().sort(function (a, b) { return a.when - b.when; });
+  box.innerHTML = tasks.map(function (task) {
+    return '<div class="ai-item"><span class="grow"><strong>' + esc(task.text) + "</strong><br>" +
+      esc(new Date(task.when).toLocaleString("pt-BR")) + " · " +
+      (task.repeat === "daily" ? "todo dia" : task.repeat === "weekly" ? "toda semana" : "uma vez") +
+      (task.done ? " · feito" : "") + "</span>" +
+      '<button type="button" class="chip-btn" data-task-del="' + task.id + '">Apagar</button></div>';
+  }).join("") || '<p class="hint">Nenhuma tarefa agendada ainda.</p>';
+}
+function aiCheckTasks() {
+  var L = learning();
+  var now = Date.now(), changed = false;
+  (L.scheduledTasks || []).forEach(function (task) {
+    if (task.done || task.when > now) return;
+    showFeedback("⏰ Lembrete da Nova: " + task.text, 15000);
+    aiStatus("task-status", "⏰ Hora do lembrete: " + task.text);
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification("Nova 2 · lembrete", { body: task.text }); } catch (err) {}
+    }
+    if (task.repeat === "daily") task.when += 24 * 3600 * 1000;
+    else if (task.repeat === "weekly") task.when += 7 * 24 * 3600 * 1000;
+    else task.done = true;
+    changed = true;
+  });
+  if (changed) renderTasks();
+}
+function renderMemoryTools() {
+  var out = $("memory-out"), list = $("memory-list");
+  if (!out || !list) return;
+  var lines = [];
+  try { lines = learningSummaryLines(); } catch (err) { lines = []; }
+  out.textContent = lines.length ? lines.join("\n") : "Ainda estou te conhecendo neste ID.";
+  var facts = (learning().facts || []).concat(state.memory.facts || []);
+  var seen = {};
+  facts = facts.filter(function (f) {
+    var key = norm(f);
+    if (seen[key]) return false;
+    seen[key] = true;
+    return true;
+  });
+  list.innerHTML = facts.map(function (fact, i) {
+    return '<div class="ai-item"><span class="grow">' + esc(fact) + "</span>" +
+      '<button type="button" class="chip-btn" data-memory-del="' + i + '" data-memory-fact="' +
+      esc(fact) + '">Apagar</button></div>';
+  }).join("") || '<p class="hint">Nenhum fato guardado ainda. Conte algo na conversa, tipo “lembra que eu vendo no Instagram”.</p>';
+}
+function renderAiTools() {
+  renderAiCompare();
+  aiCanvasCount();
+  renderCanvasDocs();
+  renderMyAgents();
+  renderProjects();
+  renderTasks();
+  renderMemoryTools();
+}
+function initAiTools() {
+  if (!$("view-funcoes")) return;
+  renderAiTools();
+  $("deep-form").addEventListener("submit", function (e) { e.preventDefault(); aiDeepResearch(); });
+  $("canvas-text").addEventListener("input", aiCanvasCount);
+  $("canvas-improve").addEventListener("click", function () {
+    aiCanvasAi("Reescreva com mais clareza e fluidez, mantendo sentido, tamanho parecido e português brasileiro. Devolva só o texto.",
+      "Texto melhorado no Canvas. Confira e ajuste do seu jeito.");
+  });
+  $("canvas-summary").addEventListener("click", function () {
+    aiCanvasAi("Resuma em até 5 frases, mantendo os pontos principais. Devolva só o resumo.",
+      "Resumo pronto no Canvas.");
+  });
+  $("canvas-bullets").addEventListener("click", function () {
+    var text = $("canvas-text").value.trim();
+    if (!text) { aiStatus("canvas-status", "Escreva ou cole um texto primeiro."); return; }
+    $("canvas-text").value = aiBullets(text);
+    aiCanvasCount();
+    aiStatus("canvas-status", "Virou tópicos, direto no aparelho.");
+  });
+  $("canvas-format").addEventListener("click", function () {
+    var text = $("canvas-text").value;
+    if (!text.trim()) { aiStatus("canvas-status", "Escreva ou cole um texto primeiro."); return; }
+    $("canvas-text").value = aiFormatText(text);
+    aiCanvasCount();
+    aiStatus("canvas-status", "Formatação corrigida no aparelho.");
+  });
+  $("canvas-listen").addEventListener("click", function () {
+    var text = $("canvas-text").value.trim();
+    if (text) speakText(text);
+    else aiStatus("canvas-status", "Nada para ouvir ainda: escreva um texto.");
+  });
+  $("canvas-save").addEventListener("click", function () {
+    var text = $("canvas-text").value.trim();
+    if (!text) { aiStatus("canvas-status", "Nada para salvar ainda."); return; }
+    var L = learning();
+    L.canvasDocs = L.canvasDocs || [];
+    L.canvasDocs.unshift({ id: Date.now(),
+      title: $("canvas-title-input").value.trim() || "Documento sem título", text: text });
+    L.canvasDocs = L.canvasDocs.slice(0, 30);
+    renderCanvasDocs();
+    aiStatus("canvas-status", "Documento salvo no seu ID.");
+    showFeedback("Documento do Canvas salvo no seu ID.", 6000);
+  });
+  $("canvas-download").addEventListener("click", function () {
+    var text = $("canvas-text").value;
+    if (!text.trim()) { aiStatus("canvas-status", "Nada para baixar ainda."); return; }
+    var title = $("canvas-title-input").value.trim() || "documento-nova";
+    downloadBlob(new Blob(["# " + title + "\n\n" + text], { type: "text/markdown;charset=utf-8" }),
+      slugName(title, "md"));
+  });
+  $("canvas-list").addEventListener("click", function (e) {
+    var L = learning();
+    var load = e.target.closest("[data-canvas-load]");
+    var del = e.target.closest("[data-canvas-del]");
+    if (load) {
+      var doc = (L.canvasDocs || []).filter(function (d) {
+        return d.id === Number(load.getAttribute("data-canvas-load"));
+      })[0];
+      if (doc) {
+        $("canvas-title-input").value = doc.title;
+        $("canvas-text").value = doc.text;
+        aiCanvasCount();
+        aiStatus("canvas-status", "Documento aberto: " + doc.title);
+      }
+    }
+    if (del) {
+      L.canvasDocs = (L.canvasDocs || []).filter(function (d) {
+        return d.id !== Number(del.getAttribute("data-canvas-del"));
+      });
+      renderCanvasDocs();
+    }
+  });
+  $("data-run").addEventListener("click", aiAnalyzeData);
+  $("data-example").addEventListener("click", function () {
+    $("data-csv").value = "produto,vendas,preco\nCaneca,120,29.9\nCamiseta,85,59.9\nMochila,40,149.9\nBoné,95,39.9\nGarrafa,150,24.9";
+    aiAnalyzeData();
+  });
+  $("data-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    file.text().then(function (text) {
+      $("data-csv").value = text;
+      aiAnalyzeData();
+    }).catch(function () { aiStatus("data-status", "Não consegui ler esse arquivo."); });
+  });
+  $("data-download").addEventListener("click", function () {
+    if (aiToolsState.dataReport) {
+      downloadBlob(new Blob([aiToolsState.dataReport], { type: "text/plain;charset=utf-8" }),
+        "analise-de-dados-nova.txt");
+    }
+  });
+  $("fileqa-run").addEventListener("click", aiFileQa);
+  $("fileqa-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    file.text().then(function (text) {
+      $("fileqa-text").value = text.slice(0, 200000);
+      aiStatus("fileqa-status", "Arquivo carregado no aparelho: " + file.name + ". Agora pergunte.");
+    }).catch(function () { aiStatus("fileqa-status", "Não consegui ler esse arquivo."); });
+  });
+  $("myagent-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("myagent-name").value.trim();
+    var inst = $("myagent-inst").value.trim();
+    if (!name || !inst) { aiStatus("myagent-status", "Dê nome e instruções ao seu agente."); return; }
+    var L = learning();
+    L.customAgents = L.customAgents || [];
+    var agent = { id: Date.now(), name: name, instructions: inst, tone: $("myagent-tone").value };
+    L.customAgents.unshift(agent);
+    L.customAgents = L.customAgents.slice(0, 20);
+    aiToolsState.selectedAgentId = agent.id;
+    renderMyAgents();
+    aiStatus("myagent-status", "Agente “" + name + "” salvo no seu ID e já escolhido. Teste abaixo.");
+    showFeedback("Seu agente " + name + " foi criado.", 6000);
+  });
+  $("myagent-list").addEventListener("click", function (e) {
+    var L = learning();
+    var use = e.target.closest("[data-myagent-use]");
+    var del = e.target.closest("[data-myagent-del]");
+    if (use) {
+      aiToolsState.selectedAgentId = Number(use.getAttribute("data-myagent-use"));
+      renderMyAgents();
+      aiStatus("myagent-status", "Agente escolhido. Escreva para ele abaixo.");
+    }
+    if (del) {
+      L.customAgents = (L.customAgents || []).filter(function (a) {
+        return a.id !== Number(del.getAttribute("data-myagent-del"));
+      });
+      renderMyAgents();
+    }
+  });
+  $("myagent-chat-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var L = learning();
+    var agent = (L.customAgents || []).filter(function (a) {
+      return a.id === aiToolsState.selectedAgentId;
+    })[0];
+    var msg = $("myagent-chat").value.trim();
+    if (!agent) { aiStatus("myagent-status", "Crie e escolha um agente primeiro."); return; }
+    if (!msg) { aiStatus("myagent-status", "Escreva a mensagem para o seu agente."); return; }
+    aiStatus("myagent-status", agent.name + " pensando…");
+    fetchAiText("Você é " + agent.name + ", agente personalizado criado pela pessoa. Instruções dela: " +
+      agent.instructions + " Tom: " + agent.tone + ". " + aiProjectContext() +
+      " Responda em português brasileiro, seguindo as instruções.",
+      msg, null, true)
+      .then(function (reply) {
+        $("myagent-out").textContent = agent.name + ": " + reply.trim();
+        aiStatus("myagent-status", agent.name + " respondeu seguindo suas instruções.");
+      }).catch(function () {
+        aiStatus("myagent-status", "A rota gratuita de IA está ocupada agora; seu agente continua salvo. Tente de novo em instantes.");
+      });
+  });
+  $("project-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("project-name").value.trim();
+    var notes = $("project-notes").value.trim();
+    if (!name) { aiStatus("project-status", "Dê um nome ao projeto."); return; }
+    var L = learning();
+    L.projects = L.projects || [];
+    var proj = { id: Date.now(), name: name, notes: notes };
+    L.projects.unshift(proj);
+    L.projects = L.projects.slice(0, 20);
+    L.activeProjectId = proj.id;
+    renderProjects();
+    showFeedback("Projeto " + name + " salvo e ativo.", 6000);
+  });
+  $("project-list").addEventListener("click", function (e) {
+    var L = learning();
+    var use = e.target.closest("[data-project-use]");
+    var del = e.target.closest("[data-project-del]");
+    if (use) {
+      var id = Number(use.getAttribute("data-project-use"));
+      L.activeProjectId = L.activeProjectId === id ? 0 : id;
+      renderProjects();
+    }
+    if (del) {
+      var delId = Number(del.getAttribute("data-project-del"));
+      L.projects = (L.projects || []).filter(function (p) { return p.id !== delId; });
+      if (L.activeProjectId === delId) L.activeProjectId = 0;
+      renderProjects();
+    }
+  });
+  $("task-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = $("task-text").value.trim();
+    var when = $("task-when").value ? new Date($("task-when").value).getTime() : 0;
+    if (!text || !when) { aiStatus("task-status", "Escreva o lembrete e escolha data e hora."); return; }
+    var L = learning();
+    L.scheduledTasks = L.scheduledTasks || [];
+    L.scheduledTasks.push({ id: Date.now(), text: text, when: when,
+      repeat: $("task-repeat").value, done: false });
+    renderTasks();
+    aiStatus("task-status", "Agendado para " + new Date(when).toLocaleString("pt-BR") +
+      ". Deixe a Nova aberta para eu avisar na hora.");
+    showFeedback("Lembrete agendado: " + text, 6000);
+  });
+  $("task-notify").addEventListener("click", function () {
+    if (!("Notification" in window)) {
+      aiStatus("task-status", "Este navegador não oferece notificação aqui; o aviso aparece na página com ela aberta.");
+      return;
+    }
+    Notification.requestPermission().then(function (perm) {
+      aiStatus("task-status", perm === "granted"
+        ? "Notificação permitida: aviso também fora da página, com ela aberta em segundo plano."
+        : "Notificação não permitida; o aviso continua aparecendo na página.");
+    });
+  });
+  $("task-list").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-task-del]");
+    if (!del) return;
+    var L = learning();
+    L.scheduledTasks = (L.scheduledTasks || []).filter(function (t) {
+      return t.id !== Number(del.getAttribute("data-task-del"));
+    });
+    renderTasks();
+  });
+  if (!aiToolsState.taskTimer) aiToolsState.taskTimer = setInterval(aiCheckTasks, 20000);
+  $("audio-play").addEventListener("click", function () {
+    var text = $("audio-text").value.trim();
+    if (!text) { aiStatus("audio-status", "Cole um texto para virar resumo em áudio."); return; }
+    var script = aiAudioScript(text);
+    if (!script.length) { aiStatus("audio-status", "Texto curto demais para montar a conversa."); return; }
+    aiToolsState.audioScript = script;
+    $("audio-out").textContent = script.map(function (l) { return l.who + ": " + l.line; }).join("\n\n");
+    $("audio-download").disabled = false;
+    aiToolsState.audioPlaying = true;
+    aiStatus("audio-status", "Tocando o resumo com 2 vozes…");
+    var i = 0;
+    function nextLine() {
+      if (!aiToolsState.audioPlaying || i >= script.length) {
+        aiToolsState.audioPlaying = false;
+        aiStatus("audio-status", "Resumo em áudio terminado. Roteiro pronto para baixar.");
+        return;
+      }
+      var line = script[i++];
+      speakText(line.line, { female: line.who === "Ana",
+        pitch: line.who === "Ana" ? 1.08 : 0.82, onDone: nextLine });
+    }
+    nextLine();
+  });
+  $("audio-stop").addEventListener("click", function () {
+    aiToolsState.audioPlaying = false;
+    stopSpeech();
+    aiStatus("audio-status", "Resumo em áudio parado.");
+  });
+  $("audio-download").addEventListener("click", function () {
+    if (!aiToolsState.audioScript.length) return;
+    downloadBlob(new Blob([aiToolsState.audioScript.map(function (l) {
+      return l.who + ": " + l.line;
+    }).join("\n\n")], { type: "text/plain;charset=utf-8" }), "resumo-em-audio-nova.txt");
+  });
+  $("think-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = $("think-q").value.trim();
+    if (!q) { aiStatus("think-status", "Escreva o problema ou a decisão."); return; }
+    var effort = $("think-effort").value;
+    aiStatus("think-status", "Pensando passo a passo (esforço " + effort + ")…");
+    fetchAiText("Você é a Nova 2 raciocinando com transparência, sem fingir consciência.",
+      "Problema: " + q + "\n" + aiProjectContext() +
+      "\nResponda em português com as seções: 1) Plano, 2) Passo a passo, 3) Conferência (erros e riscos), 4) Conclusão prática. Esforço: " +
+      effort + (effort === "máximo" ? " — mais etapas, alternativas e conferência dupla." : "."),
+      null, true)
+      .then(function (out) {
+        $("think-out").textContent = out.trim();
+        aiStatus("think-status", "Raciocínio pronto, com conferência antes da conclusão.");
+      }).catch(function () {
+        $("think-out").textContent = "Plano para decidir sem inventar:\n" +
+          "1) Separe fatos de opiniões sobre: " + q + "\n" +
+          "2) Liste 3 opções e o custo/benefício de cada uma.\n" +
+          "3) Confira o maior risco de cada opção e como reduzir.\n" +
+          "4) Escolha a opção com melhor retorno pelo menor risco e defina o primeiro passo hoje.\n\n" +
+          "(A rota gratuita de IA estava ocupada; este é o roteiro de conferência no aparelho.)";
+        aiStatus("think-status", "Rota de IA ocupada: entreguei o roteiro passo a passo no aparelho.");
+      });
+  });
+  $("memory-refresh").addEventListener("click", renderMemoryTools);
+  $("memory-clear").addEventListener("click", function () {
+    learning().facts = [];
+    state.memory.facts = [];
+    renderMemoryTools();
+    aiStatus("memory-status", "Fatos aprendidos apagados deste ID.");
+  });
+  $("memory-list").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-memory-del]");
+    if (!del) return;
+    var fact = del.getAttribute("data-memory-fact");
+    learning().facts = (learning().facts || []).filter(function (f) { return f !== fact; });
+    state.memory.facts = (state.memory.facts || []).filter(function (f) { return f !== fact; });
+    renderMemoryTools();
+    aiStatus("memory-status", "Fato apagado da memória.");
+  });
+}
+
+/* ---------- Android REAL remoto: tela ao vivo do servidor do usuario ----------
+   O Android de verdade roda no computador/servidor do usuario (emulador
+   oficial, celular dele ou Docker) e a Nova mostra a tela ao vivo:
+   ponte da Nova (pacote baixavel, HTTP), tela web (ws-scrcpy), noVNC ou
+   WebSocket de quadros. Toque/teclado/APK vao para o Android real.
+   Sem servidor, erro honesto. Nada de Android nativo fingido na pagina. */
+var remoteState = { connected: false, mode: "ponte", base: "", token: "",
+  polling: false, timer: 0, frameUrl: "", errors: 0, frames: 0, fpsT: 0,
+  ws: null, down: null };
+function remoteStatus(msg) { var el = $("remote-status"); if (el) el.textContent = msg; }
+function remoteBadge(text) { var el = $("remote-live-badge"); if (el) el.textContent = text; }
+function remoteNormalize(raw, mode) {
+  var v = String(raw || "").trim();
+  if (!v) return "";
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = (mode === "ws" ? "ws://" : "http://") + v;
+  try {
+    var u = new URL(v);
+    if (mode === "ws") {
+      if (u.protocol !== "ws:" && u.protocol !== "wss:") return "";
+    } else if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    return u.href.replace(/\/$/, "");
+  } catch (err) { return ""; }
+}
+function remoteMixedWarning(url) {
+  try {
+    var u = new URL(url);
+    var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname);
+    if (window.location.protocol === "https:" && u.protocol === "http:" && !local) {
+      return " Atenção: esta página é HTTPS e o endereço é HTTP comum — o navegador bloqueia essa mistura fora do localhost. Use o túnel HTTPS gratuito do passo a passo (Tailscale Serve ou Cloudflare Tunnel) e cole o endereço https:// aqui.";
+    }
+    if (window.location.protocol === "https:" && u.protocol === "ws:") {
+      return " Atenção: página HTTPS não abre ws:// comum; use wss:// (túnel HTTPS) ou a ponte.";
+    }
+  } catch (err) {}
+  return "";
+}
+function remoteFetch(url, opts, ms) {
+  opts = opts || {};
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  if (ctrl) opts.signal = ctrl.signal;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms || 7000) : 0;
+  return fetch(url, opts).then(function (res) {
+    if (timer) clearTimeout(timer);
+    return res;
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+function remoteHeaders(extra) {
+  var h = extra || {};
+  if (remoteState.token) h["X-Nova-Token"] = remoteState.token;
+  return h;
+}
+function remoteReadForm() {
+  remoteState.mode = $("remote-mode").value;
+  remoteState.token = $("remote-token").value.trim();
+  remoteState.base = remoteNormalize($("remote-url").value, remoteState.mode);
+  return remoteState.base;
+}
+function remoteNoServerMsg() {
+  return "Sem servidor Android ligado neste endereço — erro de verdade, nenhuma tela fingida. Confira: 1) o Android real está ligado (emulador oficial ou celular); 2) a ponte está rodando no computador (janela dela aberta); 3) o endereço está certo (no mesmo PC: http://localhost:8766; do celular: endereço https:// do túnel). Depois toque em Testar conexão de novo.";
+}
+function remoteTest() {
+  if (!remoteReadForm()) {
+    remoteStatus("Cole o endereço do servidor Android primeiro (ex.: http://localhost:8766 no mesmo computador). Sem endereço não há o que testar — e eu não finjo conexão.");
+    $("remote-url").focus();
+    return Promise.resolve(false);
+  }
+  var base = remoteState.base, mode = remoteState.mode;
+  remoteStatus("Testando " + base + " …");
+  if (mode === "ponte") {
+    return remoteFetch(base + "/status", { headers: remoteHeaders() }, 7000)
+      .then(function (res) { return res.json().then(function (data) { return { res: res, data: data }; }); })
+      .then(function (r) {
+        if (r.res.status === 401) {
+          remoteStatus("A ponte respondeu, mas recusou: token errado ou faltando. Cole na Nova o mesmo token que você ligou na ponte.");
+          return false;
+        }
+        if (!r.data || !r.data.ok) {
+          remoteStatus("Algo respondeu neste endereço, mas não é a ponte da Nova. Confira se rodou o ponte_nova_android.py do pacote.");
+          return false;
+        }
+        if (!r.data.device) {
+          remoteStatus("✅ Ponte ligada e respondendo — mas nenhum Android está conectado nela ainda. Inicie o emulador oficial (Android Studio → Device Manager) ou conecte seu celular com depuração USB, e teste de novo.");
+          return false;
+        }
+        remoteStatus("✅ Android REAL encontrado: " + (r.data.model || r.data.device) +
+          (r.data.android ? " · Android " + r.data.android : "") +
+          (r.data.width ? " · tela " + r.data.width + "×" + r.data.height : "") +
+          ". Toque em Conectar tela ao vivo.");
+        showFeedback("Android real encontrado: " + (r.data.model || r.data.device) + ". Conecte a tela ao vivo!", 8000);
+        return true;
+      })
+      .catch(function () {
+        remoteStatus("❌ Não consegui falar com a ponte em " + base + ". " + remoteNoServerMsg() + remoteMixedWarning(base));
+        return false;
+      });
+  }
+  if (mode === "ws") {
+    return new Promise(function (resolve) {
+      var done = false, ws;
+      try { ws = new WebSocket(base); } catch (err) {
+        remoteStatus("❌ Endereço WebSocket inválido: " + base + remoteMixedWarning(base));
+        resolve(false); return;
+      }
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        try { ws.close(); } catch (err) {}
+        remoteStatus("❌ O WebSocket não respondeu em 7 segundos. " + remoteNoServerMsg() + remoteMixedWarning(base));
+        resolve(false);
+      }, 7000);
+      ws.onopen = function () {
+        if (done) return; done = true; clearTimeout(timer);
+        try { ws.close(); } catch (err) {}
+        remoteStatus("✅ WebSocket respondeu em " + base + ". Toque em Conectar tela ao vivo.");
+        resolve(true);
+      };
+      ws.onerror = function () {
+        if (done) return; done = true; clearTimeout(timer);
+        remoteStatus("❌ WebSocket recusou a conexão. " + remoteNoServerMsg() + remoteMixedWarning(base));
+        resolve(false);
+      };
+    });
+  }
+  return remoteFetch(base + "/", { mode: "no-cors" }, 7000).then(function () {
+    remoteStatus("✅ O servidor respondeu em " + base + " (o navegador não deixa ler o conteúdo neste teste, então a prova final é a tela abrir ao conectar). Toque em Conectar tela ao vivo.");
+    return true;
+  }).catch(function () {
+    remoteStatus("❌ O servidor não respondeu em " + base + ". " + remoteNoServerMsg() + remoteMixedWarning(base));
+    return false;
+  });
+}
+function remoteShowScreen(kind) {
+  var screen = $("remote-screen");
+  screen.innerHTML = "";
+  if (kind === "img") {
+    var img = document.createElement("img");
+    img.id = "remote-img";
+    img.alt = "Tela ao vivo do Android real";
+    img.draggable = false;
+    screen.appendChild(img);
+    return img;
+  }
+  var frame = document.createElement("iframe");
+  frame.id = "remote-frame";
+  frame.title = "Tela ao vivo do Android real";
+  frame.setAttribute("allow", "clipboard-read; clipboard-write; fullscreen");
+  screen.appendChild(frame);
+  return frame;
+}
+function remoteSetConnected(on, label) {
+  remoteState.connected = on;
+  $("remote-disconnect").disabled = !on;
+  remoteBadge(on ? "🔴 AO VIVO · " + label : "⚪ sem conexão");
+}
+function remoteDisconnect(msg) {
+  remoteState.polling = false;
+  if (remoteState.timer) clearTimeout(remoteState.timer);
+  if (remoteState.ws) { try { remoteState.ws.close(); } catch (err) {} remoteState.ws = null; }
+  if (remoteState.frameUrl) { URL.revokeObjectURL(remoteState.frameUrl); remoteState.frameUrl = ""; }
+  var screen = $("remote-screen");
+  if (screen) screen.innerHTML = '<div id="remote-placeholder">📱<br><strong>Tela do Android real</strong><br>' +
+    esc(msg || "Desconectado. Conecte de novo quando o servidor estiver ligado.") + "</div>";
+  remoteSetConnected(false, "");
+  if (msg) remoteStatus(msg);
+}
+function remotePollFrame() {
+  if (!remoteState.polling) return;
+  var t0 = Date.now();
+  remoteFetch(remoteState.base + "/frame?t=" + t0, { headers: remoteHeaders(), cache: "no-store" }, 15000)
+    .then(function (res) {
+      if (!res.ok) throw new Error("frame " + res.status);
+      return res.blob();
+    })
+    .then(function (blob) {
+      if (!remoteState.polling) return;
+      var img = $("remote-img");
+      var url = URL.createObjectURL(blob);
+      if (img) img.src = url;
+      if (remoteState.frameUrl) URL.revokeObjectURL(remoteState.frameUrl);
+      remoteState.frameUrl = url;
+      remoteState.errors = 0;
+      remoteState.frames++;
+      var now = Date.now();
+      if (now - remoteState.fpsT >= 2000) {
+        var fps = (remoteState.frames * 1000 / Math.max(1, now - remoteState.fpsT)).toFixed(1).replace(".", ",");
+        remoteBadge("🔴 AO VIVO · Android real · " + fps + " quadros/s");
+        remoteState.frames = 0;
+        remoteState.fpsT = now;
+      }
+      remoteState.timer = setTimeout(remotePollFrame, 100);
+    })
+    .catch(function () {
+      if (!remoteState.polling) return;
+      remoteState.errors++;
+      if (remoteState.errors >= 6) {
+        remoteDisconnect("A tela parou de chegar (a ponte ou o Android desligou no meio). " + remoteNoServerMsg());
+        return;
+      }
+      remoteState.timer = setTimeout(remotePollFrame, 700);
+    });
+}
+function remoteConnect() {
+  if (!remoteReadForm()) {
+    remoteStatus("Cole o endereço do servidor Android primeiro (ex.: http://localhost:8766).");
+    $("remote-url").focus();
+    return;
+  }
+  var base = remoteState.base, mode = remoteState.mode;
+  remoteDisconnect();
+  remoteStatus("Conectando em " + base + " …");
+  if (mode === "ponte") {
+    remoteTest().then(function (ok) {
+      if (!ok) return;
+      remoteShowScreen("img");
+      remoteState.polling = true;
+      remoteState.errors = 0;
+      remoteState.frames = 0;
+      remoteState.fpsT = Date.now();
+      remoteSetConnected(true, "Android real");
+      remoteStatus("🔴 Tela ao vivo do Android REAL conectada. Toque e arraste na tela, use Voltar/Home/Recentes, envie texto e instale APK de verdade abaixo. A velocidade depende do seu computador/rede.");
+      remotePollFrame();
+    });
+    return;
+  }
+  if (mode === "ws") {
+    var img = remoteShowScreen("img");
+    var ws;
+    try { ws = new WebSocket(base); } catch (err) {
+      remoteStatus("❌ Endereço WebSocket inválido: " + base + remoteMixedWarning(base));
+      return;
+    }
+    ws.binaryType = "blob";
+    remoteState.ws = ws;
+    ws.onopen = function () {
+      remoteSetConnected(true, "Android real");
+      remoteStatus("🔴 WebSocket conectado. Esperando os quadros da tela do servidor…");
+    };
+    ws.onmessage = function (ev) {
+      if (ev.data instanceof Blob) {
+        var url = URL.createObjectURL(ev.data);
+        img.src = url;
+        if (remoteState.frameUrl) URL.revokeObjectURL(remoteState.frameUrl);
+        remoteState.frameUrl = url;
+        return;
+      }
+      try {
+        var data = JSON.parse(ev.data);
+        if (data.type === "frame" && data.data) img.src = data.data;
+        else if (data.type === "status" && data.message) remoteStatus(data.message);
+      } catch (err) {}
+    };
+    ws.onerror = function () {
+      remoteDisconnect("❌ O WebSocket caiu ou recusou. " + remoteNoServerMsg() + remoteMixedWarning(base));
+    };
+    ws.onclose = function () {
+      if (remoteState.ws === ws && remoteState.connected) {
+        remoteDisconnect("O servidor fechou a conexão da tela. " + remoteNoServerMsg());
+      }
+    };
+    return;
+  }
+  var frame = remoteShowScreen("iframe");
+  var src = base;
+  if (mode === "novnc" && !/vnc\.html/i.test(base)) {
+    src = base + "/vnc.html?autoconnect=true&resize=scale";
+  }
+  frame.src = src;
+  remoteSetConnected(true, mode === "novnc" ? "noVNC" : "tela do servidor");
+  remoteStatus("Tela do servidor aberta aqui dentro (" + src + "). Toque e digite direto nela. Se ficar branca ou pedir login, é o servidor respondendo — confira se ele está ligado e se permite abrir embutido." + remoteMixedWarning(base));
+}
+function remoteSend(path, payload, okMsg) {
+  if (remoteState.mode === "ws" && remoteState.ws && remoteState.ws.readyState === 1) {
+    remoteState.ws.send(JSON.stringify(Object.assign({ type: path.replace("/", "") }, payload)));
+    if (okMsg) remoteStatus(okMsg);
+    return Promise.resolve(true);
+  }
+  if (remoteState.mode !== "ponte" || !remoteState.base) {
+    remoteStatus("Este botão funciona com a Ponte da Nova conectada. Na tela web/noVNC, toque e digite direto dentro da tela do servidor.");
+    return Promise.resolve(false);
+  }
+  return remoteFetch(remoteState.base + path, {
+    method: "POST",
+    headers: remoteHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(payload)
+  }, 30000).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      if (!res.ok || data.ok === false) {
+        remoteStatus("❌ " + (data.error || ("o servidor respondeu " + res.status)) + ".");
+        return false;
+      }
+      if (okMsg) remoteStatus(okMsg);
+      return true;
+    });
+  }).catch(function () {
+    remoteStatus("❌ Não consegui mandar o comando: a ponte não respondeu. " + remoteNoServerMsg());
+    return false;
+  });
+}
+function remoteOpenPackage(pkg, label) {
+  if (!remoteState.base && !remoteReadForm()) {
+    remoteStatus("Conecte a Ponte da Nova primeiro (endereço + Conectar tela ao vivo). Aí eu abro " + label + " no Android real.");
+    return;
+  }
+  remoteStatus("Abrindo " + label + " (" + pkg + ") no Android real…");
+  remoteSend("/open", { package: pkg }).then(function (ok) {
+    if (ok) {
+      remoteStatus("✅ " + label + " aberto no Android REAL — olhe a tela ao vivo. " +
+        (pkg === "com.whatsapp"
+          ? "Número, código e senha só dentro do WhatsApp oficial, nunca na Nova."
+          : pkg === "com.android.vending"
+            ? "Esta é a Play Store VERDADEIRA: login só na sua conta Google oficial, dentro dela. Instale o WhatsApp por ela se quiser."
+            : ""));
+      showFeedback(label + " aberto no Android real.", 7000);
+    } else if (pkg === "com.whatsapp") {
+      remoteStatus("O WhatsApp ainda não está instalado neste Android real. Instale pela Play Store VERDADEIRA (botão acima; imagem do emulador com Google Play, login só na sua conta Google dentro dela) ou envie o APK oficial de whatsapp.com/android no botão de instalar APK. Depois toque em Abrir WhatsApp de novo.");
+    } else if (pkg === "com.android.vending") {
+      remoteStatus("A Play Store verdadeira não está neste Android: a imagem do emulador precisa ser a que tem Google Play (Android Studio → Device Manager → imagem com o ícone da Play Store). Sem ela, instale APK oficial pelo botão de APK. Login Google, só dentro da Play Store oficial.");
+    }
+  });
+}
+function remoteInstallApk(file) {
+  if (!file) return;
+  if (!/\.apk$/i.test(file.name)) {
+    remoteStatus("Este arquivo não é APK. Envie o .apk oficial do app para instalar de verdade no Android real.");
+    return;
+  }
+  if (remoteState.mode !== "ponte" || (!remoteState.base && !remoteReadForm())) {
+    remoteStatus("Para instalar APK de verdade, use a Ponte da Nova: cole o endereço, conecte a tela ao vivo e envie o APK de novo.");
+    return;
+  }
+  remoteStatus("Enviando " + file.name + " (" + fmtSize(file.size) + ") e instalando de verdade no Android real… pode levar um minuto.");
+  remoteFetch(remoteState.base + "/install", {
+    method: "POST",
+    headers: remoteHeaders({ "Content-Type": "application/vnd.android.package-archive", "X-File-Name": file.name }),
+    body: file
+  }, 330000).then(function (res) {
+    return res.json().catch(function () { return {}; }).then(function (data) {
+      if (res.ok && data.ok) {
+        remoteStatus("✅ APK instalado DE VERDADE no Android real: " + file.name + ". Abra pelo pacote abaixo ou toque em Ver apps instalados nele.");
+        showFeedback("APK instalado no Android real: " + file.name, 9000);
+      } else {
+        remoteStatus("❌ O Android recusou a instalação de " + file.name + ": " +
+          (data.error || res.status) + (data.output ? " Saída do Android: " + data.output : ""));
+      }
+    });
+  }).catch(function () {
+    remoteStatus("❌ A instalação não completou: a ponte não respondeu. " + remoteNoServerMsg());
+  });
+}
+function remoteListApps() {
+  if (remoteState.mode !== "ponte" || (!remoteState.base && !remoteReadForm())) {
+    remoteStatus("Conecte a Ponte da Nova para listar os apps instalados no Android real.");
+    return;
+  }
+  remoteStatus("Listando os apps instalados no Android real…");
+  remoteFetch(remoteState.base + "/apps", { headers: remoteHeaders() }, 30000)
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var box = $("remote-apps");
+      if (!data.ok) { remoteStatus("❌ " + (data.error || "não consegui listar")); return; }
+      if (!data.apps.length) {
+        box.innerHTML = "";
+        remoteStatus("Nenhum app de usuário instalado ainda neste Android real. Instale pela Play Store verdadeira ou pelo botão de APK.");
+        return;
+      }
+      box.innerHTML = data.apps.map(function (pkg) {
+        return '<button type="button" class="chip-btn" data-remote-open-pkg="' + esc(pkg) + '">' + esc(pkg) + "</button>";
+      }).join("");
+      remoteStatus("Apps instalados de verdade neste Android (" + data.apps.length + "). Toque num deles para abrir na tela ao vivo.");
+    })
+    .catch(function () {
+      remoteStatus("❌ Não consegui listar: a ponte não respondeu. " + remoteNoServerMsg());
+    });
+}
+function remotePorteFiles() {
+  var readme = String.raw`NOVA 2 - ANDROID REAL DE VERDADE (porte gratuito)
+==================================================
+
+O QUE E ISTO
+------------
+Android completo NAO roda dentro de uma pagina. O caminho de verdade:
+o Android roda no SEU computador ou servidor e a Nova 2 mostra a tela
+ao vivo, com toque, teclado, instalar APK e abrir apps (inclusive a
+Play Store VERDADEIRA e o WhatsApp de verdade).
+Nada aqui compra servidor nem finge Android nativo na pagina.
+No seu computador e gratis. Servidor na nuvem ligado 24h e o que
+custaria mensalidade, se um dia voce quiser.
+
+PASSO A PASSO SIMPLES (Windows, Mac ou Linux)
+---------------------------------------------
+1. Instale o Android Studio (gratis, developer.android.com/studio).
+2. Abra Device Manager > Create device > escolha um celular >
+   imagem do sistema COM Google Play (icone da Play Store) > Finish.
+   Essa imagem tem a Play Store VERDADEIRA.
+3. Inicie esse celular virtual (botao play) e espere a tela inicial.
+   Alternativa: conecte seu celular Android com depuracao USB ligada.
+4. Rode a ponte deste pacote:
+   - Windows: dois cliques em iniciar-ponte-windows.bat
+   - Linux/Mac: ./iniciar-ponte-linux-mac.sh
+   Ela mostra: Android ligado e o endereco http://localhost:8766
+5. Abra a Nova 2 no navegador DO MESMO computador:
+   https://celso6o2.github.io/nova2/
+   Menu Android real > endereco http://localhost:8766 >
+   Testar conexao > Conectar tela ao vivo.
+6. Use: toque e arraste na tela, Voltar/Home/Recentes, digite texto,
+   instale APK de verdade e abra apps.
+
+PLAY STORE VERDADEIRA E WHATSAPP
+--------------------------------
+- Na Nova, botao "Abrir a Play Store VERDADEIRA nele": abre a loja
+  oficial do Google dentro do Android real.
+- Login: so na sua conta Google oficial, DENTRO da Play Store.
+  A Nova nunca pede sua senha do Google nem codigo do WhatsApp.
+- Instale o WhatsApp por ela (ou APK oficial de whatsapp.com/android
+  pelo botao de instalar APK da Nova) e abra pelo botao
+  "Abrir WhatsApp no Android real".
+- A loja dentro do Android SIMULADO da Nova NAO e a Play Store
+  verdadeira; ela esta identificada como simulada na tela.
+
+USAR DO CELULAR (Nova no celular, Android no PC)
+------------------------------------------------
+localhost no celular e o proprio celular, nao o PC. Entao:
+1. Rode a ponte com rede e token:
+   python3 ponte_nova_android.py --rede --token MINHA-SENHA
+2. Exponha com tunel HTTPS gratuito (escolha um):
+   - Tailscale (tailscale.com, gratis): instale no PC e no celular,
+     depois no PC:  tailscale serve --bg 8766
+     Use o endereco https://... que ele mostrar.
+   - Cloudflare Tunnel (gratis, sem conta para teste):
+     cloudflared tunnel --url http://localhost:8766
+     Use o endereco https://...trycloudflare.com que ele mostrar.
+3. Cole esse endereco https:// na Nova e o mesmo token.
+NUNCA deixe a ponte aberta na internet sem token: quem tem o
+endereco controla o Android.
+
+SERVIDOR LINUX COM DOCKER (opcional, avancado)
+---------------------------------------------
+docker-compose.yml sobe o redroid (Android em Docker). Precisa de
+Linux com modulos binder do kernel e container privilegiado; em
+servidor comum de nuvem pode nao funcionar sem preparar o kernel.
+Depois: adb connect localhost:5555 e rode a ponte normalmente.
+Imagem sem Google Play nao tem Play Store verdadeira: nesse caso
+instale APK oficial pelo botao da Nova.
+
+PROBLEMAS COMUNS
+----------------
+- "nenhum Android ligado": emulador fechado ou celular sem
+  depuracao USB. Inicie o emulador e teste de novo.
+- "adb nao encontrado": instale o Android Studio; a ponte procura
+  o adb nas pastas padrao dele.
+- Tela lenta: e a velocidade do seu PC/rede (captura de tela via
+  adb). Para fluidez maxima, ws-scrcpy e a opcao avancada: a Nova
+  tambem conecta na tela web dele (tipo de conexao na tela).
+- Pagina HTTPS + endereco http:// de rede local: o navegador
+  bloqueia. Use localhost (mesmo PC) ou o tunel https:// acima.
+`;
+  var bat = [
+    "@echo off",
+    "REM Ponte da Nova 2 - Android REAL (Windows)",
+    "cd /d %~dp0",
+    "where python >nul 2>nul && (python ponte_nova_android.py %*) || (py ponte_nova_android.py %*)",
+    "pause"
+  ].join("\r\n");
+  var sh = [
+    "#!/bin/sh",
+    "# Ponte da Nova 2 - Android REAL (Linux/Mac)",
+    "cd \"$(dirname \"$0\")\"",
+    "exec python3 ponte_nova_android.py \"$@\""
+  ].join("\n");
+  var compose = String.raw`# Android em Docker (redroid) para servidor Linux.
+# Requer kernel com binder_linux e container privilegiado.
+# Depois de subir: adb connect localhost:5555
+# e rode a ponte: python3 ponte_nova_android.py
+services:
+  android:
+    image: redroid/redroid:13.0.0-latest
+    privileged: true
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./android-data:/data
+    command: androidboot.redroid_width=1080 androidboot.redroid_height=2400 androidboot.redroid_dpi=420
+`;
+  return [
+    { name: "README.txt", content: readme },
+    { name: "ponte_nova_android.py", content: REMOTE_BRIDGE_PY },
+    { name: "iniciar-ponte-windows.bat", content: bat },
+    { name: "iniciar-ponte-linux-mac.sh", content: sh },
+    { name: "docker-compose.yml", content: compose }
+  ];
+}
+var REMOTE_BRIDGE_PY = String.raw`#!/usr/bin/env python3
+# Ponte da Nova 2 - Android REAL na tela da Nova
+# =================================================
+# Liga um Android de verdade (emulador oficial do Android Studio ou
+# celular seu com depuracao USB) na pagina da Nova 2:
+#   tela ao vivo, toque, arrastar, voltar/home/recentes, digitar,
+#   instalar APK de verdade (adb install) e abrir apps.
+#
+# Uso simples (mesmo computador da Nova):
+#   python3 ponte_nova_android.py
+#   -> cole http://localhost:8766 na Nova, em Android REAL.
+#
+# Uso do celular (Nova no celular, Android no PC): ligue token e rede
+# e exponha por tunel HTTPS (Tailscale Serve / Cloudflare Tunnel):
+#   python3 ponte_nova_android.py --rede --token MINHA-SENHA
+#
+# Requer: Python 3 e adb (vem com o Android Studio / platform-tools).
+# Sem biblioteca externa. Nunca deixe aberto na internet sem token.
+import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+TOKEN = ""
+ADB = None
+KEYS = {"back": 4, "home": 3, "recents": 187, "power": 26,
+        "volup": 24, "voldown": 25, "enter": 66, "backspace": 67,
+        "menu": 82, "search": 84, "camera": 27}
+PKG_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
+
+def find_adb():
+    p = os.environ.get("ADB") or shutil.which("adb")
+    if p:
+        return p
+    home = os.path.expanduser("~")
+    for cand in [
+        os.path.join(home, "Android/Sdk/platform-tools/adb"),
+        os.path.join(home, "Library/Android/sdk/platform-tools/adb"),
+        os.path.join(os.environ.get("LOCALAPPDATA", ""), "Android/Sdk/platform-tools/adb.exe"),
+        "/usr/lib/android-sdk/platform-tools/adb",
+    ]:
+        if cand and os.path.isfile(cand):
+            return cand
+    return None
+
+def adb(*args, timeout=30, binary=False):
+    if not ADB:
+        raise RuntimeError("adb nao encontrado: instale o Android Studio (ou platform-tools) e tente de novo")
+    r = subprocess.run([ADB] + list(args), capture_output=True, timeout=timeout)
+    if binary:
+        return r.stdout
+    return (r.stdout + r.stderr).decode("utf-8", "replace").strip()
+
+def device():
+    out = adb("devices", timeout=10)
+    for line in out.splitlines()[1:]:
+        parts = line.split()
+        if len(parts) >= 2 and parts[1] == "device":
+            return parts[0]
+    return None
+
+def shell(*args, timeout=30):
+    return adb("shell", *args, timeout=timeout)
+
+def screen_size():
+    out = shell("wm", "size", timeout=10)
+    m = re.search(r"(\d+)x(\d+)", out)
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 1920)
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    def log_message(self, *a):
+        pass
+    def cors(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Nova-Token, X-File-Name")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+    def send_json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.cors()
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+    def authed(self):
+        return not TOKEN or self.headers.get("X-Nova-Token", "") == TOKEN
+    def body_json(self):
+        n = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(n) if n else b"{}"
+        return json.loads(raw.decode("utf-8") or "{}")
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.cors()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if not self.authed():
+            return self.send_json(401, {"ok": False, "error": "token errado ou faltando"})
+        try:
+            if path == "/status":
+                dev = device()
+                info = {"ok": True, "ponte": "nova2", "device": dev}
+                if dev:
+                    info["model"] = shell("getprop", "ro.product.model", timeout=10)
+                    info["android"] = shell("getprop", "ro.build.version.release", timeout=10)
+                    w, h = screen_size()
+                    info["width"], info["height"] = w, h
+                return self.send_json(200, info)
+            if path == "/frame":
+                if not device():
+                    return self.send_json(503, {"ok": False, "error": "nenhum Android ligado (emulador ou celular)"})
+                png = adb("exec-out", "screencap", "-p", timeout=20, binary=True)
+                if not png.startswith(b"\x89PNG"):
+                    return self.send_json(503, {"ok": False, "error": "o Android nao entregou a tela agora"})
+                self.send_response(200)
+                self.cors()
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("Content-Length", str(len(png)))
+                self.end_headers()
+                self.wfile.write(png)
+                return
+            if path == "/apps":
+                if not device():
+                    return self.send_json(503, {"ok": False, "error": "nenhum Android ligado"})
+                out = shell("pm", "list", "packages", "-3", timeout=20)
+                apps = sorted(x.replace("package:", "").strip() for x in out.splitlines() if x.strip())
+                return self.send_json(200, {"ok": True, "apps": apps})
+            return self.send_json(404, {"ok": False, "error": "rota nao existe nesta ponte"})
+        except Exception as e:
+            return self.send_json(500, {"ok": False, "error": str(e)})
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if not self.authed():
+            return self.send_json(401, {"ok": False, "error": "token errado ou faltando"})
+        try:
+            if path == "/install":
+                if not device():
+                    return self.send_json(503, {"ok": False, "error": "nenhum Android ligado para instalar"})
+                n = int(self.headers.get("Content-Length") or 0)
+                if n <= 0 or n > 600 * 1024 * 1024:
+                    return self.send_json(400, {"ok": False, "error": "APK vazio ou grande demais (limite 600 MB)"})
+                data = self.rfile.read(n)
+                if not data.startswith(b"PK"):
+                    return self.send_json(400, {"ok": False, "error": "este arquivo nao e um APK valido"})
+                fd, tmp = tempfile.mkstemp(suffix=".apk")
+                try:
+                    with os.fdopen(fd, "wb") as f:
+                        f.write(data)
+                    out = adb("install", "-r", tmp, timeout=300)
+                finally:
+                    try: os.remove(tmp)
+                    except OSError: pass
+                ok = "Success" in out
+                return self.send_json(200 if ok else 422,
+                    {"ok": ok, "output": out[-800:],
+                     "error": "" if ok else "o Android recusou a instalacao (veja a saida)"})
+            data = self.body_json()
+            if not device():
+                return self.send_json(503, {"ok": False, "error": "nenhum Android ligado (emulador ou celular)"})
+            w, h = screen_size()
+            def px(v, total):
+                return str(max(0, min(total - 1, int(float(v) * total))))
+            if path == "/tap":
+                shell("input", "tap", px(data["x"], w), px(data["y"], h), timeout=15)
+            elif path == "/swipe":
+                ms = str(max(60, min(2000, int(data.get("ms", 300)))))
+                shell("input", "swipe", px(data["x1"], w), px(data["y1"], h),
+                      px(data["x2"], w), px(data["y2"], h), ms, timeout=15)
+            elif path == "/key":
+                code = KEYS.get(str(data.get("key", "")))
+                if not code:
+                    return self.send_json(400, {"ok": False, "error": "tecla desconhecida"})
+                shell("input", "keyevent", str(code), timeout=15)
+            elif path == "/text":
+                text = str(data.get("text", ""))[:500]
+                safe = text.replace("\\", "\\\\").replace(" ", "%s")
+                safe = re.sub(r"([&;|<>$\"'()])", r"\\\1", safe)
+                if safe:
+                    shell("input", "text", safe, timeout=15)
+            elif path == "/open":
+                pkg = str(data.get("package", "")).strip()
+                if not PKG_RE.match(pkg):
+                    return self.send_json(400, {"ok": False, "error": "pacote invalido (ex.: com.whatsapp)"})
+                out = shell("monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1", timeout=30)
+                if "No activities found" in out or "monkey aborted" in out.lower():
+                    return self.send_json(404, {"ok": False, "package": pkg,
+                        "error": "app nao instalado neste Android (ou sem tela inicial): " + pkg})
+                return self.send_json(200, {"ok": True, "package": pkg})
+            else:
+                return self.send_json(404, {"ok": False, "error": "rota nao existe nesta ponte"})
+            return self.send_json(200, {"ok": True})
+        except Exception as e:
+            return self.send_json(500, {"ok": False, "error": str(e)})
+
+def main():
+    global TOKEN, ADB
+    ap = argparse.ArgumentParser(description="Ponte da Nova 2 para Android real")
+    ap.add_argument("--porta", type=int, default=8766)
+    ap.add_argument("--rede", action="store_true", help="aceitar conexao de outros aparelhos da rede (use token!)")
+    ap.add_argument("--token", default=os.environ.get("NOVA_TOKEN", ""))
+    args = ap.parse_args()
+    TOKEN = args.token
+    ADB = find_adb()
+    host = "0.0.0.0" if args.rede else "127.0.0.1"
+    print("Ponte da Nova 2 - Android REAL")
+    print("adb:", ADB or "NAO ENCONTRADO (instale Android Studio / platform-tools)")
+    try:
+        print("Android ligado:", device() or "nenhum ainda (inicie o emulador ou conecte o celular)")
+    except Exception as e:
+        print("Android ligado: erro ao conferir -", e)
+    print("Endereco para colar na Nova: http://localhost:%d" % args.porta)
+    if args.rede and not TOKEN:
+        print("AVISO: rede ligada SEM token. Qualquer um na rede controla o Android. Use --token.")
+    if TOKEN:
+        print("Token ligado: cole o mesmo token na Nova.")
+    print("Ctrl+C para parar.")
+    ThreadingHTTPServer((host, args.porta), Handler).serve_forever()
+
+if __name__ == "__main__":
+    main()`;
+function openRemoteAndroidPanel() {
+  var panel = $("remote-android-panel");
+  if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  var url = $("remote-url");
+  if (url) setTimeout(function () { url.focus({ preventScroll: true }); }, 450);
+}
+function initRemoteAndroid() {
+  if (!$("remote-form")) return;
+  function tickClock() {
+    var el = $("remote-clock");
+    if (el) el.textContent = emuClockText();
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+  $("remote-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    remoteConnect();
+  });
+  $("remote-test").addEventListener("click", function () { remoteTest(); });
+  $("remote-disconnect").addEventListener("click", function () {
+    remoteDisconnect("Desconectado por você. O Android real continua ligado no seu computador; conecte de novo quando quiser.");
+  });
+  $("remote-full").addEventListener("click", function () {
+    var phone = $("remote-phone");
+    if (phone && phone.requestFullscreen) {
+      phone.requestFullscreen().catch(function () {
+        remoteStatus("Este navegador não liberou a tela cheia aqui; a tela ao vivo continua na página.");
+      });
+    }
+  });
+  document.querySelectorAll("[data-remote-key]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      remoteSend("/key", { key: btn.getAttribute("data-remote-key") });
+    });
+  });
+  $("remote-send-text").addEventListener("click", function () {
+    var input = $("remote-text");
+    var text = input.value;
+    if (!text) { remoteStatus("Digite o texto primeiro e toque em Enviar texto."); return; }
+    remoteSend("/text", { text: text }, "Texto enviado ao Android real.").then(function (ok) {
+      if (ok) input.value = "";
+    });
+  });
+  $("remote-apk").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    remoteInstallApk(file);
+  });
+  $("remote-open-whatsapp").addEventListener("click", function () {
+    remoteOpenPackage("com.whatsapp", "WhatsApp");
+  });
+  $("remote-open-playstore").addEventListener("click", function () {
+    remoteOpenPackage("com.android.vending", "Play Store verdadeira");
+  });
+  $("remote-list-apps").addEventListener("click", remoteListApps);
+  $("remote-open-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pkg = $("remote-package").value.trim();
+    if (!pkg) { remoteStatus("Digite o pacote do app (ex.: com.whatsapp) para abrir no Android real."); return; }
+    remoteOpenPackage(pkg, pkg);
+  });
+  $("remote-apps").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-remote-open-pkg]");
+    if (btn) remoteOpenPackage(btn.getAttribute("data-remote-open-pkg"), btn.getAttribute("data-remote-open-pkg"));
+  });
+  $("remote-porte").addEventListener("click", function () {
+    downloadBlob(makeZipBlob(remotePorteFiles(), "nova2-android-real"), "nova2-android-real-porte.zip");
+    remoteStatus("Pacote baixado (ZIP): README com passo a passo simples, ponte pronta (ponte_nova_android.py), iniciar para Windows e Linux/Mac e Docker para servidor. Ligue o Android real, rode a ponte e conecte aqui.");
+    showFeedback("Pacote do Android real baixado: passo a passo + ponte pronta no ZIP.", 10000);
+  });
+  var screen = $("remote-screen");
+  screen.addEventListener("pointerdown", function (e) {
+    if (!remoteState.connected || (remoteState.mode !== "ponte" && remoteState.mode !== "ws")) return;
+    var r = screen.getBoundingClientRect();
+    remoteState.down = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, t: Date.now() };
+  });
+  screen.addEventListener("pointerup", function (e) {
+    if (!remoteState.down || !remoteState.connected) return;
+    var r = screen.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    var d = remoteState.down;
+    remoteState.down = null;
+    var dist = Math.hypot(x - d.x, y - d.y);
+    if (dist < 0.03) remoteSend("/tap", { x: x, y: y });
+    else remoteSend("/swipe", { x1: d.x, y1: d.y, x2: x, y2: y, ms: Math.max(120, Date.now() - d.t) });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!remoteState.connected || (remoteState.mode !== "ponte" && remoteState.mode !== "ws")) return;
+    if ($("view-emuladores").hidden) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    if (e.key === "Backspace") { e.preventDefault(); remoteSend("/key", { key: "backspace" }); }
+    else if (e.key === "Enter") remoteSend("/key", { key: "enter" });
+    else if (e.key === "Escape") remoteSend("/key", { key: "back" });
+    else if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      remoteSend("/text", { text: e.key });
+    }
+  });
+}
+
 /* ---------- Blender 3D: estúdio, geração de modelos e ponte ----------
    Viewport WebGL própria, objetos com malha real (posições/índices),
    importação OBJ/STL/glTF/GLB, análise de .blend, exportação
@@ -23801,7 +25742,6 @@ function init() {
     var collapsed = document.body.classList.toggle("side-collapsed");
     $("side-collapse").textContent = collapsed ? "Expandir" : "Recolher";
   });
-  $("side-share").addEventListener("click", function () { closeSideMenu(); shareNova(); });
   $("agent-composer").addEventListener("submit", function (e) {
     e.preventDefault();
     var text = $("agent-draft").value.trim();
@@ -24004,6 +25944,8 @@ function init() {
   initAds();
   initTheme();
   initIso();
+  initRemoteAndroid();
+  initAiTools();
   initBlender();
   setTab("conversa");
   syncComposer();
