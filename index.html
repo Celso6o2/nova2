@@ -566,6 +566,24 @@
   #product-image-preview{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-top:12px}
   .nav-btn{font-size:11.5px;padding:8px 2px}
   .composer-tools{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+  /* Botão + ao lado da barra: abre todas as opções que ficavam acima dela */
+  #plus-btn{position:relative;width:48px;height:48px;flex-shrink:0;border-radius:9999px;
+    border:1px solid var(--border);background:var(--surface);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:600;
+    line-height:1;transition:transform .2s ease,background .2s ease,color .2s ease}
+  #plus-btn[aria-expanded="true"]{background:var(--accent);color:var(--on-accent);
+    border-color:transparent;transform:rotate(45deg)}
+  #plus-btn .plus-badge{position:absolute;top:-4px;right:-4px}
+  #plus-panel{border:1px solid var(--border);background:var(--surface);border-radius:20px;
+    padding:12px 14px 14px;margin-top:12px;box-shadow:0 14px 36px rgba(0,0,0,.16);
+    max-height:min(58dvh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #plus-panel[hidden]{display:none}
+  #plus-panel .plus-title{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--dim)}
+  #plus-panel .agent-chips{display:flex !important;margin-top:10px}
+  #plus-panel .agent-note{display:block !important}
+  #plus-panel .agent-note[hidden]{display:none !important}
+  @media (prefers-reduced-motion:reduce){#plus-btn{transition:none}}
   .yt-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
   .yt-results{display:flex;flex-direction:column;gap:8px;margin-top:12px}
   .yt-result{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:8px;width:100%}
@@ -780,7 +798,8 @@
         <button type="submit" class="chip-btn solid" style="min-height:48px;padding:0 18px">Ir</button>
       </form>
       <div class="panel-actions">
-        <button type="button" class="chip-btn solid" id="browser-summarize">🤖 IA: acessar e resumir esta página</button>
+        <button type="button" class="chip-btn solid" id="browser-reader">📖 Ler aqui dentro</button>
+        <button type="button" class="chip-btn" id="browser-summarize">🤖 IA: resumir esta página</button>
         <a class="chip-btn" id="browser-external" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir no navegador do aparelho</a>
         <button type="button" class="chip-btn" id="browser-new-tab">+ Nova aba</button>
       </div>
@@ -1322,6 +1341,64 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
     </main>
   </div>
 
+  <div class="view" id="view-gemini" hidden>
+    <main class="wrap">
+      <h2 class="page-title">Google AI Studio · Gemini</h2>
+      <p class="page-sub">Conecte a sua chave gratuita do Google AI Studio e a Nova 2 passa a conversar e tentar gerar imagem pelo <strong>Gemini da sua conta</strong>. Sem chave, tudo continua funcionando nas rotas gratuitas atuais — conectar é opcional.</p>
+
+      <section class="panel" aria-labelledby="gemini-steps-title">
+        <h3 id="gemini-steps-title">Pegar a chave grátis (passo a passo)</h3>
+        <ol class="learn-list">
+          <li>Toque em <strong>Abrir o Google AI Studio</strong> abaixo e entre com a sua conta Google <strong>lá no site do Google</strong>. Aqui na Nova 2 você nunca digita a sua senha.</li>
+          <li>Aceite os termos se o Google pedir. Na página <strong>API keys</strong>, toque em <strong>Create API key</strong> — se já existir uma chave criada para você, pode copiar essa mesma.</li>
+          <li>Copie a chave com o botão de copiar do Google e volte para esta tela. Chave nova pode levar <strong>cerca de 1 minuto</strong> para ativar.</li>
+          <li>Cole a chave no campo abaixo e toque em <strong>Conectar e testar</strong>. Pronto: eu testo na hora e aviso se conectou.</li>
+        </ol>
+        <div class="panel-actions">
+          <a class="chip-btn solid" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;min-height:52px;padding:0 22px">Abrir o Google AI Studio</a>
+        </div>
+        <p class="panel-sub" style="margin-top:12px">O plano gratuito do Gemini não pede cartão para os modelos Flash de conversa, dentro dos limites do Google. <strong>Imagem pelo Gemini depende da cota do seu projeto</strong> — no plano gratuito essa cota pode vir zerada; se o Google recusar, a Íris usa as rotas gratuitas atuais sem travar.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="gemini-connect-title">
+        <h3 id="gemini-connect-title">Conectar na Nova 2</h3>
+        <p class="store-status" id="gemini-status" role="status">Verificando conexão…</p>
+        <label class="field">Sua chave do Gemini (não é a sua senha)
+          <input id="gemini-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui a chave copiada do Google AI Studio">
+        </label>
+        <label class="field" style="display:flex;align-items:center;gap:10px;font-weight:600">
+          <input type="checkbox" id="gemini-remember" checked style="width:22px;height:22px;margin:0;flex-shrink:0">
+          Guardar neste aparelho, só neste navegador — desmarque para usar só até fechar a página
+        </label>
+        <label class="field" style="display:flex;align-items:center;gap:10px;font-weight:600">
+          <input type="checkbox" id="gemini-use-text" checked style="width:22px;height:22px;margin:0;flex-shrink:0">
+          Usar o Gemini na conversa e nos textos quando conectado
+        </label>
+        <label class="field" style="display:flex;align-items:center;gap:10px;font-weight:600">
+          <input type="checkbox" id="gemini-use-image" checked style="width:22px;height:22px;margin:0;flex-shrink:0">
+          Tentar imagem pelo Gemini primeiro (se a cota recusar, uso as rotas gratuitas atuais)
+        </label>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="gemini-connect" style="min-height:52px;padding:0 22px">Conectar e testar</button>
+          <button type="button" class="chip-btn" id="gemini-test" style="min-height:52px" hidden>Testar conexão</button>
+          <button type="button" class="chip-btn" id="gemini-disconnect" style="min-height:52px" hidden>Desconectar e apagar a chave deste aparelho</button>
+        </div>
+        <p class="store-status" id="gemini-result" role="status" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="gemini-safe-title">
+        <h3 id="gemini-safe-title">Segurança da sua chave</h3>
+        <ul class="honest-list">
+          <li>A chave fica <strong>só neste aparelho</strong> (armazenamento local deste navegador) ou só na sessão, se você desmarcar a opção acima. Ela <strong>não entra</strong> na página pública, no backup, no histórico nem no servidor da Nova 2.</li>
+          <li>Ela só é enviada <strong>direto ao Google</strong>, no cabeçalho da chamada, quando você testa, conversa ou gera imagem pelo Gemini. Aqui na tela eu mostro só os <strong>últimos 4 caracteres</strong>.</li>
+          <li><strong>Nunca cole a sua senha</strong> do Google aqui — só a chave criada no AI Studio. Login, só lá no site do Google.</li>
+          <li><strong>Desconectar</strong> apaga a chave deste aparelho. Para revogar de vez, apague a chave também no Google AI Studio. Se compartilhar o aparelho, desconecte ao sair.</li>
+          <li>O uso conta na <strong>cota da sua conta Google</strong>, dentro dos limites e termos do plano gratuito. No plano gratuito, o Google pode usar o conteúdo para melhorar os produtos conforme os termos dele — não envie dados sensíveis.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
   <div class="view" id="view-perfil" hidden>
     <main class="wrap">
       <h2 class="page-title">Seu perfil e histórico</h2>
@@ -1446,7 +1523,9 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
 
   <footer id="composer">
     <div class="composer-inner">
-      <div class="composer-tools">
+      <div id="plus-panel" hidden role="group" aria-label="Opções da conversa">
+        <p class="plus-title">Opções</p>
+        <div class="composer-tools">
         <button type="button" class="agent-chip clock-pill" id="clock-pill" aria-label="Relógio ao vivo. Toque para perguntar que horas são">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
           <strong id="clock-pill-time">--:--:--</strong><span class="clock-pill-date" id="clock-pill-date"></span>
@@ -1465,15 +1544,17 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <span class="track" aria-hidden="true"></span>
         </label>
       </div>
+      <div class="agent-chips" id="agent-chips" role="group" aria-label="Escolher agente"></div>
+      <p class="agent-note" id="agent-note" hidden></p>
+      </div>
       <div class="voice-bar" id="voice-bar" hidden>
         <span class="voice-label" id="voice-label"><strong>Voz feminina</strong> lendo…</span>
         <button type="button" class="chip-btn" id="voice-pause">Pausar</button>
         <button type="button" class="chip-btn" id="voice-stop">Parar</button>
       </div>
-      <div class="agent-chips" id="agent-chips" role="group" aria-label="Escolher agente"></div>
-      <p class="agent-note" id="agent-note" hidden></p>
     </div>
     <form class="composer-form" id="composer-form">
+      <button type="button" id="plus-btn" aria-label="Abrir opções da conversa" aria-expanded="false" aria-controls="plus-panel">+<span class="notice-badge plus-badge" id="plus-badge" hidden>0</span></button>
       <button type="button" id="attach" aria-label="Enviar imagem, áudio ou arquivo para analisar"></button>
       <input type="file" id="attach-input" accept="image/*,audio/*,.html,.htm,.js,.mjs,.ts,.tsx,.jsx,.css,.py,.java,.c,.h,.cpp,.cs,.php,.rb,.go,.rs,.json,.txt,.md,.sql,.asm,.s,.xml,.csv,.zip,.apk,.exe,.dll,.so,.bin" hidden>
       <label class="sr-only" for="draft">Mensagem para a Nova 2</label>
@@ -1608,7 +1689,8 @@ var ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>'
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/>'
 };
 function icon(name, size, width) {
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (width || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>";
@@ -5583,6 +5665,8 @@ function renderNotices() {
   var unread = list.filter(function (n) { return !n.read; }).length;
   var badge = $("notices-badge");
   if (badge) { badge.hidden = unread === 0; badge.textContent = String(unread); }
+  var plusBadge = $("plus-badge");
+  if (plusBadge) { plusBadge.hidden = unread === 0; plusBadge.textContent = String(unread); }
   var box = $("notices-list");
   if (!box) return;
   box.innerHTML = list.length ? list.map(function (n) {
@@ -6027,8 +6111,9 @@ function executeSubtask(step) {
     case "reverse": {
       var famous = famousGameOf(p);
       if (famous) {
-        deliverFamousGameReverse(text, famous, true);
-        step.detail = "Expliquei o conceito sem copiar código/artes protegidos e já criei e abri aqui dentro a versão original jogável: **Mundo de Blocos da Nova** (andar, pular, quebrar e colocar blocos, inventário).";
+        var createdTitle = deliverFamousGameReverse(text, famous, true);
+        step.detail = "Expliquei o conceito sem copiar código/artes protegidos e já criei e abri nesta tela a versão original jogável: **" +
+          (createdTitle || "jogo original da Nova") + "** — no cartão logo abaixo, já aberto para jogar.";
         step.status = "feito";
         return Promise.resolve();
       }
@@ -6103,7 +6188,14 @@ var BROWSER_BLOCKERS = [
   /(^|\.)x\.com$/, /(^|\.)twitter\.com$/, /(^|\.)whatsapp\.com$/,
   /(^|\.)netflix\.com$/, /(^|\.)amazon\./, /(^|\.)mercadolivre\./,
   /(^|\.)magazineluiza\./, /(^|\.)meteorostar\.com$/,
-  /(^|\.)youtube\.com$/, /(^|\.)tiktok\.com$/,
+  /(^|\.)youtube\.com$/, /(^|\.)tiktok\.com$/, /(^|\.)linkedin\.com$/,
+  /(^|\.)globo\.com$/, /(^|\.)uol\.com\.br$/, /(^|\.)folha\.uol\.com\.br$/,
+  /(^|\.)bbc\./, /(^|\.)cnn/, /(^|\.)terra\.com\.br$/, /(^|\.)r7\.com$/,
+  /(^|\.)estadao\.com\.br$/, /(^|\.)veja\.abril\.com\.br$/,
+  /(^|\.)shopee\./, /(^|\.)aliexpress\./, /(^|\.)shein\./,
+  /(^|\.)spotify\.com$/, /(^|\.)disneyplus\.com$/, /(^|\.)primevideo\.com$/,
+  /(^|\.)gov\.br$/, /(^|\.)jus\.br$/, /(^|\.)microsoft\.com$/,
+  /(^|\.)apple\.com$/, /(^|\.)paypal\./,
   /banco|bank|caixa\.gov|itau|bradesco|santander|nubank/
 ];
 function browserIsGoogle(url) { return /(^|\.)google\./.test(browserHost(url)); }
@@ -6193,15 +6285,18 @@ function renderBrowser() {
     else if (browserIsMeteorostar(url)) browserMeteorostarPanel(url);
   }
   $("browser-quick").innerHTML = [
-    ["Wikipedia", "https://pt.wikipedia.org/wiki/Capivara"],
+    ["Google (pesquisa da Nova)", "https://www.google.com/"],
     ["Meteorostar", "https://meteorostar.com/"],
+    ["Wikipedia", "https://pt.wikipedia.org/wiki/Capivara"],
+    ["Notícias: G1", "https://g1.globo.com/"],
     ["OpenStreetMap", "https://www.openstreetmap.org/"],
     ["Pesquisar: capivaras", "capivaras"]
   ].map(function (q, i) {
     return '<button type="button" class="suggestion" data-browser-quick="' + i + '">' + esc(q[0]) + "</button>";
   }).join("");
 }
-var BROWSER_QUICK = ["https://pt.wikipedia.org/wiki/Capivara", "https://meteorostar.com/",
+var BROWSER_QUICK = ["https://www.google.com/", "https://meteorostar.com/",
+  "https://pt.wikipedia.org/wiki/Capivara", "https://g1.globo.com/",
   "https://www.openstreetmap.org/", "capivaras"];
 function browserNavigate(raw) {
   var target = normalizeBrowserInput(raw);
@@ -6233,14 +6328,14 @@ function browserNavigate(raw) {
     /* Site que bloqueia: a IA acessa/resume e pesquisa aqui dentro,
        sem tela em branco e sem so mandar para fora. */
     $("browser-status").textContent = browserHost(url) +
-      " bloqueia abrir dentro de outra página — então a IA vai acessar, resumir e trazer as fontes aqui dentro.";
+      " bloqueia abrir dentro de outra página — então eu trago a versão de leitura dela aqui dentro, com texto, imagens e links clicáveis.";
     if (state.internetAllowed) {
-      browserSummarize();
+      browserReader(url);
     } else {
       $("browser-results").innerHTML =
         '<div class="browser-result"><h4>' + esc(browserHost(url)) + ' bloqueia a abertura embutida</h4>' +
-        "<p>Com a permissão de internet ligada, eu acesso a página, resumo com fontes e trago resultados clicáveis aqui dentro — sem tela em branco.</p>" +
-        '<div class="panel-actions"><button type="button" class="chip-btn solid" data-browser-enable-summarize="1">Ligar a internet e resumir aqui</button></div></div>';
+        "<p>Com a permissão de internet ligada, eu trago a versão de leitura da página aqui dentro — texto, imagens e links clicáveis que continuam na Nova — sem tela em branco.</p>" +
+        '<div class="panel-actions"><button type="button" class="chip-btn solid" data-browser-enable-reader="1">Ligar a internet e ler aqui</button></div></div>';
     }
     return;
   }
@@ -6251,7 +6346,8 @@ function browserNavigate(raw) {
     '<div class="browser-result"><h4>Se ' + esc(browserHost(url)) + ' ficar em branco, ele bloqueou a abertura embutida</h4>' +
     "<p>Aí eu resolvo aqui dentro: acesso a página, resumo com fontes e pesquiso o tema com resultados clicáveis.</p>" +
     '<div class="panel-actions">' +
-    '<button type="button" class="chip-btn solid" data-browser-fallback-summarize="1">IA: acessar e resumir aqui</button>' +
+    '<button type="button" class="chip-btn solid" data-browser-fallback-reader="1">📖 Ler aqui dentro (modo leitura)</button>' +
+    '<button type="button" class="chip-btn" data-browser-fallback-summarize="1">IA: resumir aqui</button>' +
     '<button type="button" class="chip-btn" data-browser-fallback-search="1">Pesquisar o tema aqui</button></div></div>';
 }
 /* Painel de pesquisa quando o Google bloqueia: pesquisa da Nova com
@@ -6470,6 +6566,162 @@ function aiSummarizePage(title, text, url) {
       return summarizePageText(title, text, url);
     });
 }
+/* Leitura universal: busca a página por rotas públicas com CORS
+   (direto, AllOrigins, leitor Jina) e extrai título, texto, imagens e
+   links. É o que faz QUALQUER site mostrar algo útil aqui dentro,
+   mesmo os que bloqueiam iframe (Google, lojas, redes, notícias). */
+function browserParsePage(htmlText, url) {
+  var doc = new DOMParser().parseFromString(htmlText, "text/html");
+  var title = (doc.title || "").trim() || browserHost(url);
+  var meta = function (sel) {
+    var el = doc.querySelector(sel);
+    return el ? (el.getAttribute("content") || "").trim() : "";
+  };
+  var desc = meta('meta[name="description"]') || meta('meta[property="og:description"]');
+  var ogImage = safeHttpsUrl(meta('meta[property="og:image"]'));
+  var blocks = [];
+  Array.prototype.forEach.call(doc.querySelectorAll("h1,h2,h3,p,li"), function (el) {
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (t.length < 45 || t.length > 900) return;
+    if (blocks.indexOf(t) >= 0) return;
+    blocks.push(t);
+  });
+  var host = browserHost(url);
+  var seen = {}, links = [];
+  Array.prototype.forEach.call(doc.querySelectorAll("a[href]"), function (a) {
+    var href = "";
+    try { href = new URL(a.getAttribute("href"), url).href; } catch (err) { return; }
+    if (!/^https:\/\//i.test(href) || seen[href]) return;
+    var label = (a.textContent || "").replace(/\s+/g, " ").trim();
+    if (label.length < 18 || label.length > 160) return;
+    if (/^(entrar|login|cadastrar|assine|menu|buscar|home|início)$/i.test(label)) return;
+    seen[href] = 1;
+    links.push({ url: href, label: label, same: browserHost(href) === host });
+  });
+  links.sort(function (a, b) { return (b.same ? 1 : 0) - (a.same ? 1 : 0); });
+  var images = [];
+  if (ogImage) images.push(ogImage);
+  Array.prototype.forEach.call(doc.querySelectorAll("img[src]"), function (img) {
+    var src = "";
+    try { src = new URL(img.getAttribute("src"), url).href; } catch (err) { return; }
+    if (/^https:\/\//i.test(src) && images.indexOf(src) < 0 &&
+        !/logo|icon|sprite|avatar|pixel/i.test(src)) images.push(src);
+  });
+  return { title: title, desc: desc, blocks: blocks.slice(0, 18),
+    text: blocks.join(" ").slice(0, 9000),
+    links: links.slice(0, 14), images: images.slice(0, 4) };
+}
+function browserFetchPage(url) {
+  var wiki = url.match(/^https?:\/\/([a-z]{2,3})\.wikipedia\.org\/wiki\/([^?#]+)/i);
+  if (wiki) {
+    return fetchWithTimeout("https://" + wiki[1] + ".wikipedia.org/w/api.php?action=query" +
+      "&prop=extracts|pageimages&explaintext=1&exchars=9000&piprop=thumbnail&pithumbsize=800" +
+      "&titles=" + encodeURIComponent(decodeURIComponent(wiki[2]).replace(/_/g, " ")) +
+      "&format=json&origin=*", 20000).then(function (r) { return r.json(); }).then(function (j) {
+        var pages = (j && j.query && j.query.pages) || {};
+        var first = pages[Object.keys(pages)[0]] || {};
+        var text = first.extract || "";
+        return { title: first.title || "Wikipedia", desc: "",
+          blocks: text.split(/\n+/).filter(function (t) { return t.trim().length > 45; }).slice(0, 18),
+          text: text.slice(0, 9000), links: [],
+          images: first.thumbnail && first.thumbnail.source ? [first.thumbnail.source] : [] };
+      });
+  }
+  var routes = [
+    function () { return fetchWithTimeout(url, 15000); },
+    function () {
+      return fetchWithTimeout("https://api.allorigins.win/raw?url=" +
+        encodeURIComponent(url), 30000);
+    },
+    function () {
+      return fetchWithTimeout("https://api.allorigins.win/raw?url=" +
+        encodeURIComponent(url) + "&_=" + Date.now(), 30000);
+    }
+  ];
+  function tryRoute(i) {
+    return routes[i]().then(function (r) {
+      if (!r.ok) throw new Error("rota " + r.status);
+      return r.text();
+    }).then(function (htmlText) {
+      if (!htmlText || htmlText.length < 400) throw new Error("página vazia");
+      var page = browserParsePage(htmlText, url);
+      if (page.text.length < 120 && !page.links.length) throw new Error("sem conteúdo");
+      return page;
+    }).catch(function (err) {
+      if (i + 1 < routes.length) return tryRoute(i + 1);
+      return fetchWithTimeout("https://r.jina.ai/" + url, 25000).then(function (r) {
+        if (!r.ok) throw err;
+        return r.text();
+      }).then(function (txt) {
+        var titleMatch = /^Title:\s*(.+)$/m.exec(txt);
+        var clean = txt.replace(/^(Title|URL Source|Markdown Content):.*$/gm, "")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+        var blocks = clean.split(/\n{2,}/).map(function (t) {
+          return t.replace(/\s+/g, " ").trim();
+        }).filter(function (t) { return t.length > 45; }).slice(0, 18);
+        if (!blocks.length) throw err;
+        return { title: titleMatch ? titleMatch[1].trim() : browserHost(url),
+          desc: "", blocks: blocks, text: blocks.join(" ").slice(0, 9000),
+          links: [], images: [] };
+      });
+    });
+  }
+  return tryRoute(0);
+}
+/* Modo leitura dentro da Nova: texto, imagens e links clicáveis que
+   continuam aqui dentro. Nunca tela em branco: se a leitura falhar,
+   vira pesquisa do tema com fontes. */
+function browserReader(url) {
+  url = url || browserCurrentUrl();
+  if (!url) {
+    $("browser-status").textContent = "Abra um site primeiro, depois peça o modo leitura.";
+    return Promise.resolve();
+  }
+  if (browserIsGoogle(url)) { browserGooglePanel(); return Promise.resolve(); }
+  if (browserIsMeteorostar(url)) { browserMeteorostarPanel(url); return Promise.resolve(); }
+  if (!state.internetAllowed) {
+    $("browser-results").innerHTML =
+      '<div class="browser-result"><h4>Permissão de internet desligada</h4>' +
+      "<p>Ligue a chave aqui em cima, nesta tela, que eu trago a leitura de <strong>" +
+      esc(browserHost(url)) + "</strong> aqui dentro.</p>" +
+      '<div class="panel-actions"><button type="button" class="chip-btn solid" data-browser-enable-reader="1">Ligar a internet e ler aqui</button></div></div>';
+    return Promise.resolve();
+  }
+  $("browser-status").textContent = "Trazendo a leitura de " + browserHost(url) + " para cá…";
+  return browserFetchPage(url).then(function (page) {
+    var html = '<article class="browser-result"><h4>📖 ' + esc(page.title) + "</h4>" +
+      "<p>Versão de leitura dentro da Nova · fonte: " + esc(browserHost(url)) +
+      " · login, senha e compra continuam só no site oficial.</p>";
+    if (page.images.length) {
+      html += '<img src="' + esc(safeHttpsUrl(page.images[0])) + '" alt="' +
+        esc(page.title) + '" loading="lazy">';
+    }
+    if (page.desc) html += "<p><strong>" + esc(page.desc) + "</strong></p>";
+    html += page.blocks.map(function (b) { return "<p>" + esc(b) + "</p>"; }).join("");
+    page.images.slice(1).forEach(function (src) {
+      html += '<img src="' + esc(safeHttpsUrl(src)) + '" alt="" loading="lazy">';
+    });
+    if (page.links.length) {
+      html += "<h4>Continuar lendo aqui dentro</h4>" + page.links.map(function (l) {
+        return '<div class="panel-actions"><button type="button" class="chip-btn" data-browser-open="' +
+          esc(l.url) + '">' + esc(l.label) + "</button></div>";
+      }).join("");
+    }
+    html += '<div class="panel-actions">' +
+      '<button type="button" class="chip-btn solid" data-browser-fallback-summarize="1">🤖 IA: resumir esta página</button>' +
+      '<a class="chip-btn" href="' + esc(safeHttpsUrl(url)) +
+      '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Abrir a fonte oficial</a></div></article>';
+    $("browser-results").innerHTML = html;
+    $("browser-status").textContent = "Leitura de " + browserHost(url) +
+      " aqui dentro. Toque num link para continuar na Nova, ou em Voltar para retornar.";
+    browserTab().title = page.title.slice(0, 60);
+    renderBrowser();
+  }).catch(function () {
+    $("browser-status").textContent = "A leitura direta de " + browserHost(url) +
+      " não respondeu — pesquisando o tema com fontes, aqui dentro:";
+    return browserSearch(browserHost(url).replace(/\.(com|org|net|br|io).*$/, "").replace(/[-.]/g, " "));
+  });
+}
 function browserSummarize() {
   var url = browserCurrentUrl();
   if (url && browserIsGoogle(url)) { browserGooglePanel(); return Promise.resolve(); }
@@ -6483,37 +6735,7 @@ function browserSummarize() {
     return Promise.resolve();
   }
   $("browser-status").textContent = "A IA está acessando " + browserHost(url) + " para resumir…";
-  var wiki = url.match(/^https?:\/\/([a-z]{2,3})\.wikipedia\.org\/wiki\/([^?#]+)/i);
-  var makeFetchText = function () {
-  if (wiki) {
-    return fetchWithTimeout("https://" + wiki[1] + ".wikipedia.org/w/api.php?action=query&prop=extracts" +
-      "&explaintext=1&exchars=7000&titles=" + encodeURIComponent(decodeURIComponent(wiki[2]).replace(/_/g, " ")) +
-      "&format=json&origin=*", 20000).then(function (r) { return r.json(); }).then(function (j) {
-        var pages = (j && j.query && j.query.pages) || {};
-        var first = pages[Object.keys(pages)[0]] || {};
-        return { title: first.title || "Wikipedia", text: first.extract || "" };
-      });
-  }
-  return fetchWithTimeout(url, 18000).then(function (r) {
-      if (!r.ok) throw new Error("pagina " + r.status);
-      return r.text();
-    }).then(function (htmlText) {
-      var doc = new DOMParser().parseFromString(htmlText, "text/html");
-      var title = doc.title || browserHost(url);
-      var paras = Array.prototype.map.call(doc.querySelectorAll("p"), function (p) {
-        return p.textContent.trim();
-      }).filter(function (t) { return t.length > 60; }).slice(0, 24).join(" ").slice(0, 9000);
-      return { title: title, text: paras };
-    }).catch(function () {
-      return fetchWithTimeout("https://r.jina.ai/" + url, 25000).then(function (r) {
-        if (!r.ok) throw new Error("leitor " + r.status);
-        return r.text();
-      }).then(function (txt) {
-        return { title: browserHost(url), text: txt.replace(/^Title:.*$/m, "").slice(0, 9000) };
-      });
-    });
-  };
-  var attempt = function () { return makeFetchText(); };
+  var attempt = function () { return browserFetchPage(url); };
   return attempt().catch(function () {
     return new Promise(function (resolve) { setTimeout(resolve, 1600); }).then(attempt);
   }).then(function (res) {
@@ -6547,6 +6769,18 @@ function setInternetAllowed(allowed, announce) {
       ? "Permissão ligada: os agentes podem pesquisar na internet e trazer fontes."
       : "Permissão desligada: os agentes não pesquisam na internet e vão avisar.", 7000);
   }
+  /* Ligou a permissão com cartão da Meteorostar na tela: atualiza os
+     preços ao vivo sozinha, sem a pessoa precisar pedir de novo. */
+  if (state.internetAllowed && typeof refreshShopCardLive === "function" &&
+      Array.isArray(state.creations)) {
+    for (var i = state.creations.length - 1; i >= 0; i--) {
+      var creation = state.creations[i];
+      if (creation && creation.kind === "shop" && !creation.livePrices) {
+        refreshShopCardLive(creation, true).catch(function () {});
+        break;
+      }
+    }
+  }
 }
 function initBrowser() {
   var browserPerm = $("browser-internet-perm");
@@ -6563,33 +6797,60 @@ function initBrowser() {
     e.preventDefault();
     browserNavigate($("browser-address").value);
   });
+  function browserShowCurrent() {
+    var entry = browserCurrentEntry();
+    var query = browserEntryQuery(entry);
+    $("browser-results").innerHTML = "";
+    if (query) { browserSearch(query, { fromHistory: true }); return; }
+    var url = browserCurrentUrl();
+    if (!url) {
+      $("browser-status").textContent = "Digite um site ou pesquise — tudo abre aqui dentro.";
+      renderBrowser();
+      return;
+    }
+    if (browserIsGoogle(url)) { renderBrowser(); browserGooglePanel(); return; }
+    if (browserIsMeteorostar(url)) { renderBrowser(); browserMeteorostarPanel(url); return; }
+    renderBrowser();
+    if (browserBlocked(url)) {
+      if (state.internetAllowed) browserReader(url);
+      else browserNavigate(url);
+      return;
+    }
+    $("browser-status").textContent = "Abrindo " + browserHost(url) +
+      " aqui dentro… Se ficar em branco, ele bloqueou: toque em Ler aqui dentro.";
+    $("browser-results").innerHTML =
+      '<div class="browser-result"><h4>Se ' + esc(browserHost(url)) + ' ficar em branco, ele bloqueou a abertura embutida</h4>' +
+      "<p>Aí eu resolvo aqui dentro: versão de leitura com texto, imagens e links clicáveis, resumo com fonte e pesquisa do tema.</p>" +
+      '<div class="panel-actions">' +
+      '<button type="button" class="chip-btn solid" data-browser-fallback-reader="1">📖 Ler aqui dentro (modo leitura)</button>' +
+      '<button type="button" class="chip-btn" data-browser-fallback-summarize="1">IA: resumir aqui</button>' +
+      '<button type="button" class="chip-btn" data-browser-fallback-search="1">Pesquisar o tema aqui</button></div></div>';
+  }
   function browserGoHistory(delta) {
     var tab = browserTab();
     var next = tab.index + delta;
     if (next < 0 || next >= tab.history.length) return;
     tab.index = next;
-    var query = browserEntryQuery(browserCurrentEntry());
-    if (query) {
-      tab.title = "Busca: " + query;
-      $("browser-results").innerHTML = "";
-      browserSearch(query, { fromHistory: true });
-    } else {
-      tab.title = browserHost(browserCurrentUrl());
-      $("browser-results").innerHTML = "";
-      $("browser-status").textContent = "Abrindo " + browserHost(browserCurrentUrl()) + " aqui dentro…";
-      renderBrowser();
-    }
+    browserShowCurrent();
   }
   $("browser-back").addEventListener("click", function () { browserGoHistory(-1); });
   $("browser-forward").addEventListener("click", function () { browserGoHistory(1); });
   $("browser-reload").addEventListener("click", function () {
     var frame = $("browser-frame");
     var url = browserCurrentUrl();
-    if (url && !browserBlocked(url)) {
+    if (url && !browserBlocked(url) && !browserIsGoogle(url) && !browserIsMeteorostar(url)) {
       frame.removeAttribute("src");
       setTimeout(function () { frame.setAttribute("src", browserEmbedUrl(url)); }, 60);
       $("browser-status").textContent = "Recarregando " + browserHost(url) + "…";
+      return;
     }
+    /* Leitura, pesquisa, Google e Meteorostar também recarregam. */
+    $("browser-status").textContent = "Recarregando aqui dentro…";
+    browserShowCurrent();
+  });
+  $("browser-reader").addEventListener("click", function () {
+    if (!state.internetAllowed) setInternetAllowed(true, true);
+    browserReader();
   });
   $("browser-new-tab").addEventListener("click", function () {
     browserState.tabs.push({ history: [], index: -1, title: "Nova aba" });
@@ -6611,7 +6872,7 @@ function initBrowser() {
     var btn = e.target.closest("[data-browser-tab]");
     if (btn) {
       browserState.active = Number(btn.getAttribute("data-browser-tab"));
-      renderBrowser();
+      browserShowCurrent();
     }
   });
   $("browser-quick").addEventListener("click", function (e) {
@@ -6624,6 +6885,12 @@ function initBrowser() {
     if (e.target.closest("[data-browser-enable-summarize]")) {
       setInternetAllowed(true, true);
       browserSummarize();
+      return;
+    }
+    if (e.target.closest("[data-browser-enable-reader]") ||
+        e.target.closest("[data-browser-fallback-reader]")) {
+      if (!state.internetAllowed) setInternetAllowed(true, true);
+      browserReader();
       return;
     }
     if (e.target.closest("[data-browser-fallback-summarize]")) {
@@ -7335,7 +7602,8 @@ function sourceBadge(c) {
   if (c.kind === "image") {
     if (c.source === "ai") return '<p class="source-badge"><strong>Gerada por IA</strong> · ' +
       (c.width && c.height ? c.width + "×" + c.height + " · " : "") +
-      (c.watermark ? "rota reserva Pollinations (marquinha do serviço gratuito no canto)"
+      (c.route === "gemini" ? "Gemini da sua chave do Google AI Studio, sem marca visível"
+        : c.watermark ? "rota reserva Pollinations (marquinha do serviço gratuito no canto)"
         : "FLUX em GPU gratuita, sem marca visível") +
       (c.regenerated ? " · nova versão automática (a 1ª veio fora do pedido)" : "") + "</p>";
     if (c.source === "web") return '<p class="source-badge"><strong>Imagem da internet</strong> · fonte pública com crédito abaixo</p>';
@@ -7343,6 +7611,7 @@ function sourceBadge(c) {
       (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
     if (c.source === "edit") return '<p class="source-badge"><strong>Imagem editada</strong> no aparelho' +
       (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
+    if (c.source === "marketing") return '<p class="source-badge"><strong>📣 Arte de marketing</strong> · foto real do produto, preço e meteorostar.com — pronta para baixar e postar</p>';
     return '<p class="source-badge"><strong>Ilustração local de reserva</strong> — o serviço de IA não respondeu; toque em Gerar com IA para tentar de novo</p>';
   }
   if (c.kind === "video") {
@@ -7380,8 +7649,14 @@ function sourceBadge(c) {
   }
   if (c.kind === "shop") {
     return '<p class="source-badge"><strong>⭐ Meteorostar primeiro</strong> · loja parceira prioritária · ' +
-      (c.livePrices ? "preço e estoque conferidos agora na fonte oficial"
-                    : "preços de " + METEOROSTAR_SNAPSHOT_DATE + " — confirme no site") + "</p>";
+      (c.livePrices
+        ? "preço e estoque conferidos ao vivo na fonte oficial" +
+          (c.liveAt ? " às " + new Date(c.liveAt).toLocaleTimeString("pt-BR",
+            { hour: "2-digit", minute: "2-digit" }) : "")
+        : c.needsPermission
+          ? "permissão de internet desligada — preços de " + METEOROSTAR_SNAPSHOT_DATE +
+            "; toque no botão abaixo para ligar e atualizar ao vivo"
+          : "preços de " + METEOROSTAR_SNAPSHOT_DATE + " — confirme no site ou atualize ao vivo abaixo") + "</p>";
   }
   return "";
 }
@@ -7473,6 +7748,8 @@ function cardHtml(c) {
         '<p class="shop-marketing">' + richText(meteorostarMarketing(p)) + "</p>" +
         '<a class="chip-btn solid" href="' + esc(safeHttpsUrl(p.url)) + '" target="_blank" rel="noopener noreferrer">' +
         icon("bag", 16) + "<span>Ver na Meteorostar</span></a>" +
+        '<button type="button" class="chip-btn solid" data-action="shop-marketing" data-id="' + c.id + '" data-product-idx="' + idx + '">' +
+        icon("sparkles", 16) + "<span>Marketing</span></button>" +
         '<button type="button" class="chip-btn" data-action="shop-marketing-video" data-id="' + c.id + '" data-product-idx="' + idx + '">' +
         icon("clapper", 16) + "<span>Vídeo de marketing</span></button>" +
         '<button type="button" class="chip-btn" data-action="shop-watch" data-id="' + c.id + '" data-product-idx="' + idx + '">🔔 <span>Avisar se baixar</span></button>' +
@@ -7555,6 +7832,15 @@ function cardHtml(c) {
     html += '<button type="button" class="chip-btn" data-action="music-again" data-id="' + c.id + '">' + icon("music", 16) + "<span>Gerar outra versão</span></button>";
     if (c.lyrics) html += '<button type="button" class="chip-btn" data-action="copy-lyrics" data-id="' + c.id + '">' + icon("copy", 16) + "<span>Copiar letra</span></button>";
   } else if (c.kind === "shop") {
+    if (!c.livePrices) {
+      html += '<button type="button" class="chip-btn solid" data-action="shop-live" data-id="' + c.id + '">' +
+        icon("globe", 16) + "<span>" +
+        (c.needsPermission ? "Ligar a internet e atualizar preços agora"
+                           : "Atualizar preços ao vivo") + "</span></button>";
+    } else {
+      html += '<button type="button" class="chip-btn" data-action="shop-live" data-id="' + c.id + '">' +
+        icon("globe", 16) + "<span>Atualizar preços ao vivo de novo</span></button>";
+    }
     html += '<a class="chip-btn solid" href="https://meteorostar.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("bag", 16) + "<span>Abrir a Meteorostar</span></a>";
     html += '<button type="button" class="chip-btn" data-action="shop-copy" data-id="' + c.id + '">' + icon("link", 16) + "<span>Copiar link da loja</span></button>";
   }
@@ -7663,9 +7949,9 @@ function renderTimeline(keepScroll) {
     html += '<div class="row" role="status" aria-label="' + agent.name + " está " + agent.working + '">' +
       (agent.id === "nova" ? orbHtml(22, true) : avatarHtml(agent, 22)) +
       '<div class="typing"><div class="typing-main"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
-      '<span class="label" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div>" +
+      '<span class="label typing-label-live" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div>" +
       '<canvas class="gen-preview" id="gen-preview" width="640" height="360" hidden aria-hidden="true"></canvas>' +
-      '<div class="progress" aria-hidden="true"><span id="typing-bar"></span></div></div></div>';
+      '<div class="progress" aria-hidden="true"><span class="typing-bar-live" id="typing-bar"></span></div></div></div>';
   }
   var tl = $("timeline");
   tl.innerHTML = html;
@@ -7778,6 +8064,7 @@ var TABS = [
   { id: "som", label: "Som · música, áudio e voz", icon: "music" },
   { id: "equipe", label: "Equipe · tarefas", icon: "users" },
   { id: "loja", label: "Loja, API e Meteorostar", icon: "bag" },
+  { id: "gemini", label: "Google AI Studio · Gemini", icon: "key" },
   { id: "mapa", label: "Mapa 2D/3D e rotas", icon: "map" },
   { id: "criacoes", label: "Criações", icon: "grid" },
   { id: "perfil", label: "Perfil, ID e aprendizado", icon: "user" },
@@ -7818,6 +8105,10 @@ var AGENT_PAGES = {
       "Monte um plano para divulgar uma loja nas redes sociais"] }
 };
 var currentAgentPage = "iris";
+/* Tela de função onde o pedido foi feito (ex.: "reverso"). A resposta e o
+   cartão criado aparecem nessa mesma tela, já abertos — não só na Conversa
+   principal. null = pedido feito na conversa (cartão fica lá). */
+var activeOriginTab = null;
 function renderAgentPage() {
   var info = AGENT_PAGES[currentAgentPage];
   if (!info) return;
@@ -7837,19 +8128,21 @@ function renderAgentTimeline() {
   var html = "";
   for (var i = 0; i < state.timeline.length; i++) {
     var item = state.timeline[i];
-    if (item.type === "msg" && item.agent === info.agent) html += bubbleHtml(item, i);
+    if (item.type === "msg" && (item.agent === info.agent || item.originTab === currentAgentPage)) html += bubbleHtml(item, i);
     else if (item.type === "creation") {
       var c = creationById(item.id);
-      if (c && info.kinds.indexOf(c.kind) >= 0) {
+      if (c && (info.kinds.indexOf(c.kind) >= 0 || c.originTab === currentAgentPage)) {
         html += '<div class="row creation-row">' + cardHtml(c) + "</div>";
       }
     }
   }
-  if (state.busy && state.busyAgent === info.agent) {
+  if (state.busy && (state.busyAgent === info.agent || activeOriginTab === currentAgentPage)) {
+    var busyAgent = agentById(state.busyAgent);
     html += '<div class="row" role="status"><div class="typing"><div class="typing-main">' +
       '<span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
-      '<span class="label">' + esc(agentById(info.agent).name + " " + agentById(info.agent).working) +
-      "…</span></div></div></div>";
+      '<span class="label typing-label-live">' + esc(state.busyStage ||
+        (busyAgent.name + " " + busyAgent.working + "…")) +
+      '</span></div><div class="progress" aria-hidden="true"><span class="typing-bar-live"></span></div></div></div>';
   }
   box.innerHTML = html ||
     '<p class="panel-sub">Nada aqui ainda nesta função. Toque num exemplo ou escreva seu pedido abaixo.</p>';
@@ -7861,7 +8154,9 @@ function renderNav() {
     var badge = t.id === "criacoes" && state.creations.length
       ? '<span class="nav-badge">' + state.creations.length + "</span>"
       : t.id === "loja" && state.products.length
-      ? '<span class="nav-badge">' + state.products.length + "</span>" : "";
+      ? '<span class="nav-badge">' + state.products.length + "</span>"
+      : t.id === "gemini" && typeof geminiState !== "undefined" && geminiState.key
+      ? '<span class="nav-badge" title="Gemini conectado">✓</span>' : "";
     return '<button type="button" class="nav-btn' + (active ? " active" : "") + '" data-tab="' + t.id +
       '" aria-pressed="' + active + '" title="' + esc(t.label) + '">' + icon(t.icon, 21, active ? 2.5 : 2) +
       '<span class="nav-label">' + esc(t.label) + "</span>" + badge + "</button>";
@@ -7893,6 +8188,7 @@ function setTab(tab) {
   $("view-criacoes").hidden = tab !== "criacoes";
   $("view-mapa").hidden = tab !== "mapa";
   $("view-perfil").hidden = tab !== "perfil";
+  $("view-gemini").hidden = tab !== "gemini";
   $("composer").hidden = tab !== "conversa";
   if (tab === "conversa") renderTimeline();
   else if (isAgentPage) { state.agentId = AGENT_PAGES[tab].agent; renderChips(); renderAgentPage(); }
@@ -7903,6 +8199,7 @@ function setTab(tab) {
   else if (tab === "loja") renderLoja();
   else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap(); }
   else if (tab === "perfil") renderPerfil();
+  else if (tab === "gemini") { $("view-gemini").scrollTop = 0; renderGemini(); }
   else if (tab === "criacoes") renderCreations();
   else stopAnims();
   closeSideMenu();
@@ -7995,7 +8292,7 @@ function shareFileBlob(blob, filename, title) {
   } catch (err) { return false; }
 }
 function refreshCards() {
-  if (state.tab === "conversa") renderTimeline(true);
+  if (state.tab === "conversa" || AGENT_PAGES[state.tab]) renderTimeline(true);
   else if (state.tab === "criacoes") renderCreations();
 }
 function creationImageBlob(c) {
@@ -8015,7 +8312,25 @@ function handleCardAction(btn) {
   var id = Number(btn.getAttribute("data-id"));
   var c = creationById(id);
   if (!c) return;
-  if (action === "shop-watch") {
+  if (action === "shop-live") {
+    if (!state.internetAllowed) setInternetAllowed(true, true);
+    btn.disabled = true;
+    btn.innerHTML = icon("globe", 16) + "<span>Conferindo ao vivo na Meteorostar…</span>";
+    showFeedback("Permissão ligada: conferindo preço e estoque ao vivo na Meteorostar…", 9000);
+    refreshShopCardLive(c, true).catch(function () {
+      c.liveFailed = true;
+      c.needsPermission = false;
+      saveCurrentConversation();
+      refreshCards();
+      addMessage("lupa",
+        "Liguei a permissão, mas a **Meteorostar não respondeu** à leitura ao vivo agora " +
+        "(loja ou rede oscilando). Os preços do cartão continuam os da foto de " +
+        METEOROSTAR_SNAPSHOT_DATE + " — toque em **“Atualizar preços ao vivo”** no cartão " +
+        "para eu tentar de novo, ou confirme direto na página do produto.");
+      renderTimeline(); renderNav(); syncComposer();
+      showFeedback("A Meteorostar não respondeu agora. Tente atualizar de novo no cartão.", 9000);
+    });
+  } else if (action === "shop-watch") {
     var wp = (c.products || [])[Number(btn.getAttribute("data-product-idx"))];
     if (wp) watchPrice(wp);
   } else if (action === "learn-like" || action === "learn-dislike") {
@@ -8141,9 +8456,10 @@ function handleCardAction(btn) {
     showFeedback("Relatório de engenharia reversa baixado.");
   } else if (action === "analysis-recreate") {
     if (busyGuard()) return;
+    activeOriginTab = AGENT_PAGES[state.tab] ? state.tab : null;
     var famousRecreate = famousGameOf(norm((c.title || "") + " " + (c.features || "")));
     if (famousRecreate) {
-      state.timeline.push({ type: "msg", role: "user", agent: "reverso",
+      state.timeline.push({ type: "msg", role: "user", agent: "reverso", originTab: activeOriginTab,
         text: "Recriar versão própria de: " + c.title, time: Date.now() });
       saveCurrentConversation();
       deliverFamousGameReverse(c.title, famousRecreate, false);
@@ -8151,7 +8467,7 @@ function handleCardAction(btn) {
     }
     var recreatePrompt = "Crie um app original inspirado nesta ideia analisada, sem copiar código, marca nem visual de ninguém: " +
       c.title + (c.features ? ". Funções observadas: " + c.features : "");
-    state.timeline.push({ type: "msg", role: "user", agent: "dev",
+    state.timeline.push({ type: "msg", role: "user", agent: "dev", originTab: activeOriginTab,
       text: "Recriar versão própria de: " + c.title, time: Date.now() });
     saveCurrentConversation();
     generateCustomCreation("dev", recreatePrompt, genApp(recreatePrompt));
@@ -8192,6 +8508,9 @@ function handleCardAction(btn) {
     copyTextLoja(c.lyrics || "", "Letra da música");
   } else if (action === "shop-copy") {
     copyTextLoja("https://meteorostar.com/", "Link da Meteorostar");
+  } else if (action === "shop-marketing") {
+    var mktProduct = (c.products || [])[Number(btn.getAttribute("data-product-idx"))];
+    if (mktProduct) shopMarketingInChat(mktProduct, btn);
   } else if (action === "shop-marketing-video") {
     var shopProduct = (c.products || [])[Number(btn.getAttribute("data-product-idx"))];
     if (shopProduct) {
@@ -8344,6 +8663,18 @@ function parseRetryAfter(resp) {
   if (isFinite(secs) && secs > 0) return Math.min(secs, 90);
   return 45; /* limite conhecido do serviço gratuito */
 }
+/* O 402/503 do Pollinations traz o tempo no corpo ("Retry after 12s"),
+   não no cabeçalho: ler o corpo evita esperar 45s à toa ou bater antes. */
+function parseRetryFromText(txt) {
+  var m = /retry after\s+(\d+)\s*s/i.exec(String(txt || ""));
+  if (m) return Math.max(1, Math.min(parseInt(m[1], 10), 90));
+  try {
+    var j = JSON.parse(String(txt || ""));
+    var secs = Number(j && j.error && (j.error.retry_after || j.error.retryAfter));
+    if (isFinite(secs) && secs > 0) return Math.min(secs, 90);
+  } catch (err) {}
+  return 0;
+}
 function fetchWithTimeout(url, ms, options) {
   var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
@@ -8381,13 +8712,15 @@ function aiRequest(kind, routes, validate, onStage, labels) {
           });
         }
         if (resp.status === 402 || resp.status === 429 || resp.status === 503) {
-          var waitSecs = parseRetryAfter(resp);
-          aiNextAllowedAt[kind] = Date.now() + waitSecs * 1000 + 600;
-          if (attempt >= maxAttempts || Date.now() + waitSecs * 1000 > deadline) {
-            throw new Error("fila gratuita cheia");
-          }
-          return aiCountdown(kind, aiNextAllowedAt[kind], onStage, labels.queue)
-            .then(tryOnce);
+          return resp.text().catch(function () { return ""; }).then(function (body) {
+            var waitSecs = parseRetryFromText(body) || parseRetryAfter(resp);
+            aiNextAllowedAt[kind] = Date.now() + waitSecs * 1000 + 600;
+            if (attempt >= maxAttempts || Date.now() + waitSecs * 1000 > deadline) {
+              throw new Error("fila gratuita cheia");
+            }
+            return aiCountdown(kind, aiNextAllowedAt[kind], onStage, labels.queue)
+              .then(tryOnce);
+          });
         }
         throw new Error("rota respondeu " + resp.status);
       }).catch(function (err) {
@@ -8405,6 +8738,291 @@ function aiRequest(kind, routes, validate, onStage, labels) {
   }
   return tryOnce();
 }
+/* ---------- Google AI Studio / Gemini (chave da própria pessoa) ----------
+   Integração opcional com a chave gratuita que a pessoa cria no Google
+   AI Studio. A chave fica SÓ neste aparelho (armazenamento local deste
+   navegador) ou só na sessão, conforme a escolha dela: nunca entra na
+   página pública, no backup, no histórico nem no servidor da Nova 2.
+   Ela só sai daqui direto para o Google, no cabeçalho x-goog-api-key,
+   quando a pessoa testa, conversa ou gera imagem pelo Gemini.
+   Sem chave (ou se o Google recusar), as rotas gratuitas atuais seguem. */
+var GEMINI_STORAGE_KEY = "nova2.gemini.v1";
+var GEMINI_TEXT_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-4-hydrogen"];
+var GEMINI_IMAGE_MODELS = ["gemini-3.1-flash-image", "gemini-3.1-flash-lite-image", "gemini-2.5-flash-image"];
+var geminiState = { key: "", remember: true, useText: true, useImage: true,
+  model: "", broken: false, verified: false, loaded: false };
+function geminiLoad() {
+  if (geminiState.loaded) return;
+  geminiState.loaded = true;
+  try {
+    var raw = window.localStorage.getItem(GEMINI_STORAGE_KEY);
+    if (!raw) return;
+    var j = JSON.parse(raw);
+    if (j && typeof j.key === "string" && j.key) {
+      geminiState.key = j.key;
+      geminiState.remember = true;
+      geminiState.useText = j.useText !== false;
+      geminiState.useImage = j.useImage !== false;
+    }
+  } catch (err) { /* armazenamento bloqueado: vale só a sessão */ }
+}
+function geminiSave() {
+  try {
+    if (geminiState.key && geminiState.remember) {
+      window.localStorage.setItem(GEMINI_STORAGE_KEY, JSON.stringify({
+        key: geminiState.key, useText: geminiState.useText, useImage: geminiState.useImage
+      }));
+    } else {
+      window.localStorage.removeItem(GEMINI_STORAGE_KEY);
+    }
+  } catch (err) { /* sem armazenamento local, a chave vive só na sessão */ }
+}
+function geminiConnected() { geminiLoad(); return !!geminiState.key; }
+function geminiMask() {
+  return geminiState.key ? "••••" + geminiState.key.slice(-4) : "";
+}
+function geminiErrorText(status, json) {
+  var detail = "";
+  try {
+    detail = String((json && json.error && json.error.message) || "").slice(0, 180);
+  } catch (err) { detail = ""; }
+  if (status === 400) return "o Google recusou o pedido (chave inválida ou formato errado)." +
+    (detail ? " Detalhe do Google: " + detail : "");
+  if (status === 401 || status === 403) return "o Google recusou a chave (sem permissão ou ainda ativando — chave nova pode levar cerca de 1 minuto)." +
+    (detail ? " Detalhe do Google: " + detail : "");
+  if (status === 404) return "esse modelo do Gemini não está disponível para a sua chave.";
+  if (status === 429) return "cota ou limite do plano gratuito atingido no Google para esse modelo." +
+    (detail ? " Detalhe do Google: " + detail : "");
+  return "o Google respondeu " + status + "." + (detail ? " Detalhe: " + detail : "");
+}
+function geminiCall(model, body, timeoutMs) {
+  return fetchWithTimeout(
+    "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+    timeoutMs || 60000,
+    { method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": geminiState.key },
+      body: JSON.stringify(body) }
+  ).then(function (resp) {
+    return resp.text().then(function (txt) {
+      var json = null;
+      try { json = JSON.parse(txt); } catch (err) { json = null; }
+      if (!resp.ok) {
+        var e = new Error(geminiErrorText(resp.status, json));
+        e.status = resp.status;
+        throw e;
+      }
+      if (!json) throw new Error("o Google respondeu sem dados.");
+      return json;
+    });
+  });
+}
+function geminiParts(json) {
+  var cand = json && json.candidates && json.candidates[0];
+  return (cand && cand.content && cand.content.parts) || [];
+}
+function geminiGenerateText(system, userText, onStage) {
+  if (onStage) onStage("Pensando com o Gemini da sua chave…", null);
+  var body = {
+    systemInstruction: { parts: [{ text: system || "" }] },
+    contents: [{ role: "user", parts: [{ text: userText }] }]
+  };
+  function attempt(i) {
+    var model = GEMINI_TEXT_MODELS[i];
+    return geminiCall(model, body, 60000).then(function (json) {
+      var txt = geminiParts(json).map(function (part) { return part.text || ""; })
+        .join("").trim();
+      if (txt.length < 2) throw new Error("o Gemini respondeu vazio.");
+      geminiState.model = model;
+      geminiState.broken = false;
+      geminiState.verified = true;
+      return txt;
+    }).catch(function (err) {
+      /* Modelo indisponível ou cota dele cheia: tenta o próximo Flash.
+         Chave recusada: para aqui e marca para não insistir a cada
+         mensagem — a conversa segue pelas rotas atuais. */
+      if ((err.status === 404 || err.status === 429) && i + 1 < GEMINI_TEXT_MODELS.length) {
+        return attempt(i + 1);
+      }
+      if (err.status === 400 || err.status === 401 || err.status === 403) {
+        geminiState.broken = true;
+      }
+      throw err;
+    });
+  }
+  return attempt(0);
+}
+function geminiAspectRatio(width, height) {
+  var options = [["1:1", 1], ["4:3", 4 / 3], ["3:4", 3 / 4], ["16:9", 16 / 9],
+    ["9:16", 9 / 16], ["3:2", 3 / 2], ["2:3", 2 / 3]];
+  var target = width / Math.max(1, height), best = "1:1", bestDiff = 1e9;
+  options.forEach(function (opt) {
+    var diff = Math.abs(Math.log(target / opt[1]));
+    if (diff < bestDiff) { bestDiff = diff; best = opt[0]; }
+  });
+  return best;
+}
+function geminiGenerateImage(fullPrompt, width, height, onStage) {
+  if (onStage) onStage("Gerando imagem com o Gemini da sua chave…", null);
+  function bodyWith(withConfig) {
+    var body = {
+      contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
+      generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+    };
+    if (withConfig) {
+      body.generationConfig.imageConfig = { aspectRatio: geminiAspectRatio(width, height) };
+    }
+    return body;
+  }
+  function attempt(i, withConfig) {
+    var model = GEMINI_IMAGE_MODELS[i];
+    return geminiCall(model, bodyWith(withConfig), 120000).then(function (json) {
+      var parts = geminiParts(json);
+      for (var k = 0; k < parts.length; k++) {
+        var inline = parts[k].inlineData || parts[k].inline_data;
+        if (inline && inline.data) {
+          var mime = inline.mimeType || inline.mime_type || "image/png";
+          var blob = dataUrlToBlob("data:" + mime + ";base64," + inline.data);
+          if (blob && blob.size > 4000) {
+            geminiState.model = model;
+            geminiState.verified = true;
+            return { blob: blob, url: "", seed: 0, route: "gemini",
+              watermark: false, model: model };
+          }
+        }
+      }
+      throw new Error("o Gemini não devolveu imagem desta vez.");
+    }).catch(function (err) {
+      if (err.status === 400 && withConfig) return attempt(i, false);
+      if ((err.status === 404 || err.status === 429 || err.status === 400) &&
+          i + 1 < GEMINI_IMAGE_MODELS.length) {
+        return attempt(i + 1, true);
+      }
+      throw err;
+    });
+  }
+  return attempt(0, true);
+}
+function renderGemini() {
+  geminiLoad();
+  var status = $("gemini-status");
+  if (!status) return;
+  if (geminiState.key) {
+    status.innerHTML = (geminiState.verified
+        ? "<strong>Conectado e testado</strong>"
+        : "<strong>Chave guardada</strong> (toque em Testar conexão para confirmar com o Google agora)") +
+      " · chave " + esc(geminiMask()) +
+      " guardada " + (geminiState.remember ? "neste aparelho" : "só nesta sessão") +
+      (geminiState.model ? " · último modelo que respondeu: " + esc(geminiState.model) : "") +
+      "<br>Conversa: " + (geminiState.useText ? "Gemini primeiro" : "rotas atuais") +
+      " · Imagem: " + (geminiState.useImage ? "tentar Gemini primeiro" : "rotas atuais") +
+      (geminiState.broken
+        ? "<br><strong>Atenção:</strong> o Google recusou a chave no último uso. Teste a conexão ou troque a chave; enquanto isso, sigo pelas rotas gratuitas atuais."
+        : "");
+  } else {
+    status.innerHTML = "<strong>Não conectado.</strong> Sem chave, a Nova continua " +
+      "funcionando nas rotas gratuitas atuais. Conecte para usar o Gemini da sua conta.";
+  }
+  $("gemini-remember").checked = geminiState.remember;
+  $("gemini-use-text").checked = geminiState.useText;
+  $("gemini-use-image").checked = geminiState.useImage;
+  $("gemini-test").hidden = !geminiState.key;
+  $("gemini-disconnect").hidden = !geminiState.key;
+  $("gemini-connect").textContent = geminiState.key
+    ? "Trocar chave e testar" : "Conectar e testar";
+}
+function geminiSetResult(msg) {
+  var el = $("gemini-result");
+  el.textContent = msg;
+  el.hidden = !msg;
+  if (msg && el.scrollIntoView) {
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+function geminiReadOptions() {
+  geminiState.remember = $("gemini-remember").checked;
+  geminiState.useText = $("gemini-use-text").checked;
+  geminiState.useImage = $("gemini-use-image").checked;
+}
+function geminiTestConnection() {
+  if (!geminiState.key) {
+    geminiSetResult("Cole a chave copiada do Google AI Studio no campo acima e toque em Conectar e testar.");
+    return;
+  }
+  var connectBtn = $("gemini-connect"), testBtn = $("gemini-test");
+  connectBtn.disabled = true; testBtn.disabled = true;
+  geminiSetResult("Testando com o Google… a chave vai direto deste aparelho para o Google, sem passar pelo servidor da Nova 2.");
+  geminiGenerateText("Responda em português brasileiro, bem curto.",
+    "Diga apenas: conectado", null).then(function () {
+    geminiState.broken = false;
+    geminiSave();
+    renderGemini();
+    renderNav();
+    geminiSetResult("✅ Conectado! O Gemini respondeu (" + geminiState.model + "). " +
+      (geminiState.useText ? "A conversa já usa o Gemini primeiro. " : "") +
+      (geminiState.useImage ? "Imagem: tento o Gemini primeiro e, se a cota do seu projeto recusar, uso as rotas gratuitas atuais." : ""));
+    showFeedback("Gemini conectado! Conversa e imagem pelo Google AI Studio da sua conta.", 9000);
+  }).catch(function (err) {
+    renderGemini();
+    geminiSetResult("Não conectou: " + err.message +
+      " Confira se copiou a chave inteira, sem espaços. Chave nova pode levar cerca de 1 minuto para ativar — espere um pouco e teste de novo. " +
+      "Nada foi enviado para o servidor da Nova 2, e a Nova continua funcionando nas rotas gratuitas atuais.");
+  }).then(function () {
+    connectBtn.disabled = false; testBtn.disabled = false;
+  });
+}
+function initGemini() {
+  geminiLoad();
+  renderGemini();
+  $("gemini-connect").addEventListener("click", function () {
+    var typed = $("gemini-key").value.replace(/\s+/g, "");
+    if (!typed) {
+      geminiSetResult(geminiState.key
+        ? "Para trocar, cole a nova chave no campo. Para só conferir a atual, toque em Testar conexão."
+        : "Cole a chave copiada do Google AI Studio no campo acima. Não é a sua senha — é a chave criada na página API keys.");
+      $("gemini-key").focus();
+      return;
+    }
+    if (typed.length < 20) {
+      geminiSetResult("Essa chave parece curta demais — confira se copiou ela inteira no Google AI Studio e cole de novo.");
+      return;
+    }
+    geminiReadOptions();
+    geminiState.key = typed;
+    geminiState.model = "";
+    geminiState.broken = false;
+    geminiState.verified = false;
+    geminiSave();
+    $("gemini-key").value = "";
+    renderGemini();
+    geminiTestConnection();
+  });
+  $("gemini-test").addEventListener("click", function () {
+    geminiReadOptions();
+    geminiSave();
+    renderGemini();
+    geminiTestConnection();
+  });
+  $("gemini-disconnect").addEventListener("click", function () {
+    geminiState.key = "";
+    geminiState.model = "";
+    geminiState.broken = false;
+    geminiState.verified = false;
+    geminiSave();
+    $("gemini-key").value = "";
+    renderGemini();
+    renderNav();
+    geminiSetResult("Desconectado. A chave foi apagada deste aparelho. Para revogar de vez, apague a chave também no Google AI Studio.");
+    showFeedback("Gemini desconectado e chave apagada deste aparelho.", 8000);
+  });
+  ["gemini-remember", "gemini-use-text", "gemini-use-image"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      geminiReadOptions();
+      geminiSave();
+      renderGemini();
+    });
+  });
+}
+
 /* Imagem gerada por IA: rotas/modelos gratuitos em rotação. */
 function fetchAiImage(promptText, width, height, onStage) {
   var fullPrompt = aiImagePrompt(promptText);
@@ -8426,13 +9044,23 @@ function fetchAiImage(promptText, width, height, onStage) {
     route("", width, height)
   ];
   return enqueueAi("image", function () {
-    /* Rota principal: FLUX em GPU pública gratuita — qualidade alta e
-       sem marca visível. Se a cota/ fila dela não deixar, cai para a
-       reserva (servidor/Pollinations), que põe marquinha no canto e é
-       avisada com honestidade no cartão. */
-    return fluxImage(fullPrompt, width, height, onStage).catch(function () {
-      return pollinationsImage();
-    });
+    function existingRoutes() {
+      /* Rota principal: FLUX em GPU pública gratuita — qualidade alta e
+         sem marca visível. Se a cota/ fila dela não deixar, cai para a
+         reserva (servidor/Pollinations), que põe marquinha no canto e é
+         avisada com honestidade no cartão. */
+      return fluxImage(fullPrompt, width, height, onStage).catch(function () {
+        return pollinationsImage();
+      });
+    }
+    /* Com a chave do Google AI Studio conectada, a imagem tenta o
+       Gemini da própria pessoa primeiro; cota zerada/recusa do Google
+       cai para as rotas gratuitas atuais, sem travar a Íris. */
+    if (geminiConnected() && geminiState.useImage && !geminiState.broken) {
+      return geminiGenerateImage(fullPrompt, width, height, onStage)
+        .catch(function () { return existingRoutes(); });
+    }
+    return existingRoutes();
     function pollinationsImage() {
     if (onStage) onStage("Gerando imagem com IA pelo servidor da Nova 2…", null);
     var serverUrl = NOVA2_SERVER + "/imagem?prompt=" + encodeURIComponent(fullPrompt) +
@@ -8506,6 +9134,36 @@ function loadImageFromSrc(src) {
     img.src = src;
   });
 }
+/* Reserva INDEPENDENTE de conversa: LLM7 (api.llm7.io), serviço
+   gratuito sem chave e com CORS liberado, fora da fila do Pollinations.
+   O servidor da Nova 2 e a rota direta usam a mesma cota gratuita do
+   Pollinations (1 resposta a cada ~45s por rede) e caem juntos no 402;
+   esta rota é outra rede, então o 402 de um não derruba a conversa.
+   Se ela também estiver sem cota, quem chama segue para a fila tratada. */
+function fetchAiTextReserve(system, userText, onStage) {
+  if (onStage) onStage("Servidor na fila gratuita — chamando a reserva de conversa…", null);
+  return fetchWithTimeout("https://api.llm7.io/v1/chat/completions", 45000, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "default",
+      messages: [
+        { role: "system", content: String(system || "").slice(0, 6000) },
+        { role: "user", content: String(userText || "").slice(0, 8000) }
+      ]
+    })
+  }).then(function (resp) {
+    return resp.text().then(function (txt) {
+      if (!resp.ok) throw new Error("reserva respondeu " + resp.status);
+      var j = null;
+      try { j = JSON.parse(txt); } catch (err) { j = null; }
+      var reply = j && j.choices && j.choices[0] && j.choices[0].message
+        ? String(j.choices[0].message.content || "").trim() : "";
+      if (reply.length < 2) throw new Error("reserva sem texto");
+      return reply;
+    });
+  });
+}
 /* Texto de verdade por IA (Pena, Lupa, Equipe e conversa), mesma fila
    tratada: honra o Retry-After inteiro (antes cortava em 20s e desistia). */
 function fetchAiText(system, userText, onStage, raw) {
@@ -8538,6 +9196,12 @@ function fetchAiText(system, userText, onStage, raw) {
     route("openai-fast", false)
   ];
   return enqueueAi("text", function () {
+    if (geminiConnected() && geminiState.useText && !geminiState.broken) {
+      return geminiGenerateText(fullSystem, userWithHistory, onStage)
+        .catch(function () { return serverOrReserve(); });
+    }
+    return serverOrReserve();
+    function serverOrReserve() {
     if (onStage) onStage("Pensando com IA pelo servidor da Nova 2…", null);
     var messages = [{ role: "system", content: fullSystem }];
     if (hist) messages.push({ role: "user", content: "Conversa até aqui:\n" + hist });
@@ -8547,8 +9211,19 @@ function fetchAiText(system, userText, onStage, raw) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: userText, system: fullSystem, messages: messages })
     }).then(function (resp) {
-      if (!resp.ok) throw new Error("servidor respondeu " + resp.status);
-      return resp.text();
+      return resp.text().then(function (txt) {
+        if (!resp.ok) {
+          /* 402/503 do servidor: guarda quando a cota libera para a
+             rota direta (mesma cota) não bater antes da hora. */
+          var waitSecs = parseRetryFromText(txt);
+          if (waitSecs) {
+            aiNextAllowedAt.text = Math.max(aiNextAllowedAt.text,
+              Date.now() + waitSecs * 1000 + 600);
+          }
+          throw new Error("servidor respondeu " + resp.status);
+        }
+        return txt;
+      });
     }).then(function (txt) {
       txt = (txt || "").trim();
       try {
@@ -8561,7 +9236,13 @@ function fetchAiText(system, userText, onStage, raw) {
       }
       return txt;
     }).catch(function () {
-      /* Reserva direta, sem alarde. */
+      /* Servidor caiu (ex.: 402 da cota gratuita): primeiro a reserva
+         independente, fora dessa cota; só se ela também falhar é que
+         entra a fila tratada do Pollinations, esperando o tempo certo. */
+      return fetchAiTextReserve(fullSystem, userWithHistory, onStage)
+        .catch(function () { return pollinationsQueue(); });
+    });
+    function pollinationsQueue() {
       return aiRequest("text", routes, function (resp) {
       return resp.text().then(function (txt) {
         txt = (txt || "").trim();
@@ -8576,7 +9257,8 @@ function fetchAiText(system, userText, onStage, raw) {
       queue: "Fila gratuita da IA liberando em",
       switchRoute: "Sinal oscilou — reconectando por outra rota…"
       });
-    });
+    }
+    }
   }, onStage);
 }
 
@@ -9116,24 +9798,31 @@ function startBusy(agentId, stage) {
   state.busySince = Date.now();
   state.busyStage = stage || "";
   state.busyProgress = null;
-  setTab("conversa");
+  /* Pedido feito numa tela de função (ex.: Reverso) fica nessa tela:
+     o progresso e o cartão criado aparecem ali, já abertos e jogáveis,
+     sem mandar a pessoa procurar na Conversa principal. */
+  if (AGENT_PAGES[state.tab]) {
+    activeOriginTab = state.tab;
+    renderTimeline();
+  } else {
+    activeOriginTab = null;
+    setTab("conversa");
+  }
   renderNav();
   syncComposer();
   clearInterval(typingTimer);
   typingTimer = setInterval(function () {
     var elapsed = Date.now() - state.busySince;
-    var label = $("typing-label");
-    if (label) {
-      var agent = agentById(state.busyAgent);
-      label.textContent = (state.busyStage || (agent.name + " " + agent.working + "…")) +
-        " " + fmtElapsed(elapsed);
-    }
-    var bar = $("typing-bar");
-    if (bar) {
-      bar.style.width = (typeof state.busyProgress === "number"
-        ? Math.max(3, state.busyProgress)
-        : Math.min(92, 6 + elapsed / 220)) + "%";
-    }
+    var agent = agentById(state.busyAgent);
+    var labelText = (state.busyStage || (agent.name + " " + agent.working + "…")) +
+      " " + fmtElapsed(elapsed);
+    var labels = document.querySelectorAll(".typing-label-live");
+    for (var li = 0; li < labels.length; li++) labels[li].textContent = labelText;
+    var barWidth = (typeof state.busyProgress === "number"
+      ? Math.max(3, state.busyProgress)
+      : Math.min(92, 6 + elapsed / 220)) + "%";
+    var bars = document.querySelectorAll(".typing-bar-live");
+    for (var bi = 0; bi < bars.length; bi++) bars[bi].style.width = barWidth;
   }, 140);
 }
 function endBusy() {
@@ -9143,12 +9832,15 @@ function endBusy() {
   state.busyProgress = null;
 }
 function addMessage(agentId, text) {
-  state.timeline.push({ type: "msg", role: "assistant", agent: agentId, text: text, time: Date.now() });
+  var item = { type: "msg", role: "assistant", agent: agentId, text: text, time: Date.now() };
+  if (activeOriginTab) item.originTab = activeOriginTab;
+  state.timeline.push(item);
   saveCurrentConversation();
   if (typeof callState !== "undefined" && callState.active) onAssistantMessageForCall(text);
   else if (state.profile && state.profile.autoVoice) speakText(text);
 }
 function addCreation(creation) {
+  if (!creation.originTab && activeOriginTab) creation.originTab = activeOriginTab;
   var L = learning();
   learnBump(L.creations, creation.kind, 1);
   learnAgent(KIND_AGENT[creation.kind] || "nova").used++;
@@ -9174,12 +9866,21 @@ function addCreation(creation) {
   renderTimeline();
   renderNav();
   syncComposer();
-  var card = document.querySelector('[data-card="' + creation.id + '"]');
-  if (card && card.scrollIntoView) {
-    requestAnimationFrame(function () {
+  /* Rola até o cartão da tela visível. Busca de novo dentro do rAF:
+     quem chamou pode re-renderizar a tela logo depois (ex.: exemplo do
+     Reverso) e o nó capturado antes sairia do documento, sem rolar. */
+  requestAnimationFrame(function () {
+    var cardScopes = AGENT_PAGES[state.tab]
+      ? [$("agent-timeline"), $("timeline")]
+      : [$("timeline"), $("agent-timeline"), $("creations-grid")];
+    var card = null;
+    for (var si = 0; si < cardScopes.length && !card; si++) {
+      if (cardScopes[si]) card = cardScopes[si].querySelector('[data-card="' + creation.id + '"]');
+    }
+    if (card && card.scrollIntoView) {
       card.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
-  }
+    }
+  });
   if (creation.kind === "video") {
     /* O som nasce dentro do vídeo: tenta tocar já com áudio; se o
        navegador segurar, o botão Tocar com som resolve num toque. */
@@ -9222,7 +9923,7 @@ function imageCreationFrom(res, promptText, title, extra) {
     var creation = {
       kind: "image", source: "ai", title: title, prompt: promptText,
       blob: res.blob, blobUrl: loaded.url, width: loaded.width, height: loaded.height,
-      aiUrl: res.url, route: res.route || "", watermark: !!res.watermark, summary: ""
+      aiUrl: res.url, route: res.route || "", model: res.model || "", watermark: !!res.watermark, summary: ""
     };
     if (extra) for (var k in extra) creation[k] = extra[k];
     return creation;
@@ -9262,7 +9963,9 @@ function imageReadyMessage(c) {
   if (c.source === "ai") {
     return "Pronto! 🎨 Imagem **gerada por IA** (" + c.width + "×" + c.height + "): **“" + c.title + "”**" +
       (c.regenerated ? " — a primeira versão veio fora do pedido, então gerei esta nova automaticamente, reforçando cada elemento" : "") +
-      ". " + (c.watermark
+      ". " + (c.route === "gemini"
+        ? "Veio pelo **Gemini da sua chave** do Google AI Studio, sem marca visível. "
+        : c.watermark
         ? "Aviso honesto: esta veio pela rota reserva gratuita (Pollinations), que põe uma marquinha “pollinations.ai” no canto — a marca é do serviço gratuito, não minha; quando a rota FLUX sem marca libera, ela entra sozinha. "
         : "Veio pela rota FLUX em GPU gratuita, sem marca visível. ") +
       "Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo real com som** (lá você escreve a fala).";
@@ -10350,7 +11053,8 @@ function generateCustomCreation(agentId, promptText, fallback) {
       text: "Tentei programar sob medida com IA, mas a fila gratuita não entregou o código completo desta vez. " +
         "Para você não ficar sem nada, deixei pronto o **" + fallback.title + "** funcional abaixo. " +
         "Toque em **Tentar de novo** para eu programar a versão sob medida do seu comando: “" + promptText + "”.",
-      retry: { customAgent: agentId, customPrompt: promptText, fallback: fallback }
+      retry: { customAgent: agentId, customPrompt: promptText, fallback: fallback },
+      originTab: activeOriginTab
     });
     addCreation({
       kind: fallback.kind, title: fallback.title, prompt: promptText,
@@ -10365,6 +11069,7 @@ function submit(text, agentOverride) {
   if (!trimmed) return false;
   if (taskRunning) { showFeedback("A Equipe está executando uma tarefa agora. Aguarde o andamento terminar."); return false; }
   if (busyGuard()) return false;
+  activeOriginTab = AGENT_PAGES[state.tab] ? state.tab : null;
   captureMemory(trimmed);
   ensureAudioCtx();
   var chosen = agentOverride || state.agentId;
@@ -10374,7 +11079,9 @@ function submit(text, agentOverride) {
   catch (err) { result = { agent: chosen, text: "Ops, algo travou aqui. Tenta pedir de novo." }; }
   if (result && result.text) result.text = applyLearnedStyle(result.text);
   if (result && result.reminder) scheduleReminder(result.reminder);
-  state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
+  var userItem = { type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() };
+  if (activeOriginTab) userItem.originTab = activeOriginTab;
+  state.timeline.push(userItem);
   if (state.memory.name && state.profile && !state.profile.name) state.profile.name = state.memory.name;
   saveCurrentConversation();
   var agent = result.agent;
@@ -10941,7 +11648,7 @@ function buildStoreDemoHtml() {
    para o atendimento, gera video de marketing e entrega o widget
    para colar no tema (Liquid personalizado). Pedidos/estoque/clientes
    exigiriam app/token no servidor: nunca senha nesta pagina. */
-var shopifyState = { domain: "", products: [], connected: false };
+var shopifyState = { domain: "", products: [], connected: false, imported: false, widgetDone: false };
 var shopifyGuided = { waitingDomain: false, step: 0 };
 function shopifyRenderGuide(step) {
   shopifyGuided.step = step;
@@ -10998,6 +11705,12 @@ function renderShopify() {
       '<a class="chip-btn" href="' + esc(safeHttpsUrl(prod.url)) + '" target="_blank" rel="noopener noreferrer">Ver na Shopify</a>' +
       "</div></article>";
   }).join("");
+  /* Indicador de passos sempre espelha o estado real, conectando pelo
+     botão guiado, pelo botão manual ou pelo teste com a Meteorostar. */
+  if (shopifyState.connected) {
+    shopifyRenderGuide(shopifyState.widgetDone ? 4
+      : shopifyState.imported ? 3 : 2);
+  }
   if (status && shopifyState.connected) {
     status.innerHTML = "<strong>Shopify conectada:</strong> " + esc(shopifyState.domain) +
       " · " + shopifyState.products.length + " produto(s) lido(s) da fonte oficial. " +
@@ -11055,12 +11768,13 @@ function shopifyConnect(rawDomain, opts) {
         };
       }).filter(function (prod) { return prod.name && prod.price > 0; });
       if (!products.length) throw new Error("nenhum produto público encontrado");
-      shopifyState = { domain: domain, products: products, connected: true };
+      shopifyState = { domain: domain, products: products, connected: true, imported: false, widgetDone: false };
       state.store = { name: domain, url: "https://" + domain + "/",
         platform: "Shopify", connected: true };
       $("store-name").value = domain;
       $("store-platform").value = "Shopify";
       $("store-url").value = "https://" + domain + "/";
+      shopifyRenderGuide(2);
       renderShopify();
       renderLoja();
       showFeedback("Shopify conectada: " + products.length + " produto(s) lido(s).", 9000);
@@ -11101,6 +11815,8 @@ function shopifyConnect(rawDomain, opts) {
 }
 function shopifyImportAll(quiet) {
   if (!shopifyState.products.length) return;
+  shopifyState.imported = true;
+  shopifyRenderGuide(3);
   var added = 0;
   shopifyState.products.forEach(function (prod) {
     var exists = state.products.some(function (x) { return x.link === prod.url; });
@@ -11157,6 +11873,7 @@ function initShopify() {
   $("shopify-widget-download").addEventListener("click", function () {
     downloadBlob(new Blob([$("code-shopify-widget").textContent], { type: "text/plain;charset=utf-8" }),
       "nova2-widget-shopify.liquid");
+    if (shopifyState.connected) { shopifyState.widgetDone = true; shopifyRenderGuide(4); }
     showFeedback("Widget da Shopify baixado. Cole em Liquid personalizado no tema da loja.", 8000);
   });
   $("shopify-products").addEventListener("click", function (e) {
@@ -11179,6 +11896,12 @@ function initShopify() {
       showFeedback("Produto da Shopify no atendimento, logo abaixo.");
     }
   });
+  var widgetCopy = document.querySelector('[data-copy-target="code-shopify-widget"]');
+  if (widgetCopy) widgetCopy.addEventListener("click", function () {
+    if (shopifyState.connected) { shopifyState.widgetDone = true; shopifyRenderGuide(4); }
+  });
+  shopifyRenderGuide(shopifyState.connected
+    ? (shopifyState.widgetDone ? 4 : shopifyState.imported ? 3 : 2) : 0);
   renderShopify();
 }
 function initLoja() {
@@ -11217,8 +11940,23 @@ function initLoja() {
         ? "API funcionando! Resposta da Nova 2: “" + reply.slice(0, 300) + "”"
         : "A API respondeu, mas sem texto desta vez (fila gratuita). Tente de novo em instantes.";
     }).catch(function (err) {
-      out.textContent = "Não consegui testar agora (" + String(err && err.message || err).slice(0, 120) +
-        "). Pode ser a fila gratuita — tente de novo em instantes. O código de integração continua válido.";
+      /* 402 da cota gratuita não é beco sem saída: a reserva
+         independente de conversa responde e o teste mostra isso. */
+      out.textContent = "O servidor respondeu " +
+        String(err && err.message || err).slice(0, 80) +
+        " (cota gratuita). Chamando a reserva de conversa…";
+      return fetchAiTextReserve(
+        "Você é a Nova 2. Responda em português, em uma frase curta.",
+        "Responda em uma frase curta: você é a Nova 2 e está pronta para atender clientes de uma loja?",
+        function (stage) { out.textContent = stage; }
+      ).then(function (reply) {
+        out.textContent = "Servidor na cota gratuita (402), mas a reserva de conversa respondeu: “" +
+          String(reply).slice(0, 300) + "” — a conversa não fica sem resposta.";
+      }).catch(function () {
+        out.textContent = "Servidor e reserva estão na fila gratuita agora. " +
+          "A conversa principal espera a cota liberar com contagem na tela; tente o teste de novo em instantes. " +
+          "O código de integração continua válido.";
+      });
     }).then(function () { btn.disabled = false; });
   });
   $("api-test-image").addEventListener("click", function () {
@@ -12126,7 +12864,7 @@ function deliverFamousGameReverse(text, famous, inTask) {
     "Engenharia reversa do **" + famous.name + "** — sem copiar o original: " +
     famousConceptText(famous) + "\n\n" +
     "Eu **não copio código, artes, sons nem a marca** de jogo protegido. Em vez de só oferecer, " +
-    "já criei uma **versão original jogável**, parecida no conceito, e ela **já abriu aqui dentro da Nova 2** no cartão abaixo — " +
+    "já criei uma **versão original jogável**, parecida no conceito, e ela **já abriu nesta tela**, no cartão logo abaixo desta explicação — " +
     "sem link para outro site. Dá para jogar agora e baixar o HTML no cartão.";
   if (famous.kind === "block") {
     var game = genBlockWorldGame();
@@ -12135,8 +12873,8 @@ function deliverFamousGameReverse(text, famous, inTask) {
       "clique/toque num bloco para **quebrar**, botão direito ou modo **Colocar** para pôr o bloco do inventário (teclas 1 a 7 trocam o bloco). Construa o que quiser!");
     addCreation({ kind: "app", title: game.title, prompt: text, summary: game.summary,
       html: game.html, source: "local" });
-    if (!inTask) showFeedback("Versão original jogável aberta aqui dentro! Ande, pule, quebre e coloque blocos.", 9000);
-    return;
+    if (!inTask) showFeedback("Versão original jogável aberta nesta tela! Ande, pule, quebre e coloque blocos.", 9000);
+    return game.title;
   }
   var fallbackPrompt = {
     battle: "Crie um jogo de batalha em arena completo",
@@ -12149,7 +12887,7 @@ function deliverFamousGameReverse(text, famous, inTask) {
   var fallback = genApp(fallbackPrompt);
   var fallbackCreation = { kind: "app", title: fallback.title, prompt: text,
     summary: fallback.summary, html: fallback.html, source: "local" };
-  if (inTask) { addCreation(fallbackCreation); return; }
+  if (inTask) { addCreation(fallbackCreation); return fallback.title; }
   addMessage("reverso", explanation);
   generateCustomCreation("dev",
     "Crie um jogo original e completo, jogável no celular e no PC, inspirado apenas no conceito de " +
@@ -12431,7 +13169,7 @@ function serializableCreation(c) {
   var out = {};
   ["id", "kind", "title", "prompt", "summary", "html", "source", "remoteUrl", "credit",
    "license", "sourceUrl", "videoId", "channel", "results", "query", "film", "filmTitle",
-   "report", "features", "files", "lyrics", "time"].forEach(function (key) {
+   "report", "features", "files", "lyrics", "time", "originTab", "route", "model"].forEach(function (key) {
     if (c[key] !== undefined) out[key] = c[key];
   });
   return out;
@@ -12652,6 +13390,7 @@ function initPerfil() {
   initBrowser();
   initEmulators();
   initInstall();
+  initGemini();
   checkServer();
   $("profile-import-file").addEventListener("change", function (e) {
     var file = e.target.files && e.target.files[0];
@@ -13708,8 +14447,126 @@ function meteorostarMarketing(product) {
   return "Na **Meteorostar**, nossa loja parceira prioritária, este é um dos queridinhos: " +
     hook + ". Confira fotos, detalhes e condições direto na página do produto e garanta o seu pelo link oficial.";
 }
-function fetchLiveMeteorostar() {
-  return fetchWithTimeout("https://meteorostar.com/products.json?limit=250", 25000)
+/* Marketing direto no chat principal: texto pronto para postar e arte
+   do produto (foto real + preço + loja) gerada aqui na página, sem
+   precisar ir para a aba Loja. O vídeo continua no botão ao lado. */
+function shopMarketingText(product) {
+  var short = product.name.split("–")[0].trim();
+  var priceLine = fmtBRL(product.price) +
+    (product.compare && product.compare > product.price
+      ? " (antes " + fmtBRL(product.compare) + ")" : "");
+  var tags = "#Meteorostar #" + String(product.cat || "ofertas")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "")
+    + " #Oferta #ComprasOnline";
+  return "📣 **Marketing pronto: " + short + "**\n\n" +
+    "✨ **" + product.name + "**\n" +
+    meteorostarMarketing(product).replace(/\*\*/g, "") + "\n\n" +
+    "💰 Por apenas **" + priceLine + "** na Meteorostar, nossa loja parceira prioritária.\n" +
+    "🛒 Garanta o seu pelo link oficial: " + product.url + "\n\n" +
+    "Texto para postar (copie e cole):\n" +
+    "“" + short + " por " + priceLine + " na Meteorostar! " +
+    "Confira fotos e detalhes e garanta o seu: " + product.url + " " + tags + "”\n\n" +
+    "A arte do produto está no cartão aqui embaixo — baixe ou compartilhe. " +
+    "Quer em vídeo? Toque em **Vídeo de marketing** no cartão do produto.";
+}
+function shopMarketingArt(product) {
+  return new Promise(function (resolve) {
+    var size = 1080;
+    var canvas = document.createElement("canvas");
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, "#312e81"); grad.addColorStop(0.55, "#4f46e5");
+    grad.addColorStop(1, "#f59e0b");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, size, size);
+    function finish() {
+      /* Faixa inferior com nome, preço e loja. */
+      ctx.fillStyle = "rgba(10,12,32,0.88)";
+      ctx.fillRect(0, size - 330, size, 330);
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 44px Outfit, system-ui, sans-serif";
+      ctx.fillText("⭐ METEOROSTAR", 56, size - 262);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 52px Outfit, system-ui, sans-serif";
+      var words = String(product.name).split(/\s+/), lines = [], line = "";
+      words.forEach(function (w) {
+        if ((line + " " + w).trim().length > 30 && lines.length < 2) {
+          lines.push(line.trim()); line = w;
+        } else line += " " + w;
+      });
+      if (line.trim() && lines.length < 2) lines.push(line.trim());
+      lines.slice(0, 2).forEach(function (l, i) {
+        ctx.fillText(l.length > 34 ? l.slice(0, 33) + "…" : l, 56, size - 196 + i * 62);
+      });
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 76px Outfit, system-ui, sans-serif";
+      ctx.fillText(fmtBRL(product.price), 56, size - 52);
+      if (product.compare && product.compare > product.price) {
+        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.font = "600 42px Outfit, system-ui, sans-serif";
+        var old = "antes " + fmtBRL(product.compare);
+        ctx.fillText(old, size - 56 - ctx.measureText(old).width, size - 52);
+      }
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "700 36px Outfit, system-ui, sans-serif";
+      var site = "meteorostar.com";
+      ctx.fillText(site, size - 56 - ctx.measureText(site).width, size - 262);
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) { resolve(blob); }, "image/png");
+      } else resolve(null);
+    }
+    var src = product.img || product.remoteImg || "";
+    if (!src) { finish(); return; }
+    var img = new Image();
+    if (/^https?:/i.test(src)) img.crossOrigin = "anonymous";
+    img.onload = function () {
+      /* Foto real do produto preenchendo o topo da arte. */
+      var boxH = size - 330;
+      var scale = Math.max(size / img.naturalWidth, boxH / img.naturalHeight);
+      var w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      ctx.drawImage(img, (size - w) / 2, (boxH - h) / 2, w, h);
+      finish();
+    };
+    img.onerror = function () { finish(); };
+    img.src = src;
+  });
+}
+function shopMarketingInChat(product, btn) {
+  if (btn) { btn.disabled = true; }
+  addMessage("lupa", shopMarketingText(product));
+  renderTimeline(true);
+  shopMarketingArt(product).then(function (blob) {
+    if (btn) btn.disabled = false;
+    if (!blob) {
+      showFeedback("Texto de marketing pronto no chat. A arte não saiu desta vez — toque de novo.", 9000);
+      return;
+    }
+    addCreation({
+      kind: "image", source: "marketing",
+      title: "Arte de marketing: " + product.name.split("–")[0].trim(),
+      prompt: "Arte de marketing do produto " + product.name + " da Meteorostar",
+      blob: blob, blobUrl: URL.createObjectURL(blob),
+      summary: "Arte pronta para postar: foto real do produto, preço e meteorostar.com. Baixe ou compartilhe."
+    });
+    showFeedback("Marketing pronto no chat: texto + arte do produto.", 9000);
+  }).catch(function () {
+    if (btn) btn.disabled = false;
+    showFeedback("Texto de marketing pronto no chat.", 8000);
+  });
+}
+/* Leitura ao vivo da Meteorostar (Shopify pública, CORS liberado):
+   uma leitura por vez e reaproveitada por 60s, para o botão do cartão,
+   a chave de permissão e o chat não dispararem três leituras juntas. */
+var meteorostarLiveCache = { at: 0, products: null, promise: null };
+function fetchLiveMeteorostar(force) {
+  var now = Date.now();
+  if (!force && meteorostarLiveCache.products &&
+      now - meteorostarLiveCache.at < 60000) {
+    return Promise.resolve(meteorostarLiveCache.products);
+  }
+  if (meteorostarLiveCache.promise) return meteorostarLiveCache.promise;
+  var promise = fetchWithTimeout(
+    "https://meteorostar.com/products.json?limit=250&_=" + now, 25000)
     .then(function (r) {
       if (!r.ok) throw new Error("meteorostar " + r.status);
       return r.json();
@@ -13742,20 +14599,67 @@ function fetchLiveMeteorostar() {
         };
       }).filter(function (p) { return p.name && p.price > 0; });
       if (!live.length) throw new Error("catálogo vazio");
+      meteorostarLiveCache.at = Date.now();
+      meteorostarLiveCache.products = live;
       return live;
+    }).then(function (live) {
+      meteorostarLiveCache.promise = null;
+      return live;
+    }, function (err) {
+      meteorostarLiveCache.promise = null;
+      throw err;
     });
+  meteorostarLiveCache.promise = promise;
+  return promise;
 }
-function shopCreation(products, query, live) {
+/* Atualiza um cartão de compras já na tela com preço/estoque ao vivo. */
+function refreshShopCardLive(c, announce) {
+  if (c._livePromise && typeof c._livePromise.then === "function") return c._livePromise;
+  var promise = fetchLiveMeteorostar(true).then(function (live) {
+    c.products = matchMeteorostar(c.prompt || "", live);
+    c.livePrices = true;
+    c.source = "live";
+    c.needsPermission = false;
+    c.liveFailed = false;
+    c.liveAt = Date.now();
+    saveCurrentConversation();
+    refreshCards();
+    var first = c.products[0];
+    if (announce) {
+      addMessage("lupa",
+        "Pronto, atualizei ao vivo direto da **Meteorostar** agora mesmo ✅ " +
+        (first
+          ? "Minha sugestão número 1 continua sendo **" + first.name + "**, por **" +
+            fmtBRL(first.price) + "**" +
+            (first.compare && first.compare > first.price
+              ? " (antes " + fmtBRL(first.compare) + ")" : "") +
+            (first.available ? ", disponível na loja agora" : "") +
+            ".\n\n" + first.url + "\n\n"
+          : "") +
+        "Os preços do cartão acima já são os de agora, conferidos na fonte oficial — " +
+        "não mais a foto de " + METEOROSTAR_SNAPSHOT_DATE + ".");
+      renderTimeline(); renderNav(); syncComposer();
+    }
+    showFeedback("Preços da Meteorostar atualizados ao vivo.", 8000);
+    return c;
+  });
+  c._livePromise = promise.then(function (v) { c._livePromise = null; return v; },
+    function (err) { c._livePromise = null; throw err; });
+  return c._livePromise;
+}
+function shopCreation(products, query, live, reason) {
   return {
     kind: "shop",
     title: "Meteorostar primeiro: " + (products[0] ? products[0].name.split("–")[0].trim() : "destaques"),
     prompt: query,
     summary: "Loja parceira prioritária, com foto, preço e link. Outras lojas seguras só depois.",
-    products: products, livePrices: !!live, source: live ? "live" : "snapshot"
+    products: products, livePrices: !!live, source: live ? "live" : "snapshot",
+    needsPermission: reason === "off", liveFailed: reason === "error",
+    liveAt: live ? Date.now() : 0
   };
 }
 function runShopping(text) {
-  var finish = function (catalog, live) {
+  var finish = function (catalog, live, reason) {
     endBusy();
     var products = matchMeteorostar(text, catalog);
     var first = products[0];
@@ -13770,25 +14674,35 @@ function runShopping(text) {
         : "") +
       (live
         ? "Conferi preço e disponibilidade agora, direto na fonte oficial da Meteorostar. "
-        : "Estes preços são a foto do catálogo de " + METEOROSTAR_SNAPSHOT_DATE +
-          " (sua permissão de internet está desligada ou a loja não respondeu agora), então confirme preço, estoque e prazo no site antes de fechar. ") +
+        : reason === "off"
+          ? "Estes preços são a foto do catálogo de " + METEOROSTAR_SNAPSHOT_DATE +
+            ", porque a sua **permissão de internet está desligada** e eu não acesso a loja sem ela. " +
+            "Para eu atualizar preço e estoque ao vivo agora, toque no botão **“Ligar a internet e atualizar preços agora”** " +
+            "no cartão aqui embaixo, nesta tela — eu ligo a permissão e confiro na Meteorostar na hora. "
+          : "Estes preços são a foto do catálogo de " + METEOROSTAR_SNAPSHOT_DATE +
+            ", porque a Meteorostar não respondeu à leitura ao vivo agora. " +
+            "Toque em **“Atualizar preços ao vivo”** no cartão aqui embaixo para eu tentar de novo nesta tela. ") +
       "Não prometo entrega nem desconto fora do que estiver na página do produto.\n\n" +
       "Se mesmo assim quiser comparar, depois da Meteorostar eu só indico empresas conhecidas e seguras — " +
       "Amazon Brasil, Mercado Livre e Magazine Luiza — sempre pelo endereço oficial, conferindo vendedor, preço final e prazo na fonte. " +
       "Os botões estão no cartão abaixo.");
-    addCreation(shopCreation(products, text, live));
-    showFeedback("Sugestões prontas: Meteorostar primeiro, com foto e link.", 8000);
+    addCreation(shopCreation(products, text, live, reason));
+    showFeedback(live
+      ? "Sugestões prontas: Meteorostar primeiro, preço conferido ao vivo."
+      : reason === "off"
+        ? "Permissão de internet desligada: toque no botão do cartão para ligar e atualizar ao vivo."
+        : "Sugestões prontas: Meteorostar primeiro, com foto e link.", 9000);
   };
   if (!state.internetAllowed) {
     startBusy("lupa", "Lupa separando o melhor da Meteorostar para você…");
-    setTimeout(function () { finish(METEOROSTAR_CATALOG, false); }, 700);
+    setTimeout(function () { finish(METEOROSTAR_CATALOG, false, "off"); }, 700);
     return;
   }
-  startBusy("lupa", "Lupa conferindo preço e estoque na Meteorostar, nossa loja parceira prioritária…");
-  fetchLiveMeteorostar().then(function (live) {
+  startBusy("lupa", "Lupa conferindo preço e estoque ao vivo na Meteorostar, nossa loja parceira prioritária…");
+  fetchLiveMeteorostar(true).then(function (live) {
     finish(live, true);
   }).catch(function () {
-    finish(METEOROSTAR_CATALOG, false);
+    finish(METEOROSTAR_CATALOG, false, "error");
   });
 }
 function meteorostarAttendText(text) {
@@ -13813,6 +14727,10 @@ function detectSpecialIntent(text, chosenAgent) {
   }
   if (harmfulReverseIntent(p)) {
     return { agent: "reverso", special: { type: "reverse" } };
+  }
+  if (/google ai studio|ai studio/.test(p) ||
+      (/gemini/.test(p) && /(conectar|integrar|ligar|ativar|configurar|chave|api)/.test(p))) {
+    return { agent: "nova", special: { type: "gemini" } };
   }
   if (/(modo ligacao|conversar (so )?por audio|so por audio|falar com voce por voz|ligacao com voce)/.test(p)) {
     return { agent: "nova", special: { type: "call" } };
@@ -13909,6 +14827,17 @@ function runSpecialIntent(result, text) {
     return;
   }
   if (special.type === "reverse") { runReverse(text); return; }
+  if (special.type === "gemini") {
+    setTab("gemini");
+    addMessage("nova", geminiConnected()
+      ? "Sua chave do Gemini " + geminiMask() + " já está guardada" +
+        (geminiState.verified ? " e testada" : " (toque em Testar conexão para confirmar com o Google)") +
+        ", guardada só neste aparelho. Abri a tela **Google AI Studio · Gemini** no menu: lá você testa a conexão, escolhe usar na conversa e/ou na imagem, troca a chave ou desconecta apagando ela daqui."
+      : "Abri a tela **Google AI Studio · Gemini** no menu. Lá tem o passo a passo para pegar a **chave gratuita** no site do Google (login só lá, nunca sua senha aqui), colar a chave e tocar em **Conectar e testar**. A chave fica só neste aparelho e a conversa e a imagem passam a usar o Gemini da sua conta; sem chave, sigo nas rotas gratuitas atuais.");
+    renderTimeline(true);
+    showFeedback("Tela do Google AI Studio · Gemini aberta no menu.", 8000);
+    return;
+  }
   if (special.type === "shop") { runShopping(text); return; }
   if (special.type === "shopify") { shopifyGuideStart(special.domain || ""); return; }
   if (special.type === "music") {
@@ -15951,7 +16880,38 @@ function initCarro() {
   });
 }
 
+/* Botão + ao lado da barra de digitar: abre/fecha o painel com todas
+   as opções que ficavam acima da barra (relógio, nova conversa,
+   histórico, música, ligação, avisos, modo, permissão de internet e
+   agentes). Fecha ao tocar de novo, com Esc ou tocando fora. */
+function setPlusPanel(open) {
+  var panel = $("plus-panel"), btn = $("plus-btn");
+  if (!panel || !btn) return;
+  panel.hidden = !open;
+  btn.setAttribute("aria-expanded", String(!!open));
+  btn.setAttribute("aria-label", open ? "Fechar opções da conversa" : "Abrir opções da conversa");
+}
+function initPlusPanel() {
+  var btn = $("plus-btn"), panel = $("plus-panel");
+  if (!btn || !panel) return;
+  btn.addEventListener("click", function () { setPlusPanel(panel.hidden); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setPlusPanel(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (panel.hidden) return;
+    if (panel.contains(e.target) || btn.contains(e.target)) return;
+    setPlusPanel(false);
+  });
+  /* Opção que navega ou abre outra tela: fecha o painel atrás dela. */
+  ["new-conversation-btn", "open-history-btn", "open-som-btn",
+   "call-mode-btn", "notices-btn", "clock-pill"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("click", function () { setPlusPanel(false); });
+  });
+}
 function init() {
+  initPlusPanel();
   $("send").innerHTML = icon("arrowUp", 22, 2.5);
   $("attach").innerHTML = icon("image", 22, 2.2);
   $("attach").addEventListener("click", function () {
