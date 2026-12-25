@@ -797,6 +797,42 @@
   .ad-slot-menu .ad-badge{width:40px;height:40px;font-size:20px}
   .ad-slot-menu .ad-img{width:44px;height:44px}
   @media (max-width:560px){.ad-img{width:52px;height:52px}.ad-cta{display:none}}
+  /* Estúdio Blender 3D */
+  .b3-viewport{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);
+    background:linear-gradient(180deg,#1b1e2e 0%,#23263a 55%,#171926 100%);min-height:340px}
+  .b3-viewport canvas{display:block;width:100%;height:min(56dvh,520px);min-height:340px;touch-action:none;cursor:grab}
+  .b3-viewport canvas:active{cursor:grabbing}
+  .b3-hud{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+  .b3-hud span{background:rgba(10,10,20,.62);color:#f3f4ff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+  .b3-hud .b3-sel{background:#e87d0d;color:#fff}
+  .b3-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  .b3-toolbar .chip-btn{min-height:44px}
+  .b3-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media (max-width:760px){.b3-grid{grid-template-columns:1fr}}
+  .b3-outliner{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+  .b3-obj{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);
+    border-radius:12px;padding:8px 10px;text-align:left;width:100%}
+  .b3-obj.active{outline:3px solid color-mix(in srgb,#e87d0d 55%,transparent)}
+  .b3-obj .dot{width:16px;height:16px;border-radius:5px;flex-shrink:0;border:1px solid rgba(0,0,0,.25)}
+  .b3-obj .nm{flex:1;min-width:0;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .b3-obj .mini{min-width:38px;min-height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-alt);font-size:15px}
+  .b3-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:10px}
+  .b3-sliders label{font-size:13px;font-weight:700;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+  .b3-sliders input[type=range]{width:100%;min-height:32px}
+  .b3-sliders output{color:var(--text);font-variant-numeric:tabular-nums}
+  .b3-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .b3-row label{font-size:13.5px;font-weight:700;color:var(--dim);display:flex;align-items:center;gap:8px}
+  .b3-row input[type=color]{width:52px;height:42px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:3px}
+  .b3-row select,.b3-ai input[type=text]{min-height:48px;border:1px solid var(--border);border-radius:13px;
+    background:var(--surface);color:var(--text);padding:0 13px;font:inherit}
+  .b3-ai{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .b3-ai input[type=text]{flex:1;min-width:min(100%,260px)}
+  .b3-progress{height:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden;margin-top:10px}
+  .b3-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e87d0d,#f59e0b);transition:width .35s ease}
+  .b3-frame{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .b3-frame input[type=range]{flex:1;min-width:140px;min-height:36px}
+  .b3-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .b3-stats span{border:1px solid var(--border);background:var(--surface-alt);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -829,7 +865,7 @@
           </button>
         </div>
         <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps, jogos</strong> e <strong>sites completos</strong> — cada um conforme o seu comando —, com uma equipe de agentes especialistas. Na aba <strong>Loja</strong>, você pega minha <strong>API</strong> para vender na sua loja online: eu atendo os clientes, sugiro produtos e gero vídeo de marketing. Também busco <strong>vídeos no YouTube</strong> para assistir aqui, trago <strong>trailer e onde assistir filme legalmente</strong>, analiso código com <strong>engenharia reversa</strong>, gero <strong>música e áudio</strong>, traduzo áudio falado e cantado, crio projeto de <strong>sistema operacional do zero</strong> e guardo seu <strong>histórico</strong> no seu perfil com ID próprio.</p>
-        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Play Store e Chrome nos emuladores</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Play Store e Chrome nos emuladores</span><span>Blender 3D: gera modelo p/ jogos</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
         <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave, e as criações nascem e abrem aqui dentro — nada de link para outro site nem vídeo tirado da internet como se fosse gerado. A imagem tenta primeiro o FLUX em GPU gratuita (sem marca visível); se a cota dele acabar, entra a rota reserva, que põe uma marquinha do serviço no canto, e eu aviso no cartão. O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia — quando a cota de um modelo acaba, troco de rota sozinha e, se todas acabarem, aviso com honestidade em vez de entregar slide ou vídeo mudo.</p>
         <details class="limits">
           <summary>O que eu consigo fazer — e meus limites honestos</summary>
@@ -1076,6 +1112,142 @@
         </details>
       </section>
       <p class="hint">Dica: peça na conversa “crie um app de lista de compras” ou “crie um site para minha loja”, volte aqui e abra a criação no Android e no PC para testar como fica em cada tela.</p>
+    </main>
+  </div>
+
+  <div class="view" id="view-blender" hidden>
+    <main class="wrap" style="max-width:980px">
+      <h2 class="page-title">🧊 Blender 3D · Estúdio da Nova</h2>
+      <p class="page-sub">Integração com o Blender aqui dentro: <strong>gere modelos 3D por comando ou por imagem</strong> (para jogos e para o Blender), monte e edite na viewport 3D girando, pinte cor e textura, anime com quadros-chave, <strong>importe OBJ, STL, glTF/GLB</strong> (e analise .blend), <strong>baixe GLB, OBJ, STL</strong> e o script que recria a cena no Blender — ou conecte com o <strong>Blender de verdade no seu PC</strong> pelo add-on ponte da Nova. O modelo também entra nos <strong>jogos criados aqui</strong>.</p>
+      <p class="panel-sub"><strong>Honesto:</strong> a geração monta o modelo com peças 3D reais compostas pela Nova (não é foto nem serviço pago de IA 3D) — o arquivo baixado é modelo de verdade, abre no Blender, Unity, Godot e Unreal. O .blend é o formato interno do Blender: aqui eu leio e analiso o arquivo, mas não edito ele direto na página; para editar, exporte GLB/OBJ no Blender ou use a ponte abaixo.</p>
+
+      <section class="panel" aria-labelledby="b3-ai-title">
+        <h3 id="b3-ai-title">✨ Gerar modelo 3D com a Nova (para jogo e Blender)</h3>
+        <p class="panel-sub">Descreva o modelo: carro, robô, dragão, casa, castelo, foguete, espada, cachorro, árvore, barco, avião, planeta, baú do tesouro… diga a cor e o estilo (metálico, xadrez, madeira, neon). Ou envie uma <strong>imagem</strong> e ela vira modelo 3D em relevo ou silhueta extrudada, com as cores da foto.</p>
+        <form class="b3-ai" id="b3-ai-form">
+          <input type="text" id="b3-ai-prompt" autocomplete="off" placeholder="Ex.: um carro de corrida vermelho metálico para jogo" aria-label="Descreva o modelo 3D para gerar">
+          <button type="submit" class="chip-btn solid" id="b3-ai-go" style="min-height:52px;padding:0 20px">Gerar modelo 3D</button>
+          <label class="chip-btn emu-file" style="min-height:52px">🖼️ Gerar de uma imagem
+            <input type="file" id="b3-ai-image" accept="image/*" hidden></label>
+          <label>Modo da imagem
+            <select id="b3-image-mode" aria-label="Modo de gerar modelo da imagem">
+              <option value="relevo">Relevo 3D com cores</option>
+              <option value="silhueta">Silhueta extrudada</option>
+            </select></label>
+        </form>
+        <div class="panel-actions" id="b3-examples"></div>
+        <div class="b3-progress" id="b3-progress" hidden aria-hidden="true"><span id="b3-progress-bar"></span></div>
+        <p class="store-status" id="b3-ai-status" role="status"></p>
+      </section>
+
+      <div class="b3-viewport" style="margin-top:14px">
+        <canvas id="b3-canvas" aria-label="Viewport 3D do estúdio Blender da Nova. Arraste para girar, pinçe ou role para zoom."></canvas>
+        <div class="b3-hud"><span id="b3-hud-name">Cena 3D</span><span class="b3-sel" id="b3-hud-sel">Nada selecionado</span><span>Arraste: girar · Pinça/roda: zoom</span></div>
+      </div>
+      <div class="b3-stats" id="b3-stats"></div>
+      <p class="store-status" id="b3-status" role="status"></p>
+
+      <div class="b3-toolbar" role="group" aria-label="Adicionar objetos 3D">
+        <button type="button" class="chip-btn" data-b3-add="cube">🧊 Cubo</button>
+        <button type="button" class="chip-btn" data-b3-add="sphere">🔮 Esfera</button>
+        <button type="button" class="chip-btn" data-b3-add="cylinder">🛢️ Cilindro</button>
+        <button type="button" class="chip-btn" data-b3-add="cone">🔺 Cone</button>
+        <button type="button" class="chip-btn" data-b3-add="torus">🍩 Toro</button>
+        <button type="button" class="chip-btn" data-b3-add="plane">⬜ Plano</button>
+        <button type="button" class="chip-btn solid" id="b3-spin">⏸️ Parar giro da prévia</button>
+        <button type="button" class="chip-btn" id="b3-wire">Arame (wireframe)</button>
+        <button type="button" class="chip-btn" id="b3-frame-view">Enquadrar câmera</button>
+        <label class="chip-btn emu-file">📂 Importar OBJ/STL/GLB/.blend
+          <input type="file" id="b3-import" accept=".obj,.stl,.gltf,.glb,.blend" hidden></label>
+      </div>
+
+      <div class="b3-grid">
+        <section class="panel" aria-labelledby="b3-out-title">
+          <h3 id="b3-out-title">Objetos da cena (Outliner)</h3>
+          <div class="b3-outliner" id="b3-outliner"></div>
+          <div class="panel-actions">
+            <button type="button" class="chip-btn" id="b3-duplicate">Duplicar selecionado</button>
+            <button type="button" class="chip-btn" id="b3-mirror">Espelhar no X</button>
+            <button type="button" class="chip-btn" id="b3-array">Repetir ×3 (array)</button>
+            <button type="button" class="chip-btn" id="b3-delete">Apagar selecionado</button>
+            <button type="button" class="chip-btn" id="b3-clear">Limpar cena</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="b3-edit-title">
+          <h3 id="b3-edit-title">Editar selecionado</h3>
+          <p class="panel-sub" id="b3-edit-name">Toque num objeto da lista ou na cena.</p>
+          <div class="b3-sliders" id="b3-sliders"></div>
+          <div class="b3-row">
+            <label>Cor / material <input type="color" id="b3-color" value="#e87d0d" aria-label="Cor do objeto selecionado"></label>
+            <label>Textura
+              <select id="b3-pattern" aria-label="Textura do objeto selecionado">
+                <option value="0">Lisa</option>
+                <option value="1">Xadrez</option>
+                <option value="2">Listras</option>
+                <option value="3">Pontos</option>
+                <option value="4">Mármore</option>
+                <option value="5">Madeira</option>
+              </select></label>
+          </div>
+          <div class="b3-sliders">
+            <label>Metálico <output id="b3-metal-out">0,10</output><input type="range" id="b3-metal" min="0" max="100" value="10"></label>
+            <label>Rugosidade <output id="b3-rough-out">0,55</output><input type="range" id="b3-rough" min="0" max="100" value="55"></label>
+          </div>
+          <h3 style="margin-top:18px">Animação (quadros-chave)</h3>
+          <p class="panel-sub">Mova/gire o objeto, grave o quadro, mude de novo em outro quadro e toque em Reproduzir — igual à timeline do Blender.</p>
+          <div class="b3-frame">
+            <button type="button" class="chip-btn solid" id="b3-play">▶ Reproduzir</button>
+            <input type="range" id="b3-frame" min="0" max="60" value="0" aria-label="Quadro atual da animação">
+            <strong>Quadro <span id="b3-frame-out">0</span>/60</strong>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="chip-btn" id="b3-key">◆ Gravar quadro-chave do selecionado</button>
+            <button type="button" class="chip-btn" id="b3-key-clear">Apagar quadros-chave</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="b3-export-title" style="margin-top:14px">
+        <h3 id="b3-export-title">⬇ Baixar e usar (Blender, jogos e Nova)</h3>
+        <p class="panel-sub"><strong>GLB</strong> é o formato de jogo (Blender, Unity, Godot, Unreal, web). <strong>OBJ+MTL</strong> abre em tudo. O <strong>script .py</strong> recria a cena dentro do Blender (Scripting → Abrir → Executar), com materiais e quadros-chave. O <strong>pacote de jogo (ZIP)</strong> junta GLB, OBJ, MTL, script, prévia PNG e README.</p>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="b3-export-glb">⬇ Baixar GLB (jogo/Blender)</button>
+          <button type="button" class="chip-btn solid" id="b3-export-obj">⬇ Baixar OBJ + MTL</button>
+          <button type="button" class="chip-btn" id="b3-export-stl">⬇ Baixar STL (impressão 3D)</button>
+          <button type="button" class="chip-btn" id="b3-export-py">⬇ Script para o Blender (.py)</button>
+          <button type="button" class="chip-btn" id="b3-export-png">⬇ Prévia PNG (render)</button>
+          <button type="button" class="chip-btn solid" id="b3-export-zip">⬇ Pacote de jogo completo (ZIP)</button>
+          <button type="button" class="chip-btn solid" id="b3-game">🎮 Criar jogo 3D com este modelo</button>
+          <button type="button" class="chip-btn" id="b3-save-game">Guardar modelo p/ próximos jogos</button>
+        </div>
+        <p class="store-status" id="b3-export-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="b3-bridge-title" style="margin-top:14px">
+        <h3 id="b3-bridge-title">🔌 Ponte com o Blender do seu PC (add-on da Nova)</h3>
+        <p class="panel-sub">Com o Blender aberto no computador, a Nova conversa com ele de verdade pela rede local: <strong>envia esta cena para dentro do Blender</strong> e <strong>traz a cena do Blender para cá</strong>. Instale o add-on uma vez (grátis, código aberto no arquivo), ligue a ponte no painel da Nova dentro do Blender e toque em Conectar aqui — tudo só no seu aparelho (127.0.0.1), com a sua permissão, sem senha.</p>
+        <p class="store-status" id="b3-bridge-status" role="status">Ponte ainda não conectada. Baixe o add-on, instale no Blender do PC e ligue a ponte lá.</p>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="b3-addon">⬇ Baixar add-on ponte p/ Blender (.py)</button>
+          <button type="button" class="chip-btn solid" id="b3-connect">Conectar ao Blender do PC</button>
+          <button type="button" class="chip-btn" id="b3-send-blender" disabled>Enviar cena → Blender</button>
+          <button type="button" class="chip-btn" id="b3-from-blender" disabled>Trazer cena ← Blender</button>
+          <a class="chip-btn" href="https://www.blender.org/download/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Baixar o Blender grátis (site oficial)</a>
+        </div>
+        <details class="limits" style="margin:14px 0 0;max-width:none">
+          <summary>Como instalar a ponte (2 minutos, no computador)</summary>
+          <ul>
+            <li>Baixe o <strong>add-on ponte (.py)</strong> acima e abra o <strong>Blender</strong> no PC (grátis em blender.org).</li>
+            <li>No Blender: <strong>Editar → Preferências → Add-ons → Instalar…</strong> e escolha o arquivo <strong>nova2_ponte_blender.py</strong>. Marque a caixinha para ativar.</li>
+            <li>Na viewport 3D, aperte <strong>N</strong> para abrir a barra lateral e abra a aba <strong>Nova 2</strong>. Toque em <strong>Ligar ponte da Nova 2</strong>.</li>
+            <li>Volte aqui (mesmo computador) e toque em <strong>Conectar ao Blender do PC</strong>. Conectou: já pode enviar e trazer cenas.</li>
+            <li>Para desligar: <strong>Desligar ponte</strong> no Blender ou desative o add-on. A ponte só escuta no seu próprio aparelho (127.0.0.1:8765) e não pede senha nem manda nada para a internet.</li>
+          </ul>
+          <p style="margin:8px 0 0"><strong>Limites honestos:</strong> no celular não há Blender de verdade — lá o estúdio acima gera, edita e exporta o modelo, e o arquivo abre depois no Blender do PC. A ponte precisa do Blender aberto no mesmo computador desta página.</p>
+        </details>
+      </section>
+      <p class="hint">Dica: na conversa principal peça “gere um modelo 3D de um dragão azul para jogo” ou “abre o Blender” que eu trago você para cá já com o modelo girando.</p>
     </main>
   </div>
 
@@ -1883,6 +2055,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="agent-chip" id="open-som-btn">Música e áudio</button>
         <button type="button" class="agent-chip" id="open-filmes-btn">🎬 Filmes e séries</button>
         <button type="button" class="agent-chip" id="open-emu-btn">▶️ Play Store e Chrome</button>
+        <button type="button" class="agent-chip" id="open-blender-btn">🧊 Blender 3D · gerar modelo</button>
         <button type="button" class="agent-chip" id="call-mode-btn">📞 Conversar só por áudio</button>
         <button type="button" class="agent-chip" id="notices-btn" aria-label="Avisos da Nova 2">🔔 Avisos <span class="notice-badge" id="notices-badge" hidden>0</span></button>
         <button type="button" class="agent-chip" id="mode-btn" aria-label="Trocar modo: normal, criança ou idoso">Modo: normal</button>
@@ -1906,7 +2079,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
     <form class="composer-form" id="composer-form">
       <button type="button" id="plus-btn" aria-label="Abrir opções da conversa" aria-expanded="false" aria-controls="plus-panel">+<span class="notice-badge plus-badge" id="plus-badge" hidden>0</span></button>
       <button type="button" id="attach" aria-label="Enviar imagem, áudio ou arquivo para analisar"></button>
-      <input type="file" id="attach-input" accept="image/*,audio/*,.html,.htm,.js,.mjs,.ts,.tsx,.jsx,.css,.py,.java,.c,.h,.cpp,.cs,.php,.rb,.go,.rs,.json,.txt,.md,.sql,.asm,.s,.xml,.csv,.zip,.apk,.exe,.dll,.so,.bin" hidden>
+      <input type="file" id="attach-input" accept="image/*,audio/*,.html,.htm,.js,.mjs,.ts,.tsx,.jsx,.css,.py,.java,.c,.h,.cpp,.cs,.php,.rb,.go,.rs,.json,.txt,.md,.sql,.asm,.s,.xml,.csv,.zip,.apk,.exe,.dll,.so,.bin,.obj,.stl,.gltf,.glb,.blend" hidden>
       <label class="sr-only" for="draft">Mensagem para a Nova 2</label>
       <textarea id="draft" rows="1" placeholder="Escreva para a Nova 2… peça uma imagem, vídeo, app, jogo ou site"></textarea>
       <button type="submit" id="send" aria-label="Enviar mensagem" disabled></button>
@@ -2042,6 +2215,7 @@ var ICONS = {
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
   monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
   key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/>',
+  cube: '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/>',
   megaphone: '<path d="M3 11v3l4 .5V10.5z"/><path d="M7 10.5L19 5v13l-12-3.5"/><path d="M9 15v4.5a1.8 1.8 0 0 0 3.6 0V16"/>'
 };
 function icon(name, size, width) {
@@ -10520,6 +10694,7 @@ var TABS = [
   { id: "navegador", label: "Navegador da Nova", icon: "compass" },
   { id: "filmes", label: "Filmes e séries", icon: "film" },
   { id: "emuladores", label: "Emuladores · Play Store e Chrome", icon: "phone" },
+  { id: "blender", label: "Blender 3D · modelos p/ jogos", icon: "cube" },
   { id: "pena", label: "Pena · textos", icon: "pen" },
   { id: "reverso", label: "Reverso · código", icon: "code" },
   { id: "som", label: "Som · tradutor, música e voz", icon: "music" },
@@ -10645,6 +10820,7 @@ function setTab(tab) {
   $("view-navegador").hidden = tab !== "navegador";
   $("view-filmes").hidden = tab !== "filmes";
   $("view-emuladores").hidden = tab !== "emuladores";
+  $("view-blender").hidden = tab !== "blender";
   $("view-instalar").hidden = tab !== "instalar";
   $("view-som").hidden = tab !== "som";
   $("view-loja").hidden = tab !== "loja";
@@ -10665,6 +10841,7 @@ function setTab(tab) {
     if (!filmState.loaded && !filmState.items.length) filmLoadCategory(filmState.cat || "emalta");
   }
   else if (tab === "emuladores") renderEmulators();
+  else if (tab === "blender") renderBlender();
   else if (tab === "instalar") renderInstall();
   else if (tab === "loja") renderLoja();
   else if (tab === "publicidade") renderAdsPanel();
@@ -13618,6 +13795,13 @@ function handleUpload(file) {
     return;
   }
   var lowerName = (file.name || "").toLowerCase();
+  if (/\.(obj|stl|gltf|glb|blend)$/.test(lowerName)) {
+    setTab("blender");
+    b3ImportFile(file);
+    addMessage("dev", "Recebi seu arquivo 3D **" + file.name + "** e abri no **🧊 Estúdio Blender**: ele gira na prévia, dá para editar cor/textura, animar, baixar em GLB/OBJ para jogo e Blender ou criar um jogo 3D com ele. Se for .blend, eu analiso e mostro como trazer editável pela ponte.");
+    renderTimeline(); renderNav(); syncComposer();
+    return;
+  }
   var isAudio = (file.type && file.type.indexOf("audio") === 0) ||
     /\.(mp3|wav|ogg|m4a|aac|flac|webm)$/.test(lowerName);
   if (isAudio) {
@@ -18637,6 +18821,9 @@ function detectSpecialIntent(text, chosenAgent) {
   }
   var generatingVideo = /(gere|gera|gerar|crie|cria|criar|faca|faz|fazer|anime|produza|monte|monta).{0,40}(video|animacao|clipe|personagem|avatar|mascote|boneco|app|jogo|site|imagem)/.test(p) ||
     !!speechIntentOf(text);
+  if (/blender|modelo 3d|objeto 3d|modelagem 3d|gerar (um )?3d|exportar (glb|obj|stl)|arquivo (glb|obj|blend)/.test(p)) {
+    return { agent: "dev", special: { type: "blender" } };
+  }
   if (/(play store|playstore|loja de aplicativos|instalar (um )?app no (celular|emulador|android))/.test(p)) {
     return { agent: "dev", special: { type: "playstore" } };
   }
@@ -18743,6 +18930,7 @@ function runSpecialIntent(result, text) {
     renderTimeline(true);
     return;
   }
+  if (special.type === "blender") { b3OpenFromChat(text); return; }
   if (special.type === "playstore") {
     setTab("emuladores");
     playOpenStore();
@@ -20906,6 +21094,8 @@ function initPlusPanel() {
   if (filmesBtn) filmesBtn.addEventListener("click", function () { openFilmes(); });
   var emuBtn = $("open-emu-btn");
   if (emuBtn) emuBtn.addEventListener("click", function () { setTab("emuladores"); });
+  var blenderBtn = $("open-blender-btn");
+  if (blenderBtn) blenderBtn.addEventListener("click", function () { setTab("blender"); });
   var btn = $("plus-btn"), panel = $("plus-panel");
   if (!btn || !panel) return;
   btn.addEventListener("click", function () { setPlusPanel(panel.hidden); });
@@ -20919,7 +21109,7 @@ function initPlusPanel() {
   });
   /* Opção que navega ou abre outra tela: fecha o painel atrás dela. */
   ["new-conversation-btn", "open-history-btn", "open-som-btn", "open-filmes-btn", "open-emu-btn",
-   "call-mode-btn", "notices-btn", "clock-pill"].forEach(function (id) {
+   "call-mode-btn", "notices-btn", "clock-pill", "open-blender-btn"].forEach(function (id) {
     var el = $(id);
     if (el) el.addEventListener("click", function () { setPlusPanel(false); });
   });
@@ -21560,6 +21750,1952 @@ function initIso() {
     $("iso-status").textContent = "Porte baixado (ZIP): passo a passo de VirtualBox, Android Studio/BlueStacks e scripts QEMU. Sistema pesado roda nativo na VM; a Nova continua conectada pelo navegador.";
   });
 }
+/* ---------- Blender 3D: estúdio, geração de modelos e ponte ----------
+   Viewport WebGL própria, objetos com malha real (posições/índices),
+   importação OBJ/STL/glTF/GLB, análise de .blend, exportação
+   GLB/OBJ/STL/script bpy e ponte local com o Blender do PC via add-on.
+   A geração por comando compõe peças 3D reais (primitivas moldadas);
+   por imagem, relevo/silhueta com as cores da foto. Sem fingir serviço
+   pago de IA 3D: o arquivo exportado é modelo de verdade. */
+var b3 = {
+  objects: [], selectedId: null, nextId: 1, modelName: "Cena da Nova 2",
+  yaw: -0.65, pitch: 0.42, dist: 7.2, target: [0, 0.85, 0],
+  spin: true, wire: false, gl: null, prog: null, raf: 0, lastT: 0,
+  frame: 0, playing: false, playT: 0, bridge: false, inited: false,
+  drag: null, pointers: {}
+};
+function b3Status(msg) { var el = $("b3-status"); if (el) el.textContent = msg; }
+function b3HexRgb(hex) {
+  var m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return [0.91, 0.49, 0.05];
+  var n = parseInt(m[1], 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+function b3RgbHex(rgb) {
+  function p(v) { var s = Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16); return s.length < 2 ? "0" + s : s; }
+  return "#" + p(rgb[0]) + p(rgb[1]) + p(rgb[2]);
+}
+function b3Normals(pos, idx) {
+  var nor = new Float32Array(pos.length);
+  for (var i = 0; i < idx.length; i += 3) {
+    var a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+    var ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    var vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    [a, b, c].forEach(function (o) { nor[o] += nx; nor[o + 1] += ny; nor[o + 2] += nz; });
+  }
+  for (var j = 0; j < nor.length; j += 3) {
+    var l = Math.hypot(nor[j], nor[j + 1], nor[j + 2]) || 1;
+    nor[j] /= l; nor[j + 1] /= l; nor[j + 2] /= l;
+  }
+  return nor;
+}
+function b3Mesh(posArr, idxArr, colArr) {
+  var pos = new Float32Array(posArr), idx = new Uint32Array(idxArr);
+  return { pos: pos, idx: idx, nor: b3Normals(pos, idx),
+    col: colArr ? new Float32Array(colArr) : null, buf: null };
+}
+function b3BoxMesh(w, h, d) {
+  w = (w || 1) / 2; h = (h || 1) / 2; d = (d || 1) / 2;
+  var faces = [
+    [[-w,-h,d],[w,-h,d],[w,h,d],[-w,h,d]], [[w,-h,-d],[-w,-h,-d],[-w,h,-d],[w,h,-d]],
+    [[w,-h,d],[w,-h,-d],[w,h,-d],[w,h,d]], [[-w,-h,-d],[-w,-h,d],[-w,h,d],[-w,h,-d]],
+    [[-w,h,d],[w,h,d],[w,h,-d],[-w,h,-d]], [[-w,-h,-d],[w,-h,-d],[w,-h,d],[-w,-h,d]]];
+  var pos = [], idx = [];
+  faces.forEach(function (f, fi) {
+    f.forEach(function (v) { pos.push(v[0], v[1], v[2]); });
+    var o = fi * 4; idx.push(o, o + 1, o + 2, o, o + 2, o + 3);
+  });
+  return b3Mesh(pos, idx);
+}
+function b3SphereMesh(r, seg, rings) {
+  r = r || 0.6; seg = seg || 24; rings = rings || 16;
+  var pos = [], idx = [];
+  for (var y = 0; y <= rings; y++) {
+    var phi = Math.PI * y / rings;
+    for (var x = 0; x <= seg; x++) {
+      var th = 2 * Math.PI * x / seg;
+      pos.push(r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
+    }
+  }
+  for (var yy = 0; yy < rings; yy++) for (var xx = 0; xx < seg; xx++) {
+    var a = yy * (seg + 1) + xx, b = a + seg + 1;
+    idx.push(a, b, a + 1, b, b + 1, a + 1);
+  }
+  return b3Mesh(pos, idx);
+}
+function b3CylMesh(r, h, seg, rTop) {
+  r = r || 0.45; h = h || 1.1; seg = seg || 26; rTop = rTop === undefined ? r : rTop;
+  var pos = [], idx = [], i, th;
+  for (i = 0; i <= seg; i++) { th = 2 * Math.PI * i / seg;
+    pos.push(r * Math.cos(th), -h / 2, r * Math.sin(th), rTop * Math.cos(th), h / 2, rTop * Math.sin(th)); }
+  for (i = 0; i < seg; i++) { var a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  var baseC = pos.length / 3; pos.push(0, -h / 2, 0);
+  var topC = pos.length / 3; pos.push(0, h / 2, 0);
+  for (i = 0; i < seg; i++) {
+    idx.push(baseC, i * 2 + 2, i * 2);
+    idx.push(topC, i * 2 + 1, i * 2 + 3);
+  }
+  return b3Mesh(pos, idx);
+}
+function b3TorusMesh(R, r, seg, tube) {
+  R = R || 0.62; r = r || 0.24; seg = seg || 30; tube = tube || 16;
+  var pos = [], idx = [];
+  for (var i = 0; i <= seg; i++) {
+    var u = 2 * Math.PI * i / seg;
+    for (var j = 0; j <= tube; j++) {
+      var v = 2 * Math.PI * j / tube;
+      var cx = (R + r * Math.cos(v)) * Math.cos(u), cz = (R + r * Math.cos(v)) * Math.sin(u);
+      pos.push(cx, r * Math.sin(v), cz);
+    }
+  }
+  for (var a = 0; a < seg; a++) for (var b = 0; b < tube; b++) {
+    var p = a * (tube + 1) + b, q = p + tube + 1;
+    idx.push(p, q, p + 1, q, q + 1, p + 1);
+  }
+  return b3Mesh(pos, idx);
+}
+function b3PlaneMesh(w, d) {
+  w = (w || 2) / 2; d = (d || 2) / 2;
+  return b3Mesh([-w,0,-d, w,0,-d, w,0,d, -w,0,d], [0,2,1, 0,3,2, 0,1,2, 0,2,3]);
+}
+function b3PrismMesh(w, h, d) {
+  w /= 2; d /= 2;
+  var v = [[-w,0,-d],[w,0,-d],[0,h,-d],[-w,0,d],[w,0,d],[0,h,d]];
+  var pos = []; v.forEach(function (p) { pos.push(p[0], p[1], p[2]); });
+  return b3Mesh(pos, [0,1,2, 4,3,5, 0,3,4, 0,4,1, 1,4,5, 1,5,2, 3,0,2, 3,2,5]);
+}
+function b3PrimMesh(kind) {
+  if (kind === "sphere") return b3SphereMesh(0.62);
+  if (kind === "cylinder") return b3CylMesh(0.45, 1.15);
+  if (kind === "cone") return b3CylMesh(0.58, 1.2, 26, 0.001);
+  if (kind === "torus") return b3TorusMesh();
+  if (kind === "plane") return b3PlaneMesh(2.2, 2.2);
+  return b3BoxMesh(1.1, 1.1, 1.1);
+}
+var B3_KIND_LABEL = { cube: "Cubo", sphere: "Esfera", cylinder: "Cilindro", cone: "Cone",
+  torus: "Toro", plane: "Plano", mesh: "Malha" };
+function b3Add(kind, name, color, pos, rot, scale, mesh, mat) {
+  var o = {
+    id: b3.nextId++, kind: kind || "mesh",
+    name: name || (B3_KIND_LABEL[kind] || "Objeto") + " " + b3.nextId,
+    color: color || "#e87d0d",
+    pos: pos ? pos.slice() : [0, 0.6, 0],
+    rot: rot ? rot.slice() : [0, 0, 0],
+    scale: scale ? scale.slice() : [1, 1, 1],
+    mesh: mesh || b3PrimMesh(kind),
+    metal: mat && mat.metal !== undefined ? mat.metal : 0.1,
+    rough: mat && mat.rough !== undefined ? mat.rough : 0.55,
+    pattern: mat && mat.pattern ? mat.pattern : 0,
+    visible: true, keys: []
+  };
+  b3.objects.push(o);
+  return o;
+}
+function b3Selected() {
+  return b3.objects.filter(function (o) { return o.id === b3.selectedId; })[0] || null;
+}
+function b3Select(id) {
+  b3.selectedId = id;
+  renderBlenderPanel();
+  b3Draw();
+}
+function b3Clone(o, dx, mirrorX) {
+  var c = b3Add(o.kind, o.name + " cópia", o.color,
+    [mirrorX ? -o.pos[0] : o.pos[0] + (dx || 0.9), o.pos[1], o.pos[2]],
+    o.rot.slice(), [mirrorX ? -o.scale[0] : o.scale[0], o.scale[1], o.scale[2]],
+    o.mesh, { metal: o.metal, rough: o.rough, pattern: o.pattern });
+  c.visible = o.visible;
+  return c;
+}
+/* Matrizes 4x4 (coluna-major, padrão WebGL) */
+function b3Ident() { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+function b3Mul(a, b) {
+  var o = new Array(16);
+  for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] +
+      a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  }
+  return o;
+}
+function b3Persp(fovy, asp, near, far) {
+  var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+  return [f / asp,0,0,0, 0,f,0,0, 0,0,(far + near) * nf,-1, 0,0,2 * far * near * nf,0];
+}
+function b3LookAt(eye, center, up) {
+  function sub(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function cross(a, b) { return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]; }
+  function nrm(a) { var l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; }
+  var z = nrm(sub(eye, center)), x = nrm(cross(up, z)), y = cross(z, x);
+  return [x[0],y[0],z[0],0, x[1],y[1],z[1],0, x[2],y[2],z[2],0,
+    -(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]),
+    -(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]),
+    -(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]), 1];
+}
+function b3Model(o) {
+  var rx = o.rot[0] * Math.PI / 180, ry = o.rot[1] * Math.PI / 180, rz = o.rot[2] * Math.PI / 180;
+  var T = [1,0,0,0, 0,1,0,0, 0,0,1,0, o.pos[0], o.pos[1], o.pos[2], 1];
+  var Rx = [1,0,0,0, 0,Math.cos(rx),Math.sin(rx),0, 0,-Math.sin(rx),Math.cos(rx),0, 0,0,0,1];
+  var Ry = [Math.cos(ry),0,-Math.sin(ry),0, 0,1,0,0, Math.sin(ry),0,Math.cos(ry),0, 0,0,0,1];
+  var Rz = [Math.cos(rz),Math.sin(rz),0,0, -Math.sin(rz),Math.cos(rz),0,0, 0,0,1,0, 0,0,0,1];
+  var S = [o.scale[0],0,0,0, 0,o.scale[1],0,0, 0,0,o.scale[2],0, 0,0,0,1];
+  return b3Mul(T, b3Mul(Ry, b3Mul(Rx, b3Mul(Rz, S))));
+}
+function b3Xform(m, v) {
+  return [m[0]*v[0] + m[4]*v[1] + m[8]*v[2] + m[12],
+          m[1]*v[0] + m[5]*v[1] + m[9]*v[2] + m[13],
+          m[2]*v[0] + m[6]*v[1] + m[10]*v[2] + m[14]];
+}
+function b3XformDir(m, v) {
+  var x = m[0]*v[0] + m[4]*v[1] + m[8]*v[2];
+  var y = m[1]*v[0] + m[5]*v[1] + m[9]*v[2];
+  var z = m[2]*v[0] + m[6]*v[1] + m[10]*v[2];
+  var l = Math.hypot(x, y, z) || 1;
+  return [x / l, y / l, z / l];
+}
+
+/* Viewport WebGL */
+function b3InitGL() {
+  if (b3.gl) return true;
+  var canvas = $("b3-canvas");
+  if (!canvas) return false;
+  var gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: true }) ||
+           canvas.getContext("experimental-webgl", { preserveDrawingBuffer: true });
+  if (!gl) { b3Status("Este navegador não liberou WebGL, o motor 3D da viewport. Tente o Chrome atualizado — importar, gerar e baixar continuam nos botões."); return false; }
+  b3.gl = gl;
+  gl.getExtension("OES_element_index_uint");
+  var vs = "attribute vec3 aPos;attribute vec3 aNor;attribute vec3 aCol;" +
+    "uniform mat4 uMVP;uniform mat4 uModel;varying vec3 vNor;varying vec3 vWorld;varying vec3 vLocal;varying vec3 vCol;" +
+    "void main(){vec4 w=uModel*vec4(aPos,1.0);vWorld=w.xyz;vLocal=aPos;vCol=aCol;" +
+    "vNor=normalize(mat3(uModel)*aNor);gl_Position=uMVP*vec4(aPos,1.0);}";
+  var fs = "precision mediump float;varying vec3 vNor;varying vec3 vWorld;varying vec3 vLocal;varying vec3 vCol;" +
+    "uniform vec3 uColor;uniform vec3 uCam;uniform float uMetal;uniform float uRough;" +
+    "uniform float uUseCol;uniform float uFlat;uniform float uSel;uniform int uPattern;" +
+    "float pat(vec3 p,int k){if(k==1){vec3 q=floor(p*4.0);return mod(q.x+q.y+q.z,2.0)*0.45;}" +
+    "if(k==2){return step(0.5,fract(p.y*3.0+p.x*0.7))*0.4;}" +
+    "if(k==3){vec3 q=fract(p*3.0)-0.5;return smoothstep(0.32,0.2,length(q))*0.45;}" +
+    "if(k==4){return (sin(p.x*9.0+sin(p.y*7.0)*2.0+sin(p.z*8.0))*0.5+0.5)*0.35;}" +
+    "if(k==5){return (sin((p.x+p.z)*14.0+sin(p.y*5.0)*1.6)*0.5+0.5)*0.4;}return 0.0;}" +
+    "void main(){vec3 base=mix(uColor,vCol,uUseCol);" +
+    "if(uFlat>0.5){gl_FragColor=vec4(base,1.0);return;}" +
+    "base*=1.0-pat(vLocal,uPattern);" +
+    "vec3 N=normalize(vNor);if(!gl_FrontFacing)N=-N;" +
+    "vec3 L=normalize(vec3(0.55,0.85,0.45));vec3 L2=normalize(vec3(-0.6,0.25,-0.5));" +
+    "float dif=max(dot(N,L),0.0);float dif2=max(dot(N,L2),0.0)*0.32;" +
+    "vec3 V=normalize(uCam-vWorld);vec3 H=normalize(L+V);" +
+    "float spec=pow(max(dot(N,H),0.0),mix(90.0,8.0,uRough))*mix(0.12,0.85,uMetal);" +
+    "float fres=pow(1.0-max(dot(N,V),0.0),3.0)*mix(0.05,0.4,uMetal);" +
+    "vec3 col=base*(0.34+dif*0.82+dif2)+vec3(spec)+base*fres+vec3(1.0,0.55,0.1)*uSel*0.16;" +
+    "gl_FragColor=vec4(col,1.0);}";
+  function sh(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    return s;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  b3.prog = prog;
+  b3.loc = {};
+  ["aPos","aNor","aCol"].forEach(function (n) { b3.loc[n] = gl.getAttribLocation(prog, n); });
+  ["uMVP","uModel","uColor","uCam","uMetal","uRough","uUseCol","uFlat","uSel","uPattern"]
+    .forEach(function (n) { b3.loc[n] = gl.getUniformLocation(prog, n); });
+  /* Grade do chão + eixos */
+  var gp = [], gc = [], i;
+  for (i = -5; i <= 5; i++) {
+    gp.push(i, 0, -5, i, 0, 5, -5, 0, i, 5, 0, i);
+    var c = i === 0 ? [0.55, 0.58, 0.75] : [0.30, 0.32, 0.45];
+    for (var k = 0; k < 4; k++) gc.push(c[0], c[1], c[2]);
+  }
+  gp.push(0,0,0, 2.2,0,0, 0,0,0, 0,2.2,0, 0,0,0, 0,0,2.2);
+  gc.push(0.95,0.3,0.3, 0.95,0.3,0.3, 0.35,0.9,0.4, 0.35,0.9,0.4, 0.35,0.55,1, 0.35,0.55,1);
+  b3.grid = { pos: new Float32Array(gp), col: new Float32Array(gc), buf: null };
+  return true;
+}
+function b3Buffer(mesh) {
+  var gl = b3.gl;
+  if (mesh.buf) return mesh.buf;
+  function mk(data, target) {
+    var b = gl.createBuffer();
+    gl.bindBuffer(target, b);
+    gl.bufferData(target, data, gl.STATIC_DRAW);
+    return b;
+  }
+  var cols = mesh.col;
+  if (!cols) { cols = new Float32Array(mesh.pos.length); }
+  var edges = null;
+  if (mesh.idx) {
+    var seen = {}, list = [];
+    for (var i = 0; i < mesh.idx.length; i += 3) {
+      [[0,1],[1,2],[2,0]].forEach(function (e) {
+        var a = mesh.idx[i + e[0]], b = mesh.idx[i + e[1]];
+        var key = Math.min(a, b) + "_" + Math.max(a, b);
+        if (!seen[key]) { seen[key] = 1; list.push(a, b); }
+      });
+    }
+    edges = new Uint32Array(list);
+  }
+  mesh.buf = {
+    pos: mk(mesh.pos, gl.ARRAY_BUFFER),
+    nor: mk(mesh.nor || new Float32Array(mesh.pos.length), gl.ARRAY_BUFFER),
+    col: mk(cols, gl.ARRAY_BUFFER),
+    idx: mesh.idx ? mk(mesh.idx, gl.ELEMENT_ARRAY_BUFFER) : null,
+    edge: edges ? mk(edges, gl.ELEMENT_ARRAY_BUFFER) : null,
+    edgeCount: edges ? edges.length : 0
+  };
+  return mesh.buf;
+}
+function b3Draw() {
+  if (!b3InitGL()) return;
+  var gl = b3.gl, canvas = $("b3-canvas");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = Math.max(50, Math.round(canvas.clientWidth * dpr));
+  var h = Math.max(50, Math.round(canvas.clientHeight * dpr));
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  gl.clearColor(0.10, 0.11, 0.18, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.useProgram(b3.prog);
+  var eye = [
+    b3.target[0] + b3.dist * Math.cos(b3.pitch) * Math.sin(b3.yaw),
+    b3.target[1] + b3.dist * Math.sin(b3.pitch),
+    b3.target[2] + b3.dist * Math.cos(b3.pitch) * Math.cos(b3.yaw)];
+  var vp = b3Mul(b3Persp(0.9, w / h, 0.05, 120), b3LookAt(eye, b3.target, [0, 1, 0]));
+  gl.uniform3fv(b3.loc.uCam, eye);
+  function bind(buf, attr, size) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(attr);
+    gl.vertexAttribPointer(attr, size, gl.FLOAT, false, 0, 0);
+  }
+  /* grade */
+  var gb = b3Buffer({ pos: b3.grid.pos, col: b3.grid.col, nor: null, idx: null });
+  if (!b3.grid.buf) b3.grid.buf = gb;
+  bind(b3.grid.buf.pos, b3.loc.aPos, 3);
+  bind(b3.grid.buf.nor, b3.loc.aNor, 3);
+  bind(b3.grid.buf.col, b3.loc.aCol, 3);
+  gl.uniformMatrix4fv(b3.loc.uModel, false, b3Ident());
+  gl.uniformMatrix4fv(b3.loc.uMVP, false, vp);
+  gl.uniform1f(b3.loc.uFlat, 1); gl.uniform1f(b3.loc.uUseCol, 1);
+  gl.uniform1f(b3.loc.uSel, 0); gl.uniform1i(b3.loc.uPattern, 0);
+  gl.drawArrays(gl.LINES, 0, b3.grid.pos.length / 3);
+  gl.uniform1f(b3.loc.uFlat, 0);
+  b3.objects.forEach(function (o) {
+    if (!o.visible) return;
+    var buf = b3Buffer(o.mesh);
+    bind(buf.pos, b3.loc.aPos, 3);
+    bind(buf.nor, b3.loc.aNor, 3);
+    bind(buf.col, b3.loc.aCol, 3);
+    var model = b3Model(o);
+    gl.uniformMatrix4fv(b3.loc.uModel, false, model);
+    gl.uniformMatrix4fv(b3.loc.uMVP, false, b3Mul(vp, model));
+    gl.uniform3fv(b3.loc.uColor, b3HexRgb(o.color));
+    gl.uniform1f(b3.loc.uMetal, o.metal);
+    gl.uniform1f(b3.loc.uRough, o.rough);
+    gl.uniform1f(b3.loc.uUseCol, o.mesh.col ? 1 : 0);
+    gl.uniform1f(b3.loc.uSel, o.id === b3.selectedId ? 1 : 0);
+    gl.uniform1i(b3.loc.uPattern, o.pattern || 0);
+    if (b3.wire && buf.edge) {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.edge);
+      gl.drawElements(gl.LINES, buf.edgeCount, gl.UNSIGNED_INT, 0);
+    } else {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf.idx);
+      gl.drawElements(gl.TRIANGLES, o.mesh.idx.length, gl.UNSIGNED_INT, 0);
+    }
+  });
+}
+function b3Loop(t) {
+  b3.raf = 0;
+  if ($("view-blender").hidden) return;
+  var dt = Math.min(0.05, (t - (b3.lastT || t)) / 1000);
+  b3.lastT = t;
+  var moving = false;
+  if (b3.spin && !b3.drag) { b3.yaw += dt * 0.55; moving = true; }
+  if (b3.playing) {
+    b3.playT += dt * 24;
+    if (b3.playT > 60) b3.playT = 0;
+    b3ApplyFrame(Math.round(b3.playT));
+    moving = true;
+  }
+  b3Draw();
+  if (moving || b3.spin || b3.playing) b3.raf = requestAnimationFrame(b3Loop);
+}
+function b3Kick() {
+  if (!b3.raf && !$("view-blender").hidden) b3.raf = requestAnimationFrame(b3Loop);
+}
+function b3FrameView() {
+  var min = [1e9,1e9,1e9], max = [-1e9,-1e9,-1e9], any = false;
+  b3.objects.forEach(function (o) {
+    if (!o.visible) return;
+    var m = b3Model(o), p = o.mesh.pos;
+    var step = Math.max(1, Math.floor(p.length / 3 / 400)) * 3;
+    for (var i = 0; i < p.length; i += step) {
+      var v = b3Xform(m, [p[i], p[i+1], p[i+2]]);
+      for (var a = 0; a < 3; a++) { min[a] = Math.min(min[a], v[a]); max[a] = Math.max(max[a], v[a]); }
+      any = true;
+    }
+  });
+  if (!any) { b3.target = [0, 0.85, 0]; b3.dist = 7.2; return; }
+  b3.target = [(min[0]+max[0])/2, (min[1]+max[1])/2, (min[2]+max[2])/2];
+  var size = Math.max(max[0]-min[0], max[1]-min[1], max[2]-min[2], 0.8);
+  b3.dist = Math.max(3.2, Math.min(26, size * 1.9));
+}
+function b3Stats() {
+  var tris = 0, verts = 0;
+  b3.objects.forEach(function (o) { tris += o.mesh.idx.length / 3; verts += o.mesh.pos.length / 3; });
+  return { objects: b3.objects.length, tris: Math.round(tris), verts: Math.round(verts) };
+}
+var B3_SLIDERS = [
+  ["pos", 0, "Posição X", -5, 5, 0.05], ["pos", 1, "Posição Y (altura)", 0, 5, 0.05],
+  ["pos", 2, "Posição Z", -5, 5, 0.05],
+  ["rot", 0, "Girar X°", -180, 180, 1], ["rot", 1, "Girar Y°", -180, 180, 1],
+  ["rot", 2, "Girar Z°", -180, 180, 1],
+  ["scale", 0, "Escala X", 0.1, 3, 0.05], ["scale", 1, "Escala Y", 0.1, 3, 0.05],
+  ["scale", 2, "Escala Z", 0.1, 3, 0.05]
+];
+function renderBlenderPanel() {
+  var out = $("b3-outliner");
+  if (!out) return;
+  out.innerHTML = b3.objects.length ? b3.objects.map(function (o) {
+    return '<div class="b3-obj' + (o.id === b3.selectedId ? " active" : "") + '">' +
+      '<button type="button" class="nm" data-b3-pick="' + o.id + '" style="display:flex;align-items:center;gap:8px;min-width:0;text-align:left">' +
+      '<span class="dot" style="background:' + esc(o.color) + '"></span>' +
+      '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(o.name) + "</span></button>" +
+      '<button type="button" class="mini" data-b3-eye="' + o.id + '" aria-label="Mostrar ou esconder ' + esc(o.name) + '">' +
+      (o.visible ? "👁️" : "🚫") + "</button></div>";
+  }).join("") : '<p class="panel-sub">Cena vazia. Gere um modelo acima ou adicione um cubo.</p>';
+  var st = b3Stats();
+  $("b3-stats").innerHTML = "<span>🧊 " + st.objects + " objeto(s)</span><span>" +
+    st.tris.toLocaleString("pt-BR") + " triângulos</span><span>" +
+    st.verts.toLocaleString("pt-BR") + " vértices</span><span>Pronto p/ GLB/OBJ</span>";
+  $("b3-hud-name").textContent = b3.modelName;
+  var sel = b3Selected();
+  $("b3-hud-sel").textContent = sel ? "Selecionado: " + sel.name : "Nada selecionado";
+  $("b3-edit-name").textContent = sel
+    ? "Editando: " + sel.name + " — posição, giro, escala, cor, textura e material."
+    : "Toque num objeto da lista para editar.";
+  $("b3-sliders").innerHTML = B3_SLIDERS.map(function (s, i) {
+    var val = sel ? sel[s[0]][s[1]] : 0;
+    return "<label>" + s[2] + ' <output id="b3-out-' + i + '">' +
+      Number(val).toFixed(2).replace(".", ",") + '</output>' +
+      '<input type="range" data-b3-slider="' + i + '" min="' + s[3] + '" max="' + s[4] +
+      '" step="' + s[5] + '" value="' + val + '"' + (sel ? "" : " disabled") + "></label>";
+  }).join("");
+  if (sel) {
+    $("b3-color").value = sel.color;
+    $("b3-pattern").value = String(sel.pattern || 0);
+    $("b3-metal").value = Math.round(sel.metal * 100);
+    $("b3-rough").value = Math.round(sel.rough * 100);
+    $("b3-metal-out").textContent = sel.metal.toFixed(2).replace(".", ",");
+    $("b3-rough-out").textContent = sel.rough.toFixed(2).replace(".", ",");
+  }
+  $("b3-spin").textContent = b3.spin ? "⏸️ Parar giro da prévia" : "▶ Girar prévia";
+  $("b3-frame-out").textContent = b3.frame;
+  var fr = $("b3-frame"); if (fr && Number(fr.value) !== b3.frame) fr.value = b3.frame;
+}
+function renderBlender() {
+  initBlender();
+  renderBlenderPanel();
+  b3Draw();
+  b3Kick();
+}
+
+/* Geração de modelo 3D por comando: peças reais compostas */
+var B3_COLORS = [
+  [/vermelh/, "#d92b2b"], [/azul/, "#2563eb"], [/verde/, "#22a355"], [/amarel/, "#f5c518"],
+  [/laranja/, "#e87d0d"], [/roxo|violeta/, "#7c3aed"], [/rosa/, "#ec4899"], [/preto|preta/, "#23232b"],
+  [/branco|branca/, "#f2f2f5"], [/cinza|prata|metal/, "#9aa3b2"], [/dourado|ouro/, "#d9a521"],
+  [/marrom|madeira/, "#8a5a33"], [/ciano|turquesa/, "#06b6d4"], [/bege|creme/, "#e8d9b8"]
+];
+function b3PromptColor(p, fallback) {
+  for (var i = 0; i < B3_COLORS.length; i++) if (B3_COLORS[i][0].test(p)) return B3_COLORS[i][1];
+  return fallback;
+}
+function b3PromptMat(p) {
+  var mat = { metal: 0.12, rough: 0.5, pattern: 0 };
+  if (/metal|metalic|cromado|aco/.test(p)) { mat.metal = 0.9; mat.rough = 0.22; }
+  if (/dourado|ouro/.test(p)) { mat.metal = 0.95; mat.rough = 0.28; }
+  if (/fosco|matte/.test(p)) { mat.metal = 0.0; mat.rough = 0.9; }
+  if (/neon|brilhante|glow/.test(p)) { mat.metal = 0.3; mat.rough = 0.18; }
+  if (/xadrez/.test(p)) mat.pattern = 1;
+  if (/listrad/.test(p)) mat.pattern = 2;
+  if (/bolinha|pontos/.test(p)) mat.pattern = 3;
+  if (/marmore/.test(p)) mat.pattern = 4;
+  if (/madeira/.test(p)) mat.pattern = 5;
+  return mat;
+}
+function b3Part(kind, name, color, pos, rot, scale, mesh, mat) {
+  return b3Add(kind, name, color, pos, rot || [0,0,0], scale || [1,1,1], mesh, mat);
+}
+function b3GenScene(prompt) {
+  var p = norm(prompt || "");
+  var main = b3PromptColor(p, "#e87d0d");
+  var mat = b3PromptMat(p);
+  var dark = "#23232b", light = "#f2f2f5", glass = "#7dd3fc";
+  b3.objects = []; b3.selectedId = null;
+  var label = "Modelo 3D";
+  function box(name, color, pos, size, rot, m) {
+    return b3Part("cube", name, color, pos, rot, [1,1,1], b3BoxMesh(size[0], size[1], size[2]), m || mat);
+  }
+  function sph(name, color, pos, scale, r, m) {
+    return b3Part("sphere", name, color, pos, [0,0,0], scale || [1,1,1], b3SphereMesh(r || 0.5), m || mat);
+  }
+  function cyl(name, color, pos, r, h, rot, rTop, m) {
+    return b3Part("cylinder", name, color, pos, rot, [1,1,1], b3CylMesh(r, h, 22, rTop), m || mat);
+  }
+  function cone(name, color, pos, r, h, rot, m) {
+    return b3Part("cone", name, color, pos, rot, [1,1,1], b3CylMesh(r, h, 22, 0.001), m || mat);
+  }
+  if (/carro|corrida|veiculo|automovel/.test(p)) {
+    label = "Carro 3D";
+    box("Carroceria", main, [0, 0.55, 0], [2.6, 0.55, 1.25]);
+    box("Capô inclinado", main, [1.05, 0.72, 0], [0.85, 0.3, 1.15], [0, 0, -9]);
+    box("Cabine", glass, [-0.15, 1.05, 0], [1.25, 0.55, 1.05], null, { metal: 0.4, rough: 0.12 });
+    box("Teto", main, [-0.15, 1.36, 0], [1.1, 0.1, 0.95]);
+    box("Aerofólio", dark, [-1.35, 1.12, 0], [0.35, 0.08, 1.35]);
+    box("Suporte aerofólio", dark, [-1.3, 0.9, 0], [0.12, 0.4, 0.12]);
+    box("Farol esquerdo", "#fff7cc", [1.32, 0.62, 0.38], [0.08, 0.16, 0.34]);
+    box("Farol direito", "#fff7cc", [1.32, 0.62, -0.38], [0.08, 0.16, 0.34]);
+    box("Grade", dark, [1.31, 0.42, 0], [0.07, 0.22, 0.8]);
+    [[0.88, 0.66], [0.88, -0.66], [-0.88, 0.66], [-0.88, -0.66]].forEach(function (w, i) {
+      cyl("Roda " + (i + 1), dark, [w[0], 0.36, w[1]], 0.36, 0.26, [90, 0, 0], undefined, { metal: 0, rough: 0.95 });
+      cyl("Calota " + (i + 1), "#c8ccd6", [w[0], 0.36, w[1] + (w[1] > 0 ? 0.14 : -0.14)], 0.17, 0.03, [90, 0, 0], undefined, { metal: 0.9, rough: 0.25 });
+    });
+  } else if (/robo|personagem|boneco|heroi|astronauta/.test(p)) {
+    label = /astronauta/.test(p) ? "Astronauta 3D" : "Robô 3D";
+    box("Corpo", main, [0, 1.15, 0], [0.95, 1.05, 0.6]);
+    box("Peito luminoso", glass, [0, 1.32, 0.32], [0.5, 0.42, 0.05], null, { metal: 0.3, rough: 0.15 });
+    sph("Cabeça", light, [0, 2.05, 0], [1, 0.92, 0.95], 0.46);
+    sph("Olho esquerdo", dark, [0.17, 2.1, 0.4], [1,1,0.5], 0.09);
+    sph("Olho direito", dark, [-0.17, 2.1, 0.4], [1,1,0.5], 0.09);
+    cyl("Antena", "#9aa3b2", [0, 2.62, 0], 0.035, 0.4, null, undefined, { metal: 0.9, rough: 0.25 });
+    sph("Ponta da antena", "#ffcf3f", [0, 2.86, 0], [1,1,1], 0.1);
+    cyl("Braço esquerdo", main, [0.68, 1.25, 0], 0.16, 0.95, [0, 0, 18]);
+    cyl("Braço direito", main, [-0.68, 1.25, 0], 0.16, 0.95, [0, 0, -18]);
+    sph("Mão esquerda", dark, [0.83, 0.78, 0], [1,1,1], 0.19);
+    sph("Mão direita", dark, [-0.83, 0.78, 0], [1,1,1], 0.19);
+    cyl("Perna esquerda", dark, [0.26, 0.38, 0], 0.18, 0.75);
+    cyl("Perna direita", dark, [-0.26, 0.38, 0], 0.18, 0.75);
+    box("Pé esquerdo", main, [0.26, 0.07, 0.08], [0.36, 0.14, 0.55]);
+    box("Pé direito", main, [-0.26, 0.07, 0.08], [0.36, 0.14, 0.55]);
+    if (/astronauta/.test(p)) {
+      sph("Capacete de vidro", glass, [0, 2.08, 0], [1,1,1], 0.58, { metal: 0.2, rough: 0.08 });
+      box("Mochila de oxigênio", "#c8ccd6", [0, 1.3, -0.48], [0.7, 0.95, 0.3]);
+    }
+  } else if (/dragao|dinossauro|monstro/.test(p)) {
+    label = "Dragão 3D";
+    sph("Corpo", main, [0, 0.85, 0], [1.7, 1, 1], 0.62);
+    cyl("Pescoço", main, [0.95, 1.35, 0], 0.3, 1.0, [0, 0, -38]);
+    box("Cabeça", main, [1.55, 1.85, 0], [0.85, 0.5, 0.55]);
+    box("Focinho", main, [2.05, 1.72, 0], [0.45, 0.32, 0.42]);
+    cone("Chifre esquerdo", light, [1.3, 2.28, 0.2], 0.11, 0.45, [18, 0, 22]);
+    cone("Chifre direito", light, [1.3, 2.28, -0.2], 0.11, 0.45, [-18, 0, 22]);
+    sph("Olho esquerdo", "#ffcf3f", [1.78, 1.98, 0.29], [1,1,0.5], 0.1);
+    sph("Olho direito", "#ffcf3f", [1.78, 1.98, -0.29], [1,1,0.5], 0.1);
+    box("Asa esquerda", main, [-0.25, 1.75, 0.95], [1.5, 0.06, 1.15], [28, -18, 12]);
+    box("Asa direita", main, [-0.25, 1.75, -0.95], [1.5, 0.06, 1.15], [-28, 18, 12]);
+    cone("Cauda", main, [-1.55, 0.75, 0], 0.34, 1.7, [0, 0, 96]);
+    cone("Ponta da cauda", "#ffcf3f", [-2.45, 0.62, 0], 0.2, 0.5, [0, 0, 96]);
+    [[0.6,0.42],[0.6,-0.42],[-0.6,0.42],[-0.6,-0.42]].forEach(function (l, i) {
+      cyl("Perna " + (i + 1), main, [l[0], 0.32, l[1]], 0.19, 0.65);
+    });
+    for (var s = 0; s < 5; s++) cone("Espinho " + (s + 1), light, [0.75 - s * 0.42, 1.52 - s * 0.07, 0], 0.13, 0.42, [0, 0, -12]);
+  } else if (/casa|casinha|predio|edificio/.test(p)) {
+    label = "Casa 3D";
+    box("Paredes", main === "#e87d0d" ? "#f3e5cf" : main, [0, 0.8, 0], [2.4, 1.6, 2.0]);
+    b3Part("cube", "Telhado", "#b3402a", [0, 1.6, 0], [0,0,0], [1,1,1], b3PrismMesh(2.9, 1.05, 2.45), mat);
+    box("Porta", "#7a4a26", [0.45, 0.55, 1.02], [0.55, 1.1, 0.07], null, { pattern: 5, metal: 0, rough: 0.8 });
+    sph("Maçaneta", "#d9a521", [0.62, 0.55, 1.08], [1,1,1], 0.055, { metal: 0.95, rough: 0.25 });
+    box("Janela esquerda", glass, [-0.65, 1.0, 1.02], [0.6, 0.6, 0.06], null, { metal: 0.4, rough: 0.12 });
+    box("Janela direita", glass, [1.22, 1.0, 0.35], [0.06, 0.6, 0.6], null, { metal: 0.4, rough: 0.12 });
+    box("Chaminé", "#9a4a3a", [0.75, 2.35, -0.4], [0.36, 0.85, 0.36]);
+    box("Degrau", "#b9bec9", [0.45, 0.07, 1.3], [0.9, 0.14, 0.5]);
+  } else if (/castelo|torre|fortaleza/.test(p)) {
+    label = "Castelo 3D";
+    box("Muralha", "#aab0bd", [0, 0.75, 0], [2.9, 1.5, 2.3], null, { pattern: 1, metal: 0, rough: 0.9 });
+    [[1.35,1.05],[1.35,-1.05],[-1.35,1.05],[-1.35,-1.05]].forEach(function (t, i) {
+      cyl("Torre " + (i + 1), "#c3c9d4", [t[0], 1.15, t[1]], 0.46, 2.3, null, undefined, { metal: 0, rough: 0.9 });
+      cone("Telhado da torre " + (i + 1), main, [t[0], 2.85, t[1]], 0.62, 1.1);
+    });
+    cyl("Torre central", "#c3c9d4", [0, 1.6, 0], 0.62, 3.2, null, undefined, { metal: 0, rough: 0.9 });
+    cone("Telhado central", main, [0, 3.8, 0], 0.85, 1.35);
+    box("Portão", "#6b4423", [0, 0.55, 1.17], [0.8, 1.1, 0.08], null, { pattern: 5, metal: 0, rough: 0.85 });
+    box("Janela da torre", "#ffcf3f", [0, 2.2, 0.6], [0.3, 0.45, 0.08]);
+    cyl("Mastro da bandeira", dark, [0, 4.75, 0], 0.03, 0.7);
+    box("Bandeira", "#d92b2b", [0.28, 4.92, 0], [0.55, 0.32, 0.03]);
+  } else if (/foguete|nave|espacial/.test(p)) {
+    label = "Foguete 3D";
+    cyl("Corpo do foguete", light, [0, 1.55, 0], 0.52, 2.1, null, 0.46, mat);
+    cone("Ponta", main, [0, 3.15, 0], 0.46, 1.1);
+    sph("Janela", glass, [0, 2.15, 0.48], [1,1,0.45], 0.24, { metal: 0.4, rough: 0.1 });
+    cyl("Anel da janela", "#9aa3b2", [0, 2.15, 0.46], 0.3, 0.08, [90,0,0], undefined, { metal: 0.9, rough: 0.25 });
+    for (var f = 0; f < 3; f++) {
+      var ang = f * 120;
+      box("Barbatana " + (f + 1), main,
+        [Math.sin(ang * Math.PI / 180) * 0.62, 0.62, Math.cos(ang * Math.PI / 180) * 0.62],
+        [0.08, 1.05, 0.55], [0, ang, 0]);
+    }
+    cone("Chama", "#f59e0b", [0, 0.12, 0], 0.34, 0.85, [180, 0, 0]);
+    cone("Chama interna", "#fff3b0", [0, 0.22, 0], 0.18, 0.6, [180, 0, 0]);
+  } else if (/espada|adaga|katana/.test(p)) {
+    label = "Espada 3D";
+    box("Lâmina", "#d7dce6", [0, 1.85, 0], [0.2, 2.3, 0.055], null, { metal: 0.95, rough: 0.16 });
+    cone("Ponta da lâmina", "#d7dce6", [0, 3.25, 0], 0.14, 0.5, null, { metal: 0.95, rough: 0.16 });
+    box("Guarda", "#d9a521", [0, 0.68, 0], [0.85, 0.13, 0.2], null, { metal: 0.95, rough: 0.28 });
+    cyl("Cabo", "#5d3a1e", [0, 0.32, 0], 0.1, 0.62, null, undefined, { pattern: 5, metal: 0, rough: 0.85 });
+    sph("Gema do pomo", main, [0, -0.05, 0], [1,1,1], 0.16, { metal: 0.4, rough: 0.12 });
+  } else if (/cachorro|gato|pet|animal/.test(p)) {
+    label = /gato/.test(p) ? "Gato 3D" : "Cachorro 3D";
+    sph("Corpo", main, [0, 0.72, 0], [1.55, 0.95, 0.95], 0.55);
+    sph("Cabeça", main, [0.95, 1.08, 0], [1, 0.95, 0.9], 0.42);
+    sph("Focinho", light, [1.3, 0.95, 0], [1, 0.7, 0.75], 0.24);
+    sph("Nariz", dark, [1.52, 1.0, 0], [1,1,1], 0.09);
+    sph("Olho esquerdo", dark, [1.22, 1.22, 0.22], [1,1,0.6], 0.075);
+    sph("Olho direito", dark, [1.22, 1.22, -0.22], [1,1,0.6], 0.075);
+    if (/gato/.test(p)) {
+      cone("Orelha esquerda", main, [0.82, 1.52, 0.22], 0.16, 0.4, [12,0,-8]);
+      cone("Orelha direita", main, [0.82, 1.52, -0.22], 0.16, 0.4, [-12,0,-8]);
+      cyl("Cauda", main, [-1.0, 1.05, 0], 0.09, 1.0, [0,0,38]);
+    } else {
+      sph("Orelha esquerda", main, [0.78, 1.28, 0.4], [0.55, 1.15, 0.4], 0.3);
+      sph("Orelha direita", main, [0.78, 1.28, -0.4], [0.55, 1.15, 0.4], 0.3);
+      cyl("Cauda", main, [-0.95, 0.95, 0], 0.1, 0.75, [0,0,55]);
+    }
+    [[0.55,0.3],[0.55,-0.3],[-0.55,0.3],[-0.55,-0.3]].forEach(function (l, i) {
+      cyl("Pata " + (i + 1), main, [l[0], 0.28, l[1]], 0.14, 0.56);
+    });
+    b3Part("torus", "Coleira", "#d92b2b", [0.72, 0.98, 0], [0, 90, 0], [0.62, 0.62, 0.62], b3TorusMesh(0.5, 0.07), mat);
+  } else if (/arvore|planta|pinheiro/.test(p)) {
+    label = "Árvore 3D";
+    cyl("Tronco", "#7a4a26", [0, 0.75, 0], 0.24, 1.5, null, 0.17, { pattern: 5, metal: 0, rough: 0.9 });
+    if (/pinheiro|natal/.test(p)) {
+      cone("Copa baixa", "#1e7a46", [0, 1.75, 0], 1.05, 1.5);
+      cone("Copa média", "#249653", [0, 2.55, 0], 0.82, 1.35);
+      cone("Copa alta", "#2db364", [0, 3.3, 0], 0.56, 1.15);
+      sph("Estrela do topo", "#ffcf3f", [0, 4.05, 0], [1,1,1], 0.17, { metal: 0.6, rough: 0.25 });
+    } else {
+      sph("Copa principal", main === "#e87d0d" ? "#2f9e57" : main, [0, 2.25, 0], [1, 1.05, 1], 0.95);
+      sph("Copa esquerda", "#37b563", [-0.72, 1.85, 0.25], [1,1,1], 0.62);
+      sph("Copa direita", "#27874a", [0.72, 1.9, -0.2], [1,1,1], 0.66);
+      sph("Fruta 1", "#d92b2b", [0.55, 2.3, 0.72], [1,1,1], 0.13);
+      sph("Fruta 2", "#d92b2b", [-0.7, 2.05, 0.55], [1,1,1], 0.13);
+      sph("Fruta 3", "#ffcf3f", [0.1, 2.85, 0.55], [1,1,1], 0.13);
+    }
+  } else if (/barco|navio|veleiro/.test(p)) {
+    label = "Barco 3D";
+    box("Casco", main, [0, 0.5, 0], [2.9, 0.65, 1.15]);
+    cone("Proa", main, [1.75, 0.5, 0], 0.58, 1.0, [0, 0, -90]);
+    box("Convés", "#c99a63", [0, 0.88, 0], [2.7, 0.12, 1.0], null, { pattern: 5, metal: 0, rough: 0.85 });
+    cyl("Mastro", "#7a4a26", [0.1, 2.0, 0], 0.06, 2.4);
+    box("Vela grande", light, [-0.35, 2.15, 0.03], [0.95, 1.7, 0.04]);
+    box("Vela da frente", light, [0.75, 1.95, 0.03], [0.75, 1.3, 0.04], [0, 0, -8]);
+    box("Bandeira", "#d92b2b", [0.32, 3.25, 0], [0.5, 0.28, 0.03]);
+  } else if (/aviao|jato|helicoptero/.test(p)) {
+    label = "Avião 3D";
+    cyl("Fuselagem", light, [0, 0.95, 0], 0.42, 2.9, [0, 0, 90], 0.42, mat);
+    cone("Nariz", main, [1.75, 0.95, 0], 0.42, 0.8, [0, 0, -90]);
+    box("Asa principal", main, [0.05, 0.9, 0], [0.85, 0.09, 3.1]);
+    box("Cauda horizontal", main, [-1.45, 1.15, 0], [0.5, 0.08, 1.35]);
+    box("Cauda vertical", main, [-1.5, 1.45, 0], [0.55, 0.75, 0.09]);
+    box("Janelas", glass, [0.55, 1.12, 0.4], [1.5, 0.2, 0.05]);
+    box("Janelas 2", glass, [0.55, 1.12, -0.4], [1.5, 0.2, 0.05]);
+    cyl("Motor esquerdo", dark, [0.05, 0.62, 0.95], 0.2, 0.65, [0, 0, 90]);
+    cyl("Motor direito", dark, [0.05, 0.62, -0.95], 0.2, 0.65, [0, 0, 90]);
+  } else if (/planeta|terra|saturno|lua|globo/.test(p)) {
+    label = "Planeta 3D";
+    sph("Planeta", main === "#e87d0d" ? "#2f7fd0" : main, [0, 1.35, 0], [1,1,1], 1.05,
+      { pattern: /terra/.test(p) ? 4 : mat.pattern, metal: 0.08, rough: 0.55 });
+    if (/saturno|anel/.test(p)) {
+      b3Part("torus", "Anel do planeta", "#e8d9b8", [0, 1.35, 0], [18, 0, -12], [1.55, 1.55, 0.35],
+        b3TorusMesh(0.95, 0.16), { metal: 0.35, rough: 0.4 });
+    }
+    sph("Lua", "#c8ccd6", [1.85, 2.15, -0.5], [1,1,1], 0.3, { pattern: 3, metal: 0, rough: 0.9 });
+    sph("Estrela 1", "#fff3b0", [-1.9, 2.5, -0.8], [1,1,1], 0.09);
+    sph("Estrela 2", "#fff3b0", [1.6, 0.6, -1.1], [1,1,1], 0.07);
+  } else if (/bau|tesouro|caixa/.test(p)) {
+    label = "Baú do tesouro 3D";
+    box("Base do baú", "#7a4a26", [0, 0.45, 0], [1.9, 0.9, 1.15], null, { pattern: 5, metal: 0, rough: 0.85 });
+    cyl("Tampa curva", "#8a5a33", [0, 0.92, 0], 0.58, 1.9, [0, 0, 90], 0.58, { pattern: 5, metal: 0, rough: 0.85 });
+    box("Cinta esquerda", "#d9a521", [-0.65, 0.62, 0], [0.16, 1.25, 1.22], null, { metal: 0.95, rough: 0.3 });
+    box("Cinta direita", "#d9a521", [0.65, 0.62, 0], [0.16, 1.25, 1.22], null, { metal: 0.95, rough: 0.3 });
+    box("Fechadura", "#d9a521", [0, 0.78, 0.6], [0.34, 0.42, 0.1], null, { metal: 0.95, rough: 0.28 });
+    sph("Moedas de ouro", "#ffcf3f", [0.75, 0.12, 0.85], [1.4, 0.35, 1], 0.32, { metal: 0.9, rough: 0.3 });
+    sph("Moedas 2", "#f5b921", [-0.8, 0.1, 0.8], [1.2, 0.3, 1], 0.28, { metal: 0.9, rough: 0.3 });
+  } else if (/mesa|cadeira|movel/.test(p)) {
+    label = /cadeira/.test(p) ? "Cadeira 3D" : "Mesa 3D";
+    box("Tampo", main === "#e87d0d" ? "#a06a3b" : main, [0, 1.02, 0], [2.0, 0.14, 1.15],
+      null, { pattern: 5, metal: 0, rough: 0.8 });
+    [[0.85,0.45],[0.85,-0.45],[-0.85,0.45],[-0.85,-0.45]].forEach(function (l, i) {
+      box("Perna " + (i + 1), "#7a4a26", [l[0], 0.48, l[1]], [0.14, 0.96, 0.14]);
+    });
+    if (/cadeira/.test(p)) {
+      box("Encosto", main, [-0.92, 1.65, 0], [0.13, 1.15, 1.05]);
+      box("Almofada", "#d92b2b", [0, 1.16, 0], [1.7, 0.14, 0.95]);
+    } else {
+      sph("Vaso", "#2563eb", [0.45, 1.3, 0], [1, 1.15, 1], 0.24);
+      sph("Flor", "#ec4899", [0.45, 1.72, 0], [1,1,1], 0.2);
+      cyl("Caule", "#2f9e57", [0.45, 1.52, 0], 0.035, 0.35);
+    }
+  } else if (/cogumelo/.test(p)) {
+    label = "Cogumelo 3D";
+    cyl("Caule", "#f3e5cf", [0, 0.65, 0], 0.42, 1.3, null, 0.34);
+    sph("Chapéu", main === "#e87d0d" ? "#d92b2b" : main, [0, 1.45, 0], [1.35, 0.72, 1.35], 0.85,
+      { pattern: 3, metal: 0.05, rough: 0.5 });
+    sph("Olho esquerdo", dark, [0.2, 0.75, 0.4], [1,1,0.5], 0.09);
+    sph("Olho direito", dark, [-0.2, 0.75, 0.4], [1,1,0.5], 0.09);
+  } else {
+    /* Escultura a partir do comando: forma e cor variam com o texto. */
+    label = "Modelo 3D da Nova";
+    var seed = 0;
+    for (var i = 0; i < p.length; i++) seed = (seed * 31 + p.charCodeAt(i)) >>> 0;
+    function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+    var palette = [main, "#2563eb", "#f59e0b", "#22a355", "#ec4899", "#7c3aed"];
+    cyl("Base", dark, [0, 0.14, 0], 1.05, 0.28, null, 0.9, { metal: 0.4, rough: 0.45 });
+    var kinds = ["cube", "sphere", "cone", "torus", "cylinder"];
+    for (var k = 0; k < 6; k++) {
+      var kind = kinds[Math.floor(rnd() * kinds.length)];
+      var sc = 0.55 + rnd() * 0.75;
+      b3Part(kind, "Peça " + (k + 1), palette[k % palette.length],
+        [(rnd() - 0.5) * 1.1, 0.75 + k * 0.42, (rnd() - 0.5) * 1.1],
+        [rnd() * 40 - 20, rnd() * 180, rnd() * 40 - 20], [sc, sc, sc], null, mat);
+    }
+    sph("Núcleo brilhante", "#ffcf3f", [0, 3.35, 0], [1,1,1], 0.3, { metal: 0.7, rough: 0.2 });
+  }
+  b3.modelName = label + (prompt ? " — " + prompt.slice(0, 60) : "");
+  if (b3.objects.length) b3.selectedId = b3.objects[0].id;
+  b3.frame = 0; b3.playing = false;
+  b3FrameView();
+  return label;
+}
+function b3GenerateFromPrompt(prompt, announce) {
+  prompt = (prompt || "").trim();
+  if (!prompt) { b3Status("Descreva o modelo: ex. “um robô azul metálico para jogo”."); return null; }
+  var bar = $("b3-progress"), fill = $("b3-progress-bar"), st = $("b3-ai-status");
+  if (bar) { bar.hidden = false; fill.style.width = "12%"; }
+  if (st) st.textContent = "Nova montando o modelo 3D: forma, peças, cor e textura…";
+  var steps = [38, 66, 88, 100];
+  steps.forEach(function (v, i) {
+    setTimeout(function () { if (fill) fill.style.width = v + "%"; }, 220 * (i + 1));
+  });
+  var label = b3GenScene(prompt);
+  setTimeout(function () {
+    if (bar) bar.hidden = true;
+    var s = b3Stats();
+    var msg = "Modelo pronto: " + label + " com " + s.objects + " peças e " +
+      s.tris.toLocaleString("pt-BR") + " triângulos, girando na prévia. " +
+      "Baixe o GLB/OBJ para jogo e Blender, ou toque em Criar jogo 3D com este modelo.";
+    if (st) st.textContent = msg;
+    b3Status(msg);
+    if (announce) showFeedback(msg, 10000);
+  }, 950);
+  renderBlenderPanel();
+  b3Draw(); b3Kick();
+  return label;
+}
+/* Imagem -> modelo 3D (relevo com cores ou silhueta extrudada) */
+function b3GenerateFromImage(file, mode) {
+  var st = $("b3-ai-status");
+  if (st) st.textContent = "Lendo a imagem e levantando o modelo 3D…";
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function () {
+    try {
+      var N = mode === "silhueta" ? 64 : 52;
+      var canvas = document.createElement("canvas");
+      var asp = img.naturalWidth / Math.max(1, img.naturalHeight);
+      canvas.width = asp >= 1 ? N : Math.max(8, Math.round(N * asp));
+      canvas.height = asp >= 1 ? Math.max(8, Math.round(N / asp)) : N;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      var data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      var W = canvas.width, H = canvas.height;
+      var size = 3.4, sx = size / W, sy = size / H;
+      b3.objects = []; b3.selectedId = null;
+      if (mode === "silhueta") {
+        var pos = [], col = [], idx = [];
+        function px(x, y) { var o = (y * W + x) * 4; return [data[o]/255, data[o+1]/255, data[o+2]/255, data[o+3]/255]; }
+        for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+          var c = px(x, y);
+          var lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+          if (c[3] < 0.4 || lum > 0.93) continue;
+          var cx = (x - W / 2) * sx, cy = (H / 2 - y) * sy + 1.7;
+          var hw = sx * 0.52, hh = sy * 0.52, dz = 0.22;
+          var base = pos.length / 3;
+          [[-hw,-hh,dz],[hw,-hh,dz],[hw,hh,dz],[-hw,hh,dz],
+           [-hw,-hh,-dz],[hw,-hh,-dz],[hw,hh,-dz],[-hw,hh,-dz]].forEach(function (v) {
+            pos.push(cx + v[0], cy + v[1], v[2]); col.push(c[0], c[1], c[2]);
+          });
+          [[0,1,2],[0,2,3],[5,4,7],[5,7,6],[1,5,6],[1,6,2],[4,0,3],[4,3,7],[3,2,6],[3,6,7],[4,5,1],[4,1,0]]
+            .forEach(function (f) { idx.push(base + f[0], base + f[1], base + f[2]); });
+        }
+        if (!idx.length) throw new Error("silhueta vazia");
+        b3Add("mesh", "Silhueta 3D da imagem", "#ffffff", [0, 0, 0], [0,0,0], [1,1,1],
+          b3Mesh(pos, idx, col), { metal: 0.05, rough: 0.6 });
+        b3.modelName = "Silhueta 3D — " + (file.name || "imagem");
+      } else {
+        var pos2 = [], col2 = [], idx2 = [];
+        for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) {
+          var o = (yy * W + xx) * 4;
+          var r = data[o]/255, g = data[o+1]/255, b = data[o+2]/255;
+          var lum2 = 0.299 * r + 0.587 * g + 0.114 * b;
+          pos2.push((xx - W / 2) * sx, (H / 2 - yy) * sy + 1.7, (lum2 - 0.45) * 0.85);
+          col2.push(r, g, b);
+        }
+        for (var j = 0; j < H - 1; j++) for (var i2 = 0; i2 < W - 1; i2++) {
+          var a = j * W + i2, bb = a + 1, cc = a + W, dd = cc + 1;
+          idx2.push(a, cc, bb, bb, cc, dd);
+        }
+        b3Add("mesh", "Relevo 3D da imagem", "#ffffff", [0, 0, 0], [0,0,0], [1,1,1],
+          b3Mesh(pos2, idx2, col2), { metal: 0.05, rough: 0.55 });
+        box3Base();
+        b3.modelName = "Relevo 3D — " + (file.name || "imagem");
+      }
+      if (b3.objects.length) b3.selectedId = b3.objects[0].id;
+      b3FrameView();
+      renderBlenderPanel(); b3Draw(); b3Kick();
+      var s = b3Stats();
+      var msg = "Modelo 3D gerado da imagem (" + (mode === "silhueta" ? "silhueta extrudada" : "relevo com as cores da foto") +
+        "): " + s.tris.toLocaleString("pt-BR") + " triângulos girando na prévia. Baixe GLB/OBJ para jogo e Blender.";
+      if (st) st.textContent = msg;
+      b3Status(msg);
+      showFeedback(msg, 10000);
+    } catch (err) {
+      var m2 = "Não consegui levantar o modelo dessa imagem (fundo todo claro na silhueta?). Tente o modo Relevo ou outra imagem.";
+      if (st) st.textContent = m2;
+      b3Status(m2);
+    }
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = function () {
+    if (st) st.textContent = "Não consegui abrir essa imagem. Tente JPG ou PNG.";
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+  function box3Base() {
+    b3Add("cube", "Base do relevo", "#23232b", [0, 0.1, -0.25], [0,0,0], [1,1,1],
+      b3BoxMesh(3.7, 0.2, 0.7), { metal: 0.3, rough: 0.5 });
+  }
+}
+
+/* Importação OBJ / STL / glTF / GLB e análise de .blend */
+function b3FinishImport(name, count) {
+  if (b3.objects.length) b3.selectedId = b3.objects[0].id;
+  b3.modelName = name;
+  b3.frame = 0; b3.playing = false;
+  b3FrameView();
+  renderBlenderPanel(); b3Draw(); b3Kick();
+  var s = b3Stats();
+  b3Status("Importado: " + name + " — " + count + " objeto(s), " +
+    s.tris.toLocaleString("pt-BR") + " triângulos. Edite, anime e baixe em GLB/OBJ ou envie para o Blender pela ponte.");
+  showFeedback("Modelo 3D importado e girando na prévia: " + name, 9000);
+}
+function b3ParseOBJ(text, fileName) {
+  var verts = [], vcols = [], groups = [], cur = null;
+  function group(name) {
+    cur = { name: name || "Objeto importado", faces: [], color: "#b9c4d6" };
+    groups.push(cur);
+    return cur;
+  }
+  group(fileName.replace(/\.obj$/i, ""));
+  text.split(/\r?\n/).forEach(function (line) {
+    var t = line.trim().split(/\s+/);
+    if (!t[0]) return;
+    if (t[0] === "v") {
+      verts.push([parseFloat(t[1]), parseFloat(t[2]), parseFloat(t[3])]);
+      if (t.length >= 7) vcols.push([parseFloat(t[4]), parseFloat(t[5]), parseFloat(t[6])]);
+      else vcols.push(null);
+    } else if (t[0] === "o" || t[0] === "g") {
+      if (cur.faces.length) group(t.slice(1).join(" ") || "Objeto");
+      else cur.name = t.slice(1).join(" ") || cur.name;
+    } else if (t[0] === "f") {
+      var ids = t.slice(1).map(function (tok) {
+        var n = parseInt(tok.split("/")[0], 10);
+        return n < 0 ? verts.length + n : n - 1;
+      }).filter(function (n) { return n >= 0 && n < verts.length; });
+      for (var i = 1; i + 1 < ids.length; i++) cur.faces.push([ids[0], ids[i], ids[i + 1]]);
+    }
+  });
+  var palette = ["#e87d0d", "#2563eb", "#22a355", "#ec4899", "#f59e0b", "#7c3aed", "#06b6d4"];
+  var made = 0;
+  b3.objects = [];
+  groups.forEach(function (g, gi) {
+    if (!g.faces.length) return;
+    var pos = [], col = [], idx = [], hasCol = false, map = {};
+    g.faces.forEach(function (f) {
+      f.forEach(function (vi) {
+        if (map[vi] === undefined) {
+          map[vi] = pos.length / 3;
+          pos.push(verts[vi][0], verts[vi][1], verts[vi][2]);
+          var c = vcols[vi];
+          if (c) hasCol = true;
+          col.push(c ? c[0] : 1, c ? c[1] : 1, c ? c[2] : 1);
+        }
+        idx.push(map[vi]);
+      });
+    });
+    b3Add("mesh", g.name, palette[gi % palette.length], [0,0,0], [0,0,0], [1,1,1],
+      b3Mesh(pos, idx, hasCol ? col : null), { metal: 0.1, rough: 0.55 });
+    made++;
+  });
+  if (!made) throw new Error("OBJ sem faces");
+  return made;
+}
+function b3ParseSTL(buffer, fileName) {
+  var view = new DataView(buffer);
+  var pos = [], idx = [];
+  var isBinary = buffer.byteLength >= 84 &&
+    84 + view.getUint32(80, true) * 50 === buffer.byteLength;
+  if (isBinary) {
+    var n = view.getUint32(80, true);
+    for (var i = 0; i < n; i++) {
+      var o = 84 + i * 50 + 12;
+      for (var k = 0; k < 3; k++) {
+        pos.push(view.getFloat32(o + k * 12, true), view.getFloat32(o + k * 12 + 4, true),
+          view.getFloat32(o + k * 12 + 8, true));
+        idx.push(i * 3 + k);
+      }
+    }
+  } else {
+    var text = new TextDecoder().decode(buffer);
+    var re = /vertex\s+([-\d.eE+]+)\s+([-\d.eE+]+)\s+([-\d.eE+]+)/g, m;
+    while ((m = re.exec(text))) {
+      pos.push(parseFloat(m[1]), parseFloat(m[2]), parseFloat(m[3]));
+      idx.push(idx.length);
+    }
+  }
+  if (!idx.length) throw new Error("STL vazio");
+  b3.objects = [];
+  b3Add("mesh", fileName.replace(/\.stl$/i, ""), "#b9c4d6", [0,0,0], [0,0,0], [1,1,1],
+    b3Mesh(pos, idx), { metal: 0.1, rough: 0.6 });
+  return 1;
+}
+function b3GLTFObjects(json, bin, fileName) {
+  function accessorData(ai) {
+    var acc = json.accessors[ai];
+    var bv = json.bufferViews[acc.bufferView];
+    var compSize = { 5120:1, 5121:1, 5122:2, 5123:2, 5125:4, 5126:4 }[acc.componentType];
+    var nComp = { SCALAR:1, VEC2:2, VEC3:3, VEC4:4 }[acc.type];
+    var stride = bv.byteStride || compSize * nComp;
+    var base = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+    var view = new DataView(bin);
+    var out = new Float32Array(acc.count * nComp);
+    for (var i = 0; i < acc.count; i++) {
+      for (var c = 0; c < nComp; c++) {
+        var o = base + i * stride + c * compSize, v;
+        if (acc.componentType === 5126) v = view.getFloat32(o, true);
+        else if (acc.componentType === 5125) v = view.getUint32(o, true);
+        else if (acc.componentType === 5123) v = view.getUint16(o, true);
+        else if (acc.componentType === 5121) v = view.getUint8(o) / (acc.normalized ? 255 : 1);
+        else if (acc.componentType === 5122) v = view.getInt16(o, true);
+        else v = view.getInt8(o);
+        out[i * nComp + c] = v;
+      }
+    }
+    return out;
+  }
+  function nodeMatrix(node) {
+    if (node.matrix) return node.matrix.slice();
+    var t = node.translation || [0,0,0], s = node.scale || [1,1,1];
+    var q = node.rotation || [0,0,0,1];
+    var x = q[0], y = q[1], z = q[2], w = q[3];
+    var R = [
+      1-2*(y*y+z*z), 2*(x*y+z*w), 2*(x*z-y*w), 0,
+      2*(x*y-z*w), 1-2*(x*x+z*z), 2*(y*z+x*w), 0,
+      2*(x*z+y*w), 2*(y*z-x*w), 1-2*(x*x+y*y), 0, 0,0,0,1];
+    var S = [s[0],0,0,0, 0,s[1],0,0, 0,0,s[2],0, 0,0,0,1];
+    var T = [1,0,0,0, 0,1,0,0, 0,0,1,0, t[0],t[1],t[2],1];
+    return b3Mul(T, b3Mul(R, S));
+  }
+  b3.objects = [];
+  var made = 0;
+  function visit(nodeIdx, parentM) {
+    var node = json.nodes[nodeIdx];
+    var m = b3Mul(parentM, nodeMatrix(node));
+    if (node.mesh !== undefined) {
+      var mesh = json.meshes[node.mesh];
+      mesh.primitives.forEach(function (prim, pi) {
+        var posA = accessorData(prim.attributes.POSITION);
+        var pos = [], col = null;
+        for (var i = 0; i < posA.length; i += 3) {
+          var v = b3Xform(m, [posA[i], posA[i+1], posA[i+2]]);
+          pos.push(v[0], v[1], v[2]);
+        }
+        if (prim.attributes.COLOR_0 !== undefined) {
+          var colA = accessorData(prim.attributes.COLOR_0);
+          var nComp = json.accessors[prim.attributes.COLOR_0].type === "VEC4" ? 4 : 3;
+          col = [];
+          for (var j = 0; j < colA.length; j += nComp) col.push(colA[j], colA[j+1], colA[j+2]);
+        }
+        var idx;
+        if (prim.indices !== undefined) {
+          idx = Array.prototype.slice.call(accessorData(prim.indices));
+        } else {
+          idx = pos.map(function (_, i) { return i / 3; }).filter(function (v, i) { return i % 3 === 0; });
+        }
+        var color = "#b9c4d6", metal = 0.1, rough = 0.55;
+        if (prim.material !== undefined && json.materials && json.materials[prim.material]) {
+          var pbr = json.materials[prim.material].pbrMetallicRoughness || {};
+          if (pbr.baseColorFactor) color = b3RgbHex(pbr.baseColorFactor);
+          if (pbr.metallicFactor !== undefined) metal = pbr.metallicFactor;
+          if (pbr.roughnessFactor !== undefined) rough = pbr.roughnessFactor;
+        }
+        b3Add("mesh", (node.name || mesh.name || fileName) + (mesh.primitives.length > 1 ? " " + (pi + 1) : ""),
+          color, [0,0,0], [0,0,0], [1,1,1], b3Mesh(pos, idx, col), { metal: metal, rough: rough });
+        made++;
+      });
+    }
+    (node.children || []).forEach(function (c) { visit(c, m); });
+  }
+  var scene = json.scenes[json.scene || 0];
+  (scene.nodes || []).forEach(function (n) { visit(n, b3Ident()); });
+  if (!made) throw new Error("glTF sem malhas");
+  return made;
+}
+function b3ParseGLB(buffer, fileName) {
+  var view = new DataView(buffer);
+  if (view.getUint32(0, true) !== 0x46546C67) throw new Error("não é GLB");
+  var jsonLen = view.getUint32(12, true);
+  var json = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 20, jsonLen)));
+  var bin = new ArrayBuffer(0);
+  var off = 20 + jsonLen;
+  if (off + 8 <= buffer.byteLength) {
+    var binLen = view.getUint32(off, true);
+    bin = buffer.slice(off + 8, off + 8 + binLen);
+  }
+  return b3GLTFObjects(json, bin, fileName);
+}
+function b3AnalyzeBlend(buffer, fileName) {
+  var head = new TextDecoder("latin1").decode(new Uint8Array(buffer, 0, Math.min(64, buffer.byteLength)));
+  if (head.indexOf("BLENDER") !== 0) throw new Error("não é .blend");
+  var ptr = head[7] === "-" ? "64-bit" : "32-bit";
+  var endian = head[8] === "v" ? "little-endian" : "big-endian";
+  var ver = head.slice(9, 12);
+  var version = ver[0] + "." + ver.slice(1);
+  var blocks = 0, off = 12, view = new DataView(buffer);
+  var ptrSize = head[7] === "-" ? 8 : 4;
+  while (off + 16 + ptrSize * 2 <= buffer.byteLength && blocks < 100000) {
+    var code = new TextDecoder("latin1").decode(new Uint8Array(buffer, off, 4));
+    var size = view.getUint32(off + 4, head[8] === "v");
+    blocks++;
+    if (code.indexOf("ENDB") === 0) break;
+    off += 16 + ptrSize * 2 + size;
+    if (size > buffer.byteLength) break;
+  }
+  return { version: version, ptr: ptr, endian: endian, blocks: blocks, size: buffer.byteLength };
+}
+function b3ImportFile(file) {
+  var name = file.name || "modelo";
+  var lower = name.toLowerCase();
+  b3Status("Importando " + name + "…");
+  file.arrayBuffer().then(function (buffer) {
+    try {
+      var count;
+      if (/\.obj$/.test(lower)) count = b3ParseOBJ(new TextDecoder().decode(buffer), name);
+      else if (/\.stl$/.test(lower)) count = b3ParseSTL(buffer, name);
+      else if (/\.glb$/.test(lower)) count = b3ParseGLB(buffer, name);
+      else if (/\.gltf$/.test(lower)) {
+        var json = JSON.parse(new TextDecoder().decode(buffer));
+        var uri = json.buffers && json.buffers[0] && json.buffers[0].uri || "";
+        if (uri.indexOf("data:") !== 0) throw new Error("glTF com arquivo externo: envie o .glb");
+        var b64 = uri.split(",")[1] || "";
+        var binStr = atob(b64), bytes = new Uint8Array(binStr.length);
+        for (var i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        count = b3GLTFObjects(json, bytes.buffer, name);
+      } else if (/\.blend$/.test(lower)) {
+        var info = b3AnalyzeBlend(buffer, name);
+        var msg = "Arquivo do Blender analisado: " + name + " — Blender " + info.version +
+          ", " + info.ptr + ", " + fmtSize(info.size) + ", " + info.blocks + " blocos internos. " +
+          "O .blend é o formato interno do Blender e esta página só analisa ele, sem editar direto: no Blender, " +
+          "Arquivo → Exportar → glTF 2.0 (.glb) ou Wavefront (.obj) e importe aqui — ou ligue a ponte " +
+          "abaixo e traga a cena direto do Blender do PC.";
+        b3Status(msg);
+        showFeedback(msg, 14000);
+        return;
+      } else throw new Error("formato");
+      b3FinishImport(name, count);
+    } catch (err) {
+      b3Status("Não consegui importar " + name + " (" + (err.message || err) +
+        "). Formatos que abrem aqui: OBJ, STL, GLB e glTF embutido; .blend eu analiso e mostro o caminho.");
+    }
+  }).catch(function () { b3Status("Não consegui ler o arquivo " + name + "."); });
+}
+/* Exportação: GLB, OBJ+MTL, STL, script bpy, PNG, ZIP de jogo */
+function b3Baked(o) {
+  var m = b3Model(o), pos = [], nor = [];
+  for (var i = 0; i < o.mesh.pos.length; i += 3) {
+    var v = b3Xform(m, [o.mesh.pos[i], o.mesh.pos[i+1], o.mesh.pos[i+2]]);
+    pos.push(v[0], v[1], v[2]);
+    var n = b3XformDir(m, [o.mesh.nor[i], o.mesh.nor[i+1], o.mesh.nor[i+2]]);
+    nor.push(n[0], n[1], n[2]);
+  }
+  return { pos: pos, nor: nor };
+}
+function b3SafeName(s) {
+  return (norm(s || "modelo").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "modelo");
+}
+function b3ExportOBJ() {
+  var base = b3SafeName(b3.modelName);
+  var obj = "# Modelo 3D gerado na Nova 2 — abre no Blender, Unity, Godot e Unreal\n" +
+    "mtllib " + base + ".mtl\n";
+  var mtl = "# Materiais do modelo da Nova 2\n";
+  var offset = 1;
+  b3.objects.filter(function (o) { return o.visible; }).forEach(function (o, oi) {
+    var matName = "mat_" + (oi + 1) + "_" + b3SafeName(o.name);
+    var rgb = b3HexRgb(o.color);
+    mtl += "\nnewmtl " + matName + "\nKd " + rgb.map(function (v) { return v.toFixed(4); }).join(" ") +
+      "\nKs " + (o.metal * 0.8).toFixed(3) + " " + (o.metal * 0.8).toFixed(3) + " " + (o.metal * 0.8).toFixed(3) +
+      "\nNs " + Math.round((1 - o.rough) * 200) + "\nd 1.0\n";
+    var baked = b3Baked(o);
+    obj += "\no " + b3SafeName(o.name) + "\nusemtl " + matName + "\n";
+    for (var i = 0; i < baked.pos.length; i += 3) {
+      obj += "v " + baked.pos[i].toFixed(5) + " " + baked.pos[i+1].toFixed(5) + " " + baked.pos[i+2].toFixed(5);
+      if (o.mesh.col) obj += " " + o.mesh.col[i].toFixed(4) + " " + o.mesh.col[i+1].toFixed(4) + " " + o.mesh.col[i+2].toFixed(4);
+      obj += "\n";
+    }
+    for (var j = 0; j < baked.nor.length; j += 3) {
+      obj += "vn " + baked.nor[j].toFixed(5) + " " + baked.nor[j+1].toFixed(5) + " " + baked.nor[j+2].toFixed(5) + "\n";
+    }
+    for (var k = 0; k < o.mesh.idx.length; k += 3) {
+      var a = offset + o.mesh.idx[k], b = offset + o.mesh.idx[k+1], c = offset + o.mesh.idx[k+2];
+      obj += "f " + a + "//" + a + " " + b + "//" + b + " " + c + "//" + c + "\n";
+    }
+    offset += baked.pos.length / 3;
+  });
+  return { base: base, obj: obj, mtl: mtl };
+}
+function b3ExportSTL() {
+  var tris = [];
+  b3.objects.filter(function (o) { return o.visible; }).forEach(function (o) {
+    var baked = b3Baked(o);
+    for (var k = 0; k < o.mesh.idx.length; k += 3) tris.push([o, baked, k]);
+  });
+  var buffer = new ArrayBuffer(84 + tris.length * 50);
+  var view = new DataView(buffer);
+  var head = "Modelo 3D da Nova 2";
+  for (var i = 0; i < head.length; i++) view.setUint8(i, head.charCodeAt(i));
+  view.setUint32(80, tris.length, true);
+  tris.forEach(function (t, ti) {
+    var o = t[0], baked = t[1], k = t[2], off = 84 + ti * 50;
+    var a = o.mesh.idx[k] * 3;
+    view.setFloat32(off, baked.nor[a], true);
+    view.setFloat32(off + 4, baked.nor[a+1], true);
+    view.setFloat32(off + 8, baked.nor[a+2], true);
+    for (var v = 0; v < 3; v++) {
+      var vi = o.mesh.idx[k + v] * 3;
+      view.setFloat32(off + 12 + v * 12, baked.pos[vi], true);
+      view.setFloat32(off + 16 + v * 12, baked.pos[vi+1], true);
+      view.setFloat32(off + 20 + v * 12, baked.pos[vi+2], true);
+    }
+  });
+  return new Blob([buffer], { type: "model/stl" });
+}
+function b3EulerQuat(rot) {
+  function axisQuat(ax, deg) {
+    var h = deg * Math.PI / 360, s = Math.sin(h);
+    return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(h)];
+  }
+  function mul(a, b) {
+    return [a[3]*b[0] + a[0]*b[3] + a[1]*b[2] - a[2]*b[1],
+            a[3]*b[1] - a[0]*b[2] + a[1]*b[3] + a[2]*b[0],
+            a[3]*b[2] + a[0]*b[1] - a[1]*b[0] + a[2]*b[3],
+            a[3]*b[3] - a[0]*b[0] - a[1]*b[1] - a[2]*b[2]];
+  }
+  return mul(axisQuat([0,1,0], rot[1]), mul(axisQuat([1,0,0], rot[0]), axisQuat([0,0,1], rot[2])));
+}
+function b3ExportGLB() {
+  var objs = b3.objects.filter(function (o) { return o.visible; });
+  var binParts = [], binLen = 0, bufferViews = [], accessors = [], meshes = [], nodes = [], materials = [];
+  function addView(bytes, target) {
+    var pad = (4 - (binLen % 4)) % 4;
+    if (pad) { binParts.push(new Uint8Array(pad)); binLen += pad; }
+    var view = { buffer: 0, byteOffset: binLen, byteLength: bytes.byteLength };
+    if (target) view.target = target;
+    bufferViews.push(view);
+    binParts.push(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+    binLen += bytes.byteLength;
+    return bufferViews.length - 1;
+  }
+  objs.forEach(function (o) {
+    var pos = o.mesh.pos, nor = o.mesh.nor, idx = o.mesh.idx;
+    var min = [1e9,1e9,1e9], max = [-1e9,-1e9,-1e9];
+    for (var i = 0; i < pos.length; i += 3) for (var a = 0; a < 3; a++) {
+      min[a] = Math.min(min[a], pos[i+a]); max[a] = Math.max(max[a], pos[i+a]);
+    }
+    var posAcc = accessors.length;
+    accessors.push({ bufferView: addView(new Float32Array(pos), 34962), componentType: 5126,
+      count: pos.length / 3, type: "VEC3", min: min, max: max });
+    var norAcc = accessors.length;
+    accessors.push({ bufferView: addView(new Float32Array(nor), 34962), componentType: 5126,
+      count: nor.length / 3, type: "VEC3" });
+    var attrs = { POSITION: posAcc, NORMAL: norAcc };
+    if (o.mesh.col) {
+      attrs.COLOR_0 = accessors.length;
+      accessors.push({ bufferView: addView(new Float32Array(o.mesh.col), 34962), componentType: 5126,
+        count: o.mesh.col.length / 3, type: "VEC3" });
+    }
+    var idxAcc = accessors.length;
+    accessors.push({ bufferView: addView(new Uint32Array(idx), 34963), componentType: 5125,
+      count: idx.length, type: "SCALAR" });
+    var rgb = b3HexRgb(o.color);
+    materials.push({ name: o.name, pbrMetallicRoughness: {
+      baseColorFactor: [rgb[0], rgb[1], rgb[2], 1],
+      metallicFactor: o.metal, roughnessFactor: o.rough }, doubleSided: true });
+    meshes.push({ name: o.name, primitives: [{ attributes: attrs, indices: idxAcc,
+      material: materials.length - 1 }] });
+    nodes.push({ name: o.name, mesh: meshes.length - 1, translation: o.pos.slice(),
+      rotation: b3EulerQuat(o.rot), scale: o.scale.slice() });
+  });
+  var json = { asset: { version: "2.0", generator: "Nova 2 — Estúdio Blender 3D" },
+    scene: 0, scenes: [{ name: b3.modelName, nodes: nodes.map(function (_, i) { return i; }) }],
+    nodes: nodes, meshes: meshes, materials: materials,
+    accessors: accessors, bufferViews: bufferViews, buffers: [{ byteLength: binLen }] };
+  var jsonBytes = new TextEncoder().encode(JSON.stringify(json));
+  var jsonPad = (4 - (jsonBytes.length % 4)) % 4;
+  var binPad = (4 - (binLen % 4)) % 4;
+  var total = 12 + 8 + jsonBytes.length + jsonPad + 8 + binLen + binPad;
+  var out = new ArrayBuffer(total), view = new DataView(out), u8 = new Uint8Array(out);
+  view.setUint32(0, 0x46546C67, true);
+  view.setUint32(4, 2, true);
+  view.setUint32(8, total, true);
+  view.setUint32(12, jsonBytes.length + jsonPad, true);
+  view.setUint32(16, 0x4E4F534A, true);
+  u8.set(jsonBytes, 20);
+  for (var p = 0; p < jsonPad; p++) u8[20 + jsonBytes.length + p] = 0x20;
+  var binOff = 20 + jsonBytes.length + jsonPad;
+  view.setUint32(binOff, binLen + binPad, true);
+  view.setUint32(binOff + 4, 0x004E4942, true);
+  var at = binOff + 8;
+  binParts.forEach(function (part) { u8.set(part, at); at += part.length; });
+  return new Blob([out], { type: "model/gltf-binary" });
+}
+function b3BlenderScript() {
+  var lines = [
+    "# Cena recriada pela Nova 2 dentro do Blender",
+    "# Como usar: no Blender, aba Scripting -> Abrir -> escolha este arquivo -> Executar (Alt+P)",
+    "import bpy, math",
+    "",
+    "# Limpa a cena atual (apague esta parte se quiser manter o que ja tem)",
+    "bpy.ops.object.select_all(action='SELECT')",
+    "bpy.ops.object.delete()",
+    ""
+  ];
+  b3.objects.filter(function (o) { return o.visible; }).forEach(function (o) {
+    var verts = [], faces = [];
+    for (var i = 0; i < o.mesh.pos.length; i += 3) {
+      verts.push("(" + o.mesh.pos[i].toFixed(5) + "," + o.mesh.pos[i+1].toFixed(5) + "," + o.mesh.pos[i+2].toFixed(5) + ")");
+    }
+    for (var k = 0; k < o.mesh.idx.length; k += 3) {
+      faces.push("(" + o.mesh.idx[k] + "," + o.mesh.idx[k+1] + "," + o.mesh.idx[k+2] + ")");
+    }
+    var rgb = b3HexRgb(o.color);
+    lines.push("verts = [" + verts.join(",") + "]");
+    lines.push("faces = [" + faces.join(",") + "]");
+    lines.push("mesh = bpy.data.meshes.new(" + JSON.stringify(o.name) + ")");
+    lines.push("mesh.from_pydata(verts, [], faces)");
+    lines.push("mesh.update()");
+    lines.push("obj = bpy.data.objects.new(" + JSON.stringify(o.name) + ", mesh)");
+    lines.push("bpy.context.collection.objects.link(obj)");
+    lines.push("obj.location = (" + o.pos.join(",") + ")");
+    lines.push("obj.rotation_euler = (" + o.rot.map(function (d) { return (d * Math.PI / 180).toFixed(5); }).join(",") + ")");
+    lines.push("obj.scale = (" + o.scale.join(",") + ")");
+    lines.push("mat = bpy.data.materials.new(name=" + JSON.stringify("Mat " + o.name) + ")");
+    lines.push("mat.use_nodes = True");
+    lines.push("bsdf = mat.node_tree.nodes['Principled BSDF']");
+    lines.push("bsdf.inputs['Base Color'].default_value = (" + rgb.join(",") + ",1)");
+    lines.push("bsdf.inputs['Metallic'].default_value = " + o.metal);
+    lines.push("bsdf.inputs['Roughness'].default_value = " + o.rough);
+    lines.push("obj.data.materials.append(mat)");
+    (o.keys || []).forEach(function (key) {
+      lines.push("obj.location = (" + key.pos.join(",") + ")");
+      lines.push("obj.rotation_euler = (" + key.rot.map(function (d) { return (d * Math.PI / 180).toFixed(5); }).join(",") + ")");
+      lines.push("obj.scale = (" + key.scale.join(",") + ")");
+      lines.push("obj.keyframe_insert(data_path='location', frame=" + (key.frame + 1) + ")");
+      lines.push("obj.keyframe_insert(data_path='rotation_euler', frame=" + (key.frame + 1) + ")");
+      lines.push("obj.keyframe_insert(data_path='scale', frame=" + (key.frame + 1) + ")");
+    });
+    lines.push("");
+  });
+  lines.push("print('Nova 2: cena recriada com " + b3.objects.length + " objeto(s). Bom trabalho no Blender!')");
+  return lines.join("\n");
+}
+function b3ZipBlob(files) {
+  var encoder = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+  function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+  files.forEach(function (file) {
+    var nameBytes = encoder.encode(file.name);
+    var data = file.bytes instanceof Uint8Array ? file.bytes : encoder.encode(file.content || "");
+    var crc = crc32(data);
+    var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(0), u16(0),
+      u32(crc), u32(data.length), u32(data.length), u16(nameBytes.length), u16(0));
+    chunks.push(new Uint8Array(local), nameBytes, data);
+    var header = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0),
+      u16(0), u16(0), u32(crc), u32(data.length), u32(data.length),
+      u16(nameBytes.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset));
+    central.push(new Uint8Array(header), nameBytes);
+    offset += local.length + nameBytes.length + data.length;
+  });
+  var centralSize = central.reduce(function (s, p) { return s + p.length; }, 0);
+  var end = new Uint8Array([].concat(u32(0x06054b50), u16(0), u16(0),
+    u16(files.length), u16(files.length), u32(centralSize), u32(offset), u16(0)));
+  return new Blob(chunks.concat(central, [end]), { type: "application/zip" });
+}
+function b3BlobBytes(blob) {
+  return blob.arrayBuffer().then(function (b) { return new Uint8Array(b); });
+}
+
+/* Add-on ponte para o Blender do PC (servidor local 127.0.0.1:8765) */
+function b3AddonCode() {
+  return [
+    '"""Ponte Nova 2 <-> Blender.',
+    'Instale em Editar > Preferencias > Add-ons > Instalar, ative,',
+    'abra a aba "Nova 2" na barra lateral (N) da viewport e ligue a ponte.',
+    'Escuta somente em 127.0.0.1:8765 (seu proprio aparelho).',
+    '"""',
+    'bl_info = {',
+    '    "name": "Ponte Nova 2",',
+    '    "author": "Nova 2",',
+    '    "version": (1, 0, 0),',
+    '    "blender": (3, 0, 0),',
+    '    "location": "Viewport 3D > barra lateral (N) > Nova 2",',
+    '    "description": "Conecta o Blender a Nova 2 pela rede local",',
+    '    "category": "3D View",',
+    '}',
+    'import bpy, json, os, tempfile, threading',
+    'from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer',
+    '',
+    '_server = None',
+    '_queue = []',
+    '',
+    'def _run_on_main(fn):',
+    '    done = threading.Event()',
+    '    box = {}',
+    '    def job():',
+    '        try:',
+    '            box["result"] = fn()',
+    '        except Exception as e:',
+    '            box["error"] = str(e)',
+    '        done.set()',
+    '        return None',
+    '    _queue.append(job)',
+    '    if not bpy.app.timers.is_registered(_pump):',
+    '        bpy.app.timers.register(_pump, first_interval=0.05)',
+    '    done.wait(30)',
+    '    if "error" in box:',
+    '        raise RuntimeError(box["error"])',
+    '    return box.get("result")',
+    '',
+    'def _pump():',
+    '    while _queue:',
+    '        _queue.pop(0)()',
+    '    return 0.05 if _server else None',
+    '',
+    'def _export_obj():',
+    '    path = os.path.join(tempfile.gettempdir(), "nova2_cena.obj")',
+    '    if hasattr(bpy.ops.wm, "obj_export"):',
+    '        bpy.ops.wm.obj_export(filepath=path)',
+    '    else:',
+    '        bpy.ops.export_scene.obj(filepath=path)',
+    '    with open(path, "rb") as f:',
+    '        return f.read()',
+    '',
+    'def _import_obj(data):',
+    '    path = os.path.join(tempfile.gettempdir(), "nova2_recebido.obj")',
+    '    with open(path, "wb") as f:',
+    '        f.write(data)',
+    '    if hasattr(bpy.ops.wm, "obj_import"):',
+    '        bpy.ops.wm.obj_import(filepath=path)',
+    '    else:',
+    '        bpy.ops.import_scene.obj(filepath=path)',
+    '    return len(bpy.context.scene.objects)',
+    '',
+    'class Handler(BaseHTTPRequestHandler):',
+    '    def log_message(self, *args):',
+    '        pass',
+    '    def _send(self, code, body, ctype="application/json"):',
+    '        if isinstance(body, str):',
+    '            body = body.encode("utf-8")',
+    '        self.send_response(code)',
+    '        self.send_header("Content-Type", ctype)',
+    '        self.send_header("Access-Control-Allow-Origin", "*")',
+    '        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")',
+    '        self.send_header("Access-Control-Allow-Headers", "Content-Type")',
+    '        self.send_header("Content-Length", str(len(body)))',
+    '        self.end_headers()',
+    '        self.wfile.write(body)',
+    '    def do_OPTIONS(self):',
+    '        self._send(204, b"")',
+    '    def do_GET(self):',
+    '        try:',
+    '            if self.path == "/ping":',
+    '                self._send(200, json.dumps({"ok": True, "app": "Blender",',
+    '                    "version": bpy.app.version_string}))',
+    '            elif self.path == "/scene.obj":',
+    '                self._send(200, _run_on_main(_export_obj), "text/plain")',
+    '            else:',
+    '                self._send(404, json.dumps({"ok": False}))',
+    '        except Exception as e:',
+    '            self._send(500, json.dumps({"ok": False, "erro": str(e)}))',
+    '    def do_POST(self):',
+    '        try:',
+    '            length = int(self.headers.get("Content-Length", 0))',
+    '            data = self.rfile.read(length)',
+    '            if self.path == "/import-obj":',
+    '                total = _run_on_main(lambda: _import_obj(data))',
+    '                self._send(200, json.dumps({"ok": True, "objetos": total}))',
+    '            else:',
+    '                self._send(404, json.dumps({"ok": False}))',
+    '        except Exception as e:',
+    '            self._send(500, json.dumps({"ok": False, "erro": str(e)}))',
+    '',
+    'class NOVA2_OT_ligar(bpy.types.Operator):',
+    '    bl_idname = "nova2.ligar_ponte"',
+    '    bl_label = "Ligar ponte da Nova 2"',
+    '    def execute(self, context):',
+    '        global _server',
+    '        if _server:',
+    '            self.report({"INFO"}, "Ponte ja ligada em 127.0.0.1:8765")',
+    '            return {"FINISHED"}',
+    '        _server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)',
+    '        threading.Thread(target=_server.serve_forever, daemon=True).start()',
+    '        if not bpy.app.timers.is_registered(_pump):',
+    '            bpy.app.timers.register(_pump, first_interval=0.05)',
+    '        self.report({"INFO"}, "Ponte da Nova 2 ligada. Volte a pagina e toque em Conectar.")',
+    '        return {"FINISHED"}',
+    '',
+    'class NOVA2_OT_desligar(bpy.types.Operator):',
+    '    bl_idname = "nova2.desligar_ponte"',
+    '    bl_label = "Desligar ponte"',
+    '    def execute(self, context):',
+    '        global _server',
+    '        if _server:',
+    '            _server.shutdown()',
+    '            _server = None',
+    '        self.report({"INFO"}, "Ponte da Nova 2 desligada.")',
+    '        return {"FINISHED"}',
+    '',
+    'class NOVA2_PT_painel(bpy.types.Panel):',
+    '    bl_label = "Nova 2"',
+    '    bl_idname = "NOVA2_PT_painel"',
+    '    bl_space_type = "VIEW_3D"',
+    '    bl_region_type = "UI"',
+    '    bl_category = "Nova 2"',
+    '    def draw(self, context):',
+    '        layout = self.layout',
+    '        layout.label(text="Ponte ligada" if _server else "Ponte desligada")',
+    '        layout.operator("nova2.ligar_ponte")',
+    '        layout.operator("nova2.desligar_ponte")',
+    '        layout.label(text="So no seu aparelho: 127.0.0.1:8765")',
+    '',
+    'classes = (NOVA2_OT_ligar, NOVA2_OT_desligar, NOVA2_PT_painel)',
+    '',
+    'def register():',
+    '    for c in classes:',
+    '        bpy.utils.register_class(c)',
+    '',
+    'def unregister():',
+    '    global _server',
+    '    if _server:',
+    '        _server.shutdown()',
+    '        _server = None',
+    '    for c in reversed(classes):',
+    '        bpy.utils.unregister_class(c)',
+    '',
+    'if __name__ == "__main__":',
+    '    register()',
+    ''
+  ].join("\n");
+}
+function b3BridgeFetch(path, options) {
+  options = options || {};
+  var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+  if (ctrl) options.signal = ctrl.signal;
+  return fetch("http://127.0.0.1:8765" + path, options).then(function (res) {
+    if (timer) clearTimeout(timer);
+    if (!res.ok) throw new Error("Blender respondeu " + res.status);
+    return res;
+  }, function (err) {
+    if (timer) clearTimeout(timer);
+    throw err;
+  });
+}
+function b3BridgeStatus(msg) { var el = $("b3-bridge-status"); if (el) el.textContent = msg; }
+function b3Connect() {
+  b3BridgeStatus("Procurando o Blender neste aparelho (127.0.0.1:8765)…");
+  b3BridgeFetch("/ping").then(function (res) { return res.json(); }).then(function (data) {
+    b3.bridge = true;
+    $("b3-send-blender").disabled = false;
+    $("b3-from-blender").disabled = false;
+    var msg = "✅ Conectado ao Blender " + (data.version || "") +
+      " do seu PC! Envie esta cena para lá ou traga a cena do Blender para cá.";
+    b3BridgeStatus(msg);
+    showFeedback(msg, 10000);
+  }).catch(function () {
+    b3.bridge = false;
+    b3BridgeStatus("Não achei o Blender com a ponte ligada neste aparelho. Confira: Blender aberto no mesmo computador, add-on instalado e ativado, aba Nova 2 (tecla N) → Ligar ponte da Nova 2. No celular não há Blender — gere e baixe o GLB aqui e abra lá depois.");
+  });
+}
+/* Animação por quadros-chave */
+function b3ApplyFrame(frame) {
+  b3.frame = Math.max(0, Math.min(60, frame));
+  b3.objects.forEach(function (o) {
+    if (!o.keys || !o.keys.length) return;
+    var keys = o.keys.slice().sort(function (a, b) { return a.frame - b.frame; });
+    var before = keys[0], after = keys[keys.length - 1];
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].frame <= b3.frame) before = keys[i];
+      if (keys[i].frame >= b3.frame) { after = keys[i]; break; }
+    }
+    var span = Math.max(1, after.frame - before.frame);
+    var t = Math.max(0, Math.min(1, (b3.frame - before.frame) / span));
+    ["pos", "rot", "scale"].forEach(function (prop) {
+      for (var a = 0; a < 3; a++) o[prop][a] = before[prop][a] + (after[prop][a] - before[prop][a]) * t;
+    });
+  });
+  var out = $("b3-frame-out"); if (out) out.textContent = b3.frame;
+  var fr = $("b3-frame"); if (fr && Number(fr.value) !== b3.frame) fr.value = b3.frame;
+  if (!b3.playing) renderBlenderPanel();
+}
+/* Jogo 3D jogável com o modelo atual (arquivo único, abre na Nova) */
+function b3GameHtml() {
+  var exp = b3ExportOBJ();
+  var title = "Jogo 3D — " + b3.modelName;
+  var objJson = JSON.stringify(exp.obj).replace(/</g, "\\u003c");
+  var mtlColors = {};
+  exp.mtl.split(/\n/).forEach(function (line) {
+    var m = line.match(/^newmtl\s+(\S+)/);
+    if (m) mtlColors._cur = m[1];
+    var kd = line.match(/^Kd\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+    if (kd && mtlColors._cur) mtlColors[mtlColors._cur] = [Number(kd[1]), Number(kd[2]), Number(kd[3])];
+  });
+  delete mtlColors._cur;
+  var lines = [
+    "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">",
+    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+    "<title>" + esc(title) + "</title>",
+    "<style>body{margin:0;font-family:system-ui,sans-serif;background:#101426;color:#fff;overflow:hidden}" +
+    "#hud{position:fixed;top:0;left:0;right:0;display:flex;gap:10px;justify-content:space-between;padding:12px 16px;font-weight:800;z-index:2;text-shadow:0 2px 8px #000}" +
+    "canvas{display:block;width:100vw;height:100dvh;touch-action:none}" +
+    "#msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(8,10,24,.72);z-index:3;text-align:center;padding:20px}" +
+    "button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:13px 24px;background:#e87d0d;color:#fff;cursor:pointer}" +
+    "#hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;opacity:.85;font-size:14px;z-index:2;text-shadow:0 2px 8px #000}</style></head><body>",
+    "<div id=\"hud\"><span>⭐ <span id=\"score\">0</span>/12</span><span>" + esc(b3.modelName.slice(0, 42)) + "</span><span>⏱️ <span id=\"time\">0</span>s</span></div>",
+    "<canvas id=\"cv\"></canvas>",
+    "<div id=\"msg\"><h1>🏆 Você pegou todas as estrelas!</h1><p id=\"final\"></p><button onclick=\"location.reload()\">Jogar de novo</button></div>",
+    "<div id=\"hint\">Setas ou WASD para mover · arraste o dedo/mouse para guiar</div>",
+    "<script>",
+    "var OBJ=" + objJson + ";",
+    "var MAT=" + JSON.stringify(mtlColors) + ";",
+    "var verts=[],vcols=[],faces=[],cur=[0.91,0.49,0.05];",
+    "OBJ.split(/\\n/).forEach(function(l){var t=l.trim().split(/\\s+/);",
+    "if(t[0]==='v'){verts.push([+t[1],+t[2],+t[3]]);vcols.push(t.length>=7?[+t[4],+t[5],+t[6]]:null);}",
+    "else if(t[0]==='usemtl'&&MAT[t[1]])cur=MAT[t[1]];",
+    "else if(t[0]==='f'){var ids=t.slice(1).map(function(x){return parseInt(x.split('/')[0],10)-1;});",
+    "for(var i=1;i+1<ids.length;i++)faces.push([ids[0],ids[i],ids[i+1],cur]);}});",
+    "var min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9];",
+    "verts.forEach(function(v){for(var a=0;a<3;a++){min[a]=Math.min(min[a],v[a]);max[a]=Math.max(max[a],v[a]);}});",
+    "var ctr=[(min[0]+max[0])/2,min[1],(min[2]+max[2])/2];",
+    "var size=Math.max(max[0]-min[0],max[1]-min[1],max[2]-min[2],0.01);",
+    "var k=1.7/size;",
+    "var pos=[],col=[],idx=[],map={};",
+    "faces.forEach(function(f){for(var q=0;q<3;q++){var vi=f[q];var key=vi+'_'+f[3].join(',');",
+    "if(map[key]===undefined){map[key]=pos.length/3;var v=verts[vi];",
+    "pos.push((v[0]-ctr[0])*k,(v[1]-ctr[1])*k,(v[2]-ctr[2])*k);",
+    "var c=vcols[vi]||f[3];col.push(c[0],c[1],c[2]);}idx.push(map[key]);}});",
+    "var cv=document.getElementById('cv'),gl=cv.getContext('webgl');",
+    "gl.getExtension('OES_element_index_uint');",
+    "function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}",
+    "var pr=gl.createProgram();",
+    "gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 c;uniform mat4 m;varying vec3 v;varying vec3 w;void main(){v=c;w=p;gl_Position=m*vec4(p,1.0);}'));",
+    "gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 v;varying vec3 w;uniform float flat;void main(){float l=flat>0.5?1.0:0.55+0.45*clamp(w.y*0.7+0.6,0.0,1.0);gl_FragColor=vec4(v*l,1.0);}'));",
+    "gl.linkProgram(pr);gl.useProgram(pr);",
+    "var aP=gl.getAttribLocation(pr,'p'),aC=gl.getAttribLocation(pr,'c');",
+    "var uM=gl.getUniformLocation(pr,'m'),uF=gl.getUniformLocation(pr,'flat');",
+    "function buf(data,target){var b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,data,gl.STATIC_DRAW);return b;}",
+    "var model={pos:buf(new Float32Array(pos),gl.ARRAY_BUFFER),col:buf(new Float32Array(col),gl.ARRAY_BUFFER),idx:buf(new Uint32Array(idx),gl.ELEMENT_ARRAY_BUFFER),n:idx.length};",
+    "var gp=[],gc=[];for(var gi=-9;gi<=9;gi++){gp.push(gi,0,-9,gi,0,9,-9,0,gi,9,0,gi);var cc=gi===0?[0.4,0.45,0.65]:[0.22,0.25,0.4];for(var gq=0;gq<4;gq++)gc.push(cc[0],cc[1],cc[2]);}",
+    "var grid={pos:buf(new Float32Array(gp),gl.ARRAY_BUFFER),col:buf(new Float32Array(gc),gl.ARRAY_BUFFER),n:gp.length/3};",
+    "var sp=[],sc=[],si=[];for(var sy=0;sy<=8;sy++)for(var sx=0;sx<=12;sx++){var ph=Math.PI*sy/8,th=2*Math.PI*sx/12;sp.push(0.32*Math.sin(ph)*Math.cos(th),0.32*Math.cos(ph),0.32*Math.sin(ph)*Math.sin(th));sc.push(1,0.82,0.2);}",
+    "for(var yy=0;yy<8;yy++)for(var xx=0;xx<12;xx++){var aa=yy*13+xx,bb=aa+13;si.push(aa,bb,aa+1,bb,bb+1,aa+1);}",
+    "var star={pos:buf(new Float32Array(sp),gl.ARRAY_BUFFER),col:buf(new Float32Array(sc),gl.ARRAY_BUFFER),idx:buf(new Uint32Array(si),gl.ELEMENT_ARRAY_BUFFER),n:si.length};",
+    "function mul(a,b){var o=new Array(16);for(var c=0;c<4;c++)for(var r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o;}",
+    "function persp(asp){var f=1/Math.tan(0.45),nf=1/(0.1-80);return [f/asp,0,0,0,0,f,0,0,0,0,80.1*nf,-1,0,0,16*nf,0];}",
+    "function look(e,c){var z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];var l=Math.hypot(z[0],z[1],z[2]);z=z.map(function(v){return v/l;});",
+    "var x=[z[2],0,-z[0]];l=Math.hypot(x[0],x[1],x[2])||1;x=x.map(function(v){return v/l;});",
+    "var y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];",
+    "return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1];}",
+    "var player={x:0,z:4,ry:Math.PI},keys={},drag=null,score=0,start=Date.now(),done=false;",
+    "var stars=[];for(var si2=0;si2<12;si2++)stars.push({x:(Math.random()*15-7.5),z:(Math.random()*15-7.5),got:false});",
+    "addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;});",
+    "addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});",
+    "cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};});",
+    "addEventListener('pointermove',function(e){if(drag){player.x+=(e.clientX-drag.x)*0.02;player.z+=(e.clientY-drag.y)*0.02;drag={x:e.clientX,y:e.clientY};}});",
+    "addEventListener('pointerup',function(){drag=null;});",
+    "function drawMesh(mesh,m,flat){gl.bindBuffer(gl.ARRAY_BUFFER,mesh.pos);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);",
+    "gl.bindBuffer(gl.ARRAY_BUFFER,mesh.col);gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,0,0);",
+    "gl.uniformMatrix4fv(uM,false,m);gl.uniform1f(uF,flat);",
+    "if(mesh.idx){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,mesh.idx);gl.drawElements(gl.TRIANGLES,mesh.n,gl.UNSIGNED_INT,0);}",
+    "else gl.drawArrays(gl.LINES,0,mesh.n);}",
+    "var last=performance.now();",
+    "function frame(now){requestAnimationFrame(frame);var dt=Math.min(0.05,(now-last)/1000);last=now;",
+    "var sp2=5.2*dt,mx=0,mz=0;",
+    "if(keys['arrowleft']||keys['a'])mx-=sp2;if(keys['arrowright']||keys['d'])mx+=sp2;",
+    "if(keys['arrowup']||keys['w'])mz-=sp2;if(keys['arrowdown']||keys['s'])mz+=sp2;",
+    "if(mx||mz){player.x+=mx;player.z+=mz;player.ry=Math.atan2(mx,mz);}",
+    "player.x=Math.max(-8.4,Math.min(8.4,player.x));player.z=Math.max(-8.4,Math.min(8.4,player.z));",
+    "stars.forEach(function(s){if(!s.got&&Math.hypot(s.x-player.x,s.z-player.z)<0.85){s.got=true;score++;",
+    "document.getElementById('score').textContent=score;",
+    "if(score>=12&&!done){done=true;var sec=Math.round((Date.now()-start)/1000);",
+    "document.getElementById('final').textContent='Tempo: '+sec+' segundos. Modelo 3D gerado na Nova 2, jogando aqui dentro.';",
+    "document.getElementById('msg').style.display='flex';}}});",
+    "if(!done)document.getElementById('time').textContent=Math.round((Date.now()-start)/1000);",
+    "var dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;",
+    "gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0.07,0.09,0.18,1);",
+    "gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);",
+    "var vp=mul(persp(cv.width/cv.height),look([player.x,7.5,player.z+9.5],[player.x,0.6,player.z]));",
+    "drawMesh(grid,vp,1);",
+    "var bob=Math.abs(Math.sin(now/280))*0.08;",
+    "var cy=Math.cos(player.ry),sy2=Math.sin(player.ry);",
+    "var pm=[cy,0,-sy2,0,0,1,0,0,sy2,0,cy,0,player.x,bob,player.z,1];",
+    "drawMesh(model,mul(vp,pm),0);",
+    "stars.forEach(function(s,i){if(s.got)return;var y=0.75+Math.sin(now/400+i)*0.16;",
+    "var sm=[1,0,0,0,0,1,0,0,0,0,1,0,s.x,y,s.z,1];drawMesh(star,mul(vp,sm),0);});}",
+    "requestAnimationFrame(frame);",
+    "<\/script></body></html>"
+  ];
+  return { title: title, html: lines.join("\n") };
+}
+function b3CreateGame() {
+  if (!b3.objects.length) { b3Status("Gere ou importe um modelo primeiro, depois crie o jogo com ele."); return; }
+  var game = b3GameHtml();
+  if (state.profile) {
+    state.profile.gameModel3d = { name: b3.modelName, savedAt: Date.now() };
+  }
+  addMessage("dev", "Jogo 3D criado com o seu modelo **" + b3.modelName + "** 🎮 Ele é o personagem: mova com setas/WASD ou arrastando o dedo e pegue as 12 estrelas. O jogo abre aqui dentro e também roda nos Emuladores; o modelo continua baixável em GLB/OBJ para Blender e outras engines.");
+  addCreation({ kind: "app", source: "blender3d", title: game.title,
+    prompt: "Jogo 3D com o modelo " + b3.modelName, html: game.html, summary: "Jogo 3D com modelo gerado no Estúdio Blender da Nova." });
+  setTab("conversa");
+  showFeedback("Jogo 3D pronto com o seu modelo — já aberto na conversa!", 10000);
+}
+function b3OpenFromChat(prompt) {
+  setTab("blender");
+  var p = norm(prompt || "");
+  var wantsGen = /(gere|gera|gerar|crie|cria|criar|faca|faz|fazer|monte|monta|quero|preciso)/.test(p) &&
+    /(modelo|objeto|personagem|carro|robo|dragao|casa|castelo|foguete|espada|cachorro|gato|arvore|barco|aviao|planeta|bau|cogumelo|mesa|cadeira)/.test(p);
+  if (wantsGen) {
+    var clean = prompt.replace(/.*?(modelo 3d|modelo|objeto 3d)\s+(de|do|da|para)?\s*/i, "").trim();
+    if (clean.length < 3) clean = prompt;
+    $("b3-ai-prompt").value = clean;
+    b3GenerateFromPrompt(clean, false);
+    addMessage("dev", "Gerei seu modelo 3D no **🧊 Estúdio Blender** e ele já está girando na prévia: **" +
+      b3.modelName + "**. Lá você muda cor/textura, anima, **baixa GLB/OBJ para jogo e Blender**, cria um **jogo 3D com ele** aqui na Nova ou conecta com o Blender do PC pela ponte. Honesto: monto com peças 3D reais compostas por mim — arquivo de verdade, sem fingir serviço pago de IA 3D.");
+  } else {
+    addMessage("dev", "Abri o **🧊 Estúdio Blender 3D** aqui dentro: gere modelo 3D por comando ou imagem (para jogos e Blender), edite na viewport girando, pinte cor/textura, anime com quadros-chave, importe OBJ/STL/GLB, analise .blend, baixe **GLB, OBJ, STL** e o script do Blender — ou conecte com o **Blender de verdade no PC** pelo add-on ponte. Peça também “gere um modelo 3D de um dragão azul para jogo”.");
+  }
+  renderTimeline(true);
+}
+
+function b3DefaultScene() {
+  b3.objects = [];
+  b3GenScene("um robo laranja para jogo");
+  b3.modelName = "Robô da Nova 2 — exemplo (gere o seu acima)";
+  b3Status("Exemplo carregado: robô 3D girando. Gere o seu modelo por comando ou imagem, edite as peças e baixe em GLB/OBJ.");
+}
+function initBlender() {
+  if (b3.inited) return;
+  b3.inited = true;
+  if (!b3.objects.length) b3DefaultScene();
+  var examples = ["Um carro de corrida vermelho metálico", "Um dragão azul para jogo",
+    "Um castelo com bandeira", "Um foguete laranja", "Um cachorro marrom",
+    "Uma espada dourada", "Um planeta com anel igual Saturno", "Um baú do tesouro de madeira"];
+  $("b3-examples").innerHTML = examples.map(function (ex) {
+    return '<button type="button" class="suggestion" data-b3-example="' + esc(ex) + '">' + esc(ex) + "</button>";
+  }).join("");
+  $("b3-examples").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-b3-example]");
+    if (!btn) return;
+    $("b3-ai-prompt").value = btn.getAttribute("data-b3-example");
+    b3GenerateFromPrompt(btn.getAttribute("data-b3-example"), true);
+  });
+  $("b3-ai-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    b3GenerateFromPrompt($("b3-ai-prompt").value, true);
+  });
+  $("b3-ai-image").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (file) b3GenerateFromImage(file, $("b3-image-mode").value);
+  });
+  document.querySelectorAll("[data-b3-add]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-b3-add");
+      var n = b3.objects.length;
+      var o = b3Add(kind, null, ["#e87d0d","#2563eb","#22a355","#ec4899","#f59e0b"][n % 5],
+        [(n % 5 - 2) * 0.7, kind === "plane" ? 0.02 : 0.65, ((n * 7) % 3 - 1) * 0.7]);
+      b3Select(o.id);
+      b3Status(B3_KIND_LABEL[kind] + " adicionado e selecionado. Ajuste posição, giro, escala e cor ao lado.");
+    });
+  });
+  $("b3-spin").addEventListener("click", function () {
+    b3.spin = !b3.spin;
+    renderBlenderPanel(); b3Draw(); b3Kick();
+  });
+  $("b3-wire").addEventListener("click", function () {
+    b3.wire = !b3.wire;
+    $("b3-wire").textContent = b3.wire ? "Sólido (sair do arame)" : "Arame (wireframe)";
+    b3Draw();
+  });
+  $("b3-frame-view").addEventListener("click", function () { b3FrameView(); b3Draw(); });
+  $("b3-import").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (file) b3ImportFile(file);
+  });
+  $("b3-outliner").addEventListener("click", function (e) {
+    var eye = e.target.closest("[data-b3-eye]");
+    if (eye) {
+      var o = b3.objects.filter(function (x) { return x.id === Number(eye.getAttribute("data-b3-eye")); })[0];
+      if (o) { o.visible = !o.visible; renderBlenderPanel(); b3Draw(); }
+      return;
+    }
+    var pick = e.target.closest("[data-b3-pick]");
+    if (pick) b3Select(Number(pick.getAttribute("data-b3-pick")));
+  });
+  $("b3-sliders").addEventListener("input", function (e) {
+    var input = e.target.closest("[data-b3-slider]");
+    var sel = b3Selected();
+    if (!input || !sel) return;
+    var s = B3_SLIDERS[Number(input.getAttribute("data-b3-slider"))];
+    sel[s[0]][s[1]] = Number(input.value);
+    var out = $("b3-out-" + input.getAttribute("data-b3-slider"));
+    if (out) out.textContent = Number(input.value).toFixed(2).replace(".", ",");
+    b3Draw();
+  });
+  $("b3-color").addEventListener("input", function (e) {
+    var sel = b3Selected(); if (!sel) return;
+    sel.color = e.target.value;
+    if (sel.mesh.col) { sel.mesh.col = null; sel.mesh.buf = null; }
+    renderBlenderPanel(); b3Draw();
+  });
+  $("b3-pattern").addEventListener("change", function (e) {
+    var sel = b3Selected(); if (!sel) return;
+    sel.pattern = Number(e.target.value);
+    b3Draw();
+    b3Status("Textura aplicada em " + sel.name + ". Ela vai no material do GLB/OBJ como padrão do estúdio; cor e metal/rugosidade vão no arquivo.");
+  });
+  [["b3-metal", "metal", "b3-metal-out"], ["b3-rough", "rough", "b3-rough-out"]].forEach(function (pair) {
+    $(pair[0]).addEventListener("input", function (e) {
+      var sel = b3Selected(); if (!sel) return;
+      sel[pair[1]] = Number(e.target.value) / 100;
+      $(pair[2]).textContent = sel[pair[1]].toFixed(2).replace(".", ",");
+      b3Draw();
+    });
+  });
+  $("b3-duplicate").addEventListener("click", function () {
+    var sel = b3Selected(); if (!sel) { b3Status("Selecione um objeto para duplicar."); return; }
+    b3Select(b3Clone(sel, 0.9, false).id);
+  });
+  $("b3-mirror").addEventListener("click", function () {
+    var sel = b3Selected(); if (!sel) { b3Status("Selecione um objeto para espelhar."); return; }
+    b3Select(b3Clone(sel, 0, true).id);
+    b3Status(sel.name + " espelhado no eixo X.");
+  });
+  $("b3-array").addEventListener("click", function () {
+    var sel = b3Selected(); if (!sel) { b3Status("Selecione um objeto para repetir."); return; }
+    b3Clone(sel, 1.3, false); b3Clone(sel, 2.6, false);
+    renderBlenderPanel(); b3Draw();
+    b3Status(sel.name + " repetido ×3 em linha (array).");
+  });
+  $("b3-delete").addEventListener("click", function () {
+    var sel = b3Selected(); if (!sel) return;
+    b3.objects = b3.objects.filter(function (o) { return o.id !== sel.id; });
+    b3.selectedId = b3.objects.length ? b3.objects[0].id : null;
+    renderBlenderPanel(); b3Draw();
+    b3Status(sel.name + " apagado da cena.");
+  });
+  $("b3-clear").addEventListener("click", function () {
+    b3.objects = []; b3.selectedId = null; b3.modelName = "Cena vazia";
+    renderBlenderPanel(); b3Draw();
+    b3Status("Cena limpa. Gere um modelo ou adicione um cubo.");
+  });
+  $("b3-frame").addEventListener("input", function (e) {
+    b3.playing = false; $("b3-play").textContent = "▶ Reproduzir";
+    b3ApplyFrame(Number(e.target.value));
+    b3Draw();
+  });
+  $("b3-key").addEventListener("click", function () {
+    var sel = b3Selected();
+    if (!sel) { b3Status("Selecione um objeto para gravar o quadro-chave."); return; }
+    sel.keys = (sel.keys || []).filter(function (k) { return k.frame !== b3.frame; });
+    sel.keys.push({ frame: b3.frame, pos: sel.pos.slice(), rot: sel.rot.slice(), scale: sel.scale.slice() });
+    b3Status("◆ Quadro-chave de " + sel.name + " gravado no quadro " + b3.frame +
+      " (" + sel.keys.length + " no total). Mude o quadro, mova o objeto, grave outro e reproduza.");
+  });
+  $("b3-key-clear").addEventListener("click", function () {
+    b3.objects.forEach(function (o) { o.keys = []; });
+    b3Status("Quadros-chave apagados de todos os objetos.");
+  });
+  $("b3-play").addEventListener("click", function () {
+    var hasKeys = b3.objects.some(function (o) { return o.keys && o.keys.length; });
+    if (!hasKeys) {
+      b3Status("Ainda não há quadros-chave: selecione um objeto, grave ◆ no quadro 0, vá ao quadro 30, mova/gire, grave de novo e reproduza.");
+      return;
+    }
+    b3.playing = !b3.playing;
+    b3.playT = b3.frame;
+    $("b3-play").textContent = b3.playing ? "⏸️ Pausar" : "▶ Reproduzir";
+    b3Kick();
+  });
+  function exportStatus(msg) {
+    var el = $("b3-export-status"); if (el) el.textContent = msg;
+    b3Status(msg); showFeedback(msg, 10000);
+  }
+  function needObjects() {
+    if (b3.objects.some(function (o) { return o.visible; })) return true;
+    exportStatus("A cena está vazia: gere ou importe um modelo antes de baixar.");
+    return false;
+  }
+  $("b3-export-glb").addEventListener("click", function () {
+    if (!needObjects()) return;
+    var blob = b3ExportGLB();
+    downloadBlob(blob, b3SafeName(b3.modelName) + ".glb");
+    exportStatus("Baixando GLB (" + fmtSize(blob.size) + "): abre no Blender (Arquivo → Importar → glTF 2.0), Unity, Godot, Unreal e na web.");
+  });
+  $("b3-export-obj").addEventListener("click", function () {
+    if (!needObjects()) return;
+    var exp = b3ExportOBJ();
+    downloadBlob(new Blob([exp.obj], { type: "text/plain" }), exp.base + ".obj");
+    setTimeout(function () {
+      downloadBlob(new Blob([exp.mtl], { type: "text/plain" }), exp.base + ".mtl");
+    }, 450);
+    exportStatus("Baixando OBJ + MTL (dois arquivos, deixe juntos na mesma pasta): abre no Blender e em qualquer engine de jogo.");
+  });
+  $("b3-export-stl").addEventListener("click", function () {
+    if (!needObjects()) return;
+    var blob = b3ExportSTL();
+    downloadBlob(blob, b3SafeName(b3.modelName) + ".stl");
+    exportStatus("Baixando STL (" + fmtSize(blob.size) + ") para impressão 3D e Blender.");
+  });
+  $("b3-export-py").addEventListener("click", function () {
+    if (!needObjects()) return;
+    downloadBlob(new Blob([b3BlenderScript()], { type: "text/x-python" }),
+      b3SafeName(b3.modelName) + "_no_blender.py");
+    exportStatus("Script baixado: no Blender, aba Scripting → Abrir → escolha o .py → Executar. A cena nasce lá com materiais e quadros-chave.");
+  });
+  $("b3-export-png").addEventListener("click", function () {
+    b3Draw();
+    $("b3-canvas").toBlob(function (blob) {
+      if (!blob) return;
+      downloadBlob(blob, b3SafeName(b3.modelName) + "_previa.png");
+      exportStatus("Prévia PNG baixada (render da viewport atual).");
+    }, "image/png");
+  });
+  $("b3-export-zip").addEventListener("click", function () {
+    if (!needObjects()) return;
+    var exp = b3ExportOBJ();
+    b3Draw();
+    $("b3-canvas").toBlob(function (png) {
+      Promise.all([b3BlobBytes(b3ExportGLB()), png ? b3BlobBytes(png) : Promise.resolve(new Uint8Array(0))])
+        .then(function (parts) {
+          var readme = "Modelo 3D gerado na Nova 2: " + b3.modelName + "\n\n" +
+            "- " + exp.base + ".glb  -> jogo (Unity, Godot, Unreal, web) e Blender (Importar > glTF 2.0)\n" +
+            "- " + exp.base + ".obj + .mtl -> qualquer programa 3D (deixe os dois juntos)\n" +
+            "- " + exp.base + "_no_blender.py -> recria a cena no Blender (Scripting > Abrir > Executar)\n" +
+            "- previa.png -> imagem do modelo\n";
+          var zip = b3ZipBlob([
+            { name: exp.base + ".glb", bytes: parts[0] },
+            { name: exp.base + ".obj", content: exp.obj },
+            { name: exp.base + ".mtl", content: exp.mtl },
+            { name: exp.base + "_no_blender.py", content: b3BlenderScript() },
+            { name: "previa.png", bytes: parts[1] },
+            { name: "LEIA-ME.txt", content: readme }
+          ]);
+          downloadBlob(zip, exp.base + "_pacote_jogo.zip");
+          exportStatus("Pacote de jogo baixado (ZIP " + fmtSize(zip.size) + "): GLB, OBJ+MTL, script do Blender, prévia PNG e LEIA-ME.");
+        });
+    }, "image/png");
+  });
+  $("b3-game").addEventListener("click", b3CreateGame);
+  $("b3-save-game").addEventListener("click", function () {
+    if (!needObjects()) return;
+    if (state.profile) {
+      state.profile.gameModel3d = { name: b3.modelName, obj: b3ExportOBJ().obj, savedAt: Date.now() };
+      saveCurrentConversation();
+    }
+    exportStatus("Modelo guardado no seu ID para os próximos jogos: peça “crie um jogo 3D com meu modelo” ou toque em Criar jogo 3D com este modelo.");
+  });
+  $("b3-addon").addEventListener("click", function () {
+    downloadBlob(new Blob([b3AddonCode()], { type: "text/x-python" }), "nova2_ponte_blender.py");
+    b3BridgeStatus("Add-on baixado. No Blender do PC: Editar → Preferências → Add-ons → Instalar → escolha nova2_ponte_blender.py, ative, aperte N na viewport, aba Nova 2 → Ligar ponte. Depois toque em Conectar aqui.");
+  });
+  $("b3-connect").addEventListener("click", b3Connect);
+  $("b3-send-blender").addEventListener("click", function () {
+    if (!needObjects()) return;
+    b3BridgeStatus("Enviando a cena para o Blender do PC…");
+    b3BridgeFetch("/import-obj", { method: "POST",
+      headers: { "Content-Type": "text/plain" }, body: b3ExportOBJ().obj })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        b3BridgeStatus("✅ Cena enviada! Ela já está dentro do Blender do PC (" +
+          (data.objetos || "?") + " objetos na cena de lá). Continue editando lá ou traga de volta quando quiser.");
+      })
+      .catch(function () { b3BridgeStatus("A ponte não respondeu. Confira se o Blender continua aberto com a ponte ligada e toque em Conectar de novo."); });
+  });
+  $("b3-from-blender").addEventListener("click", function () {
+    b3BridgeStatus("Trazendo a cena do Blender do PC…");
+    b3BridgeFetch("/scene.obj").then(function (res) { return res.text(); }).then(function (text) {
+      var count = b3ParseOBJ(text, "Cena do Blender");
+      b3FinishImport("Cena vinda do Blender do PC", count);
+      b3BridgeStatus("✅ Cena do Blender chegou aqui: edite, baixe GLB para jogo ou crie um jogo 3D com ela.");
+    }).catch(function () {
+      b3BridgeStatus("Não consegui trazer a cena. Confira a ponte ligada no Blender e toque em Conectar de novo.");
+    });
+  });
+  /* Orbitar com mouse/dedo, zoom com pinça e roda */
+  var canvas = $("b3-canvas");
+  canvas.addEventListener("pointerdown", function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    b3.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    b3.drag = { x: e.clientX, y: e.clientY, moved: 0 };
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!b3.pointers[e.pointerId]) return;
+    var prev = b3.pointers[e.pointerId];
+    b3.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(b3.pointers);
+    if (ids.length === 2) {
+      var a = b3.pointers[ids[0]], b = b3.pointers[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (b3.pinchD) b3.dist = Math.max(2.2, Math.min(30, b3.dist * b3.pinchD / Math.max(10, d)));
+      b3.pinchD = d;
+      b3Draw();
+      return;
+    }
+    if (!b3.drag) return;
+    var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    b3.drag.moved += Math.abs(dx) + Math.abs(dy);
+    b3.yaw -= dx * 0.008;
+    b3.pitch = Math.max(-1.35, Math.min(1.45, b3.pitch + dy * 0.006));
+    b3Draw();
+  });
+  function endPointer(e) {
+    delete b3.pointers[e.pointerId];
+    if (!Object.keys(b3.pointers).length) { b3.drag = null; b3.pinchD = 0; b3Kick(); }
+  }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    b3.dist = Math.max(2.2, Math.min(30, b3.dist * (e.deltaY > 0 ? 1.1 : 0.9)));
+    b3Draw();
+  }, { passive: false });
+  window.addEventListener("resize", function () {
+    if (!$("view-blender").hidden) b3Draw();
+  });
+}
+
 function init() {
   initPlusPanel();
   $("send").innerHTML = icon("arrowUp", 22, 2.5);
@@ -21868,6 +24004,7 @@ function init() {
   initAds();
   initTheme();
   initIso();
+  initBlender();
   setTab("conversa");
   syncComposer();
 }
