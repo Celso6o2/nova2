@@ -95,6 +95,10 @@
     font-size:14px;font-weight:600;min-height:40px;
   }
   .welcome .btn-primary{margin-top:20px}
+  .quality-row{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .quality-row span{border:1px solid var(--border);background:var(--surface);border-radius:9999px;padding:5px 11px;font-size:12px;font-weight:600;color:var(--dim)}
+  button:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+  .card canvas.scene,.card img.scene{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 
   /* Conversa */
   #timeline{display:flex;flex-direction:column;gap:16px}
@@ -242,6 +246,33 @@
     position:absolute;top:4px;right:calc(50% - 22px);background:var(--accent);
     color:var(--on-accent);border-radius:9999px;padding:0 6px;font-size:10px;line-height:16px;font-weight:700;
   }
+  .card video.scene{display:block;width:100%;height:auto;border-radius:16px;background:#0b1026;aspect-ratio:16/9}
+  .source-badge{display:inline-flex;align-items:center;gap:5px;margin:0 0 10px;border:1px solid var(--border);
+    background:var(--surface-alt);color:var(--dim);border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:600;line-height:1.35}
+  .source-badge strong{color:var(--text)}
+  #attach{width:48px;height:48px;flex-shrink:0;border-radius:9999px;border:1px solid var(--border);
+    background:var(--surface);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .typing canvas.gen-preview{display:block;width:100%;height:auto;border-radius:14px;background:#0b1026;aspect-ratio:16/9}
+  /* Editor de imagem */
+  #editor{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #editor[hidden]{display:none}
+  .editor-inner{width:100%;max-width:768px;margin:0 auto;padding:16px 16px 40px}
+  .editor-inner h2{margin:4px 0 2px;font-size:22px}
+  .editor-inner .sub{margin:0 0 14px;color:var(--dim);font-size:14px;line-height:1.5}
+  #editor-canvas{display:block;width:100%;height:auto;border-radius:18px;background:#0b1026;border:1px solid var(--border)}
+  .editor-group{margin-top:16px}
+  .editor-group h3{margin:0 0 8px;font-size:14px;font-weight:700}
+  .editor-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .editor-chip{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9999px;
+    padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+  .editor-chip.active{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .slider-row{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:14px;font-weight:600}
+  .slider-row span{width:104px;flex-shrink:0}
+  .slider-row input[type=range]{flex:1;accent-color:var(--accent);min-height:36px}
+  .editor-text{width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);
+    border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;outline:none}
+  .editor-text:focus{border-color:var(--accent)}
+  .editor-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
   @media (prefers-reduced-motion: reduce){
     .orb.thinking,.typing .dot,.card.fresh,.eq.playing i{animation:none}
   }
@@ -255,7 +286,9 @@
       <section class="welcome" id="welcome">
         <div class="orbbox"><div class="orb" style="width:92px;height:92px" aria-hidden="true"></div></div>
         <h1>Oi, eu sou a Nova 2</h1>
-        <p>Agora eu gero <strong>imagens</strong> e <strong>vídeos com áudio</strong>, crio <strong>apps</strong> e <strong>sites completos</strong> — e tenho uma equipe de agentes especialistas para cada tarefa. Toque numa ideia ou escreva o seu pedido aqui embaixo:</p>
+        <p>Gero <strong>imagens de verdade com IA</strong>, transformo imagem em <strong>vídeo com áudio dentro do arquivo</strong>, edito suas fotos e crio <strong>apps</strong> e <strong>sites completos</strong> — com uma equipe de agentes especialistas. Toque numa ideia, envie uma imagem sua no botão de foto ou escreva o pedido aqui embaixo:</p>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Imagem gerada por IA</span><span>Vídeo HD com áudio no arquivo</span><span>Envie e edite sua foto</span><span>Apps e sites completos</span></div>
+        <p style="margin:12px 0 0;max-width:448px;font-size:13px;line-height:1.5;color:var(--dim)">A geração por IA usa um serviço público gratuito (Pollinations): pode haver fila de até ~45 segundos entre uma geração e outra. Vídeo de modelo de IA não é gratuito sem chave — aqui o Cine anima a imagem gerada por IA e grava o áudio junto, no mesmo arquivo, e avisa isso com todas as letras.</p>
         <div class="suggestions" id="suggestions"></div>
         <button type="button" class="btn-primary" id="welcome-agents"></button>
       </section>
@@ -290,6 +323,8 @@
       <p class="agent-note" id="agent-note" hidden></p>
     </div>
     <form class="composer-form" id="composer-form">
+      <button type="button" id="attach" aria-label="Enviar uma imagem sua"></button>
+      <input type="file" id="attach-input" accept="image/*" hidden>
       <label class="sr-only" for="draft">Mensagem para a Nova 2</label>
       <textarea id="draft" rows="1" placeholder="Escreva para a Nova 2… peça uma imagem, vídeo, app ou site"></textarea>
       <button type="submit" id="send" aria-label="Enviar mensagem" disabled></button>
@@ -308,6 +343,36 @@
     <div class="nav-inner" id="nav-inner"></div>
   </nav>
 
+</div>
+
+<div id="editor" hidden role="dialog" aria-modal="true" aria-labelledby="editor-title">
+  <div class="editor-inner">
+    <h2 id="editor-title">Editar imagem</h2>
+    <p class="sub">Ferramentas de edição no seu aparelho: filtro, luz, cor, formato e texto. Para uma imagem nova gerada por IA a partir desta, use “Recriar com IA” no fim.</p>
+    <canvas id="editor-canvas" width="1024" height="768"></canvas>
+    <div class="editor-group"><h3>Filtro</h3><div class="editor-chips" id="editor-filters"></div></div>
+    <div class="editor-group"><h3>Luz e cor</h3>
+      <label class="slider-row"><span>Brilho</span><input type="range" id="ed-bright" min="50" max="150" value="100"></label>
+      <label class="slider-row"><span>Contraste</span><input type="range" id="ed-contrast" min="50" max="150" value="100"></label>
+      <label class="slider-row"><span>Cor</span><input type="range" id="ed-saturate" min="0" max="200" value="100"></label>
+    </div>
+    <div class="editor-group"><h3>Formato</h3><div class="editor-chips" id="editor-ratios"></div></div>
+    <div class="editor-group"><h3>Texto na imagem</h3>
+      <input class="editor-text" id="ed-text" type="text" maxlength="60" placeholder="Escreva um texto para pôr na imagem (opcional)">
+    </div>
+    <div class="editor-actions">
+      <button type="button" class="chip-btn solid" id="ed-save">Salvar imagem editada</button>
+      <button type="button" class="chip-btn" id="ed-download">Baixar editada</button>
+      <button type="button" class="chip-btn" id="ed-video">Virar vídeo com áudio</button>
+      <button type="button" class="chip-btn" id="ed-rotate">Girar</button>
+      <button type="button" class="chip-btn ghost" id="ed-close">Fechar editor</button>
+    </div>
+    <div class="editor-group"><h3>Recriar com IA</h3>
+      <p class="sub" style="margin-bottom:8px">Descreva como quer a nova imagem. A IA gera uma imagem nova a partir da descrição — não é edição dos pixels desta foto (edição por IA de verdade exige chave paga no serviço gratuito).</p>
+      <input class="editor-text" id="ed-ai-prompt" type="text" placeholder="Ex.: a mesma praia, mas ao nascer do sol, com um barco">
+      <div class="editor-actions"><button type="button" class="chip-btn solid" id="ed-ai">Recriar com IA</button></div>
+    </div>
+  </div>
 </div>
 <script>
 "use strict";
@@ -350,13 +415,13 @@ var AGENTS = [
     placeholder:"Escreva para a Nova 2… peça uma imagem, vídeo, app ou site",
     working:"pensando", gradient:"linear-gradient(135deg,#f59e0b,#f97316 55%,#4f46e5)" },
   { id:"iris", name:"Íris", role:"Agente de imagens", icon:"image",
-    desc:"Gera imagens a partir da sua descrição: fotos, ilustrações, logos, banners e artes para redes sociais.",
+    desc:"Gera imagens de verdade com IA a partir da sua descrição, edita suas fotos e transforma imagem em vídeo.",
     example:"“Um cachorro astronauta flutuando no espaço, estilo desenho”",
     placeholder:"Descreva a imagem que a Íris deve gerar…",
     working:"criando sua imagem", gradient:"linear-gradient(135deg,#ec4899,#8b5cf6)" },
   { id:"cine", name:"Cine", role:"Agente de vídeo", icon:"clapper",
-    desc:"Produz vídeos com áudio a partir da sua descrição: cena animada e trilha de som combinando, aqui mesmo na conversa e no arquivo baixado.",
-    example:"“Um drone voando sobre uma praia ao pôr do sol”",
+    desc:"Cria vídeo HD animando a imagem gerada por IA (ou a sua foto), com o áudio gravado dentro do mesmo arquivo — toca junto na página e baixa junto. Modelo de vídeo por IA não é gratuito sem chave, e o Cine avisa isso sem fingir.",
+    example:"“Um cachorro correndo na praia” ou envie uma foto e toque em Virar vídeo",
     placeholder:"Descreva o vídeo que o Cine deve produzir…",
     working:"produzindo seu vídeo", gradient:"linear-gradient(135deg,#ef4444,#f97316)" },
   { id:"dev", name:"Dev", role:"Agente de apps", icon:"app",
@@ -393,7 +458,7 @@ var KIND_AGENT = { image:"iris", video:"cine", app:"dev", site:"web" };
 var KIND_LABEL = { image:"Imagem", video:"Vídeo", app:"App", site:"Site" };
 var SUGGESTIONS = [
   { agent:"iris", text:"Gere uma imagem de um pôr do sol na praia, com palmeiras" },
-  { agent:"cine", text:"Gere um vídeo de um cachorro correndo na praia" },
+  { agent:"cine", text:"Gere um vídeo de um cachorro correndo na praia, com som" },
   { agent:"web", text:"Crie um site para uma barbearia chamada Corte Fino" },
   { agent:"dev", text:"Crie um app de lista de compras com soma dos preços" },
   { agent:"equipe", text:"Monte um plano para divulgar uma loja nas redes sociais" }
@@ -407,6 +472,8 @@ var state = {
   busyAgent: "nova",
   busySince: 0,
   busyDelay: 1500,
+  busyStage: "",
+  busyProgress: null,
   freshId: 0,
   timeline: [],   /* {type:'msg',role,agent,text,time} | {type:'creation',id} */
   creations: [],  /* {id,kind,title,prompt,summary,html,time} */
@@ -504,6 +571,14 @@ function drawDog(ctx, x, y, s, color, legSwing) {
   ctx.beginPath(); ctx.ellipse(x + 46 * s, y - 34 * s, 9 * s, 18 * s, 0.5, 0, Math.PI * 2); ctx.fill();
   /* rabo */
   ctx.lineWidth = 8 * s;
+  /* olho, focinho e coleira */
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.beginPath(); ctx.arc(x + 66 * s, y - 32 * s, 3.2 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(x + 94 * s, y - 20 * s, 4.5 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 6 * s;
+  ctx.beginPath(); ctx.moveTo(x + 38 * s, y - 12 * s); ctx.lineTo(x + 48 * s, y + 8 * s); ctx.stroke();
+  ctx.strokeStyle = color;
   ctx.beginPath(); ctx.moveTo(x - 50 * s, y - 8 * s);
   ctx.quadraticCurveTo(x - 78 * s, y - 34 * s, x - 70 * s, y - 52 * s); ctx.stroke();
   /* pernas */
@@ -524,6 +599,12 @@ function drawCat(ctx, x, y, s, color, legSwing) {
   ctx.moveTo(x + 36 * s, y - 38 * s); ctx.lineTo(x + 38 * s, y - 58 * s); ctx.lineTo(x + 50 * s, y - 44 * s);
   ctx.moveTo(x + 54 * s, y - 44 * s); ctx.lineTo(x + 64 * s, y - 58 * s); ctx.lineTo(x + 66 * s, y - 36 * s);
   ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.beginPath(); ctx.arc(x + 58 * s, y - 28 * s, 3 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 1.6 * s;
+  ctx.beginPath(); ctx.moveTo(x + 64 * s, y - 18 * s); ctx.lineTo(x + 84 * s, y - 22 * s);
+  ctx.moveTo(x + 64 * s, y - 14 * s); ctx.lineTo(x + 84 * s, y - 10 * s); ctx.stroke();
+  ctx.fillStyle = color; ctx.strokeStyle = color;
   ctx.lineWidth = 7 * s;
   ctx.beginPath(); ctx.moveTo(x - 44 * s, y - 6 * s);
   ctx.quadraticCurveTo(x - 74 * s, y - 26 * s, x - 62 * s, y - 58 * s); ctx.stroke();
@@ -535,6 +616,126 @@ function drawCat(ctx, x, y, s, color, legSwing) {
     ctx.lineTo(x + (legs[i][0] + legs[i][1] * 20) * s, y + 52 * s);
     ctx.stroke();
   }
+}
+
+function drawBirds(ctx, w, h, t, color, n) {
+  ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, w * 0.0022); ctx.lineCap = "round";
+  for (var i = 0; i < n; i++) {
+    var bx = ((i * 0.173 + t * 0.000012 * (1 + i * 0.13)) % 1.15 - 0.07) * w;
+    var by = h * (0.12 + (i % 4) * 0.055) + Math.sin(t * 0.002 + i * 1.8) * 5;
+    var flap = Math.sin(t * 0.012 + i * 2.1) * w * 0.008;
+    var wing = w * (0.016 + (i % 3) * 0.004);
+    ctx.beginPath();
+    ctx.moveTo(bx - wing, by + flap);
+    ctx.quadraticCurveTo(bx - wing * 0.4, by - wing * 0.45, bx, by);
+    ctx.quadraticCurveTo(bx + wing * 0.4, by - wing * 0.45, bx + wing, by + flap);
+    ctx.stroke();
+  }
+}
+function drawSoftClouds(ctx, w, h, t, rand, color, n, top) {
+  ctx.fillStyle = color;
+  for (var i = 0; i < n; i++) {
+    var cx = ((rand() + t * 0.000004 * (1 + i * 0.2)) % 1.25 - 0.12) * w;
+    var cy = h * (top + rand() * 0.22);
+    var cw = w * (0.10 + rand() * 0.13);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, cw, cw * 0.20, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx - cw * 0.45, cy + cw * 0.06, cw * 0.55, cw * 0.15, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx + cw * 0.48, cy + cw * 0.05, cw * 0.60, cw * 0.16, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+function drawForeground(ctx, w, h, rand, color, flowers) {
+  ctx.strokeStyle = color; ctx.lineCap = "round";
+  for (var i = 0; i < 90; i++) {
+    var gx = rand() * w, gh = h * (0.025 + rand() * 0.055);
+    ctx.lineWidth = 1.6 + rand() * 2.2;
+    ctx.beginPath(); ctx.moveTo(gx, h);
+    ctx.quadraticCurveTo(gx + (rand() - 0.5) * 14, h - gh * 0.6, gx + (rand() - 0.5) * 24, h - gh);
+    ctx.stroke();
+  }
+  if (flowers) {
+    var cols = ["#ffffff", "#fde68a", "#f9a8d4", "#c4b5fd"];
+    for (var j = 0; j < 42; j++) {
+      ctx.fillStyle = cols[Math.floor(rand() * cols.length)];
+      ctx.globalAlpha = 0.75 + rand() * 0.25;
+      ctx.beginPath(); ctx.arc(rand() * w, h * (0.90 + rand() * 0.09), 2 + rand() * 3.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function enhanceScene(ctx, w, h, prompt, t, kind) {
+  var rand = rng(hashSeed(prompt) + 99991);
+  var i;
+  if (kind === "praia") {
+    drawSoftClouds(ctx, w, h, t, rand, "rgba(255,190,170,.34)", 5, 0.06);
+    drawBirds(ctx, w, h, t, "rgba(20,18,51,.82)", 7);
+    /* espuma da onda na areia */
+    ctx.strokeStyle = "rgba(255,240,214,.65)"; ctx.lineWidth = Math.max(2, h * 0.004);
+    ctx.beginPath();
+    for (i = 0; i <= 24; i++) {
+      var wx = (i / 24) * w;
+      var wy = h * 0.925 + Math.sin(i * 0.9 + t * 0.0016) * h * 0.008;
+      if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+    }
+    ctx.stroke();
+  } else if (kind === "espaco") {
+    /* estrela cadente + brilhos em cruz */
+    var sx = w * (0.18 + ((t * 0.00003) % 0.55)), sy = h * (0.10 + ((t * 0.00003) % 0.55) * 0.35);
+    var tail = ctx.createLinearGradient(sx, sy, sx - w * 0.14, sy - h * 0.07);
+    tail.addColorStop(0, "rgba(255,255,255,.95)"); tail.addColorStop(1, "rgba(125,211,252,0)");
+    ctx.strokeStyle = tail; ctx.lineWidth = Math.max(2, w * 0.0024); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - w * 0.14, sy - h * 0.07); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = 1.4;
+    for (i = 0; i < 14; i++) {
+      var px = rand() * w, py = rand() * h * 0.75, r = 4 + rand() * 7;
+      var tw = 0.55 + 0.45 * Math.sin(t * 0.004 + i * 2.4);
+      ctx.globalAlpha = Math.max(0.15, tw);
+      ctx.beginPath();
+      ctx.moveTo(px - r, py); ctx.lineTo(px + r, py);
+      ctx.moveTo(px, py - r); ctx.lineTo(px, py + r);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  } else if (kind === "cidade") {
+    /* letreiros neon + reflexo no asfalto */
+    var neons = ["#22d3ee", "#f472b6", "#fbbf24", "#a78bfa"];
+    for (i = 0; i < 7; i++) {
+      var nx = rand() * w * 0.92, ny = h * (0.42 + rand() * 0.34);
+      ctx.save();
+      ctx.shadowColor = neons[i % neons.length]; ctx.shadowBlur = 16;
+      ctx.fillStyle = neons[i % neons.length];
+      ctx.fillRect(nx, ny, w * (0.025 + rand() * 0.035), Math.max(3, h * 0.008));
+      ctx.restore();
+      ctx.globalAlpha = 0.20; ctx.fillStyle = neons[i % neons.length];
+      ctx.fillRect(nx, h * 0.935, w * 0.03, h * 0.045);
+      ctx.globalAlpha = 1;
+    }
+    drawBirds(ctx, w, h, t, "rgba(10,8,32,.7)", 4);
+  } else if (kind === "natureza") {
+    drawBirds(ctx, w, h, t, "rgba(30,64,95,.75)", 6);
+    drawForeground(ctx, w, h, rand, "rgba(20,83,45,.85)", true);
+  } else if (kind === "bicho") {
+    drawSoftClouds(ctx, w, h, t, rand, "rgba(255,255,255,.38)", 4, 0.05);
+    drawForeground(ctx, w, h, rand, "rgba(36,24,69,.9)", true);
+  } else {
+    ctx.strokeStyle = "rgba(125,211,252,.35)"; ctx.lineWidth = 2;
+    for (i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.5 + Math.sin(t * 0.0014) * 8,
+        w * (0.22 + i * 0.055), w * (0.065 + i * 0.018), -0.3 + i * 0.16, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+  /* vinheta cinematográfica: profundidade e acabamento */
+  var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.78);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(4,6,24,.34)");
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  /* brilho suave no topo */
+  var sheen = ctx.createLinearGradient(0, 0, 0, h * 0.4);
+  sheen.addColorStop(0, "rgba(255,255,255,.10)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sheen; ctx.fillRect(0, 0, w, h * 0.4);
 }
 function drawScene(ctx, w, h, prompt, t) {
   var kind = sceneKind(prompt);
@@ -741,6 +942,7 @@ function drawScene(ctx, w, h, prompt, t) {
       ctx.shadowBlur = 0;
     }
   }
+  enhanceScene(ctx, w, h, prompt, t, kind);
 }
 /* ---------- Trilha de áudio do Cine (gerada no navegador, sem servidor) ----------
    Cada cena ganha música/ambiente próprios, sintetizados com WebAudio:
@@ -1032,11 +1234,12 @@ function cleanTitle(prompt, fallback) {
 function pageShell(title, accent, bodyHtml, scriptJs) {
   return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + esc(title) + "</title>\n<style>\n" +
-    "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f5fb;color:#171a2e}\n" +
-    "header{background:" + accent + ";color:#fff;padding:28px 20px;text-align:center}\n" +
+    "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f5fb;color:#171a2e;line-height:1.55}\n" +
+    "header{background:radial-gradient(600px 300px at 20% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(135deg," + accent + ",#171a2e 135%);color:#fff;padding:36px 20px;text-align:center}\n" +
+    "h2{font-size:24px;margin:26px 0 14px;text-align:center}details{background:#fff;border:1px solid #e2e4f2;border-radius:14px;padding:14px 16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}textarea{font:inherit;padding:11px 14px;border:1px solid #cfd3ea;border-radius:12px;width:100%;min-height:84px}label{display:block;font-weight:600;margin:12px 0 6px;text-align:left}.stars{color:#f59e0b;letter-spacing:2px}.badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:14px}\n" +
     "header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.92}\n" +
     "main{max-width:720px;margin:0 auto;padding:20px 16px 40px}\n" +
-    ".card{background:#fff;border:1px solid #e2e4f2;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,20,60,.06)}\n" +
+    ".card{background:#fff;border:1px solid #e2e4f2;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 6px 22px rgba(20,20,60,.07)}\n" +
     "button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:10px 18px;background:" + accent + ";color:#fff;font-weight:600;min-height:44px}\n" +
     "button.ghost{background:#eceefb;color:#171a2e}\n" +
     "input,select{font:inherit;padding:11px 14px;border:1px solid #cfd3ea;border-radius:12px;width:100%;min-height:44px}\n" +
@@ -1059,7 +1262,7 @@ function pageShell(title, accent, bodyHtml, scriptJs) {
 function genApp(prompt) {
   var p = norm(prompt);
   var title, summary, body, js;
-  if (/(lista|compras|mercado)/.test(p)) {
+  if (/(compras|mercado)/.test(p)) {
     title = "Lista de Compras";
     summary = "Adicione itens com preço, marque o que já pegou e veja o total somado na hora.";
     body = "<header><h1>Lista de Compras</h1><p>Adicione, marque e some sem esforço</p></header><main>" +
@@ -1133,7 +1336,7 @@ function genApp(prompt) {
       "document.getElementById('volta').onclick=function(){if(!rodando&&acumulado===0)return;nVolta++;" +
       "var li=document.createElement('li');li.innerHTML='<span class=\"grow\">Volta '+nVolta+'</span><strong>'+fmt(agora())+'</strong>';" +
       "var ul=document.getElementById('voltas');ul.insertBefore(li,ul.firstChild);};tick();";
-  } else if (/(tarefa|afazeres|lembrete|agenda)/.test(p)) {
+  } else if (/(tarefa|afazeres|lembrete|agenda|lista)/.test(p)) {
     title = "Minhas Tarefas";
     summary = "Anote tarefas, marque as concluídas e acompanhe seu progresso.";
     body = "<header><h1>Minhas Tarefas</h1><p>Organize o seu dia</p></header><main>" +
@@ -1155,6 +1358,144 @@ function genApp(prompt) {
       "input.value='';atualiza();}" +
       "document.getElementById('add').onclick=adicionar;" +
       "document.getElementById('nova').addEventListener('keydown',function(e){if(e.key==='Enter')adicionar();});atualiza();";
+  } else if (/(imc|peso|altura|saude|dieta)/.test(p)) {
+    title = "Calculadora de IMC";
+    summary = "Informe peso e altura e veja seu IMC com a faixa de classificação na hora.";
+    body = "<header><h1>Calculadora de IMC</h1><p>Descubra seu índice de massa corporal</p></header><main>" +
+      "<div class=\"card\"><label>Peso (kg)<input id=\"peso\" type=\"number\" step=\"0.1\" min=\"1\" placeholder=\"Ex.: 72,5\"></label>" +
+      "<label>Altura (m)<input id=\"altura\" type=\"number\" step=\"0.01\" min=\"0.5\" placeholder=\"Ex.: 1,72\"></label>" +
+      "<p style=\"margin:16px 0 0\"><button id=\"calc\" style=\"width:100%\">Calcular meu IMC</button></p>" +
+      "<div class=\"big\" id=\"resultado\">—</div><p id=\"faixa\" style=\"text-align:center;color:#555a7a;margin:0\"></p></div></main>" +
+      "<footer>Feito com a Nova 2 · Resultado apenas informativo</footer>";
+    js = "document.getElementById('calc').onclick=function(){" +
+      "var peso=parseFloat(document.getElementById('peso').value.replace(',','.'));" +
+      "var alt=parseFloat(document.getElementById('altura').value.replace(',','.'));" +
+      "var r=document.getElementById('resultado'),f=document.getElementById('faixa');" +
+      "if(!peso||!alt||alt<0.5){r.textContent='—';f.textContent='Preencha peso e altura para calcular.';return;}" +
+      "var imc=peso/(alt*alt);r.textContent=imc.toFixed(1).replace('.',',');" +
+      "f.textContent=imc<18.5?'Abaixo do peso':imc<25?'Peso normal — parabéns!':imc<30?'Sobrepeso':'Obesidade — vale conversar com um profissional de saúde.';};";
+  } else if (/(conversor|converter|moeda|dolar|medida|temperatura|km|milha)/.test(p)) {
+    title = "Conversor";
+    summary = "Converta temperatura, distância, peso e dólar/real com a cotação que você informar.";
+    body = "<header><h1>Conversor</h1><p>Temperatura, distância, peso e moeda</p></header><main>" +
+      "<div class=\"card\"><label>Valor<input id=\"valor\" type=\"number\" step=\"any\" placeholder=\"Ex.: 100\"></label>" +
+      "<label>Converter<select id=\"tipo\">" +
+      "<option value=\"cf\">°C para °F</option><option value=\"fc\">°F para °C</option>" +
+      "<option value=\"kmmi\">km para milhas</option><option value=\"mikm\">milhas para km</option>" +
+      "<option value=\"kglb\">kg para libras</option><option value=\"lbkg\">libras para kg</option>" +
+      "<option value=\"usdbrl\">dólar para real</option><option value=\"brlusd\">real para dólar</option></select></label>" +
+      "<label id=\"cotacao-wrap\" style=\"display:none\">Cotação do dólar (R$)<input id=\"cotacao\" type=\"number\" step=\"0.01\" placeholder=\"Ex.: 5,40\"></label>" +
+      "<p style=\"margin:16px 0 0\"><button id=\"conv\" style=\"width:100%\">Converter</button></p>" +
+      "<div class=\"big\" id=\"resultado\" style=\"font-size:36px\">—</div></div></main><footer>Feito com a Nova 2</footer>";
+    js = "var tipo=document.getElementById('tipo');" +
+      "tipo.onchange=function(){document.getElementById('cotacao-wrap').style.display=" +
+      "(tipo.value==='usdbrl'||tipo.value==='brlusd')?'block':'none';};" +
+      "document.getElementById('conv').onclick=function(){" +
+      "var v=parseFloat(document.getElementById('valor').value.replace(',','.'));" +
+      "var cot=parseFloat(document.getElementById('cotacao').value.replace(',','.'))||0;" +
+      "var r=document.getElementById('resultado');if(isNaN(v)){r.textContent='—';return;}var out='';" +
+      "function n(x,u){return x.toFixed(2).replace('.',',')+' '+u;}" +
+      "if(tipo.value==='cf')out=n(v*9/5+32,'°F');else if(tipo.value==='fc')out=n((v-32)*5/9,'°C');" +
+      "else if(tipo.value==='kmmi')out=n(v*0.621371,'milhas');else if(tipo.value==='mikm')out=n(v*1.60934,'km');" +
+      "else if(tipo.value==='kglb')out=n(v*2.20462,'lb');else if(tipo.value==='lbkg')out=n(v/2.20462,'kg');" +
+      "else if(!cot)out='Informe a cotação';else if(tipo.value==='usdbrl')out='R$ '+n(v*cot,'');else out='US$ '+n(v/cot,'');" +
+      "r.textContent=out;};";
+  } else if (/(senha|password)/.test(p)) {
+    title = "Gerador de Senhas";
+    summary = "Senhas fortes geradas no seu aparelho, com tamanho e símbolos ajustáveis e botão de copiar.";
+    body = "<header><h1>Gerador de Senhas</h1><p>Senhas fortes, geradas só no seu aparelho</p></header><main>" +
+      "<div class=\"card\"><label>Tamanho: <span id=\"tam-label\">16</span> caracteres" +
+      "<input id=\"tam\" type=\"range\" min=\"8\" max=\"32\" value=\"16\" style=\"width:100%\"></label>" +
+      "<label style=\"font-weight:500\"><input type=\"checkbox\" id=\"simbolos\" checked style=\"width:20px;height:20px;vertical-align:middle\"> Incluir símbolos (!@#$%)</label>" +
+      "<div class=\"big\" id=\"senha\" style=\"font-size:26px;word-break:break-all\">—</div>" +
+      "<div class=\"row\"><button id=\"gerar\">Gerar nova</button><button id=\"copiar\" class=\"ghost\">Copiar</button></div></div></main>" +
+      "<footer>Feito com a Nova 2</footer>";
+    js = "var tam=document.getElementById('tam');" +
+      "tam.oninput=function(){document.getElementById('tam-label').textContent=tam.value;};" +
+      "function gerar(){var chars='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';" +
+      "if(document.getElementById('simbolos').checked)chars+='!@#$%&*?';" +
+      "var out='';var buf=new Uint32Array(Number(tam.value));crypto.getRandomValues(buf);" +
+      "for(var i=0;i<buf.length;i++)out+=chars[buf[i]%chars.length];" +
+      "document.getElementById('senha').textContent=out;}" +
+      "document.getElementById('gerar').onclick=gerar;" +
+      "document.getElementById('copiar').onclick=function(){var t=document.getElementById('senha').textContent;" +
+      "if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copiado!';" +
+      "var b=this;setTimeout(function(){b.textContent='Copiar';},1800);};gerar();";
+  } else if (/(financa|gasto|orcamento|dinheiro|despesa|controle)/.test(p)) {
+    title = "Controle de Gastos";
+    summary = "Registre entradas e saídas e veja o saldo do mês atualizado na hora.";
+    body = "<header><h1>Controle de Gastos</h1><p>Seu dinheiro sob controle</p></header><main>" +
+      "<div class=\"card\"><div class=\"big\" id=\"saldo\" style=\"font-size:40px\">R$ 0,00</div>" +
+      "<p id=\"resumo\" style=\"text-align:center;color:#555a7a;margin:0\"></p></div>" +
+      "<div class=\"card\"><div class=\"row\"><input id=\"desc\" placeholder=\"Descrição (ex.: mercado)\">" +
+      "<input id=\"valor\" type=\"number\" step=\"0.01\" placeholder=\"R$\" style=\"max-width:120px\"></div>" +
+      "<div class=\"row\" style=\"margin-top:10px\"><button id=\"entrada\">+ Entrada</button>" +
+      "<button id=\"saida\" class=\"ghost\">− Saída</button></div></div>" +
+      "<div class=\"card\"><ul id=\"lista\"></ul></div></main><footer>Feito com a Nova 2</footer>";
+    js = "var lista=document.getElementById('lista');" +
+      "function fmt(v){return (v<0?'-':'')+'R$ '+Math.abs(v).toFixed(2).replace('.',',');}" +
+      "function soma(){var e=0,s=0;var itens=lista.querySelectorAll('li');" +
+      "for(var i=0;i<itens.length;i++){var v=parseFloat(itens[i].getAttribute('data-v'))||0;if(v>=0)e+=v;else s+=-v;}" +
+      "document.getElementById('saldo').textContent=fmt(e-s);" +
+      "document.getElementById('resumo').textContent='Entradas '+fmt(e)+' · Saídas '+fmt(s);}" +
+      "function lancar(sinal){var desc=document.getElementById('desc').value.trim()||'Lançamento';" +
+      "var valor=(parseFloat(document.getElementById('valor').value)||0)*sinal;if(!valor)return;" +
+      "var li=document.createElement('li');li.setAttribute('data-v',valor);" +
+      "var span=document.createElement('span');span.className='grow';span.textContent=desc;" +
+      "var strong=document.createElement('strong');strong.textContent=fmt(valor);" +
+      "strong.style.color=valor>=0?'#059669':'#dc2626';" +
+      "var del=document.createElement('button');del.className='ghost';del.textContent='Excluir';" +
+      "del.onclick=function(){li.remove();soma();};" +
+      "li.appendChild(span);li.appendChild(strong);li.appendChild(del);lista.insertBefore(li,lista.firstChild);" +
+      "document.getElementById('desc').value='';document.getElementById('valor').value='';soma();}" +
+      "document.getElementById('entrada').onclick=function(){lancar(1);};" +
+      "document.getElementById('saida').onclick=function(){lancar(-1);};soma();";
+  } else if (/(jogo|memoria|quiz|brincar)/.test(p)) {
+    title = "Jogo da Memória";
+    summary = "Encontre os pares de cartas no menor número de jogadas. Toque para virar.";
+    body = "<header><h1>Jogo da Memória</h1><p>Encontre todos os pares</p></header><main>" +
+      "<div class=\"card\"><p id=\"status\" style=\"text-align:center;font-weight:700;margin:0 0 14px\">Jogadas: 0</p>" +
+      "<div id=\"tabuleiro\" style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:10px\"></div>" +
+      "<p style=\"text-align:center;margin:16px 0 0\"><button id=\"reiniciar\">Jogar de novo</button></p></div></main>" +
+      "<footer>Feito com a Nova 2</footer>";
+    js = "var simbolos=['★','♥','●','▲','◆','✿','☀','☾'];" +
+      "var tab=document.getElementById('tabuleiro'),status=document.getElementById('status');" +
+      "var aberta=null,trava=false,jogadas=0,pares=0;" +
+      "function montar(){tab.innerHTML='';aberta=null;trava=false;jogadas=0;pares=0;" +
+      "status.textContent='Jogadas: 0';" +
+      "var cartas=simbolos.concat(simbolos);" +
+      "for(var i=cartas.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=cartas[i];cartas[i]=cartas[j];cartas[j]=t;}" +
+      "cartas.forEach(function(sim){var b=document.createElement('button');" +
+      "b.textContent='?';b.setAttribute('data-sim',sim);" +
+      "b.style.cssText='font-size:30px;padding:20px 0;border-radius:14px;background:#eceefb;color:#171a2e';" +
+      "b.onclick=function(){virar(b);};tab.appendChild(b);});}" +
+      "function virar(b){if(trava||b.disabled||b===aberta)return;" +
+      "b.textContent=b.getAttribute('data-sim');b.style.background='#2563eb';b.style.color='#fff';" +
+      "if(!aberta){aberta=b;return;}jogadas++;" +
+      "if(aberta.getAttribute('data-sim')===b.getAttribute('data-sim')){" +
+      "aberta.disabled=true;b.disabled=true;aberta=null;pares++;" +
+      "status.textContent=pares===simbolos.length?'Você venceu em '+jogadas+' jogadas! 🎉':'Jogadas: '+jogadas+' · Pares: '+pares;" +
+      "}else{trava=true;var a=aberta;aberta=null;" +
+      "status.textContent='Jogadas: '+jogadas+' · Pares: '+pares;" +
+      "setTimeout(function(){[a,b].forEach(function(x){x.textContent='?';" +
+      "x.style.background='#eceefb';x.style.color='#171a2e';});trava=false;},750);}}" +
+      "document.getElementById('reiniciar').onclick=montar;montar();";
+  } else if (/(nota|anotacao|bloco)/.test(p)) {
+    title = "Bloco de Notas";
+    summary = "Escreva, conte as palavras e baixe sua nota como arquivo de texto.";
+    body = "<header><h1>Bloco de Notas</h1><p>Escreva sem distrações</p></header><main>" +
+      "<div class=\"card\"><textarea id=\"nota\" placeholder=\"Comece a escrever…\" style=\"min-height:260px\"></textarea>" +
+      "<p id=\"contador\" style=\"color:#555a7a;margin:10px 0\"></p>" +
+      "<div class=\"row\"><button id=\"baixar\">Baixar nota (.txt)</button>" +
+      "<button id=\"limpar\" class=\"ghost\">Limpar</button></div></div></main><footer>Feito com a Nova 2</footer>";
+    js = "var nota=document.getElementById('nota'),contador=document.getElementById('contador');" +
+      "function contar(){var t=nota.value.trim();var palavras=t?t.split(/\\s+/).length:0;" +
+      "contador.textContent=palavras+' palavras · '+nota.value.length+' caracteres';}" +
+      "nota.oninput=contar;contar();" +
+      "document.getElementById('baixar').onclick=function(){" +
+      "var blob=new Blob([nota.value],{type:'text/plain;charset=utf-8'});" +
+      "var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nota.txt';a.click();};" +
+      "document.getElementById('limpar').onclick=function(){nota.value='';contar();nota.focus();};";
   } else {
     title = cleanTitle(prompt, "Meu App");
     summary = "App criado a partir do seu pedido, com painel, contador e lista editável.";
@@ -1188,58 +1529,122 @@ function genSite(prompt) {
   var p = norm(prompt);
   var name = cleanTitle(prompt, "Meu Negócio");
   var kind = "negócio", accent = "#059669", slogan = "Qualidade e atendimento que você merece";
+  var badge = "Atendimento com hora marcada";
   var services = [
-    ["Atendimento personalizado", "Cuidado com cada cliente, do primeiro contato à entrega."],
-    ["Preço justo", "Valores transparentes, sem surpresa no final."],
-    ["Agende seu horário", "Chame no WhatsApp e garanta o seu horário."]
+    ["Atendimento personalizado", "Cuidado com cada cliente, do primeiro contato à entrega.", "Consulte"],
+    ["Preço justo", "Valores transparentes, sem surpresa no final.", "Consulte"],
+    ["Agende seu horário", "Chame no WhatsApp e garanta o seu horário.", "Grátis"]
   ];
   if (/(barbearia|barbeiro|corte|cabelo|salao)/.test(p)) {
     kind = "barbearia"; accent = "#92400e"; slogan = "Corte na régua, barba alinhada e aquele trato de respeito";
+    badge = "Sem fila com hora marcada";
     services = [
-      ["Corte masculino", "Degradê, social ou na tesoura — do seu jeito."],
-      ["Barba completa", "Toalha quente, navalha e acabamento perfeito."],
-      ["Combo corte + barba", "O pacote completo com preço especial."]
+      ["Corte masculino", "Degradê, social ou na tesoura — do seu jeito.", "R$ 35"],
+      ["Barba completa", "Toalha quente, navalha e acabamento perfeito.", "R$ 30"],
+      ["Combo corte + barba", "O pacote completo com preço especial.", "R$ 55"]
     ];
   } else if (/(loja|roupa|moda|tenis|produto|venda)/.test(p)) {
     kind = "loja"; accent = "#7c3aed"; slogan = "Novidades toda semana, com preço que cabe no bolso";
+    badge = "Novidades toda semana";
     services = [
-      ["Lançamentos", "As peças mais novas, escolhidas a dedo para você."],
-      ["Promoções", "Descontos de verdade em itens selecionados."],
-      ["Entrega rápida", "Enviamos para todo o Brasil com rastreio."]
+      ["Lançamentos", "As peças mais novas, escolhidas a dedo para você.", "Novidades"],
+      ["Promoções", "Descontos de verdade em itens selecionados.", "Até 40% off"],
+      ["Entrega rápida", "Enviamos para todo o Brasil com rastreio.", "Consulte o frete"]
     ];
   } else if (/(restaurante|comida|lanche|pizzaria|hamburguer|marmita)/.test(p)) {
     kind = "restaurante"; accent = "#dc2626"; slogan = "Sabor de verdade, feito na hora para você";
+    badge = "Delivery rápido";
     services = [
-      ["Cardápio do dia", "Pratos frescos, com ingredientes selecionados."],
-      ["Delivery", "Peça pelo WhatsApp e receba quentinho em casa."],
-      ["Combos da casa", "Os favoritos dos clientes com preço especial."]
+      ["Cardápio do dia", "Pratos frescos, com ingredientes selecionados.", "A partir de R$ 24"],
+      ["Delivery", "Peça pelo WhatsApp e receba quentinho em casa.", "Taxa conforme o bairro"],
+      ["Combos da casa", "Os favoritos dos clientes com preço especial.", "A partir de R$ 39"]
     ];
   } else if (/(pet|veterinario|banho|tosa)/.test(p)) {
     kind = "pet shop"; accent = "#ea580c"; slogan = "Seu pet cuidado com carinho, como parte da família";
+    badge = "Equipe que ama animais";
     services = [
-      ["Banho e tosa", "Produtos de qualidade e equipe que ama animais."],
-      ["Rações e acessórios", "Tudo que seu pet precisa em um só lugar."],
-      ["Agende pelo WhatsApp", "Horário marcado sem fila e sem estresse."]
+      ["Banho e tosa", "Produtos de qualidade e equipe que ama animais.", "A partir de R$ 45"],
+      ["Rações e acessórios", "Tudo que seu pet precisa em um só lugar.", "Consulte"],
+      ["Agende pelo WhatsApp", "Horário marcado sem fila e sem estresse.", "Grátis"]
+    ];
+  } else if (/(academia|treino|fitness|musculacao|crossfit)/.test(p)) {
+    kind = "academia"; accent = "#0f766e"; slogan = "Treino de verdade, com acompanhamento de perto";
+    badge = "Primeira aula grátis";
+    services = [
+      ["Musculação", "Equipamentos novos e treino montado para o seu objetivo.", "R$ 99/mês"],
+      ["Aulas em grupo", "Funcional, spinning e alongamento toda semana.", "Incluso no plano"],
+      ["Avaliação física", "Medidas, metas e acompanhamento da evolução.", "Grátis na matrícula"]
+    ];
+  } else if (/(beleza|manicure|unha|maquiagem|estetica|sobrancelha)/.test(p)) {
+    kind = "estúdio de beleza"; accent = "#db2777"; slogan = "Você ainda mais bonita, com cuidado em cada detalhe";
+    badge = "Hora marcada, sem espera";
+    services = [
+      ["Unhas", "Esmaltação perfeita e alongamento com acabamento natural.", "A partir de R$ 40"],
+      ["Sobrancelha e cílios", "Design que valoriza o seu olhar.", "A partir de R$ 35"],
+      ["Maquiagem", "Para festa, formatura e aquele dia especial.", "Consulte"]
+    ];
+  } else if (/(foto|fotografia|ensaio|video maker|filmaker)/.test(p)) {
+    kind = "fotografia"; accent = "#334155"; slogan = "Momentos que merecem ficar para sempre";
+    badge = "Agenda aberta";
+    services = [
+      ["Ensaios", "Retratos com direção leve e edição caprichada.", "A partir de R$ 299"],
+      ["Eventos", "Aniversários, casamentos e formaturas.", "Consulte a data"],
+      ["Produtos e marcas", "Fotos que vendem para a sua loja e redes sociais.", "Pacotes mensais"]
     ];
   }
-  var cards = services.map(function (s) {
-    return "<div class=\"card\"><h3 style=\"margin:0 0 6px\">" + s[0] + "</h3><p style=\"margin:0;color:#555a7a;line-height:1.55\">" + s[1] + "</p></div>";
+  var cards = services.map(function (sv) {
+    return "<div class=\"card\"><h3 style=\"margin:0 0 6px\">" + sv[0] + "</h3>" +
+      "<p style=\"margin:0 0 10px;color:#555a7a;line-height:1.55\">" + sv[1] + "</p>" +
+      "<div class=\"price\">" + sv[2] + "</div></div>";
   }).join("");
-  var body = "<header style=\"padding:56px 20px\"><h1 style=\"font-size:38px\">" + esc(name) + "</h1>" +
-    "<p style=\"font-size:18px\">" + slogan + "</p>" +
-    "<p style=\"margin-top:22px\"><a href=\"#contato\" style=\"background:#fff;color:#171a2e;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block\">Falar agora</a></p></header>" +
-    "<main><h2 style=\"text-align:center;margin:10px 0 18px\">Nossos serviços</h2><div class=\"grid\">" + cards + "</div>" +
-    "<div class=\"card\" style=\"margin-top:22px;text-align:center\"><h2 style=\"margin:0 0 8px\">Sobre nós</h2>" +
-    "<p style=\"margin:0;color:#555a7a;line-height:1.65\">A " + esc(name) + " nasceu para atender você com qualidade, " +
+  var depoimentos = [
+    ["Atendimento nota dez, do começo ao fim. Virei cliente fiel!", "Cliente satisfeito"],
+    ["Preço justo e qualidade de verdade. Recomendo de olhos fechados.", "Cliente da casa"],
+    ["Agendei pelo WhatsApp e fui atendido na hora marcada, sem espera.", "Cliente novo"]
+  ].map(function (d) {
+    return "<div class=\"card\"><div class=\"stars\">★★★★★</div>" +
+      "<p style=\"margin:8px 0;line-height:1.6\">“" + d[0] + "”</p>" +
+      "<p style=\"margin:0;color:#555a7a;font-size:14px\">— " + d[1] + "</p></div>";
+  }).join("");
+  var faq = [
+    ["Como faço para agendar?", "Chame no WhatsApp pelo botão desta página e escolha o melhor horário. Respondemos rapidinho no horário comercial."],
+    ["Quais formas de pagamento vocês aceitam?", "Pix, dinheiro e cartão. Consulte as condições de parcelamento pelo WhatsApp."],
+    ["Onde vocês ficam?", "Atendemos na região — peça o endereço e a localização pelo WhatsApp que enviamos na hora."]
+  ].map(function (f) {
+    return "<details><summary>" + f[0] + "</summary><p style=\"margin:10px 0 2px;color:#555a7a;line-height:1.6\">" + f[1] + "</p></details>";
+  }).join("");
+  var body = "<header style=\"padding:64px 20px\"><span class=\"badge\">" + badge + "</span>" +
+    "<h1 style=\"font-size:42px;line-height:1.12\">" + esc(name) + "</h1>" +
+    "<p style=\"font-size:19px;max-width:560px;margin-left:auto;margin-right:auto\">" + slogan + "</p>" +
+    "<p style=\"margin-top:26px\"><a href=\"#contato\" style=\"background:#fff;color:#171a2e;padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block\">Falar agora no WhatsApp</a></p></header>" +
+    "<main><h2>Nossos serviços</h2><div class=\"grid\">" + cards + "</div>" +
+    "<div class=\"card\" style=\"margin-top:8px;text-align:center\"><h2 style=\"margin-top:6px\">Sobre nós</h2>" +
+    "<p style=\"margin:0;color:#555a7a;line-height:1.7\">A " + esc(name) + " nasceu para atender você com qualidade, " +
     "preço justo e aquele atendimento que faz a diferença. Venha conhecer — você vai se sentir em casa.</p></div>" +
-    "<div class=\"card\" id=\"contato\" style=\"text-align:center\"><h2 style=\"margin:0 0 8px\">Contato</h2>" +
-    "<p style=\"margin:0 0 14px;color:#555a7a;line-height:1.65\">Aberto de segunda a sábado, das 9h às 19h.<br>Chame no WhatsApp e fale com a gente.</p>" +
-    "<button onclick=\"this.textContent='Troque este botão pelo seu WhatsApp'\">Chamar no WhatsApp</button></div></main>" +
-    "<footer>" + esc(name) + " · Feito com a Nova 2</footer>";
+    "<h2>O que os clientes dizem</h2><div class=\"grid\">" + depoimentos + "</div>" +
+    "<h2>Perguntas frequentes</h2>" + faq +
+    "<div class=\"card\" id=\"contato\" style=\"margin-top:22px\"><h2 style=\"margin-top:6px\">Contato e agendamento</h2>" +
+    "<p style=\"margin:0 0 6px;color:#555a7a;line-height:1.65;text-align:center\">Aberto de segunda a sábado, das 9h às 19h.<br>Preencha e monte sua mensagem:</p>" +
+    "<label>Seu nome<input id=\"nome\" placeholder=\"Como podemos te chamar?\"></label>" +
+    "<label>O que você procura?<input id=\"assunto\" placeholder=\"Ex.: quero agendar um horário\"></label>" +
+    "<label>Mensagem<textarea id=\"mensagem\" placeholder=\"Conte os detalhes…\"></textarea></label>" +
+    "<p style=\"margin:16px 0 0;text-align:center\"><button id=\"montar\">Montar mensagem para o WhatsApp</button></p>" +
+    "<p id=\"pronta\" style=\"margin:14px 0 0;color:#555a7a;line-height:1.6;white-space:pre-wrap\"></p></div></main>" +
+    "<footer>" + esc(name) + " · Feito com a Nova 2 · Preços e depoimentos de exemplo — ajuste para os seus</footer>";
+  var js = "document.getElementById('montar').onclick=function(){" +
+    "var nome=document.getElementById('nome').value.trim();" +
+    "var assunto=document.getElementById('assunto').value.trim();" +
+    "var msg=document.getElementById('mensagem').value.trim();" +
+    "var texto='Olá! '+(nome?'Meu nome é '+nome+'. ':'')+(assunto?assunto+'. ':'')+msg;" +
+    "var el=document.getElementById('pronta');" +
+    "el.textContent='Mensagem pronta para colar no WhatsApp:\\n\\n'+texto;" +
+    "if(navigator.clipboard&&navigator.clipboard.writeText){" +
+    "navigator.clipboard.writeText(texto).then(function(){" +
+    "el.textContent+='\\n\\n(Já copiei para você — é só colar no WhatsApp.)';},function(){});}};";
   return {
     title: name,
-    summary: "Site completo da " + kind + " " + name + ", com capa, serviços, sobre e contato.",
-    html: pageShell(name, accent, body, "")
+    summary: "Site completo da " + kind + " " + name + ": capa, serviços com preços, sobre, depoimentos, perguntas frequentes e contato que monta a mensagem do WhatsApp.",
+    html: pageShell(name, accent, body, js)
   };
 }
 
@@ -1376,12 +1781,12 @@ function think(text, chosenAgent) {
 
   if (agent === "iris") {
     return { agent: agent,
-      text: "Pronto! Gerei sua imagem: **“" + text + "”**. Toque nela para ampliar e use o botão para baixar — sem marca d'água, é toda sua.",
+      text: "Pronto! Imagem gerada por IA: **“" + text + "”**. Toque nela para ampliar, editar, baixar ou transformar em vídeo com áudio.",
       creation: { kind: "image", title: cleanTitle(text, "Imagem gerada"), prompt: text } };
   }
   if (agent === "cine") {
     return { agent: agent,
-      text: "Vídeo pronto, com áudio! 🎬🔊 **“" + text + "”** — ele já está rodando aqui embaixo com a trilha de som combinando com a cena. Use o botão de som no cartão para silenciar ou ativar, e **Baixar vídeo com áudio** para guardar o arquivo já com a faixa de som dentro.",
+      text: "Vídeo pronto, com áudio dentro do arquivo! 🎬🔊 **“" + text + "”**",
       creation: { kind: "video", title: cleanTitle(text, "Vídeo gerado"), prompt: text } };
   }
   if (agent === "dev") {
@@ -1401,7 +1806,7 @@ function think(text, chosenAgent) {
   if (agent === "equipe") return { agent: agent, text: genPlan(text) };
 
   /* Conversa com a Nova 2 */
-  var reply;
+  var reply, generic = false;
   if (/^(oi|ola|eae|opa|bom dia|boa tarde|boa noite)\b/.test(p)) {
     reply = "Oi! Que bom te ver por aqui. 😊 Eu sou a **Nova 2** e comando uma equipe de agentes: a Íris gera imagens, o Cine faz vídeos, o Dev cria apps, a Web cria sites, a Lupa pesquisa e a Pena escreve. O que vamos criar hoje?";
   } else if (/(quem e voce|seu nome|o que voce e)/.test(p)) {
@@ -1431,11 +1836,13 @@ function think(text, chosenAgent) {
   } else if (/(como voce esta|tudo bem|como vai)/.test(p)) {
     reply = "Estou ótima, obrigada por perguntar! ✨ Com a equipe toda online e pronta para criar. E você, como está? Quer gerar uma imagem, um vídeo, um app ou um site hoje?";
   } else if (/\?\s*$/.test(text)) {
+    generic = true;
     reply = "Boa pergunta! Sobre **“" + text.replace(/\?+$/, "") + "”**, posso te ajudar de vários jeitos: a Lupa organiza a pesquisa, a Pena escreve um texto sobre o tema e a Equipe monta um plano completo. Me conta um pouco mais do que você precisa que eu já chamo o agente certo.";
   } else {
+    generic = true;
     reply = "Entendi! Você falou sobre **“" + text + "”**. Quer que eu transforme isso em algo? Posso gerar uma imagem com a Íris, um vídeo com o Cine, um app com o Dev, um site com a Web ou um texto com a Pena — é só pedir, por exemplo: “gere uma imagem de " + topicOf(text) + "”.";
   }
-  return { agent: "nova", text: reply };
+  return { agent: "nova", text: reply, generic: generic };
 }
 
 /* ---------- Renderização ---------- */
@@ -1450,6 +1857,25 @@ function creationById(id) {
   for (var i = 0; i < state.creations.length; i++) if (state.creations[i].id === id) return state.creations[i];
   return null;
 }
+function sourceBadge(c) {
+  if (c.kind === "image") {
+    if (c.source === "ai") return '<p class="source-badge"><strong>Gerada por IA</strong> · ' +
+      (c.width && c.height ? c.width + "×" + c.height + " · " : "") + "serviço gratuito Pollinations</p>";
+    if (c.source === "upload") return '<p class="source-badge"><strong>Sua imagem</strong>' +
+      (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
+    if (c.source === "edit") return '<p class="source-badge"><strong>Imagem editada</strong> no aparelho' +
+      (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
+    return '<p class="source-badge"><strong>Ilustração local de reserva</strong> — o serviço de IA não respondeu; toque em Gerar com IA para tentar de novo</p>';
+  }
+  if (c.kind === "video") {
+    var base = c.source === "upload" ? "animando a sua imagem"
+      : c.source === "edit" ? "animando a imagem editada"
+      : c.source === "ai" ? "animando a imagem gerada por IA"
+      : "animação local de reserva (a IA não respondeu)";
+    return '<p class="source-badge"><strong>Vídeo com áudio dentro do arquivo</strong> · HD 1280×720 · 8s · ' + base + "</p>";
+  }
+  return "";
+}
 function cardHtml(c) {
   var agent = agentById(KIND_AGENT[c.kind]);
   var isOpen = !!expanded[c.id];
@@ -1457,19 +1883,22 @@ function cardHtml(c) {
   html += '<div class="card-head">' + avatarHtml(agent, 28) +
     '<div class="meta"><h3>' + esc(c.title) + '</h3>' +
     '<p class="sub">' + KIND_LABEL[c.kind] + " · " + agent.name + ", " + agent.role.toLowerCase() + " · " + fmtTime(c.time) + "</p></div></div>";
-  html += '<div class="card-body">';
+  html += '<div class="card-body">' + sourceBadge(c);
   if (c.kind === "image") {
-    var media = c.dataUrl
-      ? '<img class="scene" src="' + c.dataUrl + '" alt="' + esc(c.prompt) + '">'
-      : '<canvas class="scene" data-scene="' + c.id + '" width="960" height="720" role="img" aria-label="' + esc(c.prompt) + '"></canvas>';
+    var src = c.blobUrl || c.dataUrl || "";
+    var media = src
+      ? '<img class="scene" src="' + src + '" alt="' + esc(c.prompt || c.title) + '">'
+      : '<canvas class="scene" data-scene="' + c.id + '" width="1600" height="1200" role="img" aria-label="' + esc(c.prompt) + '"></canvas>';
     html += '<button type="button" data-action="toggle" data-id="' + c.id + '" aria-expanded="' + isOpen +
       '" aria-label="' + (isOpen ? "Reduzir" : "Ampliar") + " imagem " + esc(c.title) +
       '" style="display:block;width:100%;padding:0;min-height:0">' + media + "</button>";
   } else if (c.kind === "video") {
-    html += '<canvas class="scene" data-video="' + c.id + '" width="960" height="540" role="img" aria-label="Vídeo ' + esc(c.title) + '"></canvas>';
-    html += '<div class="audio-bar"><span class="audio-icon" data-audio-icon>' + icon("volume", 18) + '</span>' +
-      '<span class="audio-status" data-audio-status role="status">' + audioStatusHtml(c, null) + "</span>" +
-      '<span class="eq" data-audio-eq aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>';
+    html += '<video class="scene" data-video-el="' + c.id + '" src="' + (c.blobUrl || "") + '"' +
+      (c.posterUrl ? ' poster="' + c.posterUrl + '"' : "") +
+      ' controls playsinline loop preload="metadata" aria-label="Vídeo com áudio: ' + esc(c.title) + '"></video>';
+    html += '<div class="audio-bar"><span class="audio-icon">' + icon("volume", 18) + '</span>' +
+      '<span class="audio-status" role="status"><strong>O som está dentro deste vídeo</strong> — trilha: ' +
+      esc(soundtrackLabel(c.prompt)) + ". Toque em Tocar com som; o download leva imagem e áudio no mesmo arquivo.</span></div>";
   } else if (isOpen && c.html) {
     html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals" data-preview="' + c.id + '"></iframe>' +
       '<p class="hint">Toque fora do cartão para ocultar.</p>';
@@ -1486,13 +1915,17 @@ function cardHtml(c) {
     html += '<button type="button" class="chip-btn" data-action="download-html" data-id="' + c.id + '">' + icon("download", 16) + "Baixar HTML</button>";
     html += '<button type="button" class="chip-btn" data-action="copy-code" data-id="' + c.id + '">' + icon("code", 16) + "<span>Copiar código</span></button>";
   } else if (c.kind === "image") {
-    html += '<button type="button" class="chip-btn solid" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar imagem</span></button>";
+    html += '<button type="button" class="chip-btn solid" data-action="to-video" data-id="' + c.id + '">' + icon("clapper", 16) + "<span>Virar vídeo com áudio</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="edit-image" data-id="' + c.id + '">' + icon("pen", 16) + "<span>Editar</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar imagem</span></button>";
     html += '<button type="button" class="chip-btn" data-action="share-image" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="regenerate" data-id="' + c.id + '">' + icon("sparkles", 16) +
+      "<span>" + (c.source === "ai" ? "Nova versão com IA" : "Gerar com IA") + "</span></button>";
   } else if (c.kind === "video") {
-    html += '<button type="button" class="chip-btn solid" data-action="toggle-play" data-id="' + c.id + '">' + icon("pause", 16) + "<span>Pausar</span></button>";
-    html += '<button type="button" class="chip-btn" data-action="toggle-sound" data-id="' + c.id + '" aria-pressed="false">' +
-      icon("volume", 16) + "<span>Ativar som</span></button>";
-    html += '<button type="button" class="chip-btn" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo com áudio</span></button>";
+    html += '<button type="button" class="chip-btn solid" data-action="play-sound" data-id="' + c.id + '">' + icon("volume", 16) + "<span>Tocar com som</span></button>";
+    html += '<button type="button" class="chip-btn solid" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo com áudio</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="share-video" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="regenerate-video" data-id="' + c.id + '">' + icon("sparkles", 16) + "<span>Gerar outro vídeo</span></button>";
   }
   if (confirmDelete[c.id]) {
     html += '<span class="confirm-inline">Excluir?' +
@@ -1511,174 +1944,24 @@ function mountCards(root) {
     var c1 = creationById(Number(scenes[i].getAttribute("data-scene")));
     if (c1) drawScene(scenes[i].getContext("2d"), scenes[i].width, scenes[i].height, c1.prompt, 4000);
   }
-  var videos = root.querySelectorAll("canvas[data-video]");
-  /* Só um vídeo toca som por vez: o mais recente com som ligado. */
-  var autoAudioId = 0, autoAudioTime = -1;
-  for (var v = 0; v < videos.length; v++) {
-    var vc = creationById(Number(videos[v].getAttribute("data-video")));
-    if (vc && vc.soundOn !== false && vc.time > autoAudioTime) {
-      autoAudioTime = vc.time; autoAudioId = vc.id;
-    }
-  }
-  for (var j = 0; j < videos.length; j++) {
-    startVideo(videos[j], Number(videos[j].getAttribute("data-video")) === autoAudioId);
-  }
   var frames = root.querySelectorAll("iframe[data-preview]");
   for (var k = 0; k < frames.length; k++) {
     var c2 = creationById(Number(frames[k].getAttribute("data-preview")));
     if (c2) frames[k].srcdoc = c2.html;
   }
 }
-var videoPlayers = {}; /* id -> {playing, canvas, sound, audioPlaying} */
-function audioStatusHtml(c, player) {
-  var label = soundtrackLabel(c.prompt);
-  if (!audioSupported()) {
-    return "<strong>Sem áudio neste navegador:</strong> ele não suporta a trilha gerada, então o vídeo roda sem som aqui.";
-  }
-  if (player && player.audioPlaying) return "<strong>Som ligado</strong> — trilha: " + label + ".";
-  if (player && player.audioBlocked) {
-    return "<strong>O navegador segurou o som.</strong> Toque em <strong>Ativar som</strong> para ouvir a trilha: " + label + ".";
-  }
-  if (player && !player.playing) return "<strong>Pausado</strong> — o som (" + label + ") volta ao continuar.";
-  if (c.soundOn === false) return "<strong>Som desligado</strong> — trilha pronta: " + label + ".";
-  return "Toque em <strong>Ativar som</strong> para ouvir a trilha: " + label + ".";
-}
-function updateAudioUi(id) {
-  var c = creationById(id);
-  if (!c) return;
-  var player = videoPlayers[id];
-  /* O mesmo cartão existe na Conversa e em Criações: atualiza os dois,
-     senão a aba visível mostra o estado velho do som. */
-  var cards = document.querySelectorAll('[data-card="' + id + '"]');
-  for (var i = 0; i < cards.length; i++) {
-    var card = cards[i];
-    var status = card.querySelector("[data-audio-status]");
-    if (status) status.innerHTML = audioStatusHtml(c, player);
-    var eq = card.querySelector("[data-audio-eq]");
-    if (eq) eq.className = "eq" + (player && player.audioPlaying ? " playing" : "");
-    var iconEl = card.querySelector("[data-audio-icon]");
-    if (iconEl) iconEl.innerHTML = icon(player && player.audioPlaying ? "volume" : "volumeOff", 18);
-    var btn = card.querySelector('[data-action="toggle-sound"]');
-    if (btn) {
-      var on = !!(player && player.audioPlaying);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.disabled = !audioSupported();
-      btn.innerHTML = icon(on ? "volumeOff" : "volume", 16) +
-        "<span>" + (!audioSupported() ? "Sem suporte a áudio" : on ? "Silenciar" : "Ativar som") + "</span>";
+function playVideoWithSound(id) {
+  var vids = document.querySelectorAll('[data-video-el="' + id + '"]');
+  for (var i = 0; i < vids.length; i++) {
+    if (vids[i].offsetParent !== null || i === vids.length - 1) {
+      vids[i].muted = false;
+      vids[i].volume = 1;
+      var p = vids[i].play();
+      if (p && p.catch) p.catch(function () {
+        showFeedback("Toque no botão de play do próprio vídeo para ouvir com som.", 6000);
+      });
+      return;
     }
-    var playBtn = card.querySelector('[data-action="toggle-play"]');
-    if (playBtn && player) {
-      playBtn.innerHTML = player.playing
-        ? icon("pause", 16) + "<span>Pausar</span>"
-        : icon("play", 16) + "<span>Continuar</span>";
-    }
-  }
-}
-function stopPlayerAudio(player) {
-  if (player && player.sound) { player.sound.stop(); player.sound = null; }
-  if (player) player.audioPlaying = false;
-}
-function startPlayerAudio(id) {
-  var c = creationById(id);
-  var player = videoPlayers[id];
-  if (!c || !player || player.sound) return !!(player && player.sound);
-  var ctx = ensureAudioCtx();
-  if (!ctx) { updateAudioUi(id); return false; }
-  if (ctx.state !== "running") {
-    /* O navegador exige um toque para liberar o som: tenta retomar e,
-       se liberar, começa a trilha sozinho; senão o botão Ativar som resolve. */
-    if (ctx.resume) {
-      var p = ctx.resume();
-      if (p && p.then) p.then(function () {
-        var p2 = videoPlayers[id];
-        if (p2 && p2.playing && c.soundOn !== false && !p2.sound) startPlayerAudio(id);
-      }, function () {});
-    }
-    updateAudioUi(id);
-    return false;
-  }
-  /* Um som por vez: silencia os outros vídeos. */
-  for (var otherId in videoPlayers) {
-    if (Number(otherId) !== id && videoPlayers[otherId].sound) {
-      stopPlayerAudio(videoPlayers[otherId]);
-      var other = creationById(Number(otherId));
-      if (other) other.soundOn = false;
-      updateAudioUi(Number(otherId));
-    }
-  }
-  player.audioBlocked = false;
-  player.sound = createSoundtrack(c.prompt, [ctx.destination]);
-  player.audioPlaying = !!player.sound;
-  updateAudioUi(id);
-  if (player.sound) {
-    /* Vigia: se o relógio do áudio não andar, o som não está saindo de
-       verdade — avisa na tela em vez de fingir "som ligado". */
-    var thisSound = player.sound, t0 = ctx.currentTime;
-    setTimeout(function () {
-      var p = videoPlayers[id];
-      if (p && p.sound === thisSound && ctx.currentTime - t0 < 0.1 && !recordingAudio) {
-        stopPlayerAudio(p);
-        p.audioBlocked = true;
-        updateAudioUi(id);
-      }
-    }, 900);
-  }
-  return player.audioPlaying;
-}
-function pausePlayer(id) {
-  var player = videoPlayers[id];
-  if (!player || !player.playing) return;
-  player.playing = false;
-  cancelAnimationFrame(player.raf);
-  player.offset += performance.now() - player.start;
-  stopPlayerAudio(player);
-  updateAudioUi(id);
-}
-function resumePlayer(id) {
-  var c = creationById(id);
-  var player = videoPlayers[id];
-  if (!c || !player || player.playing) return;
-  player.playing = true;
-  player.start = performance.now();
-  var ctx = player.canvas.getContext("2d");
-  var frame = function (now) {
-    if (player.playing) {
-      drawScene(ctx, player.canvas.width, player.canvas.height, c.prompt, player.offset + (now - player.start));
-      player.raf = requestAnimationFrame(frame);
-    }
-  };
-  player.raf = requestAnimationFrame(frame);
-  updateAudioUi(id);
-  if (c.soundOn !== false) startPlayerAudio(id);
-}
-function startVideo(canvas, autoAudio) {
-  var id = Number(canvas.getAttribute("data-video"));
-  var c = creationById(id);
-  if (!c) return;
-  var ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  var player = { playing: true, canvas: canvas, raf: 0, start: performance.now(), offset: 0,
-    sound: null, audioPlaying: false };
-  videoPlayers[id] = player;
-  /* primeiro quadro na hora: mesmo se a animação atrasar, a cena já aparece */
-  try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 1200); } catch (err) {}
-  function frame(now) {
-    if (player.playing) {
-      drawScene(ctx, canvas.width, canvas.height, c.prompt, player.offset + (now - player.start));
-      player.raf = requestAnimationFrame(frame);
-    }
-  }
-  player.raf = requestAnimationFrame(frame);
-  animStops.push(function () {
-    cancelAnimationFrame(player.raf);
-    player.playing = false;
-    stopPlayerAudio(player);
-  });
-  updateAudioUi(id);
-  /* Som automático quando o navegador já liberou o áudio (toque no pedido
-     ou na aba); se ele segurar, fica o botão Ativar som bem visível. */
-  if (autoAudio && c.soundOn !== false && audioCtx) {
-    startPlayerAudio(id);
   }
 }
 function bubbleHtml(item) {
@@ -1713,6 +1996,7 @@ function renderTimeline(keepScroll) {
       (agent.id === "nova" ? orbHtml(22, true) : avatarHtml(agent, 22)) +
       '<div class="typing"><div class="typing-main"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
       '<span class="label" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div>" +
+      '<canvas class="gen-preview" id="gen-preview" width="640" height="360" hidden aria-hidden="true"></canvas>' +
       '<div class="progress" aria-hidden="true"><span id="typing-bar"></span></div></div></div>';
   }
   var tl = $("timeline");
@@ -1827,7 +2111,7 @@ function dataUrlToBlob(dataUrl) {
 function renderImageDataUrl(prompt) {
   try {
     var canvas = document.createElement("canvas");
-    canvas.width = 1280; canvas.height = 960;
+    canvas.width = 1920; canvas.height = 1440;
     var ctx = canvas.getContext("2d");
     if (!ctx) return "";
     drawScene(ctx, canvas.width, canvas.height, prompt, 4000);
@@ -1846,6 +2130,12 @@ function shareFileBlob(blob, filename, title) {
 function refreshCards() {
   if (state.tab === "conversa") renderTimeline(true);
   else if (state.tab === "criacoes") renderCreations();
+}
+function creationImageBlob(c) {
+  if (c.blob) return Promise.resolve(c.blob);
+  if (c.dataUrl) return Promise.resolve(dataUrlToBlob(c.dataUrl));
+  var dataUrl = renderImageDataUrl(c.prompt);
+  return Promise.resolve(dataUrl ? dataUrlToBlob(dataUrl) : null);
 }
 function handleCardAction(btn) {
   var action = btn.getAttribute("data-action");
@@ -1868,43 +2158,44 @@ function handleCardAction(btn) {
     } else done(false);
     if (label) label.textContent = "Copiando…";
   } else if (action === "download-image" || action === "share-image") {
-    var dataUrl = c.dataUrl || renderImageDataUrl(c.prompt);
-    if (!dataUrl) { showFeedback("Não consegui preparar a imagem agora. Toque na imagem para ampliar e tente de novo."); return; }
-    c.dataUrl = dataUrl;
-    var blob = dataUrlToBlob(dataUrl);
-    var filename = slugName(c.title, "png");
-    if (action === "share-image") {
-      if (!shareFileBlob(blob, filename, c.title)) {
+    creationImageBlob(c).then(function (blob) {
+      if (!blob) { showFeedback("Não consegui preparar a imagem agora. Tente de novo."); return; }
+      var ext = blob.type.indexOf("png") >= 0 ? "png" : "jpg";
+      var filename = slugName(c.title, ext);
+      if (action === "share-image") {
+        if (!shareFileBlob(blob, filename, c.title)) {
+          downloadBlob(blob, filename);
+          showFeedback("Imagem baixada! Se não baixou, toque e segure na imagem para salvar.");
+        }
+      } else {
         downloadBlob(blob, filename);
-        showFeedback("Imagem baixada! Se não baixou, toque e segure na imagem para salvar.");
+        showFeedback("Baixando sua imagem… Se não baixar, toque em Compartilhar ou segure o dedo na imagem.");
       }
-    } else {
-      downloadBlob(blob, filename);
-      showFeedback("Baixando sua imagem… Se não baixar, toque em Compartilhar ou segure o dedo na imagem.");
-    }
-  } else if (action === "toggle-play") {
-    var player = videoPlayers[id];
-    if (!player) return;
-    if (player.playing) pausePlayer(id);
-    else resumePlayer(id);
-  } else if (action === "toggle-sound") {
-    var sPlayer = videoPlayers[id];
-    if (!sPlayer) return;
-    if (!audioSupported()) {
-      showFeedback("Este navegador não suporta a trilha de áudio gerada. Abra a Nova 2 no Chrome para ouvir o vídeo com som.", 8000);
-      return;
-    }
-    if (sPlayer.audioPlaying) {
-      c.soundOn = false;
-      stopPlayerAudio(sPlayer);
-      updateAudioUi(id);
-    } else {
-      c.soundOn = true;
-      if (!sPlayer.playing) resumePlayer(id);
-      else startPlayerAudio(id);
-    }
+    });
+  } else if (action === "edit-image") {
+    openEditor(c);
+  } else if (action === "to-video") {
+    ensureAudioCtx();
+    generateVideoFromImage(c);
+  } else if (action === "regenerate") {
+    regenerateImage(c);
+  } else if (action === "regenerate-video") {
+    ensureAudioCtx();
+    generateVideoFromPrompt(c.prompt, c);
+  } else if (action === "play-sound") {
+    playVideoWithSound(id);
   } else if (action === "download-video") {
-    recordVideo(c, btn);
+    if (c.blob) {
+      downloadBlob(c.blob, slugName(c.title, c.ext || "webm"));
+      showFeedback("Baixando o vídeo COM ÁUDIO — imagem e som vão juntos no mesmo arquivo.", 7000);
+    } else {
+      showFeedback("Este vídeo ainda não tem arquivo pronto. Toque em Gerar outro vídeo.", 7000);
+    }
+  } else if (action === "share-video") {
+    if (c.blob && !shareFileBlob(c.blob, slugName(c.title, c.ext || "webm"), c.title)) {
+      downloadBlob(c.blob, slugName(c.title, c.ext || "webm"));
+      showFeedback("Vídeo com áudio baixado! Envie o arquivo onde quiser.", 7000);
+    }
   } else if (action === "delete") {
     confirmDelete[id] = true; refreshCards();
   } else if (action === "delete-no") {
@@ -1916,144 +2207,211 @@ function handleCardAction(btn) {
     refreshCards(); renderNav();
   }
 }
-/* ---------- GIF animado (plano B do download de vídeo, SEM som) ----------
-   Só entra se o navegador não gravar vídeo com áudio — e a tela avisa
-   com todas as letras que o GIF não tem som. Nunca vídeo mudo em silêncio. */
-function gifPalette() {
-  var pal = [];
-  for (var i = 0; i < 256; i++) {
-    var r3 = (i >> 5) & 7, g3 = (i >> 2) & 7, b2 = i & 3;
-    pal.push((r3 << 5) | (r3 << 2) | (r3 >> 1));
-    pal.push((g3 << 5) | (g3 << 2) | (g3 >> 1));
-    pal.push((b2 << 6) | (b2 << 4) | (b2 << 2) | b2);
-  }
-  return pal;
+
+/* ---------- Geração REAL por IA (serviço público gratuito, sem chave) ----------
+   Imagem: Pollinations Classic (image.pollinations.ai) — geração de verdade,
+   com fila gratuita de ~45s entre gerações por rede; a Nova 2 espera e
+   tenta de novo sozinha, mostrando o progresso. Se o serviço não responder,
+   entra uma ilustração local CLARAMENTE identificada como reserva.
+   Vídeo: modelo de vídeo por IA não é gratuito sem chave. O Cine anima a
+   imagem gerada por IA (ou a foto do usuário) e grava o áudio DENTRO do
+   mesmo arquivo de vídeo — sem trilha separada tocando por fora. */
+function cleanSubject(text) {
+  return text.trim()
+    .replace(/^(gere|gera|gerar|gerando|crie|cria|criar|criando|faça|faca|faz|fazer|fazendo|desenhe|desenha|desenhar|produza|produz|produzir|monte|monta|montar|mostre|mostra|mostrar|mande|manda|mandar|quero|queria|preciso de|gostaria de|você pode gerar|você pode criar|você pode fazer|pode gerar|pode criar|pode fazer|anime|anima|animar|filme|filma|filmar)\s+/i, "")
+    .replace(/^(um|uma)\s+(imagem|foto|fotografia|desenho|ilustração|ilustracao|vídeo|video|animação|animacao|clipe)\s+(de|do|da|com|para|sobre)\s+/i, "")
+    .replace(/^(imagem|foto|fotografia|desenho|ilustração|ilustracao|vídeo|video|animação|animacao|clipe)\s+(de|do|da|com|para|sobre)\s+/i, "")
+    .replace(/[.!?]+$/, "").trim();
 }
-function gifLzw(indices) {
-  var out = [];
-  var bitBuffer = 0, bitCount = 0;
-  var codeSize = 9, nextCode = 258;
-  var dict = {};
-  function emit(code) {
-    bitBuffer |= code << bitCount;
-    bitCount += codeSize;
-    while (bitCount >= 8) {
-      out.push(bitBuffer & 255);
-      bitBuffer >>= 8; bitCount -= 8;
-    }
+function aiImagePrompt(text) {
+  var subject = cleanSubject(text) || text.trim();
+  var p = norm(subject);
+  var style;
+  if (/(desenho|ilustracao|cartoon|anime|logo|logotipo|banner|poster|cartaz)/.test(p)) {
+    style = "detailed digital illustration, vibrant colors, clean composition, high quality, full frame, no border, no frame, no watermark text";
+  } else {
+    style = "photorealistic, ultra detailed, sharp focus, cinematic lighting, rich colors, full frame photograph, no border, no frame, no text, no watermark";
   }
-  emit(256); /* clear */
-  var prefix = indices[0];
-  for (var i = 1; i < indices.length; i++) {
-    var k = indices[i];
-    var key = (prefix << 8) | k;
-    if (dict[key] !== undefined) {
-      prefix = dict[key];
-    } else {
-      emit(prefix);
-      if (nextCode < 4096) {
-        dict[key] = nextCode++;
-        if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
-      } else {
-        emit(256);
-        dict = {}; nextCode = 258; codeSize = 9;
+  return subject + ", " + style;
+}
+function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+function setBusyStage(stage, progress) {
+  state.busyStage = stage;
+  if (typeof progress === "number") state.busyProgress = Math.max(0, Math.min(100, progress));
+}
+/* Busca a imagem gerada por IA, respeitando a fila gratuita (402/503). */
+function fetchAiImage(promptText, width, height, onStage) {
+  var seed = Math.floor(Math.random() * 1000000000);
+  var url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(aiImagePrompt(promptText)) +
+    "?width=" + width + "&height=" + height + "&seed=" + seed;
+  var attempt = 0;
+  function tryOnce() {
+    attempt++;
+    if (onStage) onStage(attempt > 1
+      ? "Gerando imagem com IA… (tentativa " + attempt + ")"
+      : "Gerando imagem com IA…", null);
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 120000) : null;
+    return fetch(url, controller ? { signal: controller.signal } : undefined).then(function (resp) {
+      if (timer) clearTimeout(timer);
+      if (resp.ok) {
+        return resp.blob().then(function (blob) {
+          if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
+            return { blob: blob, url: url, seed: seed };
+          }
+          throw new Error("resposta sem imagem");
+        });
       }
-      prefix = k;
-    }
-  }
-  emit(prefix);
-  emit(257); /* fim */
-  if (bitCount > 0) out.push(bitBuffer & 255);
-  return out;
-}
-function encodeGif(frames, w, h, delayCs) {
-  var bytes = [];
-  function pushStr(s) { for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
-  function push16(v) { bytes.push(v & 255); bytes.push((v >> 8) & 255); }
-  pushStr("GIF89a");
-  push16(w); push16(h);
-  bytes.push(0xF7, 0, 0); /* tabela global de 256 cores */
-  var pal = gifPalette();
-  for (var p = 0; p < pal.length; p++) bytes.push(pal[p]);
-  /* repetir para sempre */
-  bytes.push(0x21, 0xFF, 11);
-  pushStr("NETSCAPE2.0");
-  bytes.push(3, 1, 0, 0, 0);
-  for (var f = 0; f < frames.length; f++) {
-    bytes.push(0x21, 0xF9, 4, 0);
-    push16(delayCs);
-    bytes.push(0, 0);
-    bytes.push(0x2C);
-    push16(0); push16(0); push16(w); push16(h);
-    bytes.push(0);
-    bytes.push(8); /* tamanho mínimo do código LZW */
-    var data = gifLzw(frames[f]);
-    for (var i = 0; i < data.length; i += 255) {
-      var chunk = data.slice(i, i + 255);
-      bytes.push(chunk.length);
-      for (var j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
-    }
-    bytes.push(0);
-  }
-  bytes.push(0x3B);
-  return new Uint8Array(bytes);
-}
-function downloadGifVideo(c, btn, reason) {
-  /* Plano B SEM som — sempre avisado com todas as letras, nunca em silêncio. */
-  var warning = (reason || "Este navegador não suporta gravar vídeo com áudio.") +
-    " Como alternativa, vou baixar um GIF animado SEM SOM. Para o vídeo com áudio, abra a Nova 2 no Chrome (Android ou computador) e toque em Baixar vídeo com áudio.";
-  showFeedback(warning, 10000);
-  var label = btn.querySelector("span");
-  var W = 384, H = 216, FRAMES = 40, FPS = 10;
-  var canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext("2d");
-  if (!ctx) {
-    btn.disabled = false;
-    if (label) label.textContent = "Baixar vídeo com áudio";
-    showFeedback("Não consegui preparar o download neste navegador. O vídeo continua rodando aqui na tela.", 8000);
-    return;
-  }
-  btn.disabled = true;
-  var frames = [];
-  var f = 0;
-  function step() {
-    var batchEnd = Math.min(FRAMES, f + 4);
-    for (; f < batchEnd; f++) {
-      try { drawScene(ctx, W, H, c.prompt, (f / FPS) * 1000); } catch (err) {}
-      var img = ctx.getImageData(0, 0, W, H).data;
-      var indices = new Uint8Array(W * H);
-      for (var i = 0, px = 0; i < img.length; i += 4, px++) {
-        indices[px] = ((img[i] >> 5) << 5) | ((img[i + 1] >> 5) << 2) | (img[i + 2] >> 6);
+      var retryAfter = parseInt(resp.headers.get("Retry-After") || "", 10);
+      var wait = isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, 55) : 20;
+      if ((resp.status === 402 || resp.status === 429 || resp.status === 503) && attempt < 4) {
+        var remaining = wait;
+        function countdown() {
+          if (onStage) onStage("Fila do serviço gratuito de IA: nova tentativa em " + remaining + "s…", null);
+          if (remaining <= 0) return tryOnce();
+          remaining--;
+          return sleep(1000).then(countdown);
+        }
+        return countdown();
       }
-      frames.push(indices);
-    }
-    if (label) label.textContent = "Preparando GIF sem som… " + Math.round((f / FRAMES) * 100) + "%";
-    if (f < FRAMES) { setTimeout(step, 0); return; }
-    var blob = new Blob([encodeGif(frames, W, H, Math.round(100 / FPS))], { type: "image/gif" });
-    downloadBlob(blob, slugName(c.title, "gif"));
-    btn.disabled = false;
-    if (label) label.textContent = "Baixar vídeo com áudio";
-    showFeedback(warning, 10000);
+      throw new Error("serviço de IA respondeu " + resp.status);
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      if (attempt < 3) {
+        if (onStage) onStage("Conexão com a IA falhou; tentando de novo…", null);
+        return sleep(4000).then(tryOnce);
+      }
+      throw err;
+    });
   }
-  step();
+  return tryOnce();
+}
+function loadImageFromBlob(blob) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function () { resolve({ img: img, url: url, width: img.naturalWidth, height: img.naturalHeight }); };
+    img.onerror = function () { reject(new Error("imagem inválida")); };
+    img.src = url;
+  });
+}
+function loadImageFromSrc(src) {
+  return new Promise(function (resolve, reject) {
+    var img = new Image();
+    img.onload = function () { resolve(img); };
+    img.onerror = function () { reject(new Error("imagem inválida")); };
+    img.src = src;
+  });
+}
+/* Texto de verdade por IA (Pena, Lupa, Equipe e conversa), com reserva local. */
+function fetchAiText(system, userText) {
+  var url = "https://text.pollinations.ai/" + encodeURIComponent(userText) +
+    "?system=" + encodeURIComponent(system);
+  var attempt = 0;
+  function tryOnce() {
+    attempt++;
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 45000) : null;
+    return fetch(url, controller ? { signal: controller.signal } : undefined).then(function (resp) {
+      if (timer) clearTimeout(timer);
+      if (!resp.ok) {
+        var retryAfter = parseInt(resp.headers.get("Retry-After") || "", 10);
+        if ((resp.status === 402 || resp.status === 429 || resp.status === 503) && attempt < 2) {
+          return sleep(Math.min(isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 12, 20) * 1000).then(tryOnce);
+        }
+        throw new Error("texto IA " + resp.status);
+      }
+      return resp.text().then(function (txt) {
+        txt = (txt || "").trim();
+        if (txt.length < 2) throw new Error("texto vazio");
+        return txt;
+      });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  return tryOnce();
 }
 
-/* Confere nos bytes do arquivo se a faixa de áudio entrou de verdade:
-   WebM guarda o CodecID "A_OPUS"; MP4 guarda a caixa "mp4a". */
+/* ---------- Vídeo com áudio DENTRO do arquivo ----------
+   Anima a imagem (IA ou do usuário) em HD e grava imagem + trilha juntas
+   num único arquivo (WebM/MP4). Durante a gravação o som NÃO toca por
+   fora: ele só existe dentro do vídeo pronto. */
+function animateFrame(ctx, w, h, img, prompt, t, duration) {
+  var prog = Math.min(1, t / duration);
+  ctx.fillStyle = "#0b1026"; ctx.fillRect(0, 0, w, h);
+  if (img) {
+    var imgRatio = img.naturalWidth / img.naturalHeight;
+    var frameRatio = w / h;
+    if (imgRatio < frameRatio * 0.82) {
+      /* foto em pé/quadrada: fundo desfocado + foto inteira na frente */
+      var bgScale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * 1.15;
+      ctx.save();
+      try { ctx.filter = "blur(28px) brightness(.72) saturate(1.25)"; } catch (err) {}
+      ctx.drawImage(img, (w - img.naturalWidth * bgScale) / 2, (h - img.naturalHeight * bgScale) / 2,
+        img.naturalWidth * bgScale, img.naturalHeight * bgScale);
+      ctx.restore();
+      var fgScale = Math.min(w / img.naturalWidth, h / img.naturalHeight) * (1.02 + prog * 0.10);
+      var fw = img.naturalWidth * fgScale, fh = img.naturalHeight * fgScale;
+      var fx = (w - fw) / 2 + Math.sin(prog * Math.PI) * w * 0.012;
+      var fy = (h - fh) / 2;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 42;
+      ctx.drawImage(img, fx, fy, fw, fh);
+      ctx.restore();
+    } else {
+      /* movimento de câmera: zoom suave + deslocamento */
+      var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (1.10 + prog * 0.16);
+      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+      var dx = (w - dw) / 2 + Math.sin(prog * Math.PI * 0.9) * w * 0.022;
+      var dy = (h - dh) / 2 - prog * h * 0.018;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+  } else {
+    drawScene(ctx, w, h, prompt, t);
+  }
+  /* partículas de luz subindo */
+  var rand = rng(hashSeed(prompt) + 4242);
+  for (var i = 0; i < 42; i++) {
+    var px = rand() * w + Math.sin(t * 0.001 + i * 1.7) * 16;
+    var py = h - ((rand() * h + t * 0.035 * (0.5 + rand())) % (h * 1.1));
+    var pr = 1 + rand() * 2.6;
+    ctx.globalAlpha = 0.18 + rand() * 0.5;
+    ctx.fillStyle = rand() > 0.45 ? "#ffd98a" : "#ffffff";
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  /* varredura de luz cinematográfica */
+  var sweepX = ((t / duration) * 1.5 - 0.25) * w;
+  var sweep = ctx.createLinearGradient(sweepX - w * 0.22, 0, sweepX + w * 0.22, 0);
+  sweep.addColorStop(0, "rgba(255,255,255,0)");
+  sweep.addColorStop(0.5, "rgba(255,240,210,.13)");
+  sweep.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sweep; ctx.fillRect(0, 0, w, h);
+  /* vinheta + fade de entrada/saída */
+  var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.44, w / 2, h / 2, Math.max(w, h) * 0.78);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(4,6,24,.32)");
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  var fade = Math.min(1, Math.min(t, duration - t) / 420);
+  if (fade < 1) {
+    ctx.fillStyle = "rgba(0,0,0," + (1 - Math.max(0, fade)).toFixed(3) + ")";
+    ctx.fillRect(0, 0, w, h);
+  }
+}
+/* Confere nos bytes se a faixa de áudio entrou no arquivo. */
 function verifyAudioInBlob(blob, done) {
   function check(bytes) {
     var patterns = ["A_OPUS", "OpusHead", "mp4a"];
     for (var p = 0; p < patterns.length; p++) {
-      var pat = patterns[p], found = false;
+      var pat = patterns[p];
       outer:
       for (var i = 0; i + pat.length <= bytes.length; i++) {
         for (var j = 0; j < pat.length; j++) {
           if (bytes[i + j] !== pat.charCodeAt(j)) continue outer;
         }
-        found = true; break;
+        done(true); return;
       }
-      if (found) { done(true); return; }
     }
     done(false);
   }
@@ -2069,239 +2427,154 @@ function verifyAudioInBlob(blob, done) {
     }
   } catch (err) { done(false); }
 }
-/* Grava o vídeo COM a trilha: canvas (imagem) + WebAudio (som) no mesmo
-   MediaRecorder. Se algo impedir o áudio, avisa na tela e só então cai
-   para o GIF sem som — nunca entrega vídeo mudo fingindo que tem áudio. */
-function recordVideo(c, btn, attempt) {
-  var label = btn.querySelector("span");
-  var attemptIdx = attempt || 0;
-  function resetLabel() {
-    btn.disabled = false;
-    if (label) label.textContent = "Baixar vídeo com áudio";
-  }
-  if (recordingAudio && attemptIdx === 0) {
-    showFeedback("Já estou gravando um vídeo com áudio… espera terminar para baixar outro.");
-    return;
-  }
-  if (!audioSupported() || typeof MediaRecorder === "undefined" ||
-      !document.createElement("canvas").captureStream) {
-    downloadGifVideo(c, btn, "Este navegador não suporta gravar vídeo com áudio.");
-    return;
-  }
-  var ctxAudio = ensureAudioCtx();
-  if (!ctxAudio) {
-    downloadGifVideo(c, btn, "Este navegador não liberou o áudio para gravar.");
-    return;
-  }
-  if (ctxAudio.state !== "running") {
-    btn.disabled = true;
-    if (label) label.textContent = "Liberando o áudio…";
-    var resumePromise = ctxAudio.resume ? ctxAudio.resume() : null;
-    var proceed = function () {
-      if (ctxAudio.state === "running") recordVideo(c, btn, attemptIdx);
-      else { resetLabel(); downloadGifVideo(c, btn, "O navegador não liberou o áudio para gravar (toque em Ativar som no cartão e tente de novo)."); }
-    };
-    if (resumePromise && resumePromise.then) resumePromise.then(proceed, proceed);
-    else proceed();
-    return;
-  }
-
-  var canvas = document.createElement("canvas");
-  canvas.width = 960; canvas.height = 540;
-  /* Canvas ligado à página (quase invisível): alguns navegadores só
-     entregam quadros do captureStream se o canvas estiver no documento. */
-  canvas.setAttribute("aria-hidden", "true");
-  canvas.style.cssText = "position:fixed;right:0;bottom:0;width:160px;height:90px;" +
-    "opacity:0.01;pointer-events:none;z-index:2147483647";
-  document.body.appendChild(canvas);
-  function removeCanvas() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
-  var ctx = canvas.getContext("2d");
-  if (!ctx) {
-    removeCanvas();
-    downloadGifVideo(c, btn, "Este navegador não conseguiu preparar a imagem do vídeo.");
-    return;
-  }
-  try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 0); } catch (err) {}
-
-  /* Formatos com codec de áudio explícito primeiro: Opus no WebM
-     (Chrome/Android) e AAC no MP4 (Safari/iPhone). */
-  var candidates = [
-    "video/webm;codecs=vp9,opus",
-    "video/webm;codecs=vp8,opus",
-    "video/webm;codecs=opus",
-    "video/mp4;codecs=avc1.640028,mp4a.40.2",
-    "video/mp4;codecs=avc1,mp4a.40.2",
-    "video/webm",
-    "video/mp4"
-  ];
-  var supported = [];
-  for (var i = 0; i < candidates.length; i++) {
-    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
-      supported.push(candidates[i]);
-    }
-  }
-  if (!supported.length) supported = [""];
-  if (attemptIdx >= supported.length) {
-    removeCanvas();
-    downloadGifVideo(c, btn, "Este navegador não conseguiu gravar a faixa de áudio do vídeo.");
-    return;
-  }
-  var mime = supported[attemptIdx];
-
-  /* Silencia a trilha da página para não duplicar com a da gravação
-     (que também toca no alto-falante enquanto grava). */
-  var player = videoPlayers[c.id];
-  if (player) stopPlayerAudio(player);
-  function restorePageAudio() {
-    recordingAudio = false;
-    if (player && player.playing && c.soundOn !== false) {
-      startPlayerAudio(c.id);
-    } else {
-      updateAudioUi(c.id);
-    }
-  }
-  function failToGif(reason) {
-    removeCanvas();
-    restorePageAudio();
-    resetLabel();
-    downloadGifVideo(c, btn, reason);
-  }
-  function retryOrGif(reason) {
-    removeCanvas();
-    if (attemptIdx + 1 < supported.length) {
-      recordingAudio = false;
-      recordVideo(c, btn, attemptIdx + 1);
-    } else {
-      failToGif(reason);
-    }
-  }
-
-  var DURATION = 6000;
-  var audioDest, soundtrack, stream, videoTrack = null;
-  try {
-    audioDest = ctxAudio.createMediaStreamDestination();
-    soundtrack = createSoundtrack(c.prompt, [audioDest, ctxAudio.destination],
-      { duration: DURATION / 1000 + 0.15 });
-    if (!soundtrack) throw new Error("sem trilha");
-    var videoTracks = canvas.captureStream(30).getVideoTracks();
-    var audioTracks = audioDest.stream.getAudioTracks();
-    if (!videoTracks.length || !audioTracks.length || audioTracks[0].readyState !== "live") {
-      throw new Error("sem faixa de áudio");
-    }
-    audioTracks[0].enabled = true;
-    videoTrack = videoTracks[0];
-    stream = new MediaStream(videoTracks.concat(audioTracks));
-  } catch (err) {
-    if (soundtrack) soundtrack.stop();
-    failToGif("Este navegador não deixou juntar o áudio com o vídeo na gravação.");
-    return;
-  }
-
-  var rec;
-  try {
-    var options = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 };
-    if (mime) options.mimeType = mime;
-    rec = new MediaRecorder(stream, options);
-  } catch (err) {
-    soundtrack.stop();
-    retryOrGif("Este navegador recusou o formato de vídeo com áudio.");
-    return;
-  }
-  var ext = (rec.mimeType || mime).indexOf("mp4") >= 0 ? "mp4" : "webm";
-  var chunks = [];
-  var finished = false;
-  var maxAudioLevel = 0;
-  rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-  rec.onerror = function () {
-    if (finished) return;
-    finished = true;
-    soundtrack.stop();
-    retryOrGif("A gravação do vídeo com áudio falhou neste navegador.");
-  };
-  rec.onstop = function () {
-    if (finished) return;
-    finished = true;
-    soundtrack.stop();
-    if (!chunks.length) {
-      retryOrGif("A gravação do vídeo com áudio veio vazia neste navegador.");
+var VIDEO_DURATION = 8000;
+function recordMuxedVideo(img, prompt, onProgress) {
+  return new Promise(function (resolve, reject) {
+    if (!audioSupported() || typeof MediaRecorder === "undefined" ||
+        !document.createElement("canvas").captureStream) {
+      reject(new Error("sem suporte a gravar vídeo com áudio"));
       return;
     }
-    if (maxAudioLevel < 0.001) {
-      /* A trilha não soou durante a gravação: o arquivo sairia mudo. */
-      retryOrGif("A trilha de áudio não soou durante a gravação neste navegador.");
-      return;
-    }
-    var blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
-    verifyAudioInBlob(blob, function (hasAudio) {
-      if (hasAudio) {
-        removeCanvas();
-        downloadBlob(blob, slugName(c.title, ext));
-        restorePageAudio();
-        resetLabel();
-        showFeedback("Vídeo COM ÁUDIO gravado e baixando! Conferi o arquivo: a faixa de som (" +
-          soundtrackLabel(c.prompt) + ") está dentro dele. São 6 segundos.", 8000);
-      } else if (attemptIdx + 1 < supported.length) {
-        removeCanvas();
-        recordingAudio = false;
-        recordVideo(c, btn, attemptIdx + 1);
-      } else {
-        /* Último recurso: entrega o arquivo, mas avisa com todas as letras. */
-        removeCanvas();
-        downloadBlob(blob, slugName(c.title, ext));
-        restorePageAudio();
-        resetLabel();
-        showFeedback("ATENÇÃO: este navegador gravou o vídeo SEM faixa de áudio, mesmo com a trilha tocando. " +
-          "O arquivo baixado está mudo. Para o vídeo com som, abra a Nova 2 no Chrome (Android ou computador) " +
-          "e toque em Baixar vídeo com áudio.", 12000);
+    var ctxAudio = ensureAudioCtx();
+    if (!ctxAudio) { reject(new Error("áudio não liberado")); return; }
+    function begin() {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1280; canvas.height = 720;
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText = "position:fixed;right:0;bottom:0;width:160px;height:90px;" +
+        "opacity:0.01;pointer-events:none;z-index:2147483647";
+      document.body.appendChild(canvas);
+      function cleanup() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { cleanup(); reject(new Error("sem canvas")); return; }
+      try { animateFrame(ctx, 1280, 720, img, prompt, 0, VIDEO_DURATION); } catch (err) {}
+      var candidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm;codecs=opus",
+        "video/mp4;codecs=avc1.640028,mp4a.40.2",
+        "video/mp4;codecs=avc1,mp4a.40.2",
+        "video/webm",
+        "video/mp4"
+      ];
+      var supported = candidates.filter(function (m) {
+        return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m);
+      });
+      if (!supported.length) supported = [""];
+      var attemptIdx = 0;
+      function attempt() {
+        var mime = supported[attemptIdx];
+        var audioDest, soundtrack, stream, videoTrack = null;
+        try {
+          audioDest = ctxAudio.createMediaStreamDestination();
+          /* Só para dentro da gravação: nada de som tocando por fora. */
+          soundtrack = createSoundtrack(prompt, [audioDest], { duration: VIDEO_DURATION / 1000 + 0.15 });
+          if (!soundtrack) throw new Error("sem trilha");
+          var videoTracks = canvas.captureStream(30).getVideoTracks();
+          var audioTracks = audioDest.stream.getAudioTracks();
+          if (!videoTracks.length || !audioTracks.length || audioTracks[0].readyState !== "live") {
+            throw new Error("sem faixa de áudio");
+          }
+          audioTracks[0].enabled = true;
+          videoTrack = videoTracks[0];
+          stream = new MediaStream(videoTracks.concat(audioTracks));
+        } catch (err) {
+          if (soundtrack) soundtrack.stop();
+          cleanup(); reject(err); return;
+        }
+        var rec;
+        try {
+          var options = { videoBitsPerSecond: 10000000, audioBitsPerSecond: 192000 };
+          if (mime) options.mimeType = mime;
+          rec = new MediaRecorder(stream, options);
+        } catch (err) {
+          soundtrack.stop();
+          if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
+          else { cleanup(); reject(err); }
+          return;
+        }
+        var ext = (rec.mimeType || mime).indexOf("mp4") >= 0 ? "mp4" : "webm";
+        var chunks = [], finished = false, maxLevel = 0;
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        function retryOrFail(err) {
+          if (finished) return;
+          finished = true;
+          soundtrack.stop();
+          if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
+          else { cleanup(); reject(err); }
+        }
+        rec.onerror = function () { retryOrFail(new Error("gravação falhou")); };
+        rec.onstop = function () {
+          if (finished) return;
+          finished = true;
+          soundtrack.stop();
+          if (!chunks.length || maxLevel < 0.001) {
+            if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
+            else { cleanup(); reject(new Error("gravação sem som")); }
+            return;
+          }
+          var blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
+          verifyAudioInBlob(blob, function (hasAudio) {
+            if (hasAudio) {
+              cleanup();
+              resolve({ blob: blob, ext: ext, hasAudio: true });
+            } else if (attemptIdx + 1 < supported.length) {
+              attemptIdx++; attempt();
+            } else {
+              cleanup();
+              reject(new Error("arquivo saiu sem faixa de áudio"));
+            }
+          });
+        };
+        recordingAudio = true;
+        var started = performance.now();
+        try { rec.start(200); }
+        catch (err) { recordingAudio = false; retryOrFail(err); return; }
+        var lastDrawn = -100, driveTimer = null, driveRaf = 0, driveDone = false;
+        var preview = document.getElementById("gen-preview");
+        var previewCtx = preview ? preview.getContext("2d") : null;
+        if (preview) preview.hidden = false;
+        function drive() {
+          if (driveDone) return;
+          var elapsed = performance.now() - started;
+          if (elapsed - lastDrawn >= 16) {
+            lastDrawn = elapsed;
+            try {
+              animateFrame(ctx, 1280, 720, img, prompt, Math.min(elapsed, VIDEO_DURATION), VIDEO_DURATION);
+              if (previewCtx) previewCtx.drawImage(canvas, 0, 0, preview.width, preview.height);
+            } catch (err) {}
+            if (videoTrack && videoTrack.requestFrame) {
+              try { videoTrack.requestFrame(); } catch (err) {}
+            }
+            var level = soundtrack.getLevel();
+            if (level > maxLevel) maxLevel = level;
+            if (onProgress) onProgress(Math.min(1, elapsed / VIDEO_DURATION), elapsed);
+          }
+          if (elapsed >= VIDEO_DURATION) {
+            driveDone = true;
+            recordingAudio = false;
+            if (driveTimer) clearInterval(driveTimer);
+            cancelAnimationFrame(driveRaf);
+            try { rec.stop(); } catch (err) { if (rec.onstop) rec.onstop(); }
+          }
+        }
+        driveTimer = setInterval(drive, 33);
+        (function rafLoop() {
+          if (driveDone) return;
+          drive();
+          driveRaf = requestAnimationFrame(rafLoop);
+        })();
+        drive();
       }
-    });
-  };
-  recordingAudio = true;
-  btn.disabled = true;
-  if (label) label.textContent = "Gravando com áudio… 6s";
-  var started = performance.now();
-  try { rec.start(200); }
-  catch (err) {
-    finished = true;
-    soundtrack.stop();
-    retryOrGif("Este navegador não conseguiu começar a gravação com áudio.");
-    return;
-  }
-  /* Motor de quadros duplo (animação + relógio reserva): se o navegador
-     segurar o requestAnimationFrame, a gravação continua mesmo assim. */
-  var lastDrawn = -100, driveTimer = null, driveRaf = 0, driveDone = false;
-  function drive() {
-    if (driveDone) return;
-    var elapsed = performance.now() - started;
-    if (elapsed - lastDrawn >= 16) {
-      lastDrawn = elapsed;
-      try { drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed); } catch (err) {}
-      if (videoTrack && videoTrack.requestFrame) {
-        try { videoTrack.requestFrame(); } catch (err) {}
-      }
-      var level = soundtrack.getLevel();
-      if (level > maxAudioLevel) maxAudioLevel = level;
-      if (label) {
-        label.textContent = "Gravando com áudio… " +
-          Math.max(0, Math.ceil((DURATION - elapsed) / 1000)) + "s";
-      }
+      attempt();
     }
-    if (elapsed >= DURATION) {
-      driveDone = true;
-      if (driveTimer) clearInterval(driveTimer);
-      cancelAnimationFrame(driveRaf);
-      try { rec.stop(); } catch (err) { if (rec.onstop) rec.onstop(); }
-    }
-  }
-  driveTimer = setInterval(drive, 33);
-  (function rafLoop() {
-    if (driveDone) return;
-    drive();
-    driveRaf = requestAnimationFrame(rafLoop);
-  })();
-  drive();
+    if (ctxAudio.state !== "running" && ctxAudio.resume) {
+      var p = ctxAudio.resume();
+      if (p && p.then) p.then(begin, begin);
+      else begin();
+    } else begin();
+  });
 }
-
 /* ---------- Enviar mensagem ---------- */
 var typingTimer = null;
 function syncComposer() {
@@ -2311,82 +2584,415 @@ function syncComposer() {
   draft.style.height = "auto";
   draft.style.height = Math.min(144, draft.scrollHeight) + "px";
 }
-function submit(text, agentOverride) {
-  var trimmed = (text || "").trim();
-  if (!trimmed) return false;
-  if (state.busy) {
-    var busyAgent = agentById(state.busyAgent);
-    showFeedback("Aguarde um instante: " + busyAgent.name + " está " + busyAgent.working + "…");
-    return false;
-  }
-  var chosen = agentOverride || state.agentId;
-  state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
+function startBusy(agentId, stage) {
   state.busy = true;
-  state.busyAgent = chosen === "nova" ? think(trimmed, "nova").agent : chosen;
-  /* Pedido de vídeo: libera o áudio agora, no toque do usuário, para a
-     trilha já nascer tocando quando o cartão aparecer. */
-  if (state.busyAgent === "cine") ensureAudioCtx();
+  state.busyAgent = agentId;
   state.busySince = Date.now();
-  state.busyDelay = 1100 + Math.min(1500, trimmed.length * 14);
+  state.busyStage = stage || "";
+  state.busyProgress = null;
   setTab("conversa");
   renderNav();
   syncComposer();
+  clearInterval(typingTimer);
   typingTimer = setInterval(function () {
     var elapsed = Date.now() - state.busySince;
     var label = $("typing-label");
     if (label) {
       var agent = agentById(state.busyAgent);
-      label.textContent = agent.name + " " + agent.working + "… " + fmtElapsed(elapsed);
+      label.textContent = (state.busyStage || (agent.name + " " + agent.working + "…")) +
+        " " + fmtElapsed(elapsed);
     }
     var bar = $("typing-bar");
-    if (bar) bar.style.width = Math.min(96, 4 + (elapsed / state.busyDelay) * 92) + "%";
-  }, 120);
-  setTimeout(function () {
-    clearInterval(typingTimer);
-    var result;
-    try { result = think(trimmed, chosen); }
-    catch (err) {
-      result = { agent: chosen, text: "Ops, algo travou aqui do meu lado. Tenta pedir de novo, por exemplo: \u201cgere uma imagem de um p\u00f4r do sol na praia\u201d ou \u201cgere um v\u00eddeo de um cachorro na praia\u201d." };
+    if (bar) {
+      bar.style.width = (typeof state.busyProgress === "number"
+        ? Math.max(3, state.busyProgress)
+        : Math.min(92, 6 + elapsed / 220)) + "%";
     }
-    state.busy = false;
-    state.timeline.push({ type: "msg", role: "assistant", agent: result.agent, text: result.text, time: Date.now() });
-    var creation = null;
-    if (result.creation) {
-      creation = {
-        id: state.nextId++, kind: result.creation.kind, title: result.creation.title,
-        prompt: result.creation.prompt, summary: result.creation.summary || "",
-        html: result.creation.html || "", time: Date.now(),
-        soundOn: result.creation.kind === "video",
-        dataUrl: result.creation.kind === "image" ? renderImageDataUrl(result.creation.prompt) : ""
-      };
-      state.creations.unshift(creation);
-      state.timeline.push({ type: "creation", id: creation.id });
-      state.freshId = creation.id;
-    }
-    renderTimeline();
-    renderNav();
-    syncComposer();
-    if (creation) {
-      if (creation.kind === "image") showFeedback("Imagem pronta! Toque nela para ampliar, ou em Baixar imagem / Compartilhar.");
-      else if (creation.kind === "video") {
-        var vp = videoPlayers[creation.id];
-        if (vp && vp.audioPlaying) {
-          showFeedback("Vídeo pronto e rodando COM SOM! Toque em Baixar vídeo com áudio para guardar o arquivo com a trilha dentro.", 7000);
-        } else if (!audioSupported()) {
-          showFeedback("Vídeo pronto, mas este navegador não suporta a trilha de áudio. Abra no Chrome para ouvir e baixar com som.", 9000);
-        } else {
-          showFeedback("Vídeo pronto! Toque em Ativar som no cartão para ouvir a trilha, ou em Baixar vídeo com áudio para guardar com som.", 8000);
-        }
-      }
-      var card = document.querySelector('[data-card="' + creation.id + '"]');
-      if (card && card.scrollIntoView) {
-        requestAnimationFrame(function () {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
-      }
-    }
-  }, state.busyDelay);
+  }, 140);
+}
+function endBusy() {
+  clearInterval(typingTimer);
+  state.busy = false;
+  state.busyStage = "";
+  state.busyProgress = null;
+}
+function addMessage(agentId, text) {
+  state.timeline.push({ type: "msg", role: "assistant", agent: agentId, text: text, time: Date.now() });
+}
+function addCreation(creation) {
+  creation.id = state.nextId++;
+  creation.time = Date.now();
+  state.creations.unshift(creation);
+  state.timeline.push({ type: "creation", id: creation.id });
+  state.freshId = creation.id;
+  renderTimeline();
+  renderNav();
+  syncComposer();
+  var card = document.querySelector('[data-card="' + creation.id + '"]');
+  if (card && card.scrollIntoView) {
+    requestAnimationFrame(function () {
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+  if (creation.kind === "video") {
+    /* O som nasce dentro do vídeo: tenta tocar já com áudio; se o
+       navegador segurar, o botão Tocar com som resolve num toque. */
+    setTimeout(function () { playVideoWithSound(creation.id); }, 250);
+  }
+  return creation;
+}
+function busyGuard() {
+  if (!state.busy) return false;
+  var agent = agentById(state.busyAgent);
+  showFeedback("Aguarde um instante: " + agent.name + " está " + agent.working + "…");
   return true;
+}
+/* Imagem de verdade por IA; reserva local só se o serviço não responder. */
+function generateImageCreation(promptText, title) {
+  setBusyStage("Gerando imagem com IA…", null);
+  return fetchAiImage(promptText, 1024, 768, setBusyStage).then(function (res) {
+    return loadImageFromBlob(res.blob).then(function (loaded) {
+      return {
+        kind: "image", source: "ai", title: title, prompt: promptText,
+        blob: res.blob, blobUrl: loaded.url, width: loaded.width, height: loaded.height,
+        aiUrl: res.url, summary: ""
+      };
+    });
+  }).catch(function () {
+    var dataUrl = renderImageDataUrl(promptText);
+    return {
+      kind: "image", source: "local", title: title, prompt: promptText,
+      blob: dataUrl ? dataUrlToBlob(dataUrl) : null, dataUrl: dataUrl,
+      blobUrl: "", width: 1920, height: 1440, summary: ""
+    };
+  });
+}
+function imageReadyMessage(c) {
+  if (c.source === "ai") {
+    return "Pronto! 🎨 Imagem **gerada por IA** (" + c.width + "×" + c.height + "): **“" + c.title +
+      "”**. Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo com áudio**.";
+  }
+  return "O serviço gratuito de IA não respondeu agora (fila ou instabilidade), então deixei uma **ilustração local de reserva** — não é geração por IA. Toque em **Gerar com IA** no cartão para tentar de novo; a fila gratuita libera em até ~45 segundos.";
+}
+function runImageGeneration(promptText) {
+  if (busyGuard()) return;
+  var title = cleanTitle(promptText, "Imagem gerada");
+  startBusy("iris", "Gerando imagem com IA…");
+  generateImageCreation(promptText, title).then(function (creation) {
+    endBusy();
+    addMessage("iris", imageReadyMessage(creation));
+    addCreation(creation);
+    showFeedback(creation.source === "ai"
+      ? "Imagem gerada por IA pronta! Edite, baixe ou vire vídeo com áudio."
+      : "A IA não respondeu; deixei a reserva identificada. Toque em Gerar com IA para tentar de novo.", 8000);
+  });
+}
+function regenerateImage(c) {
+  if (busyGuard()) return;
+  var promptText = c.source === "upload" || c.source === "edit"
+    ? (c.aiPrompt || c.title) : c.prompt;
+  startBusy("iris", "Gerando imagem com IA…");
+  generateImageCreation(promptText, cleanTitle(promptText, c.title)).then(function (creation) {
+    endBusy();
+    addMessage("iris", imageReadyMessage(creation));
+    addCreation(creation);
+  });
+}
+/* Vídeo: anima a imagem e grava o áudio dentro do mesmo arquivo. */
+function recordAndFinishVideo(img, promptText, title, source, posterUrl) {
+  setBusyStage("Gravando vídeo HD com áudio dentro do arquivo…", 2);
+  return recordMuxedVideo(img, promptText, function (frac) {
+    var left = Math.max(0, Math.ceil((1 - frac) * (VIDEO_DURATION / 1000)));
+    setBusyStage("Gravando vídeo HD com áudio dentro do arquivo… faltam " + left + "s",
+      4 + frac * 94);
+  }).then(function (res) {
+    return {
+      kind: "video", source: source, title: title, prompt: promptText,
+      blob: res.blob, blobUrl: URL.createObjectURL(res.blob), ext: res.ext,
+      posterUrl: posterUrl || "", summary: ""
+    };
+  });
+}
+function videoReadyMessage(c) {
+  var base = c.source === "upload" ? "animando a sua imagem"
+    : c.source === "edit" ? "animando a imagem editada"
+    : c.source === "ai" ? "animando a imagem gerada por IA"
+    : "com animação local de reserva, porque a IA não respondeu";
+  return "Vídeo pronto, com áudio dentro do arquivo! 🎬🔊 **“" + c.title + "”** — HD, 8 segundos, " + base +
+    ", trilha de " + soundtrackLabel(c.prompt) + " gravada junto. Toque em **Tocar com som** para ouvir e em **Baixar vídeo com áudio** para guardar: imagem e som vão no mesmo arquivo, sem áudio separado.\n\n" +
+    "Transparência: vídeo de modelo de IA não é gratuito sem chave, então o Cine anima a imagem com movimento de câmera — sem fingir que é outro tipo de geração.";
+}
+function runVideoFinish(creationPromise, failText) {
+  creationPromise.then(function (creation) {
+    endBusy();
+    addMessage("cine", videoReadyMessage(creation));
+    addCreation(creation);
+    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
+  }).catch(function () {
+    endBusy();
+    addMessage("cine", failText ||
+      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e peça de novo: lá a gravação com áudio dentro do arquivo funciona.");
+    renderTimeline(); renderNav(); syncComposer();
+    showFeedback("A gravação com áudio falhou neste navegador. Tente no Chrome.", 9000);
+  });
+}
+function generateVideoFromPrompt(promptText, replaceOf) {
+  if (busyGuard()) return;
+  ensureAudioCtx();
+  var title = cleanTitle(promptText, "Vídeo gerado");
+  startBusy("cine", "Gerando imagem com IA para o vídeo…");
+  fetchAiImage(promptText, 1024, 576, function (stage) {
+    setBusyStage(stage.replace("imagem", "imagem do vídeo"), null);
+  }).then(function (res) {
+    return loadImageFromBlob(res.blob).then(function (loaded) {
+      return recordAndFinishVideo(loaded.img, promptText, title, "ai", loaded.url);
+    });
+  }).catch(function (err) {
+    if (err && /gravar|áudio|canvas|suporte/.test(err.message || "")) throw err;
+    /* IA não respondeu: animação local identificada como reserva. */
+    return recordAndFinishVideo(null, promptText, title, "local", "");
+  }).then(function (creation) {
+    endBusy();
+    addMessage("cine", videoReadyMessage(creation));
+    addCreation(creation);
+    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
+  }).catch(function () {
+    endBusy();
+    addMessage("cine",
+      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e peça de novo: lá a gravação com áudio dentro do arquivo funciona.");
+    renderTimeline(); renderNav(); syncComposer();
+  });
+}
+function generateVideoFromImage(imageCreation) {
+  if (busyGuard()) return;
+  ensureAudioCtx();
+  var promptText = imageCreation.prompt || imageCreation.title;
+  startBusy("cine", "Preparando sua imagem para o vídeo…");
+  var src = imageCreation.blobUrl || imageCreation.dataUrl;
+  var imgPromise = src ? loadImageFromSrc(src)
+    : Promise.resolve(null);
+  imgPromise.then(function (img) {
+    return recordAndFinishVideo(img, promptText, imageCreation.title,
+      imageCreation.source || "upload", src || "");
+  }).then(function (creation) {
+    endBusy();
+    addMessage("cine", videoReadyMessage(creation));
+    addCreation(creation);
+    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
+  }).catch(function () {
+    endBusy();
+    addMessage("cine",
+      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e toque em Virar vídeo de novo.");
+    renderTimeline(); renderNav(); syncComposer();
+  });
+}
+var AI_TEXT_SYSTEMS = {
+  pena: "Você é a Pena, agente escritora da Nova 2. Escreva em português brasileiro, pronto para usar, com capricho. Use **negrito** com moderação. Entregue o texto pedido sem explicar o processo.",
+  lupa: "Você é a Lupa, agente de pesquisa da Nova 2. Responda em português brasileiro com o que você sabe, seja honesta sobre incertezas e preços que mudam, e termine com 2 ou 3 passos práticos para conferir. Use **negrito** nos pontos-chave.",
+  equipe: "Você é a Equipe da Nova 2 (Lupa pesquisa, Pena escreve, Íris imagens, Cine vídeo, Web sites). Monte um plano prático e direto em português brasileiro, com passos numerados e o que cada agente faz. Use **negrito** nos títulos.",
+  nova: "Você é a Nova 2, uma inteligência artificial brasileira simpática com agentes especialistas (Íris imagens, Cine vídeo, Dev apps, Web sites, Lupa pesquisa, Pena textos). Responda em português brasileiro, de forma útil e direta, sem inventar fatos. Use **negrito** com moderação."
+};
+function runAiText(agentId, text, fallbackText) {
+  startBusy(agentId, agentById(agentId).name + " " + agentById(agentId).working + " com IA…");
+  fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, text).then(function (reply) {
+    endBusy();
+    addMessage(agentId, reply);
+    renderTimeline(); renderNav(); syncComposer();
+  }).catch(function () {
+    endBusy();
+    addMessage(agentId, fallbackText +
+      "\n\n_(Resposta rápida local: o serviço gratuito de IA estava ocupado. Peça de novo para a resposta completa da IA.)_");
+    renderTimeline(); renderNav(); syncComposer();
+  });
+}
+function submit(text, agentOverride) {
+  var trimmed = (text || "").trim();
+  if (!trimmed) return false;
+  if (busyGuard()) return false;
+  var chosen = agentOverride || state.agentId;
+  var result;
+  try { result = think(trimmed, chosen); }
+  catch (err) { result = { agent: chosen, text: "Ops, algo travou aqui. Tenta pedir de novo." }; }
+  state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
+  var agent = result.agent;
+  if (agent === "iris") { runImageGeneration(trimmed); return true; }
+  if (agent === "cine") { generateVideoFromPrompt(trimmed); return true; }
+  if (agent === "pena" || agent === "lupa" || agent === "equipe") {
+    runAiText(agent, trimmed, result.text);
+    return true;
+  }
+  if (agent === "nova" && result.generic) {
+    runAiText("nova", trimmed, result.text);
+    return true;
+  }
+  /* App, site e conversa rápida: geração local imediata, com progresso. */
+  startBusy(agent, agentById(agent).name + " " + agentById(agent).working + "…");
+  var delay = agent === "dev" || agent === "web" ? 1400 : 650;
+  setTimeout(function () {
+    endBusy();
+    addMessage(agent, result.text);
+    if (result.creation) {
+      addCreation({
+        kind: result.creation.kind, title: result.creation.title,
+        prompt: result.creation.prompt, summary: result.creation.summary || "",
+        html: result.creation.html || "", source: "local"
+      });
+      showFeedback(result.creation.kind === "app"
+        ? "App pronto e funcionando! Toque em Abrir app aqui."
+        : "Site pronto! Toque em Abrir site aqui para ver.");
+    } else {
+      renderTimeline(); renderNav(); syncComposer();
+    }
+  }, delay);
+  return true;
+}
+
+/* ---------- Enviar imagem do usuário ---------- */
+function handleUpload(file) {
+  if (!file) return;
+  if (busyGuard()) return;
+  if (file.type && file.type.indexOf("image") !== 0) {
+    showFeedback("Isso não é uma imagem. Envie uma foto ou imagem (JPG, PNG…).", 7000);
+    return;
+  }
+  if (file.size > 30 * 1024 * 1024) {
+    showFeedback("Imagem muito grande (mais de 30 MB). Envie uma menor, por favor.", 7000);
+    return;
+  }
+  loadImageFromBlob(file).then(function (loaded) {
+    var title = (file.name || "Minha imagem").replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim() || "Minha imagem";
+    if (title.length > 42) title = title.slice(0, 42) + "…";
+    title = title.charAt(0).toUpperCase() + title.slice(1);
+    addMessage("iris",
+      "Recebi sua imagem! 📷 **“" + title + "”** (" + loaded.width + "×" + loaded.height +
+      "). Agora você pode **Editar** (filtro, luz, cor, formato e texto), **Virar vídeo com áudio**, baixar ou compartilhar — tudo nos botões do cartão.");
+    addCreation({
+      kind: "image", source: "upload", title: title, prompt: title,
+      blob: file, blobUrl: loaded.url, width: loaded.width, height: loaded.height, summary: ""
+    });
+    showFeedback("Sua imagem entrou! Edite ou vire vídeo com áudio nos botões do cartão.", 8000);
+  }).catch(function () {
+    showFeedback("Não consegui abrir essa imagem. Tente outra foto (JPG ou PNG).", 7000);
+  });
+}
+
+/* ---------- Editor de imagem ---------- */
+var editor = null;
+var EDITOR_FILTERS = [
+  { id: "original", label: "Original", css: "" },
+  { id: "vivo", label: "Vivo", css: "saturate(1.45) contrast(1.12)" },
+  { id: "quente", label: "Quente", css: "sepia(.32) saturate(1.25) hue-rotate(-8deg)" },
+  { id: "frio", label: "Frio", css: "saturate(1.1) hue-rotate(12deg) brightness(1.03)" },
+  { id: "cinema", label: "Cinema", css: "contrast(1.18) saturate(.88) brightness(.97)" },
+  { id: "vintage", label: "Vintage", css: "sepia(.55) contrast(.94) brightness(1.05)" },
+  { id: "pb", label: "Preto e branco", css: "grayscale(1) contrast(1.08)" }
+];
+var EDITOR_RATIOS = [
+  { id: "original", label: "Original", ratio: 0 },
+  { id: "1x1", label: "Quadrado 1:1", ratio: 1 },
+  { id: "4x5", label: "Retrato 4:5", ratio: 4 / 5 },
+  { id: "16x9", label: "Paisagem 16:9", ratio: 16 / 9 },
+  { id: "9x16", label: "Story 9:16", ratio: 9 / 16 }
+];
+function openEditor(c) {
+  var src = c.blobUrl || c.dataUrl;
+  if (!src) { showFeedback("Esta imagem ainda não está pronta para editar."); return; }
+  loadImageFromSrc(src).then(function (img) {
+    editor = {
+      creation: c, img: img, filter: "original", ratio: "original",
+      bright: 100, contrast: 100, saturate: 100, rotate: 0, text: ""
+    };
+    $("ed-bright").value = 100; $("ed-contrast").value = 100; $("ed-saturate").value = 100;
+    $("ed-text").value = ""; $("ed-ai-prompt").value = "";
+    renderEditorChips();
+    drawEditor();
+    $("editor").hidden = false;
+    $("editor").scrollTop = 0;
+  }).catch(function () {
+    showFeedback("Não consegui abrir a imagem no editor. Tente de novo.");
+  });
+}
+function closeEditor() {
+  $("editor").hidden = true;
+  editor = null;
+}
+function renderEditorChips() {
+  $("editor-filters").innerHTML = EDITOR_FILTERS.map(function (f) {
+    return '<button type="button" class="editor-chip' + (editor && editor.filter === f.id ? " active" : "") +
+      '" data-ed-filter="' + f.id + '">' + f.label + "</button>";
+  }).join("");
+  $("editor-ratios").innerHTML = EDITOR_RATIOS.map(function (r) {
+    return '<button type="button" class="editor-chip' + (editor && editor.ratio === r.id ? " active" : "") +
+      '" data-ed-ratio="' + r.id + '">' + r.label + "</button>";
+  }).join("");
+}
+function drawEditor() {
+  if (!editor) return;
+  var img = editor.img;
+  var rotated = editor.rotate % 180 !== 0;
+  var srcW = rotated ? img.naturalHeight : img.naturalWidth;
+  var srcH = rotated ? img.naturalWidth : img.naturalHeight;
+  var ratioObj = EDITOR_RATIOS.filter(function (r) { return r.id === editor.ratio; })[0];
+  var targetRatio = ratioObj && ratioObj.ratio ? ratioObj.ratio : srcW / srcH;
+  var cropW = srcW, cropH = srcW / targetRatio;
+  if (cropH > srcH) { cropH = srcH; cropW = srcH * targetRatio; }
+  var maxSide = 1600;
+  var scale = Math.min(1, maxSide / Math.max(cropW, cropH));
+  var canvas = $("editor-canvas");
+  canvas.width = Math.max(2, Math.round(cropW * scale));
+  canvas.height = Math.max(2, Math.round(cropH * scale));
+  var ctx = canvas.getContext("2d");
+  var filterObj = EDITOR_FILTERS.filter(function (f) { return f.id === editor.filter; })[0];
+  var css = "brightness(" + editor.bright / 100 + ") contrast(" + editor.contrast / 100 +
+    ") saturate(" + editor.saturate / 100 + ") " + (filterObj ? filterObj.css : "");
+  ctx.save();
+  try { ctx.filter = css; } catch (err) {}
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(editor.rotate * Math.PI / 180);
+  var drawW = (rotated ? canvas.height : canvas.width) * (img.naturalWidth / cropW) * (rotated ? cropW / srcW : 1);
+  /* Desenha a foto inteira centrada; o corte do formato é o próprio canvas. */
+  var coverScale = Math.max(
+    (rotated ? canvas.height : canvas.width) / img.naturalWidth,
+    (rotated ? canvas.width : canvas.height) / img.naturalHeight);
+  ctx.drawImage(img,
+    -img.naturalWidth * coverScale / 2, -img.naturalHeight * coverScale / 2,
+    img.naturalWidth * coverScale, img.naturalHeight * coverScale);
+  ctx.restore();
+  if (editor.text.trim()) {
+    var fontSize = Math.max(22, Math.round(canvas.width * 0.052));
+    ctx.font = "800 " + fontSize + "px Outfit, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = 14;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(editor.text.trim(), canvas.width / 2, canvas.height - fontSize * 0.9, canvas.width * 0.92);
+    ctx.shadowBlur = 0;
+  }
+}
+function editorBlob() {
+  return new Promise(function (resolve) {
+    var canvas = $("editor-canvas");
+    if (canvas.toBlob) canvas.toBlob(function (b) { resolve(b); }, "image/jpeg", 0.92);
+    else resolve(dataUrlToBlob(canvas.toDataURL("image/jpeg", 0.92)));
+  });
+}
+function saveEdited(asVideo) {
+  if (!editor) return;
+  var base = editor.creation;
+  editorBlob().then(function (blob) {
+    if (!blob) { showFeedback("Não consegui salvar a edição. Tente de novo."); return; }
+    loadImageFromBlob(blob).then(function (loaded) {
+      var creation = {
+        kind: "image", source: "edit", title: base.title + " (editada)",
+        prompt: base.prompt, aiPrompt: base.aiPrompt || base.prompt,
+        blob: blob, blobUrl: loaded.url, width: loaded.width, height: loaded.height, summary: ""
+      };
+      closeEditor();
+      addMessage("iris", "Imagem editada salva! ✏️ **“" + creation.title + "”** (" +
+        loaded.width + "×" + loaded.height + "). Baixe, compartilhe ou transforme em vídeo com áudio.");
+      var saved = addCreation(creation);
+      if (asVideo) setTimeout(function () { generateVideoFromImage(saved); }, 350);
+    });
+  });
 }
 
 /* ---------- Compartilhar ---------- */
@@ -2412,6 +3018,77 @@ function shareNova() {
 /* ---------- Eventos e início ---------- */
 function init() {
   $("send").innerHTML = icon("arrowUp", 22, 2.5);
+  $("attach").innerHTML = icon("image", 22, 2.2);
+  $("attach").addEventListener("click", function () { $("attach-input").click(); });
+  $("attach-input").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (file) handleUpload(file);
+  });
+  /* Arrastar uma imagem para a página também envia. */
+  document.addEventListener("dragover", function (e) { e.preventDefault(); });
+  document.addEventListener("drop", function (e) {
+    e.preventDefault();
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) handleUpload(file);
+  });
+  /* Editor */
+  $("editor-filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-ed-filter]");
+    if (!btn || !editor) return;
+    editor.filter = btn.getAttribute("data-ed-filter");
+    renderEditorChips(); drawEditor();
+  });
+  $("editor-ratios").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-ed-ratio]");
+    if (!btn || !editor) return;
+    editor.ratio = btn.getAttribute("data-ed-ratio");
+    renderEditorChips(); drawEditor();
+  });
+  [["ed-bright", "bright"], ["ed-contrast", "contrast"], ["ed-saturate", "saturate"]].forEach(function (pair) {
+    $(pair[0]).addEventListener("input", function (e) {
+      if (!editor) return;
+      editor[pair[1]] = Number(e.target.value);
+      drawEditor();
+    });
+  });
+  $("ed-text").addEventListener("input", function (e) {
+    if (!editor) return;
+    editor.text = e.target.value;
+    drawEditor();
+  });
+  $("ed-rotate").addEventListener("click", function () {
+    if (!editor) return;
+    editor.rotate = (editor.rotate + 90) % 360;
+    drawEditor();
+  });
+  $("ed-close").addEventListener("click", closeEditor);
+  $("ed-save").addEventListener("click", function () { saveEdited(false); });
+  $("ed-video").addEventListener("click", function () { saveEdited(true); });
+  $("ed-download").addEventListener("click", function () {
+    if (!editor) return;
+    var title = editor.creation.title;
+    editorBlob().then(function (blob) {
+      if (blob) {
+        downloadBlob(blob, slugName(title + " editada", "jpg"));
+        showFeedback("Baixando a imagem editada…");
+      }
+    });
+  });
+  $("ed-ai").addEventListener("click", function () {
+    if (!editor) return;
+    var desc = $("ed-ai-prompt").value.trim();
+    var base = editor.creation;
+    if (!desc) {
+      showFeedback("Descreva como quer a nova imagem para recriar com IA.", 6000);
+      $("ed-ai-prompt").focus();
+      return;
+    }
+    closeEditor();
+    state.timeline.push({ type: "msg", role: "user", agent: "iris",
+      text: "Recriar com IA: " + desc, time: Date.now() });
+    runImageGeneration(desc);
+  });
   $("welcome-agents").innerHTML = icon("users", 16) + "Conhecer os agentes";
   $("empty-agents").innerHTML = icon("users", 16) + "Ver os agentes";
   $("welcome-agents").addEventListener("click", function () { setTab("agentes"); });
@@ -2486,17 +3163,11 @@ function init() {
     sendDraft();
   });
 
-  /* Aba escondida: congela a trilha (sem parar a gravação em andamento);
-     ao voltar, retoma de onde parou se algum vídeo estava com som. */
+  /* Aba escondida: pausa os vídeos (o som mora dentro deles). */
   document.addEventListener("visibilitychange", function () {
-    if (!audioCtx || recordingAudio) return;
-    if (document.hidden) {
-      if (audioCtx.state === "running") audioCtx.suspend();
-    } else {
-      var anySound = false;
-      for (var pid in videoPlayers) if (videoPlayers[pid].audioPlaying) anySound = true;
-      if (anySound && audioCtx.state === "suspended") audioCtx.resume();
-    }
+    if (!document.hidden) return;
+    var vids = document.querySelectorAll("video[data-video-el]");
+    for (var i = 0; i < vids.length; i++) { try { vids[i].pause(); } catch (err) {} }
   });
 
   $("confirm-clear-yes").addEventListener("click", function () {
