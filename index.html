@@ -134,6 +134,17 @@
   .card-head .sub{margin:0;font-size:12px;color:var(--dim)}
   .card-body{padding:0 16px 16px}
   .card canvas.scene,.card img.scene{display:block;width:100%;height:auto;border-radius:16px;background:#0b1026}
+  .audio-bar{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-alt);font-size:13px;line-height:1.4;color:var(--dim)}
+  .audio-bar .audio-icon{display:flex;color:var(--accent);flex-shrink:0}
+  .audio-bar .audio-status{flex:1}
+  .audio-bar .audio-status strong{color:var(--text)}
+  .eq{display:flex;align-items:flex-end;gap:2px;height:16px;flex-shrink:0}
+  .eq i{width:3px;height:14px;border-radius:2px;background:var(--accent);opacity:.3;transform:scaleY(.3);transform-origin:bottom}
+  .eq.playing i{opacity:1;animation:eq-bounce .7s ease-in-out infinite}
+  .eq.playing i:nth-child(2){animation-delay:.15s}
+  .eq.playing i:nth-child(3){animation-delay:.3s}
+  .eq.playing i:nth-child(4){animation-delay:.45s}
+  @keyframes eq-bounce{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
   .card.fresh{animation:card-fresh 2.4s ease-out 1}
   @keyframes card-fresh{0%{box-shadow:0 0 0 3px var(--star),0 0 32px color-mix(in srgb,var(--star) 60%,transparent)}100%{box-shadow:0 1px 3px rgba(0,0,0,.06)}}
   .card .banner{border-radius:16px;padding:20px 16px;color:#fff}
@@ -232,7 +243,7 @@
     color:var(--on-accent);border-radius:9999px;padding:0 6px;font-size:10px;line-height:16px;font-weight:700;
   }
   @media (prefers-reduced-motion: reduce){
-    .orb.thinking,.typing .dot,.card.fresh{animation:none}
+    .orb.thinking,.typing .dot,.card.fresh,.eq.playing i{animation:none}
   }
 </style>
 </head>
@@ -244,7 +255,7 @@
       <section class="welcome" id="welcome">
         <div class="orbbox"><div class="orb" style="width:92px;height:92px" aria-hidden="true"></div></div>
         <h1>Oi, eu sou a Nova 2</h1>
-        <p>Agora eu gero <strong>imagens</strong> e <strong>vídeos</strong>, crio <strong>apps</strong> e <strong>sites completos</strong> — e tenho uma equipe de agentes especialistas para cada tarefa. Toque numa ideia ou escreva o seu pedido aqui embaixo:</p>
+        <p>Agora eu gero <strong>imagens</strong> e <strong>vídeos com áudio</strong>, crio <strong>apps</strong> e <strong>sites completos</strong> — e tenho uma equipe de agentes especialistas para cada tarefa. Toque numa ideia ou escreva o seu pedido aqui embaixo:</p>
         <div class="suggestions" id="suggestions"></div>
         <button type="button" class="btn-primary" id="welcome-agents"></button>
       </section>
@@ -323,7 +334,9 @@ var ICONS = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
   expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
   play: '<path d="M7 4.5l13 7.5-13 7.5z"/>',
-  pause: '<path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/>'
+  pause: '<path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/>',
+  volume: '<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"/>',
+  volumeOff: '<path d="M11 5L6.5 9H3v6h3.5L11 19z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>'
 };
 function icon(name, size, width) {
   return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (width || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>";
@@ -342,7 +355,7 @@ var AGENTS = [
     placeholder:"Descreva a imagem que a Íris deve gerar…",
     working:"criando sua imagem", gradient:"linear-gradient(135deg,#ec4899,#8b5cf6)" },
   { id:"cine", name:"Cine", role:"Agente de vídeo", icon:"clapper",
-    desc:"Produz vídeos a partir da sua descrição, com movimento e cena animada aqui mesmo na conversa.",
+    desc:"Produz vídeos com áudio a partir da sua descrição: cena animada e trilha de som combinando, aqui mesmo na conversa e no arquivo baixado.",
     example:"“Um drone voando sobre uma praia ao pôr do sol”",
     placeholder:"Descreva o vídeo que o Cine deve produzir…",
     working:"produzindo seu vídeo", gradient:"linear-gradient(135deg,#ef4444,#f97316)" },
@@ -729,6 +742,268 @@ function drawScene(ctx, w, h, prompt, t) {
     }
   }
 }
+/* ---------- Trilha de áudio do Cine (gerada no navegador, sem servidor) ----------
+   Cada cena ganha música/ambiente próprios, sintetizados com WebAudio:
+   a mesma trilha toca na página e é gravada junto no arquivo baixado. */
+var audioCtx = null;
+var audioNoiseBuffer = null;
+var activeSoundtrack = null;
+var recordingAudio = false;
+function audioSupported() {
+  return !!(window.AudioContext || window.webkitAudioContext);
+}
+function ensureAudioCtx() {
+  if (!audioSupported()) return null;
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (err) { return null; }
+  }
+  if (audioCtx.state === "suspended" && audioCtx.resume) {
+    var p = audioCtx.resume();
+    if (p && p.catch) p.catch(function () {});
+  }
+  return audioCtx;
+}
+function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+var SOUNDTRACKS = {
+  praia: { label: "música calma com som do mar", chordDur: 2.6, steps: 4,
+    chords: [[48,55,59,64],[45,52,55,60],[41,48,53,57],[43,50,55,59]],
+    melody: [76,0,79,76, 74,0,72,74, 77,0,76,74, 79,0,76,0],
+    padWave: "triangle", padGain: 0.04, melWave: "sine", melGain: 0.14, melDur: 1.1,
+    bass: "root", ambience: "mar", ambGain: 0.05 },
+  espaco: { label: "ambiente espacial com notas flutuantes", chordDur: 3.2, steps: 4,
+    chords: [[48,55,60,63],[44,51,55,60],[51,55,58,62],[46,53,57,62]],
+    melody: [72,0,0,75, 0,0,79,0, 75,0,0,74, 0,72,0,0],
+    padWave: "sine", padGain: 0.045, melWave: "sine", melGain: 0.12, melDur: 1.8,
+    bass: "root", ambience: "drone", ambGain: 0.035 },
+  cidade: { label: "batida urbana com baixo e bateria", chordDur: 1.6, steps: 8,
+    chords: [[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],
+    melody: [69,0,0,72,0,0,69,0, 65,0,0,69,0,0,65,0, 72,0,0,76,0,0,72,0, 74,0,0,71,0,0,74,0],
+    padWave: "triangle", padGain: 0.02, melWave: "triangle", melGain: 0.1, melDur: 0.35,
+    bass: "bounce", drums: "cidade" },
+  natureza: { label: "música leve com passarinhos", chordDur: 2.4, steps: 4,
+    chords: [[48,55,60,64],[43,50,55,59],[45,52,57,60],[41,48,53,57]],
+    melody: [72,76,79,76, 74,79,74,71, 72,76,69,72, 77,76,74,72],
+    padWave: "triangle", padGain: 0.035, melWave: "triangle", melGain: 0.13, melDur: 0.8,
+    bass: "root", ambience: "vento", ambGain: 0.012, birds: true },
+  bicho: { label: "musiquinha alegre de marimba", chordDur: 1.4, steps: 8,
+    chords: [[48,55,60,64],[41,48,53,57],[43,50,55,59],[48,55,60,64]],
+    melody: [72,0,76,0,79,0,76,0, 77,0,76,0,74,0,72,0, 74,0,79,0,74,0,71,0, 72,0,76,79,84,0,79,0],
+    padWave: "triangle", padGain: 0.025, melWave: "sine", melGain: 0.17, melDur: 0.4,
+    bass: "bounce", drums: "bicho" },
+  abstrato: { label: "ambiente eletrônico suave", chordDur: 2.8, steps: 4,
+    chords: [[50,57,60,65],[46,53,57,62],[41,48,53,57],[45,52,55,60]],
+    melody: [69,0,72,65, 0,70,0,65, 69,0,72,77, 76,0,72,69],
+    padWave: "sine", padGain: 0.04, melWave: "sine", melGain: 0.12, melDur: 1.2,
+    bass: "root", ambience: "vento", ambGain: 0.008 }
+};
+function soundtrackLabel(prompt) {
+  var cfg = SOUNDTRACKS[sceneKind(prompt)] || SOUNDTRACKS.abstrato;
+  return cfg.label;
+}
+function noiseBuffer(ctx) {
+  if (audioNoiseBuffer && audioNoiseBuffer.sampleRate === ctx.sampleRate) return audioNoiseBuffer;
+  var len = ctx.sampleRate * 2;
+  audioNoiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+  var data = audioNoiseBuffer.getChannelData(0);
+  for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  return audioNoiseBuffer;
+}
+/* Cria a trilha e liga nas saídas pedidas (alto-falante e/ou gravação).
+   options.duration: agenda a trilha inteira de uma vez (gravação do download).
+   Retorna null se o áudio não estiver rodando — nunca finge que há som. */
+function createSoundtrack(prompt, destinations, options) {
+  var ctx = audioCtx;
+  if (!ctx || ctx.state !== "running" || !destinations || !destinations.length) return null;
+  options = options || {};
+  var cfg = SOUNDTRACKS[sceneKind(prompt)] || SOUNDTRACKS.abstrato;
+  var master = ctx.createGain();
+  master.gain.value = 0.9;
+  var comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -18; comp.ratio.value = 6;
+  var analyser = ctx.createAnalyser();
+  analyser.fftSize = 512;
+  master.connect(comp); comp.connect(analyser);
+  for (var d = 0; d < destinations.length; d++) analyser.connect(destinations[d]);
+  var padFilter = ctx.createBiquadFilter();
+  padFilter.type = "lowpass"; padFilter.frequency.value = 1400;
+  padFilter.connect(master);
+  var loopNodes = [];
+  var stopped = false;
+  var timer = null;
+  var startAt = ctx.currentTime + 0.06;
+  var stepDur = cfg.chordDur / cfg.steps;
+  var totalSteps = cfg.chords.length * cfg.steps;
+
+  function padNote(midi, time, dur) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = cfg.padWave; osc.frequency.value = midiHz(midi);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(cfg.padGain, time + Math.min(0.5, dur * 0.3));
+    g.gain.setValueAtTime(cfg.padGain, time + dur * 0.7);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(g); g.connect(padFilter);
+    osc.start(time); osc.stop(time + dur + 0.05);
+  }
+  function pluck(midi, time) {
+    var dur = cfg.melDur;
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = cfg.melWave; osc.frequency.value = midiHz(midi);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(cfg.melGain, time + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(time); osc.stop(time + dur + 0.05);
+    var harm = ctx.createOscillator(), hg = ctx.createGain();
+    harm.type = "sine"; harm.frequency.value = midiHz(midi) * 2;
+    hg.gain.setValueAtTime(0.0001, time);
+    hg.gain.exponentialRampToValueAtTime(cfg.melGain * 0.3, time + 0.01);
+    hg.gain.exponentialRampToValueAtTime(0.0001, time + dur * 0.5);
+    harm.connect(hg); hg.connect(master);
+    harm.start(time); harm.stop(time + dur * 0.5 + 0.05);
+  }
+  function bassNote(midi, time, dur, gain) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = midiHz(midi);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(gain, time + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(time); osc.stop(time + dur + 0.05);
+  }
+  function kick(time, gain) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(140, time);
+    osc.frequency.exponentialRampToValueAtTime(45, time + 0.16);
+    g.gain.setValueAtTime(gain, time);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.2);
+    osc.connect(g); g.connect(master);
+    osc.start(time); osc.stop(time + 0.25);
+  }
+  function noiseHit(time, dur, gain, filterType, freq) {
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx);
+    src.loop = true;
+    var f = ctx.createBiquadFilter(); f.type = filterType; f.frequency.value = freq;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(gain, time);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(time, Math.random()); src.stop(time + dur + 0.05);
+  }
+  function chirp(time, baseFreq) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(baseFreq, time);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, time + 0.08);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.1, time + 0.18);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(0.045, time + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.2);
+    osc.connect(g); g.connect(master);
+    osc.start(time); osc.stop(time + 0.25);
+  }
+  function startAmbience(until) {
+    if (!cfg.ambience) return;
+    if (cfg.ambience === "drone") {
+      [36, 43].forEach(function (midi) {
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = midiHz(midi);
+        g.gain.value = cfg.ambGain;
+        osc.connect(g); g.connect(master);
+        osc.start(startAt); if (until) osc.stop(until);
+        loopNodes.push(osc);
+      });
+      return;
+    }
+    var src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx); src.loop = true;
+    var f = ctx.createBiquadFilter();
+    if (cfg.ambience === "mar") { f.type = "lowpass"; f.frequency.value = 420; }
+    else { f.type = "bandpass"; f.frequency.value = 400; f.Q.value = 0.5; }
+    var g = ctx.createGain(); g.gain.value = cfg.ambGain;
+    var lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
+    lfo.frequency.value = cfg.ambience === "mar" ? 0.08 : 0.05;
+    lfoGain.gain.value = cfg.ambGain * 0.55;
+    lfo.connect(lfoGain); lfoGain.connect(g.gain);
+    src.connect(f); f.connect(g); g.connect(master);
+    src.start(startAt); lfo.start(startAt);
+    if (until) { src.stop(until); lfo.stop(until); }
+    loopNodes.push(src); loopNodes.push(lfo);
+  }
+  function scheduleStep(step, time) {
+    var chordIdx = Math.floor(step / cfg.steps) % cfg.chords.length;
+    var inChord = step % cfg.steps;
+    var chord = cfg.chords[chordIdx];
+    if (inChord === 0) {
+      for (var i = 0; i < chord.length; i++) padNote(chord[i], time, cfg.chordDur * 1.08);
+      if (cfg.bass === "root") bassNote(chord[0], time, cfg.chordDur * 0.95, 0.11);
+    }
+    if (cfg.bass === "bounce" && inChord % 2 === 0) {
+      bassNote(chord[0] + (inChord % 4 === 2 ? 7 : 0), time, stepDur * 1.8, 0.13);
+    }
+    var note = cfg.melody[step % cfg.melody.length];
+    if (note) pluck(note, time);
+    if (cfg.drums === "cidade") {
+      if (inChord === 0 || inChord === 4) kick(time, 0.24);
+      if (inChord === 2 || inChord === 6) noiseHit(time, 0.14, 0.09, "bandpass", 1800);
+      if (inChord % 2 === 1) noiseHit(time, 0.05, 0.045, "highpass", 7000);
+    } else if (cfg.drums === "bicho") {
+      if (inChord === 0 || inChord === 4) kick(time, 0.13);
+      noiseHit(time, 0.06, 0.03, "highpass", 8000);
+    }
+    if (cfg.birds && step % 8 === 5) chirp(time + 0.1, 2300 + (step * 137) % 700);
+  }
+  if (options.duration) {
+    /* Gravação: agenda tudo de uma vez, com fade-out no fim. */
+    var until = startAt + options.duration;
+    startAmbience(until + 0.1);
+    for (var s = 0, t = startAt; t < until; s++, t += stepDur) scheduleStep(s, t);
+    master.gain.setValueAtTime(0.9, Math.max(startAt, until - 0.45));
+    master.gain.linearRampToValueAtTime(0.0001, until);
+  } else {
+    startAmbience(0);
+    var step = 0, nextTime = startAt;
+    var tick = function () {
+      if (stopped) return;
+      while (nextTime < ctx.currentTime + 0.35) {
+        scheduleStep(step, nextTime);
+        step = (step + 1) % totalSteps;
+        nextTime += stepDur;
+      }
+    };
+    tick();
+    timer = setInterval(tick, 100);
+  }
+  var handle = {
+    analyser: analyser,
+    kind: sceneKind(prompt),
+    getLevel: function () {
+      var data = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(data);
+      var sum = 0;
+      for (var i = 0; i < data.length; i++) { var v = (data[i] - 128) / 128; sum += v * v; }
+      return Math.sqrt(sum / data.length);
+    },
+    stop: function () {
+      if (stopped) return;
+      stopped = true;
+      if (timer) clearInterval(timer);
+      try {
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03);
+      } catch (err) {}
+      setTimeout(function () {
+        for (var i = 0; i < loopNodes.length; i++) { try { loopNodes[i].stop(); } catch (err) {} }
+        try { analyser.disconnect(); } catch (err) {}
+        try { master.disconnect(); } catch (err) {}
+      }, 150);
+      if (activeSoundtrack === handle) activeSoundtrack = null;
+    }
+  };
+  activeSoundtrack = handle;
+  return handle;
+}
+
 /* ---------- Geradores do Dev (apps) e da Web (sites) ---------- */
 function cleanTitle(prompt, fallback) {
   var m = prompt.match(/chamad[oa]\s+["“']?([^"”'.,;]+)/i);
@@ -1106,7 +1381,7 @@ function think(text, chosenAgent) {
   }
   if (agent === "cine") {
     return { agent: agent,
-      text: "Vídeo pronto! 🎬 **“" + text + "”** — ele já está rodando aqui embaixo. Você pode pausar, continuar e baixar o vídeo para guardar ou compartilhar.",
+      text: "Vídeo pronto, com áudio! 🎬🔊 **“" + text + "”** — ele já está rodando aqui embaixo com a trilha de som combinando com a cena. Use o botão de som no cartão para silenciar ou ativar, e **Baixar vídeo com áudio** para guardar o arquivo já com a faixa de som dentro.",
       creation: { kind: "video", title: cleanTitle(text, "Vídeo gerado"), prompt: text } };
   }
   if (agent === "dev") {
@@ -1192,6 +1467,9 @@ function cardHtml(c) {
       '" style="display:block;width:100%;padding:0;min-height:0">' + media + "</button>";
   } else if (c.kind === "video") {
     html += '<canvas class="scene" data-video="' + c.id + '" width="960" height="540" role="img" aria-label="Vídeo ' + esc(c.title) + '"></canvas>';
+    html += '<div class="audio-bar"><span class="audio-icon" data-audio-icon>' + icon("volume", 18) + '</span>' +
+      '<span class="audio-status" data-audio-status role="status">' + audioStatusHtml(c, null) + "</span>" +
+      '<span class="eq" data-audio-eq aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>';
   } else if (isOpen && c.html) {
     html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals" data-preview="' + c.id + '"></iframe>' +
       '<p class="hint">Toque fora do cartão para ocultar.</p>';
@@ -1212,7 +1490,9 @@ function cardHtml(c) {
     html += '<button type="button" class="chip-btn" data-action="share-image" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
   } else if (c.kind === "video") {
     html += '<button type="button" class="chip-btn solid" data-action="toggle-play" data-id="' + c.id + '">' + icon("pause", 16) + "<span>Pausar</span></button>";
-    html += '<button type="button" class="chip-btn" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="toggle-sound" data-id="' + c.id + '" aria-pressed="false">' +
+      icon("volume", 16) + "<span>Ativar som</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo com áudio</span></button>";
   }
   if (confirmDelete[c.id]) {
     html += '<span class="confirm-inline">Excluir?' +
@@ -1232,21 +1512,153 @@ function mountCards(root) {
     if (c1) drawScene(scenes[i].getContext("2d"), scenes[i].width, scenes[i].height, c1.prompt, 4000);
   }
   var videos = root.querySelectorAll("canvas[data-video]");
-  for (var j = 0; j < videos.length; j++) startVideo(videos[j]);
+  /* Só um vídeo toca som por vez: o mais recente com som ligado. */
+  var autoAudioId = 0, autoAudioTime = -1;
+  for (var v = 0; v < videos.length; v++) {
+    var vc = creationById(Number(videos[v].getAttribute("data-video")));
+    if (vc && vc.soundOn !== false && vc.time > autoAudioTime) {
+      autoAudioTime = vc.time; autoAudioId = vc.id;
+    }
+  }
+  for (var j = 0; j < videos.length; j++) {
+    startVideo(videos[j], Number(videos[j].getAttribute("data-video")) === autoAudioId);
+  }
   var frames = root.querySelectorAll("iframe[data-preview]");
   for (var k = 0; k < frames.length; k++) {
     var c2 = creationById(Number(frames[k].getAttribute("data-preview")));
     if (c2) frames[k].srcdoc = c2.html;
   }
 }
-var videoPlayers = {}; /* id -> {playing, canvas} */
-function startVideo(canvas) {
+var videoPlayers = {}; /* id -> {playing, canvas, sound, audioPlaying} */
+function audioStatusHtml(c, player) {
+  var label = soundtrackLabel(c.prompt);
+  if (!audioSupported()) {
+    return "<strong>Sem áudio neste navegador:</strong> ele não suporta a trilha gerada, então o vídeo roda sem som aqui.";
+  }
+  if (player && player.audioPlaying) return "<strong>Som ligado</strong> — trilha: " + label + ".";
+  if (player && player.audioBlocked) {
+    return "<strong>O navegador segurou o som.</strong> Toque em <strong>Ativar som</strong> para ouvir a trilha: " + label + ".";
+  }
+  if (player && !player.playing) return "<strong>Pausado</strong> — o som (" + label + ") volta ao continuar.";
+  if (c.soundOn === false) return "<strong>Som desligado</strong> — trilha pronta: " + label + ".";
+  return "Toque em <strong>Ativar som</strong> para ouvir a trilha: " + label + ".";
+}
+function updateAudioUi(id) {
+  var c = creationById(id);
+  if (!c) return;
+  var player = videoPlayers[id];
+  /* O mesmo cartão existe na Conversa e em Criações: atualiza os dois,
+     senão a aba visível mostra o estado velho do som. */
+  var cards = document.querySelectorAll('[data-card="' + id + '"]');
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var status = card.querySelector("[data-audio-status]");
+    if (status) status.innerHTML = audioStatusHtml(c, player);
+    var eq = card.querySelector("[data-audio-eq]");
+    if (eq) eq.className = "eq" + (player && player.audioPlaying ? " playing" : "");
+    var iconEl = card.querySelector("[data-audio-icon]");
+    if (iconEl) iconEl.innerHTML = icon(player && player.audioPlaying ? "volume" : "volumeOff", 18);
+    var btn = card.querySelector('[data-action="toggle-sound"]');
+    if (btn) {
+      var on = !!(player && player.audioPlaying);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.disabled = !audioSupported();
+      btn.innerHTML = icon(on ? "volumeOff" : "volume", 16) +
+        "<span>" + (!audioSupported() ? "Sem suporte a áudio" : on ? "Silenciar" : "Ativar som") + "</span>";
+    }
+    var playBtn = card.querySelector('[data-action="toggle-play"]');
+    if (playBtn && player) {
+      playBtn.innerHTML = player.playing
+        ? icon("pause", 16) + "<span>Pausar</span>"
+        : icon("play", 16) + "<span>Continuar</span>";
+    }
+  }
+}
+function stopPlayerAudio(player) {
+  if (player && player.sound) { player.sound.stop(); player.sound = null; }
+  if (player) player.audioPlaying = false;
+}
+function startPlayerAudio(id) {
+  var c = creationById(id);
+  var player = videoPlayers[id];
+  if (!c || !player || player.sound) return !!(player && player.sound);
+  var ctx = ensureAudioCtx();
+  if (!ctx) { updateAudioUi(id); return false; }
+  if (ctx.state !== "running") {
+    /* O navegador exige um toque para liberar o som: tenta retomar e,
+       se liberar, começa a trilha sozinho; senão o botão Ativar som resolve. */
+    if (ctx.resume) {
+      var p = ctx.resume();
+      if (p && p.then) p.then(function () {
+        var p2 = videoPlayers[id];
+        if (p2 && p2.playing && c.soundOn !== false && !p2.sound) startPlayerAudio(id);
+      }, function () {});
+    }
+    updateAudioUi(id);
+    return false;
+  }
+  /* Um som por vez: silencia os outros vídeos. */
+  for (var otherId in videoPlayers) {
+    if (Number(otherId) !== id && videoPlayers[otherId].sound) {
+      stopPlayerAudio(videoPlayers[otherId]);
+      var other = creationById(Number(otherId));
+      if (other) other.soundOn = false;
+      updateAudioUi(Number(otherId));
+    }
+  }
+  player.audioBlocked = false;
+  player.sound = createSoundtrack(c.prompt, [ctx.destination]);
+  player.audioPlaying = !!player.sound;
+  updateAudioUi(id);
+  if (player.sound) {
+    /* Vigia: se o relógio do áudio não andar, o som não está saindo de
+       verdade — avisa na tela em vez de fingir "som ligado". */
+    var thisSound = player.sound, t0 = ctx.currentTime;
+    setTimeout(function () {
+      var p = videoPlayers[id];
+      if (p && p.sound === thisSound && ctx.currentTime - t0 < 0.1 && !recordingAudio) {
+        stopPlayerAudio(p);
+        p.audioBlocked = true;
+        updateAudioUi(id);
+      }
+    }, 900);
+  }
+  return player.audioPlaying;
+}
+function pausePlayer(id) {
+  var player = videoPlayers[id];
+  if (!player || !player.playing) return;
+  player.playing = false;
+  cancelAnimationFrame(player.raf);
+  player.offset += performance.now() - player.start;
+  stopPlayerAudio(player);
+  updateAudioUi(id);
+}
+function resumePlayer(id) {
+  var c = creationById(id);
+  var player = videoPlayers[id];
+  if (!c || !player || player.playing) return;
+  player.playing = true;
+  player.start = performance.now();
+  var ctx = player.canvas.getContext("2d");
+  var frame = function (now) {
+    if (player.playing) {
+      drawScene(ctx, player.canvas.width, player.canvas.height, c.prompt, player.offset + (now - player.start));
+      player.raf = requestAnimationFrame(frame);
+    }
+  };
+  player.raf = requestAnimationFrame(frame);
+  updateAudioUi(id);
+  if (c.soundOn !== false) startPlayerAudio(id);
+}
+function startVideo(canvas, autoAudio) {
   var id = Number(canvas.getAttribute("data-video"));
   var c = creationById(id);
   if (!c) return;
   var ctx = canvas.getContext("2d");
   if (!ctx) return;
-  var player = { playing: true, canvas: canvas, raf: 0, start: performance.now(), offset: 0 };
+  var player = { playing: true, canvas: canvas, raf: 0, start: performance.now(), offset: 0,
+    sound: null, audioPlaying: false };
   videoPlayers[id] = player;
   /* primeiro quadro na hora: mesmo se a animação atrasar, a cena já aparece */
   try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 1200); } catch (err) {}
@@ -1257,7 +1669,17 @@ function startVideo(canvas) {
     }
   }
   player.raf = requestAnimationFrame(frame);
-  animStops.push(function () { cancelAnimationFrame(player.raf); player.playing = false; });
+  animStops.push(function () {
+    cancelAnimationFrame(player.raf);
+    player.playing = false;
+    stopPlayerAudio(player);
+  });
+  updateAudioUi(id);
+  /* Som automático quando o navegador já liberou o áudio (toque no pedido
+     ou na aba); se ele segurar, fica o botão Ativar som bem visível. */
+  if (autoAudio && c.soundOn !== false && audioCtx) {
+    startPlayerAudio(id);
+  }
 }
 function bubbleHtml(item) {
   var mine = item.role === "user";
@@ -1371,7 +1793,8 @@ function setTab(tab) {
   $("view-criacoes").hidden = tab !== "criacoes";
   $("composer").hidden = tab !== "conversa";
   if (tab === "conversa") renderTimeline();
-  if (tab === "criacoes") renderCreations();
+  else if (tab === "criacoes") renderCreations();
+  else stopAnims(); /* agentes: para animação e som dos vídeos escondidos */
   renderNav();
 }
 /* ---------- Ações dos cartões ---------- */
@@ -1387,11 +1810,11 @@ function downloadBlob(blob, filename) {
   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
 }
 var feedbackTimer = null;
-function showFeedback(msg) {
+function showFeedback(msg, durationMs) {
   var el = $("share-feedback");
   el.textContent = msg; el.hidden = false;
   clearTimeout(feedbackTimer);
-  feedbackTimer = setTimeout(function () { el.hidden = true; }, 4500);
+  feedbackTimer = setTimeout(function () { el.hidden = true; }, durationMs || 4500);
 }
 function dataUrlToBlob(dataUrl) {
   var parts = dataUrl.split(",");
@@ -1462,23 +1885,23 @@ function handleCardAction(btn) {
   } else if (action === "toggle-play") {
     var player = videoPlayers[id];
     if (!player) return;
-    if (player.playing) {
-      player.playing = false;
-      cancelAnimationFrame(player.raf);
-      player.offset += performance.now() - player.start;
-      btn.innerHTML = icon("play", 16) + "<span>Continuar</span>";
+    if (player.playing) pausePlayer(id);
+    else resumePlayer(id);
+  } else if (action === "toggle-sound") {
+    var sPlayer = videoPlayers[id];
+    if (!sPlayer) return;
+    if (!audioSupported()) {
+      showFeedback("Este navegador não suporta a trilha de áudio gerada. Abra a Nova 2 no Chrome para ouvir o vídeo com som.", 8000);
+      return;
+    }
+    if (sPlayer.audioPlaying) {
+      c.soundOn = false;
+      stopPlayerAudio(sPlayer);
+      updateAudioUi(id);
     } else {
-      player.playing = true;
-      player.start = performance.now();
-      var ctx = player.canvas.getContext("2d");
-      var frame = function (now) {
-        if (player.playing) {
-          drawScene(ctx, player.canvas.width, player.canvas.height, c.prompt, player.offset + (now - player.start));
-          player.raf = requestAnimationFrame(frame);
-        }
-      };
-      player.raf = requestAnimationFrame(frame);
-      btn.innerHTML = icon("pause", 16) + "<span>Pausar</span>";
+      c.soundOn = true;
+      if (!sPlayer.playing) resumePlayer(id);
+      else startPlayerAudio(id);
     }
   } else if (action === "download-video") {
     recordVideo(c, btn);
@@ -1493,9 +1916,9 @@ function handleCardAction(btn) {
     refreshCards(); renderNav();
   }
 }
-/* ---------- GIF animado (plano B do download de vídeo) ----------
-   Se o navegador não grava WebM/MP4, o Cine gera um GIF animado da cena
-   aqui mesmo: roda em qualquer celular e dá para compartilhar. */
+/* ---------- GIF animado (plano B do download de vídeo, SEM som) ----------
+   Só entra se o navegador não gravar vídeo com áudio — e a tela avisa
+   com todas as letras que o GIF não tem som. Nunca vídeo mudo em silêncio. */
 function gifPalette() {
   var pal = [];
   for (var i = 0; i < 256; i++) {
@@ -1575,7 +1998,11 @@ function encodeGif(frames, w, h, delayCs) {
   bytes.push(0x3B);
   return new Uint8Array(bytes);
 }
-function downloadGifVideo(c, btn) {
+function downloadGifVideo(c, btn, reason) {
+  /* Plano B SEM som — sempre avisado com todas as letras, nunca em silêncio. */
+  var warning = (reason || "Este navegador não suporta gravar vídeo com áudio.") +
+    " Como alternativa, vou baixar um GIF animado SEM SOM. Para o vídeo com áudio, abra a Nova 2 no Chrome (Android ou computador) e toque em Baixar vídeo com áudio.";
+  showFeedback(warning, 10000);
   var label = btn.querySelector("span");
   var W = 384, H = 216, FRAMES = 40, FPS = 10;
   var canvas = document.createElement("canvas");
@@ -1583,8 +2010,8 @@ function downloadGifVideo(c, btn) {
   var ctx = canvas.getContext("2d");
   if (!ctx) {
     btn.disabled = false;
-    if (label) label.textContent = "Baixar vídeo";
-    showFeedback("Não consegui preparar o download neste navegador. O vídeo continua rodando aqui na tela.");
+    if (label) label.textContent = "Baixar vídeo com áudio";
+    showFeedback("Não consegui preparar o download neste navegador. O vídeo continua rodando aqui na tela.", 8000);
     return;
   }
   btn.disabled = true;
@@ -1601,80 +2028,278 @@ function downloadGifVideo(c, btn) {
       }
       frames.push(indices);
     }
-    if (label) label.textContent = "Preparando… " + Math.round((f / FRAMES) * 100) + "%";
+    if (label) label.textContent = "Preparando GIF sem som… " + Math.round((f / FRAMES) * 100) + "%";
     if (f < FRAMES) { setTimeout(step, 0); return; }
     var blob = new Blob([encodeGif(frames, W, H, Math.round(100 / FPS))], { type: "image/gif" });
     downloadBlob(blob, slugName(c.title, "gif"));
     btn.disabled = false;
-    if (label) label.textContent = "Baixar vídeo";
-    showFeedback("Vídeo baixado como GIF animado! Ele roda em qualquer celular e dá para compartilhar.");
+    if (label) label.textContent = "Baixar vídeo com áudio";
+    showFeedback(warning, 10000);
   }
   step();
 }
 
+/* Confere nos bytes do arquivo se a faixa de áudio entrou de verdade:
+   WebM guarda o CodecID "A_OPUS"; MP4 guarda a caixa "mp4a". */
+function verifyAudioInBlob(blob, done) {
+  function check(bytes) {
+    var patterns = ["A_OPUS", "OpusHead", "mp4a"];
+    for (var p = 0; p < patterns.length; p++) {
+      var pat = patterns[p], found = false;
+      outer:
+      for (var i = 0; i + pat.length <= bytes.length; i++) {
+        for (var j = 0; j < pat.length; j++) {
+          if (bytes[i + j] !== pat.charCodeAt(j)) continue outer;
+        }
+        found = true; break;
+      }
+      if (found) { done(true); return; }
+    }
+    done(false);
+  }
+  try {
+    if (blob.arrayBuffer) {
+      blob.arrayBuffer().then(function (buf) { check(new Uint8Array(buf)); },
+        function () { done(false); });
+    } else {
+      var reader = new FileReader();
+      reader.onload = function () { check(new Uint8Array(reader.result)); };
+      reader.onerror = function () { done(false); };
+      reader.readAsArrayBuffer(blob);
+    }
+  } catch (err) { done(false); }
+}
+/* Grava o vídeo COM a trilha: canvas (imagem) + WebAudio (som) no mesmo
+   MediaRecorder. Se algo impedir o áudio, avisa na tela e só então cai
+   para o GIF sem som — nunca entrega vídeo mudo fingindo que tem áudio. */
 function recordVideo(c, btn, attempt) {
   var label = btn.querySelector("span");
-  function resetLabel() { btn.disabled = false; if (label) label.textContent = "Baixar vídeo"; }
+  var attemptIdx = attempt || 0;
+  function resetLabel() {
+    btn.disabled = false;
+    if (label) label.textContent = "Baixar vídeo com áudio";
+  }
+  if (recordingAudio && attemptIdx === 0) {
+    showFeedback("Já estou gravando um vídeo com áudio… espera terminar para baixar outro.");
+    return;
+  }
+  if (!audioSupported() || typeof MediaRecorder === "undefined" ||
+      !document.createElement("canvas").captureStream) {
+    downloadGifVideo(c, btn, "Este navegador não suporta gravar vídeo com áudio.");
+    return;
+  }
+  var ctxAudio = ensureAudioCtx();
+  if (!ctxAudio) {
+    downloadGifVideo(c, btn, "Este navegador não liberou o áudio para gravar.");
+    return;
+  }
+  if (ctxAudio.state !== "running") {
+    btn.disabled = true;
+    if (label) label.textContent = "Liberando o áudio…";
+    var resumePromise = ctxAudio.resume ? ctxAudio.resume() : null;
+    var proceed = function () {
+      if (ctxAudio.state === "running") recordVideo(c, btn, attemptIdx);
+      else { resetLabel(); downloadGifVideo(c, btn, "O navegador não liberou o áudio para gravar (toque em Ativar som no cartão e tente de novo)."); }
+    };
+    if (resumePromise && resumePromise.then) resumePromise.then(proceed, proceed);
+    else proceed();
+    return;
+  }
+
   var canvas = document.createElement("canvas");
   canvas.width = 960; canvas.height = 540;
-  /* canvas solto, fora da tela: é assim que o captureStream grava no Chrome/Android */
+  /* Canvas ligado à página (quase invisível): alguns navegadores só
+     entregam quadros do captureStream se o canvas estiver no documento. */
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText = "position:fixed;right:0;bottom:0;width:160px;height:90px;" +
+    "opacity:0.01;pointer-events:none;z-index:2147483647";
+  document.body.appendChild(canvas);
+  function removeCanvas() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
   var ctx = canvas.getContext("2d");
-  function cleanup() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
-  if (!ctx || !canvas.captureStream || typeof MediaRecorder === "undefined") {
-    cleanup();
-    downloadGifVideo(c, btn);
+  if (!ctx) {
+    removeCanvas();
+    downloadGifVideo(c, btn, "Este navegador não conseguiu preparar a imagem do vídeo.");
     return;
   }
   try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 0); } catch (err) {}
-  /* WebM primeiro (Chrome/Android); MP4 fica para Safari/iPhone, que não grava WebM */
-  var candidates = ["video/webm;codecs=vp9", "video/webm", "video/mp4"];
+
+  /* Formatos com codec de áudio explícito primeiro: Opus no WebM
+     (Chrome/Android) e AAC no MP4 (Safari/iPhone). */
+  var candidates = [
+    "video/webm;codecs=vp9,opus",
+    "video/webm;codecs=vp8,opus",
+    "video/webm;codecs=opus",
+    "video/mp4;codecs=avc1.640028,mp4a.40.2",
+    "video/mp4;codecs=avc1,mp4a.40.2",
+    "video/webm",
+    "video/mp4"
+  ];
   var supported = [];
   for (var i = 0; i < candidates.length; i++) {
-    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) supported.push(candidates[i]);
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+      supported.push(candidates[i]);
+    }
   }
   if (!supported.length) supported = [""];
-  var attemptIdx = attempt || 0;
-  var mime = supported[Math.min(attemptIdx, supported.length - 1)];
+  if (attemptIdx >= supported.length) {
+    removeCanvas();
+    downloadGifVideo(c, btn, "Este navegador não conseguiu gravar a faixa de áudio do vídeo.");
+    return;
+  }
+  var mime = supported[attemptIdx];
+
+  /* Silencia a trilha da página para não duplicar com a da gravação
+     (que também toca no alto-falante enquanto grava). */
+  var player = videoPlayers[c.id];
+  if (player) stopPlayerAudio(player);
+  function restorePageAudio() {
+    recordingAudio = false;
+    if (player && player.playing && c.soundOn !== false) {
+      startPlayerAudio(c.id);
+    } else {
+      updateAudioUi(c.id);
+    }
+  }
+  function failToGif(reason) {
+    removeCanvas();
+    restorePageAudio();
+    resetLabel();
+    downloadGifVideo(c, btn, reason);
+  }
+  function retryOrGif(reason) {
+    removeCanvas();
+    if (attemptIdx + 1 < supported.length) {
+      recordingAudio = false;
+      recordVideo(c, btn, attemptIdx + 1);
+    } else {
+      failToGif(reason);
+    }
+  }
+
+  var DURATION = 6000;
+  var audioDest, soundtrack, stream, videoTrack = null;
+  try {
+    audioDest = ctxAudio.createMediaStreamDestination();
+    soundtrack = createSoundtrack(c.prompt, [audioDest, ctxAudio.destination],
+      { duration: DURATION / 1000 + 0.15 });
+    if (!soundtrack) throw new Error("sem trilha");
+    var videoTracks = canvas.captureStream(30).getVideoTracks();
+    var audioTracks = audioDest.stream.getAudioTracks();
+    if (!videoTracks.length || !audioTracks.length || audioTracks[0].readyState !== "live") {
+      throw new Error("sem faixa de áudio");
+    }
+    audioTracks[0].enabled = true;
+    videoTrack = videoTracks[0];
+    stream = new MediaStream(videoTracks.concat(audioTracks));
+  } catch (err) {
+    if (soundtrack) soundtrack.stop();
+    failToGif("Este navegador não deixou juntar o áudio com o vídeo na gravação.");
+    return;
+  }
+
   var rec;
   try {
-    var stream = canvas.captureStream(30);
-    rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 })
-               : new MediaRecorder(stream);
+    var options = { videoBitsPerSecond: 4000000, audioBitsPerSecond: 128000 };
+    if (mime) options.mimeType = mime;
+    rec = new MediaRecorder(stream, options);
   } catch (err) {
-    cleanup();
-    downloadGifVideo(c, btn);
+    soundtrack.stop();
+    retryOrGif("Este navegador recusou o formato de vídeo com áudio.");
     return;
   }
   var ext = (rec.mimeType || mime).indexOf("mp4") >= 0 ? "mp4" : "webm";
   var chunks = [];
+  var finished = false;
+  var maxAudioLevel = 0;
   rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
   rec.onerror = function () {
-    cleanup();
-    if (attemptIdx + 1 < supported.length) { recordVideo(c, btn, attemptIdx + 1); return; }
-    downloadGifVideo(c, btn);
+    if (finished) return;
+    finished = true;
+    soundtrack.stop();
+    retryOrGif("A gravação do vídeo com áudio falhou neste navegador.");
   };
   rec.onstop = function () {
-    cleanup(); resetLabel();
+    if (finished) return;
+    finished = true;
+    soundtrack.stop();
     if (!chunks.length) {
-      if (attemptIdx + 1 < supported.length) { recordVideo(c, btn, attemptIdx + 1); return; }
-      downloadGifVideo(c, btn);
+      retryOrGif("A gravação do vídeo com áudio veio vazia neste navegador.");
+      return;
+    }
+    if (maxAudioLevel < 0.001) {
+      /* A trilha não soou durante a gravação: o arquivo sairia mudo. */
+      retryOrGif("A trilha de áudio não soou durante a gravação neste navegador.");
       return;
     }
     var blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
-    downloadBlob(blob, slugName(c.title, ext));
-    showFeedback("Vídeo gravado e baixando! São 6 segundos da sua cena.");
+    verifyAudioInBlob(blob, function (hasAudio) {
+      if (hasAudio) {
+        removeCanvas();
+        downloadBlob(blob, slugName(c.title, ext));
+        restorePageAudio();
+        resetLabel();
+        showFeedback("Vídeo COM ÁUDIO gravado e baixando! Conferi o arquivo: a faixa de som (" +
+          soundtrackLabel(c.prompt) + ") está dentro dele. São 6 segundos.", 8000);
+      } else if (attemptIdx + 1 < supported.length) {
+        removeCanvas();
+        recordingAudio = false;
+        recordVideo(c, btn, attemptIdx + 1);
+      } else {
+        /* Último recurso: entrega o arquivo, mas avisa com todas as letras. */
+        removeCanvas();
+        downloadBlob(blob, slugName(c.title, ext));
+        restorePageAudio();
+        resetLabel();
+        showFeedback("ATENÇÃO: este navegador gravou o vídeo SEM faixa de áudio, mesmo com a trilha tocando. " +
+          "O arquivo baixado está mudo. Para o vídeo com som, abra a Nova 2 no Chrome (Android ou computador) " +
+          "e toque em Baixar vídeo com áudio.", 12000);
+      }
+    });
   };
+  recordingAudio = true;
   btn.disabled = true;
-  var started = performance.now(), DURATION = 6000;
-  try { rec.start(200); } catch (err) { cleanup(); resetLabel(); return; }
-  function frame(now) {
-    var elapsed = now - started;
-    try { drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed); } catch (err) {}
-    if (label) label.textContent = "Gravando… " + Math.max(0, Math.ceil((DURATION - elapsed) / 1000)) + "s";
-    if (elapsed < DURATION) requestAnimationFrame(frame);
-    else { try { rec.stop(); } catch (err) { cleanup(); resetLabel(); } }
+  if (label) label.textContent = "Gravando com áudio… 6s";
+  var started = performance.now();
+  try { rec.start(200); }
+  catch (err) {
+    finished = true;
+    soundtrack.stop();
+    retryOrGif("Este navegador não conseguiu começar a gravação com áudio.");
+    return;
   }
-  requestAnimationFrame(frame);
+  /* Motor de quadros duplo (animação + relógio reserva): se o navegador
+     segurar o requestAnimationFrame, a gravação continua mesmo assim. */
+  var lastDrawn = -100, driveTimer = null, driveRaf = 0, driveDone = false;
+  function drive() {
+    if (driveDone) return;
+    var elapsed = performance.now() - started;
+    if (elapsed - lastDrawn >= 16) {
+      lastDrawn = elapsed;
+      try { drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed); } catch (err) {}
+      if (videoTrack && videoTrack.requestFrame) {
+        try { videoTrack.requestFrame(); } catch (err) {}
+      }
+      var level = soundtrack.getLevel();
+      if (level > maxAudioLevel) maxAudioLevel = level;
+      if (label) {
+        label.textContent = "Gravando com áudio… " +
+          Math.max(0, Math.ceil((DURATION - elapsed) / 1000)) + "s";
+      }
+    }
+    if (elapsed >= DURATION) {
+      driveDone = true;
+      if (driveTimer) clearInterval(driveTimer);
+      cancelAnimationFrame(driveRaf);
+      try { rec.stop(); } catch (err) { if (rec.onstop) rec.onstop(); }
+    }
+  }
+  driveTimer = setInterval(drive, 33);
+  (function rafLoop() {
+    if (driveDone) return;
+    drive();
+    driveRaf = requestAnimationFrame(rafLoop);
+  })();
+  drive();
 }
 
 /* ---------- Enviar mensagem ---------- */
@@ -1698,6 +2323,9 @@ function submit(text, agentOverride) {
   state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
   state.busy = true;
   state.busyAgent = chosen === "nova" ? think(trimmed, "nova").agent : chosen;
+  /* Pedido de vídeo: libera o áudio agora, no toque do usuário, para a
+     trilha já nascer tocando quando o cartão aparecer. */
+  if (state.busyAgent === "cine") ensureAudioCtx();
   state.busySince = Date.now();
   state.busyDelay = 1100 + Math.min(1500, trimmed.length * 14);
   setTab("conversa");
@@ -1728,6 +2356,7 @@ function submit(text, agentOverride) {
         id: state.nextId++, kind: result.creation.kind, title: result.creation.title,
         prompt: result.creation.prompt, summary: result.creation.summary || "",
         html: result.creation.html || "", time: Date.now(),
+        soundOn: result.creation.kind === "video",
         dataUrl: result.creation.kind === "image" ? renderImageDataUrl(result.creation.prompt) : ""
       };
       state.creations.unshift(creation);
@@ -1739,7 +2368,16 @@ function submit(text, agentOverride) {
     syncComposer();
     if (creation) {
       if (creation.kind === "image") showFeedback("Imagem pronta! Toque nela para ampliar, ou em Baixar imagem / Compartilhar.");
-      else if (creation.kind === "video") showFeedback("V\u00eddeo pronto e rodando! Toque em Baixar v\u00eddeo para guardar.");
+      else if (creation.kind === "video") {
+        var vp = videoPlayers[creation.id];
+        if (vp && vp.audioPlaying) {
+          showFeedback("Vídeo pronto e rodando COM SOM! Toque em Baixar vídeo com áudio para guardar o arquivo com a trilha dentro.", 7000);
+        } else if (!audioSupported()) {
+          showFeedback("Vídeo pronto, mas este navegador não suporta a trilha de áudio. Abra no Chrome para ouvir e baixar com som.", 9000);
+        } else {
+          showFeedback("Vídeo pronto! Toque em Ativar som no cartão para ouvir a trilha, ou em Baixar vídeo com áudio para guardar com som.", 8000);
+        }
+      }
       var card = document.querySelector('[data-card="' + creation.id + '"]');
       if (card && card.scrollIntoView) {
         requestAnimationFrame(function () {
@@ -1820,8 +2458,12 @@ function init() {
     var changed = false;
     for (var id in expanded) {
       if (!expanded[id]) continue;
-      var card = document.querySelector('[data-card="' + id + '"]');
-      if (card && !card.contains(e.target)) { expanded[id] = false; changed = true; }
+      var cards = document.querySelectorAll('[data-card="' + id + '"]');
+      var inside = false;
+      for (var ci = 0; ci < cards.length; ci++) {
+        if (cards[ci].contains(e.target)) inside = true;
+      }
+      if (cards.length && !inside) { expanded[id] = false; changed = true; }
     }
     if (changed) refreshCards();
   });
@@ -1842,6 +2484,19 @@ function init() {
   $("composer-form").addEventListener("submit", function (e) {
     e.preventDefault();
     sendDraft();
+  });
+
+  /* Aba escondida: congela a trilha (sem parar a gravação em andamento);
+     ao voltar, retoma de onde parou se algum vídeo estava com som. */
+  document.addEventListener("visibilitychange", function () {
+    if (!audioCtx || recordingAudio) return;
+    if (document.hidden) {
+      if (audioCtx.state === "running") audioCtx.suspend();
+    } else {
+      var anySound = false;
+      for (var pid in videoPlayers) if (videoPlayers[pid].audioPlaying) anySound = true;
+      if (anySound && audioCtx.state === "suspended") audioCtx.resume();
+    }
   });
 
   $("confirm-clear-yes").addEventListener("click", function () {
