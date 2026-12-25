@@ -26,6 +26,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0;background:var(--bg);overscroll-behavior-y:none}
   body{
     font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -110,7 +111,10 @@
   .bubble .who{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
   .bubble .when{display:block;margin-top:4px;text-align:right;font-size:12px;color:var(--dim)}
   .bubble.mine .when{color:rgba(255,255,255,.7)}
-  .typing{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:24px 24px 24px 6px;padding:12px 16px}
+  .typing{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:24px 24px 24px 6px;padding:12px 16px;min-width:min(320px,72vw)}
+  .typing-main{display:flex;align-items:center;gap:10px}
+  .typing .progress{height:6px;border-radius:9999px;background:var(--surface-alt);overflow:hidden}
+  .typing .progress span{display:block;height:100%;width:4%;border-radius:9999px;background:linear-gradient(90deg,var(--star),#f97316,var(--accent));transition:width .15s linear}
   .typing .dots{display:flex;gap:6px}
   .typing .dot{width:8px;height:8px;border-radius:9999px;background:var(--dim);animation:typing-bounce 1.2s ease-in-out infinite}
   .typing .dot:nth-child(2){animation-delay:.15s}
@@ -129,7 +133,9 @@
   .card-head h3{margin:0;font-size:16px;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .card-head .sub{margin:0;font-size:12px;color:var(--dim)}
   .card-body{padding:0 16px 16px}
-  .card canvas.scene{display:block;width:100%;height:auto;border-radius:16px;background:#0b1026}
+  .card canvas.scene,.card img.scene{display:block;width:100%;height:auto;border-radius:16px;background:#0b1026}
+  .card.fresh{animation:card-fresh 2.4s ease-out 1}
+  @keyframes card-fresh{0%{box-shadow:0 0 0 3px var(--star),0 0 32px color-mix(in srgb,var(--star) 60%,transparent)}100%{box-shadow:0 1px 3px rgba(0,0,0,.06)}}
   .card .banner{border-radius:16px;padding:20px 16px;color:#fff}
   .card .banner .t{font-size:18px;font-weight:700;line-height:1.3}
   .card .banner .s{margin-top:4px;font-size:14px;color:rgba(255,255,255,.9);line-height:1.5}
@@ -226,7 +232,7 @@
     color:var(--on-accent);border-radius:9999px;padding:0 6px;font-size:10px;line-height:16px;font-weight:700;
   }
   @media (prefers-reduced-motion: reduce){
-    .orb.thinking,.typing .dot{animation:none}
+    .orb.thinking,.typing .dot,.card.fresh{animation:none}
   }
 </style>
 </head>
@@ -387,6 +393,8 @@ var state = {
   busy: false,
   busyAgent: "nova",
   busySince: 0,
+  busyDelay: 1500,
+  freshId: 0,
   timeline: [],   /* {type:'msg',role,agent,text,time} | {type:'creation',id} */
   creations: [],  /* {id,kind,title,prompt,summary,html,time} */
   nextId: 1
@@ -435,11 +443,11 @@ function norm(s) {
 }
 function sceneKind(prompt) {
   var p = norm(prompt);
-  if (/(praia|mar|oceano|por do sol|sol|palmeira|ilha|areia)/.test(p)) return "praia";
-  if (/(espaco|astronauta|estrela|planeta|lua|galaxia|foguete|universo)/.test(p)) return "espaco";
-  if (/(cidade|rua|predio|urbano|neon)/.test(p)) return "cidade";
-  if (/(floresta|montanha|campo|natureza|arvore|lago|cachoeira)/.test(p)) return "natureza";
-  if (/(cachorro|gato|pet|animal|passaro|peixe)/.test(p)) return "bicho";
+  if (/(praia|mar|oceano|por do sol|por-do-sol|sol|palmeira|ilha|areia|verao)/.test(p)) return "praia";
+  if (/(espaco|astronauta|estrela|planeta|lua|galaxia|foguete|universo|nave)/.test(p)) return "espaco";
+  if (/(cidade|rua|predio|urbano|neon|carro|moto|aviao|transito)/.test(p)) return "cidade";
+  if (/(floresta|montanha|campo|natureza|arvore|lago|cachoeira|flor|jardim|rio|neve|casa|primavera|outono)/.test(p)) return "natureza";
+  if (/(cachorro|gato|pet|animal|passaro|peixe|cavalo|leao|elefante|borboleta|tubarao|baleia)/.test(p)) return "bicho";
   return "abstrato";
 }
 function skyGradient(ctx, w, h, stops) {
@@ -495,6 +503,26 @@ function drawDog(ctx, x, y, s, color, legSwing) {
     ctx.stroke();
   }
 }
+function drawCat(ctx, x, y, s, color, legSwing) {
+  ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.ellipse(x, y, 46 * s, 22 * s, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 50 * s, y - 24 * s, 21 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x + 36 * s, y - 38 * s); ctx.lineTo(x + 38 * s, y - 58 * s); ctx.lineTo(x + 50 * s, y - 44 * s);
+  ctx.moveTo(x + 54 * s, y - 44 * s); ctx.lineTo(x + 64 * s, y - 58 * s); ctx.lineTo(x + 66 * s, y - 36 * s);
+  ctx.closePath(); ctx.fill();
+  ctx.lineWidth = 7 * s;
+  ctx.beginPath(); ctx.moveTo(x - 44 * s, y - 6 * s);
+  ctx.quadraticCurveTo(x - 74 * s, y - 26 * s, x - 62 * s, y - 58 * s); ctx.stroke();
+  ctx.lineWidth = 8 * s;
+  var legs = [[-30, legSwing], [-16, -legSwing], [26, -legSwing], [38, legSwing]];
+  for (var i = 0; i < legs.length; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x + legs[i][0] * s, y + 15 * s);
+    ctx.lineTo(x + (legs[i][0] + legs[i][1] * 20) * s, y + 52 * s);
+    ctx.stroke();
+  }
+}
 function drawScene(ctx, w, h, prompt, t) {
   var kind = sceneKind(prompt);
   var rand = rng(hashSeed(prompt));
@@ -526,9 +554,10 @@ function drawScene(ctx, w, h, prompt, t) {
     ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
     drawPalm(ctx, w * 0.1, h * 0.98, w / 620, 1, "#141233");
     drawPalm(ctx, w * 0.9, h * 0.99, w / 760, -1, "#141233");
-    if (/(cachorro|dog)/.test(norm(prompt))) {
+    if (/(cachorro|dog|gato)/.test(norm(prompt))) {
       var run = (t * 0.06) % (w * 1.3) - w * 0.15;
-      drawDog(ctx, run, h * 0.86, w / 900, "#141233", Math.sin(t * 0.02));
+      if (/gato/.test(norm(prompt))) drawCat(ctx, run, h * 0.86, w / 900, "#141233", Math.sin(t * 0.02));
+      else drawDog(ctx, run, h * 0.86, w / 900, "#141233", Math.sin(t * 0.02));
     }
   } else if (kind === "espaco") {
     skyGradient(ctx, w, h, [[0, "#05071f"], [0.6, "#101238"], [1, "#24104d"]]);
@@ -557,7 +586,8 @@ function drawScene(ctx, w, h, prompt, t) {
       ctx.beginPath(); ctx.arc(ax, ay - 22, 34, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#1b2350";
       ctx.beginPath(); ctx.arc(ax + 4, ay - 20, 25, 0, Math.PI * 2); ctx.fill();
-      drawDog(ctx, ax + 2, ay - 8, 0.34, "#f59e0b", 0);
+      if (/gato/.test(norm(prompt))) drawCat(ctx, ax + 2, ay - 8, 0.34, "#f59e0b", 0);
+      else drawDog(ctx, ax + 2, ay - 8, 0.34, "#f59e0b", 0);
       ctx.strokeStyle = "#f4f6ff"; ctx.lineWidth = 13; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(ax - 26, ay + 18); ctx.lineTo(ax - 58, ay - 6); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(ax + 30, ay + 22); ctx.lineTo(ax + 62, ay + 44); ctx.stroke();
@@ -650,7 +680,8 @@ function drawScene(ctx, w, h, prompt, t) {
     ctx.quadraticCurveTo(w * 0.9, h * 0.94, w, h * 0.9);
     ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
     var bob = Math.abs(Math.sin(t * 0.006)) * -10;
-    drawDog(ctx, w * 0.5, h * 0.74 + bob, w / 640, "#241845", Math.sin(t * 0.012));
+    if (/gato/.test(norm(prompt))) drawCat(ctx, w * 0.5, h * 0.74 + bob, w / 640, "#241845", Math.sin(t * 0.012));
+    else drawDog(ctx, w * 0.5, h * 0.74 + bob, w / 640, "#241845", Math.sin(t * 0.012));
     ctx.fillStyle = "#241845";
     for (i = 0; i < 6; i++) {
       x = w * (0.12 + i * 0.15) + Math.sin(t * 0.001 + i) * 8;
@@ -683,16 +714,43 @@ function drawScene(ctx, w, h, prompt, t) {
     ctx.beginPath(); ctx.arc(ox, oy, orad, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = "rgba(125,211,252,0.75)"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(ox, oy, orad * 1.6, orad * 0.42, -0.3, 0, Math.PI * 2); ctx.stroke();
+    /* legenda com o pedido, para qualquer tema ficar reconhecível */
+    var caption = prompt.replace(/^(gere|gera|gerar|crie|cria|criar|faça|faca|faz|fazer|desenhe|desenha|produza|produz|monte|monta|quero|preciso de|me mostra|mostra|manda)\s+/i, "")
+      .replace(/^(um|uma)\s+(imagem|foto|desenho|vídeo|video|animação|animacao|clipe)\s+(de|do|da|com)\s+/i, "")
+      .replace(/^(imagem|foto|desenho|vídeo|video|animação|animacao|clipe)\s+(de|do|da|com)\s+/i, "").trim();
+    if (caption.length > 64) caption = caption.slice(0, 61) + "…";
+    if (caption) {
+      ctx.font = "600 " + Math.round(w * 0.032) + "px Outfit, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 12;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(caption.charAt(0).toUpperCase() + caption.slice(1), w / 2, h * 0.92, w * 0.88);
+      ctx.shadowBlur = 0;
+    }
   }
 }
 /* ---------- Geradores do Dev (apps) e da Web (sites) ---------- */
 function cleanTitle(prompt, fallback) {
   var m = prompt.match(/chamad[oa]\s+["“']?([^"”'.,;]+)/i);
   if (m) return m[1].trim().replace(/\s+/g, " ");
+  /* "gere uma imagem de um pôr do sol" -> "Um pôr do sol" */
+  var stripped = prompt.trim()
+    .replace(/^(gere|gera|gerar|gerando|crie|cria|criar|criando|faça|faca|faz|fazer|fazendo|desenhe|desenha|desenhar|produza|produz|produzir|monte|monta|montar|mostre|mostra|mostrar|mande|manda|mandar|quero|queria|preciso de|gostaria de|você pode gerar|você pode criar|você pode fazer|pode gerar|pode criar|pode fazer)\s+/i, "")
+    .replace(/^(um|uma)\s+(imagem|foto|desenho|ilustração|ilustracao|vídeo|video|animação|animacao|clipe|app|aplicativo|site|página|pagina)\s+(de|do|da|com|para)\s+/i, "")
+    .replace(/^(imagem|foto|desenho|ilustração|ilustracao|vídeo|video|animação|animacao|clipe|app|aplicativo|site|página|pagina)\s+(de|do|da|com|para)\s+/i, "")
+    .replace(/[.!?]+$/, "").replace(/^(um|uma|o|a|minha|meu)\s+/i, "").trim();
+  if (stripped && stripped.length >= 3 && stripped.toLowerCase() !== prompt.trim().toLowerCase()) {
+    if (stripped.length > 48) stripped = stripped.slice(0, 45).trim() + "…";
+    return stripped.charAt(0).toUpperCase() + stripped.slice(1);
+  }
   m = prompt.match(/para\s+(?:um|uma|o|a|minha|meu)?\s*([^.,;]+)/i);
   if (m) {
     var t = m[1].trim().replace(/^(um|uma|o|a)\s+/i, "");
     if (t.length >= 3 && t.length <= 42) return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  if (stripped && stripped.length >= 3) {
+    if (stripped.length > 48) stripped = stripped.slice(0, 45).trim() + "…";
+    return stripped.charAt(0).toUpperCase() + stripped.slice(1);
   }
   return fallback;
 }
@@ -1009,14 +1067,33 @@ function think(text, chosenAgent) {
   var agent = chosenAgent;
 
   if (agent === "nova") {
-    if (/(imagem|foto|desenho|ilustracao|logo|banner|arte|wallpaper|papel de parede)/.test(p) &&
-        /(gere|gera|gerar|crie|cria|criar|faca|faz|desenhe|quero|preciso)/.test(p)) agent = "iris";
-    else if (/(video|filme|animacao|clipe)/.test(p) &&
-        /(gere|gera|gerar|crie|cria|criar|faca|faz|produza|quero|preciso)/.test(p)) agent = "cine";
-    else if (/(site|pagina|loja virtual|landing)/.test(p) &&
-        /(crie|cria|criar|faca|faz|monte|monta|quero|preciso)/.test(p)) agent = "web";
-    else if (/(app|aplicativo|calculadora|cronometro|lista de|jogo)/.test(p) &&
-        /(crie|cria|criar|faca|faz|monte|monta|quero|preciso)/.test(p)) agent = "dev";
+    /* Pedido de criação vale com ou sem verbo: "gere um vídeo de…",
+       "vídeo de um cachorro…", "imagem de um gato…", "desenha uma praia",
+       "manda uma foto de…" — tudo isso gera de verdade. */
+    var verb = /(gere|gera|gerar|gerando|crie|cria|criar|criando|faca|faz|fazer|fazendo|desenhe|desenha|desenhar|produza|produz|produzir|monte|monta|montar|mostre|mostra|mostrar|mande|manda|mandar|quero|queria|preciso|gostaria|pode|consegue|transforme|transforma|me da|da pra)/.test(p);
+    var howQuestion = /^(como|o que|quais|qual|quando|onde|por que|porque|voce sabe|voce consegue fazer|da para voce)\b/.test(p) && !/\b(de|do|da|com|para)\s+(um|uma|o|a)\b/.test(p);
+    var nouns = [
+      { agent: "cine", re: /\b(video|filme|animacao|clipe|reels|gif)\b/ },
+      { agent: "iris", re: /\b(imagem|foto|fotografia|desenho|ilustracao|logo|logotipo|banner|arte|wallpaper|poster|cartaz)\b|papel de parede/ },
+      { agent: "web", re: /\b(site|pagina|landing)\b|loja virtual/ },
+      { agent: "dev", re: /\b(app|aplicativo|calculadora|cronometro|jogo)\b|lista de (compras|tarefas)/ }
+    ];
+    var best = null;
+    for (var ni = 0; ni < nouns.length; ni++) {
+      var match = p.match(nouns[ni].re);
+      if (!match) continue;
+      var idx = p.indexOf(match[0]);
+      var after = p.slice(idx + match[0].length);
+      var startsWithNoun = /^\s*(um|uma|o|a)?\s*$/.test(p.slice(0, idx));
+      var nounOfSubject = /^\s+(de|do|da|com|para|sobre)\b/.test(after);
+      if (verb || startsWithNoun || nounOfSubject) {
+        if (!best || idx < best.idx) best = { agent: nouns[ni].agent, idx: idx };
+      }
+    }
+    if (!best && !howQuestion && /\b(desenhe|desenha|desenhar|ilustre|ilustra|ilustrar|pinte|pinta|pintar)\b/.test(p)) best = { agent: "iris", idx: 0 };
+    if (!best && !howQuestion && /\b(anime|anima|animar|filme|filma|filmar)\b/.test(p)) best = { agent: "cine", idx: 0 };
+    var textFirst = p.search(/\b(legenda|texto|anuncio|mensagem|post|historia|poema)\b/);
+    if (best && !howQuestion && !(textFirst >= 0 && textFirst < best.idx && /(escreva|escreve|quero|preciso|crie|cria|faca|faz)/.test(p))) agent = best.agent;
     else if (/(pesquise|pesquisa|preco|quanto custa|vale a pena|melhor)/.test(p)) agent = "lupa";
     else if (/(escreva|escreve|legenda|texto|anuncio|mensagem|post|historia|poema)/.test(p)) agent = "pena";
     else if (/(plano|missao|equipe|divulgar|estrategia)/.test(p)) agent = "equipe";
@@ -1101,16 +1178,18 @@ function creationById(id) {
 function cardHtml(c) {
   var agent = agentById(KIND_AGENT[c.kind]);
   var isOpen = !!expanded[c.id];
-  var html = '<article class="card' + (isOpen ? " expanded" : "") + '" data-card="' + c.id + '">';
+  var html = '<article class="card' + (isOpen ? " expanded" : "") + (state.freshId === c.id ? " fresh" : "") + '" data-card="' + c.id + '">';
   html += '<div class="card-head">' + avatarHtml(agent, 28) +
     '<div class="meta"><h3>' + esc(c.title) + '</h3>' +
     '<p class="sub">' + KIND_LABEL[c.kind] + " · " + agent.name + ", " + agent.role.toLowerCase() + " · " + fmtTime(c.time) + "</p></div></div>";
   html += '<div class="card-body">';
   if (c.kind === "image") {
+    var media = c.dataUrl
+      ? '<img class="scene" src="' + c.dataUrl + '" alt="' + esc(c.prompt) + '">'
+      : '<canvas class="scene" data-scene="' + c.id + '" width="960" height="720" role="img" aria-label="' + esc(c.prompt) + '"></canvas>';
     html += '<button type="button" data-action="toggle" data-id="' + c.id + '" aria-expanded="' + isOpen +
       '" aria-label="' + (isOpen ? "Reduzir" : "Ampliar") + " imagem " + esc(c.title) +
-      '" style="display:block;width:100%;padding:0;min-height:0">' +
-      '<canvas class="scene" data-scene="' + c.id + '" width="960" height="720" role="img" aria-label="' + esc(c.prompt) + '"></canvas></button>';
+      '" style="display:block;width:100%;padding:0;min-height:0">' + media + "</button>";
   } else if (c.kind === "video") {
     html += '<canvas class="scene" data-video="' + c.id + '" width="960" height="540" role="img" aria-label="Vídeo ' + esc(c.title) + '"></canvas>';
   } else if (isOpen && c.html) {
@@ -1129,7 +1208,8 @@ function cardHtml(c) {
     html += '<button type="button" class="chip-btn" data-action="download-html" data-id="' + c.id + '">' + icon("download", 16) + "Baixar HTML</button>";
     html += '<button type="button" class="chip-btn" data-action="copy-code" data-id="' + c.id + '">' + icon("code", 16) + "<span>Copiar código</span></button>";
   } else if (c.kind === "image") {
-    html += '<button type="button" class="chip-btn solid" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "Baixar imagem</button>";
+    html += '<button type="button" class="chip-btn solid" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar imagem</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="share-image" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
   } else if (c.kind === "video") {
     html += '<button type="button" class="chip-btn solid" data-action="toggle-play" data-id="' + c.id + '">' + icon("pause", 16) + "<span>Pausar</span></button>";
     html += '<button type="button" class="chip-btn" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo</span></button>";
@@ -1165,8 +1245,11 @@ function startVideo(canvas) {
   var c = creationById(id);
   if (!c) return;
   var ctx = canvas.getContext("2d");
+  if (!ctx) return;
   var player = { playing: true, canvas: canvas, raf: 0, start: performance.now(), offset: 0 };
   videoPlayers[id] = player;
+  /* primeiro quadro na hora: mesmo se a animação atrasar, a cena já aparece */
+  try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 1200); } catch (err) {}
   function frame(now) {
     if (player.playing) {
       drawScene(ctx, canvas.width, canvas.height, c.prompt, player.offset + (now - player.start));
@@ -1187,7 +1270,9 @@ function bubbleHtml(item) {
   html += '<span class="when">' + fmtTime(item.time) + "</span></div></div>";
   return html;
 }
-function renderTimeline() {
+function renderTimeline(keepScroll) {
+  var viewEl = $("view-conversa");
+  var prevScroll = keepScroll ? viewEl.scrollTop : null;
   stopAnims();
   var has = state.timeline.length > 0;
   $("welcome").hidden = has;
@@ -1204,14 +1289,14 @@ function renderTimeline() {
     var agent = agentById(state.busyAgent);
     html += '<div class="row" role="status" aria-label="' + agent.name + " está " + agent.working + '">' +
       (agent.id === "nova" ? orbHtml(22, true) : avatarHtml(agent, 22)) +
-      '<div class="typing"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
-      '<span class="label" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div></div>";
+      '<div class="typing"><div class="typing-main"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
+      '<span class="label" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div>" +
+      '<div class="progress" aria-hidden="true"><span id="typing-bar"></span></div></div></div>';
   }
   var tl = $("timeline");
   tl.innerHTML = html;
   mountCards(tl);
-  var view = $("view-conversa");
-  view.scrollTop = view.scrollHeight;
+  viewEl.scrollTop = prevScroll !== null ? prevScroll : viewEl.scrollHeight;
 }
 function renderCreations() {
   stopAnims();
@@ -1237,12 +1322,15 @@ function renderAgents() {
       '<button type="button" class="agent-cta" data-pick="' + agent.id + '" style="background:' + agent.gradient + '">' + cta + "</button></article>";
   }).join("");
 }
+var CHIP_LABEL = { nova:"Nova 2", iris:"Íris · imagem", cine:"Cine · vídeo", dev:"Dev · app",
+  web:"Web · site", lupa:"Lupa · pesquisa", pena:"Pena · texto", equipe:"Equipe" };
 function renderChips() {
   $("agent-chips").innerHTML = AGENTS.map(function (agent) {
     var active = state.agentId === agent.id;
     return '<button type="button" class="agent-chip' + (active ? " active" : "") + '" data-chip="' + agent.id +
-      '" aria-pressed="' + active + '"' + (active ? ' style="background:' + agent.gradient + '"' : "") + ">" +
-      icon(agent.icon, 13, 2.2) + agent.name + "</button>";
+      '" aria-pressed="' + active + '" aria-label="' + agent.name + ", " + agent.role + '"' +
+      (active ? ' style="background:' + agent.gradient + '"' : "") + ">" +
+      icon(agent.icon, 13, 2.2) + (CHIP_LABEL[agent.id] || agent.name) + "</button>";
   }).join("");
   var sel = agentById(state.agentId);
   var note = $("agent-note");
@@ -1298,8 +1386,42 @@ function downloadBlob(blob, filename) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
 }
+var feedbackTimer = null;
+function showFeedback(msg) {
+  var el = $("share-feedback");
+  el.textContent = msg; el.hidden = false;
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(function () { el.hidden = true; }, 4500);
+}
+function dataUrlToBlob(dataUrl) {
+  var parts = dataUrl.split(",");
+  var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+  var bin = atob(parts[1]);
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+function renderImageDataUrl(prompt) {
+  try {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1280; canvas.height = 960;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+    drawScene(ctx, canvas.width, canvas.height, prompt, 4000);
+    return canvas.toDataURL("image/png");
+  } catch (err) { return ""; }
+}
+function shareFileBlob(blob, filename, title) {
+  if (typeof File === "undefined" || !navigator.share || !navigator.canShare) return false;
+  try {
+    var file = new File([blob], filename, { type: blob.type });
+    if (!navigator.canShare({ files: [file] })) return false;
+    navigator.share({ files: [file], title: title }).catch(function () {});
+    return true;
+  } catch (err) { return false; }
+}
 function refreshCards() {
-  if (state.tab === "conversa") renderTimeline();
+  if (state.tab === "conversa") renderTimeline(true);
   else if (state.tab === "criacoes") renderCreations();
 }
 function handleCardAction(btn) {
@@ -1322,11 +1444,21 @@ function handleCardAction(btn) {
       navigator.clipboard.writeText(c.html).then(function () { done(true); }, function () { done(false); });
     } else done(false);
     if (label) label.textContent = "Copiando…";
-  } else if (action === "download-image") {
-    var canvas = document.createElement("canvas");
-    canvas.width = 1280; canvas.height = 960;
-    drawScene(canvas.getContext("2d"), canvas.width, canvas.height, c.prompt, 4000);
-    canvas.toBlob(function (blob) { if (blob) downloadBlob(blob, slugName(c.title, "png")); }, "image/png");
+  } else if (action === "download-image" || action === "share-image") {
+    var dataUrl = c.dataUrl || renderImageDataUrl(c.prompt);
+    if (!dataUrl) { showFeedback("Não consegui preparar a imagem agora. Toque na imagem para ampliar e tente de novo."); return; }
+    c.dataUrl = dataUrl;
+    var blob = dataUrlToBlob(dataUrl);
+    var filename = slugName(c.title, "png");
+    if (action === "share-image") {
+      if (!shareFileBlob(blob, filename, c.title)) {
+        downloadBlob(blob, filename);
+        showFeedback("Imagem baixada! Se não baixou, toque e segure na imagem para salvar.");
+      }
+    } else {
+      downloadBlob(blob, filename);
+      showFeedback("Baixando sua imagem… Se não baixar, toque em Compartilhar ou segure o dedo na imagem.");
+    }
   } else if (action === "toggle-play") {
     var player = videoPlayers[id];
     if (!player) return;
@@ -1361,87 +1493,268 @@ function handleCardAction(btn) {
     refreshCards(); renderNav();
   }
 }
-function recordVideo(c, btn) {
-  var label = btn.querySelector("span");
-  var canvas = document.createElement("canvas");
-  canvas.width = 960; canvas.height = 540;
-  var ctx = canvas.getContext("2d");
-  if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
-    if (label) label.textContent = "Não suportado aqui";
-    setTimeout(function () { if (label) label.textContent = "Baixar vídeo"; }, 2500);
-    return;
+/* ---------- GIF animado (plano B do download de vídeo) ----------
+   Se o navegador não grava WebM/MP4, o Cine gera um GIF animado da cena
+   aqui mesmo: roda em qualquer celular e dá para compartilhar. */
+function gifPalette() {
+  var pal = [];
+  for (var i = 0; i < 256; i++) {
+    var r3 = (i >> 5) & 7, g3 = (i >> 2) & 7, b2 = i & 3;
+    pal.push((r3 << 5) | (r3 << 2) | (r3 >> 1));
+    pal.push((g3 << 5) | (g3 << 2) | (g3 >> 1));
+    pal.push((b2 << 6) | (b2 << 4) | (b2 << 2) | b2);
   }
-  var stream = canvas.captureStream(30);
-  var mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
-  var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
-  var chunks = [];
-  rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
-  rec.onstop = function () {
-    downloadBlob(new Blob(chunks, { type: "video/webm" }), slugName(c.title, "webm"));
+  return pal;
+}
+function gifLzw(indices) {
+  var out = [];
+  var bitBuffer = 0, bitCount = 0;
+  var codeSize = 9, nextCode = 258;
+  var dict = {};
+  function emit(code) {
+    bitBuffer |= code << bitCount;
+    bitCount += codeSize;
+    while (bitCount >= 8) {
+      out.push(bitBuffer & 255);
+      bitBuffer >>= 8; bitCount -= 8;
+    }
+  }
+  emit(256); /* clear */
+  var prefix = indices[0];
+  for (var i = 1; i < indices.length; i++) {
+    var k = indices[i];
+    var key = (prefix << 8) | k;
+    if (dict[key] !== undefined) {
+      prefix = dict[key];
+    } else {
+      emit(prefix);
+      if (nextCode < 4096) {
+        dict[key] = nextCode++;
+        if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+      } else {
+        emit(256);
+        dict = {}; nextCode = 258; codeSize = 9;
+      }
+      prefix = k;
+    }
+  }
+  emit(prefix);
+  emit(257); /* fim */
+  if (bitCount > 0) out.push(bitBuffer & 255);
+  return out;
+}
+function encodeGif(frames, w, h, delayCs) {
+  var bytes = [];
+  function pushStr(s) { for (var i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+  function push16(v) { bytes.push(v & 255); bytes.push((v >> 8) & 255); }
+  pushStr("GIF89a");
+  push16(w); push16(h);
+  bytes.push(0xF7, 0, 0); /* tabela global de 256 cores */
+  var pal = gifPalette();
+  for (var p = 0; p < pal.length; p++) bytes.push(pal[p]);
+  /* repetir para sempre */
+  bytes.push(0x21, 0xFF, 11);
+  pushStr("NETSCAPE2.0");
+  bytes.push(3, 1, 0, 0, 0);
+  for (var f = 0; f < frames.length; f++) {
+    bytes.push(0x21, 0xF9, 4, 0);
+    push16(delayCs);
+    bytes.push(0, 0);
+    bytes.push(0x2C);
+    push16(0); push16(0); push16(w); push16(h);
+    bytes.push(0);
+    bytes.push(8); /* tamanho mínimo do código LZW */
+    var data = gifLzw(frames[f]);
+    for (var i = 0; i < data.length; i += 255) {
+      var chunk = data.slice(i, i + 255);
+      bytes.push(chunk.length);
+      for (var j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
+    }
+    bytes.push(0);
+  }
+  bytes.push(0x3B);
+  return new Uint8Array(bytes);
+}
+function downloadGifVideo(c, btn) {
+  var label = btn.querySelector("span");
+  var W = 384, H = 216, FRAMES = 40, FPS = 10;
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  if (!ctx) {
     btn.disabled = false;
     if (label) label.textContent = "Baixar vídeo";
+    showFeedback("Não consegui preparar o download neste navegador. O vídeo continua rodando aqui na tela.");
+    return;
+  }
+  btn.disabled = true;
+  var frames = [];
+  var f = 0;
+  function step() {
+    var batchEnd = Math.min(FRAMES, f + 4);
+    for (; f < batchEnd; f++) {
+      try { drawScene(ctx, W, H, c.prompt, (f / FPS) * 1000); } catch (err) {}
+      var img = ctx.getImageData(0, 0, W, H).data;
+      var indices = new Uint8Array(W * H);
+      for (var i = 0, px = 0; i < img.length; i += 4, px++) {
+        indices[px] = ((img[i] >> 5) << 5) | ((img[i + 1] >> 5) << 2) | (img[i + 2] >> 6);
+      }
+      frames.push(indices);
+    }
+    if (label) label.textContent = "Preparando… " + Math.round((f / FRAMES) * 100) + "%";
+    if (f < FRAMES) { setTimeout(step, 0); return; }
+    var blob = new Blob([encodeGif(frames, W, H, Math.round(100 / FPS))], { type: "image/gif" });
+    downloadBlob(blob, slugName(c.title, "gif"));
+    btn.disabled = false;
+    if (label) label.textContent = "Baixar vídeo";
+    showFeedback("Vídeo baixado como GIF animado! Ele roda em qualquer celular e dá para compartilhar.");
+  }
+  step();
+}
+
+function recordVideo(c, btn, attempt) {
+  var label = btn.querySelector("span");
+  function resetLabel() { btn.disabled = false; if (label) label.textContent = "Baixar vídeo"; }
+  var canvas = document.createElement("canvas");
+  canvas.width = 960; canvas.height = 540;
+  /* canvas solto, fora da tela: é assim que o captureStream grava no Chrome/Android */
+  var ctx = canvas.getContext("2d");
+  function cleanup() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
+  if (!ctx || !canvas.captureStream || typeof MediaRecorder === "undefined") {
+    cleanup();
+    downloadGifVideo(c, btn);
+    return;
+  }
+  try { drawScene(ctx, canvas.width, canvas.height, c.prompt, 0); } catch (err) {}
+  /* WebM primeiro (Chrome/Android); MP4 fica para Safari/iPhone, que não grava WebM */
+  var candidates = ["video/webm;codecs=vp9", "video/webm", "video/mp4"];
+  var supported = [];
+  for (var i = 0; i < candidates.length; i++) {
+    if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) supported.push(candidates[i]);
+  }
+  if (!supported.length) supported = [""];
+  var attemptIdx = attempt || 0;
+  var mime = supported[Math.min(attemptIdx, supported.length - 1)];
+  var rec;
+  try {
+    var stream = canvas.captureStream(30);
+    rec = mime ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 })
+               : new MediaRecorder(stream);
+  } catch (err) {
+    cleanup();
+    downloadGifVideo(c, btn);
+    return;
+  }
+  var ext = (rec.mimeType || mime).indexOf("mp4") >= 0 ? "mp4" : "webm";
+  var chunks = [];
+  rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onerror = function () {
+    cleanup();
+    if (attemptIdx + 1 < supported.length) { recordVideo(c, btn, attemptIdx + 1); return; }
+    downloadGifVideo(c, btn);
+  };
+  rec.onstop = function () {
+    cleanup(); resetLabel();
+    if (!chunks.length) {
+      if (attemptIdx + 1 < supported.length) { recordVideo(c, btn, attemptIdx + 1); return; }
+      downloadGifVideo(c, btn);
+      return;
+    }
+    var blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
+    downloadBlob(blob, slugName(c.title, ext));
+    showFeedback("Vídeo gravado e baixando! São 6 segundos da sua cena.");
   };
   btn.disabled = true;
   var started = performance.now(), DURATION = 6000;
-  rec.start(200);
+  try { rec.start(200); } catch (err) { cleanup(); resetLabel(); return; }
   function frame(now) {
     var elapsed = now - started;
-    drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed);
-    if (label) label.textContent = "Gravando… " + Math.ceil((DURATION - elapsed) / 1000) + "s";
+    try { drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed); } catch (err) {}
+    if (label) label.textContent = "Gravando… " + Math.max(0, Math.ceil((DURATION - elapsed) / 1000)) + "s";
     if (elapsed < DURATION) requestAnimationFrame(frame);
-    else rec.stop();
+    else { try { rec.stop(); } catch (err) { cleanup(); resetLabel(); } }
   }
   requestAnimationFrame(frame);
 }
 
 /* ---------- Enviar mensagem ---------- */
 var typingTimer = null;
+function syncComposer() {
+  var draft = $("draft"), send = $("send");
+  if (!draft || !send) return;
+  send.disabled = state.busy || !draft.value.trim();
+  draft.style.height = "auto";
+  draft.style.height = Math.min(144, draft.scrollHeight) + "px";
+}
 function submit(text, agentOverride) {
   var trimmed = (text || "").trim();
-  if (!trimmed || state.busy) return;
+  if (!trimmed) return false;
+  if (state.busy) {
+    var busyAgent = agentById(state.busyAgent);
+    showFeedback("Aguarde um instante: " + busyAgent.name + " está " + busyAgent.working + "…");
+    return false;
+  }
   var chosen = agentOverride || state.agentId;
   state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
   state.busy = true;
   state.busyAgent = chosen === "nova" ? think(trimmed, "nova").agent : chosen;
   state.busySince = Date.now();
+  state.busyDelay = 1100 + Math.min(1500, trimmed.length * 14);
   setTab("conversa");
   renderNav();
+  syncComposer();
   typingTimer = setInterval(function () {
+    var elapsed = Date.now() - state.busySince;
     var label = $("typing-label");
     if (label) {
       var agent = agentById(state.busyAgent);
-      label.textContent = agent.name + " " + agent.working + "… " + fmtElapsed(Date.now() - state.busySince);
+      label.textContent = agent.name + " " + agent.working + "… " + fmtElapsed(elapsed);
     }
-  }, 500);
-  var delay = 1000 + Math.min(1600, trimmed.length * 14);
+    var bar = $("typing-bar");
+    if (bar) bar.style.width = Math.min(96, 4 + (elapsed / state.busyDelay) * 92) + "%";
+  }, 120);
   setTimeout(function () {
     clearInterval(typingTimer);
-    var result = think(trimmed, chosen);
+    var result;
+    try { result = think(trimmed, chosen); }
+    catch (err) {
+      result = { agent: chosen, text: "Ops, algo travou aqui do meu lado. Tenta pedir de novo, por exemplo: \u201cgere uma imagem de um p\u00f4r do sol na praia\u201d ou \u201cgere um v\u00eddeo de um cachorro na praia\u201d." };
+    }
     state.busy = false;
     state.timeline.push({ type: "msg", role: "assistant", agent: result.agent, text: result.text, time: Date.now() });
+    var creation = null;
     if (result.creation) {
-      var creation = {
+      creation = {
         id: state.nextId++, kind: result.creation.kind, title: result.creation.title,
         prompt: result.creation.prompt, summary: result.creation.summary || "",
-        html: result.creation.html || "", time: Date.now()
+        html: result.creation.html || "", time: Date.now(),
+        dataUrl: result.creation.kind === "image" ? renderImageDataUrl(result.creation.prompt) : ""
       };
       state.creations.unshift(creation);
       state.timeline.push({ type: "creation", id: creation.id });
+      state.freshId = creation.id;
     }
     renderTimeline();
     renderNav();
-    $("draft").focus();
-  }, delay);
+    syncComposer();
+    if (creation) {
+      if (creation.kind === "image") showFeedback("Imagem pronta! Toque nela para ampliar, ou em Baixar imagem / Compartilhar.");
+      else if (creation.kind === "video") showFeedback("V\u00eddeo pronto e rodando! Toque em Baixar v\u00eddeo para guardar.");
+      var card = document.querySelector('[data-card="' + creation.id + '"]');
+      if (card && card.scrollIntoView) {
+        requestAnimationFrame(function () {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      }
+    }
+  }, state.busyDelay);
+  return true;
 }
 
 /* ---------- Compartilhar ---------- */
 function shareNova() {
   var text = "Conheça a Nova 2, uma inteligência artificial com agentes especialistas que gera imagens e vídeos e cria apps e sites completos. É só pedir!";
-  function feedback(msg) {
-    var el = $("share-feedback");
-    el.textContent = msg; el.hidden = false;
-    setTimeout(function () { el.hidden = true; }, 3000);
-  }
+  function feedback(msg) { showFeedback(msg); }
   if (navigator.share) {
     navigator.share({ title: "Nova 2", text: text }).catch(function (err) {
       if (err && err.name === "AbortError") return;
@@ -1513,26 +1826,22 @@ function init() {
     if (changed) refreshCards();
   });
 
-  var draft = $("draft"), send = $("send");
-  function syncComposer() {
-    send.disabled = state.busy || !draft.value.trim();
-    draft.style.height = "auto";
-    draft.style.height = Math.min(144, draft.scrollHeight) + "px";
-  }
+  var draft = $("draft");
   draft.addEventListener("input", syncComposer);
+  function sendDraft() {
+    var text = draft.value;
+    if (submit(text)) draft.value = "";
+    syncComposer();
+  }
   draft.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      var text = draft.value;
-      draft.value = ""; syncComposer();
-      submit(text);
+      sendDraft();
     }
   });
   $("composer-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var text = draft.value;
-    draft.value = ""; syncComposer();
-    submit(text);
+    sendDraft();
   });
 
   $("confirm-clear-yes").addEventListener("click", function () {
