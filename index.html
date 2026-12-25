@@ -687,6 +687,98 @@
   .street-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}
   .street-actions a.chip-btn{text-decoration:none}
   .street-empty{padding:6px 14px 14px;line-height:1.6}
+  /* Filmes e séries (busca estilo app de vídeo: pôsteres, ficha, trailer) */
+  .film-search{display:flex;gap:8px;margin-top:14px}
+  .film-search input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9999px;padding:13px 18px;font:inherit;font-size:16px;background:var(--surface);color:var(--text);min-height:52px}
+  .film-cats{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .film-cat{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px}
+  .film-cat[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .film-status{margin:14px 0 0;color:var(--dim);line-height:1.55;font-size:15px}
+  .film-grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px 12px}
+  @media (min-width:640px){.film-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+  .film-card{text-align:left;padding:0;display:flex;flex-direction:column;gap:7px;min-height:0}
+  .film-poster{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#312e81,#0ea5e9);aspect-ratio:2/3;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+  .film-poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .film-poster .film-noimg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+  .film-badge{position:absolute;left:8px;top:8px;background:rgba(10,14,35,.85);color:#fff;border-radius:9999px;padding:3px 9px;font-size:11.5px;font-weight:700}
+  .film-rate{position:absolute;right:8px;top:8px;background:rgba(10,14,35,.85);color:#ffd166;border-radius:9999px;padding:3px 9px;font-size:11.5px;font-weight:800}
+  .film-play{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:9999px;background:rgba(10,14,35,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .film-card h4{margin:0;font-size:14.5px;line-height:1.3}
+  .film-card p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.4}
+  .film-detail{margin-top:18px;border:1px solid var(--border);background:var(--surface);border-radius:22px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+  .film-detail-top{display:flex;gap:16px;padding:18px;flex-wrap:wrap}
+  .film-detail-poster{width:150px;flex-shrink:0;border-radius:14px;overflow:hidden;aspect-ratio:2/3;background:linear-gradient(160deg,#312e81,#0ea5e9)}
+  .film-detail-poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .film-detail-main{flex:1;min-width:min(260px,100%)}
+  .film-detail-main h3{margin:0;font-size:24px;line-height:1.2}
+  .film-meta{margin:7px 0 0;color:var(--dim);font-size:14px;line-height:1.55}
+  .film-syn{margin:11px 0 0;line-height:1.65;font-size:15.5px}
+  .film-player{aspect-ratio:16/9;background:#000}
+  .film-player iframe{width:100%;height:100%;border:0;display:block}
+  .film-providers{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 6px}
+  .film-provider{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:9999px;padding:8px 13px;font-size:13.5px;font-weight:700;color:var(--text);text-decoration:none;min-height:40px}
+  .film-provider small{color:var(--dim);font-weight:600}
+  .film-detail .panel-actions{padding:10px 18px 18px;margin-top:0}
+  .film-eps{padding:0 18px 16px;color:var(--dim);line-height:1.6;font-size:14.5px}
+  /* Play Store dentro do celular emulado */
+  .play-app{flex:1;overflow-y:auto;background:#f8f9ff;color:#141a33;display:flex;flex-direction:column}
+  .play-head{padding:14px 14px 8px;background:#fff;border-bottom:1px solid #e3e7f5;position:sticky;top:0;z-index:2}
+  .play-head h4{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+  .play-search{display:flex;gap:7px;margin-top:10px}
+  .play-search input{flex:1;min-width:0;border:1px solid #cfd7f2;border-radius:9999px;padding:10px 14px;font:inherit;font-size:14.5px;background:#eef1fb;color:#141a33;min-height:44px}
+  .play-search button{background:#01875f;color:#fff;border-radius:9999px;padding:0 16px;font-weight:700;min-height:44px}
+  .play-cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .play-cat{border:1px solid #cfd7f2;background:#fff;color:#141a33;border-radius:9999px;padding:6px 11px;font-size:12.5px;font-weight:700;min-height:34px}
+  .play-cat[aria-pressed="true"]{background:#01875f;color:#fff;border-color:transparent}
+  .play-note{margin:10px 14px 0;font-size:12.5px;line-height:1.55;color:#5b6485}
+  .play-list{padding:12px 14px 18px;display:flex;flex-direction:column;gap:10px}
+  .play-item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7f5;border-radius:16px;padding:11px;text-align:left;width:100%;color:#141a33}
+  .play-ico{width:54px;height:54px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:27px;background:linear-gradient(145deg,#eef1fb,#dbe4ff);overflow:hidden}
+  .play-ico img{width:100%;height:100%;object-fit:cover}
+  .play-item-main{flex:1;min-width:0}
+  .play-item-main h5{margin:0;font-size:15px;line-height:1.3}
+  .play-item-main p{margin:3px 0 0;font-size:12.5px;color:#5b6485;line-height:1.45}
+  .play-install{background:#01875f;color:#fff;border-radius:9999px;padding:9px 15px;font-size:13.5px;font-weight:800;min-height:42px;flex-shrink:0}
+  .play-install.open{background:#e8f5f0;color:#01714f}
+  .play-detail{padding:16px 14px 20px}
+  .play-detail-top{display:flex;gap:14px;align-items:center}
+  .play-detail .play-ico{width:76px;height:76px;font-size:38px;border-radius:19px}
+  .play-detail h4{margin:0;font-size:20px;line-height:1.25}
+  .play-detail p{line-height:1.6;font-size:14.5px}
+  .play-progress{height:8px;border-radius:9999px;background:#dbe4ff;overflow:hidden;margin:12px 0}
+  .play-progress span{display:block;height:100%;background:#01875f;border-radius:9999px;transition:width .18s linear}
+  .play-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .play-actions button,.play-actions a{border:1px solid #cfd7f2;background:#fff;color:#141a33;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:700;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+  .play-actions .solid{background:#01875f;color:#fff;border-color:transparent}
+  .play-actions .danger{color:#b91c1c}
+  /* Chrome dentro do PC emulado */
+  .chrome-app{flex:1;display:flex;flex-direction:column;background:#fff;color:#202124;min-height:0}
+  .chrome-tabs{display:flex;align-items:flex-end;gap:4px;background:#dee1e6;padding:7px 8px 0;overflow-x:auto}
+  .chrome-tab{display:flex;align-items:center;gap:7px;background:#c9ced6;color:#202124;border-radius:10px 10px 0 0;padding:8px 10px;font-size:12.5px;font-weight:600;max-width:190px;min-height:36px;flex-shrink:0}
+  .chrome-tab.active{background:#fff}
+  .chrome-tab .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chrome-tab .x{font-weight:800;padding:0 2px}
+  .chrome-newtab{background:transparent;color:#202124;font-size:18px;font-weight:800;min-width:36px;min-height:36px}
+  .chrome-bar{display:flex;align-items:center;gap:5px;padding:8px;background:#fff;border-bottom:1px solid #e3e7f5}
+  .chrome-nav{width:38px;height:38px;border-radius:9999px;background:transparent;color:#3c4043;font-size:17px;flex-shrink:0}
+  .chrome-nav:disabled{opacity:.3}
+  .chrome-omni{flex:1;display:flex;min-width:0}
+  .chrome-omni input{flex:1;min-width:0;border:0;background:#f0f4f9;border-radius:9999px;padding:10px 16px;font:inherit;font-size:14px;color:#202124;min-height:42px}
+  .chrome-content{flex:1;overflow-y:auto;min-height:0;background:#fff}
+  .chrome-content iframe{width:100%;height:100%;border:0;display:block;min-height:280px}
+  .chrome-ntp{padding:34px 18px;text-align:center}
+  .chrome-ntp h4{margin:0;font-size:30px;font-weight:600}
+  .chrome-ntp p{color:#5f6368;line-height:1.6;max-width:460px;margin:10px auto 0}
+  .chrome-shortcuts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  .chrome-shortcut{display:flex;flex-direction:column;align-items:center;gap:7px;width:82px;color:#202124;font-size:12.5px;font-weight:600;padding:8px 2px}
+  .chrome-shortcut .s-ico{width:52px;height:52px;border-radius:9999px;background:#f0f4f9;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .chrome-page{padding:18px;line-height:1.65;font-size:15px;max-width:760px;margin:0 auto}
+  .chrome-page h4{margin:0 0 8px;font-size:21px;line-height:1.3}
+  .chrome-page img{max-width:100%;border-radius:12px;margin:10px 0}
+  .chrome-result{border:1px solid #e3e7f5;border-radius:14px;padding:13px 15px;margin-top:11px;text-align:left;width:100%;color:#202124;background:#fff}
+  .chrome-result h5{margin:0;font-size:15.5px;color:#1a0dab}
+  .chrome-result p{margin:5px 0 0;color:#4d5156;font-size:13.5px;line-height:1.55}
+  .chrome-status{padding:7px 12px;font-size:12.5px;color:#5f6368;border-top:1px solid #e3e7f5;background:#f8f9fa;line-height:1.45}
 </style>
 </head>
 <body>
@@ -719,7 +811,7 @@
           </button>
         </div>
         <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps, jogos</strong> e <strong>sites completos</strong> — cada um conforme o seu comando —, com uma equipe de agentes especialistas. Na aba <strong>Loja</strong>, você pega minha <strong>API</strong> para vender na sua loja online: eu atendo os clientes, sugiro produtos e gero vídeo de marketing. Também busco <strong>vídeos no YouTube</strong> para assistir aqui, trago <strong>trailer e onde assistir filme legalmente</strong>, analiso código com <strong>engenharia reversa</strong>, gero <strong>música e áudio</strong>, traduzo áudio falado e cantado, crio projeto de <strong>sistema operacional do zero</strong> e guardo seu <strong>histórico</strong> no seu perfil com ID próprio.</p>
-        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>YouTube aqui dentro</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Play Store e Chrome nos emuladores</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
         <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave, e as criações nascem e abrem aqui dentro — nada de link para outro site nem vídeo tirado da internet como se fosse gerado. A imagem tenta primeiro o FLUX em GPU gratuita (sem marca visível); se a cota dele acabar, entra a rota reserva, que põe uma marquinha do serviço no canto, e eu aviso no cartão. O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia — quando a cota de um modelo acaba, troco de rota sozinha e, se todas acabarem, aviso com honestidade em vez de entregar slide ou vídeo mudo.</p>
         <details class="limits">
           <summary>O que eu consigo fazer — e meus limites honestos</summary>
@@ -811,11 +903,36 @@
     </main>
   </div>
 
+  <div class="view" id="view-filmes" hidden>
+    <main class="wrap" style="max-width:980px">
+      <h2 class="page-title">🎬 Filmes e séries</h2>
+      <p class="page-sub">Pesquise pelo nome, ator ou clima do filme — igual app de vídeo: pôsteres, ficha completa, <strong>trailer tocando aqui dentro</strong> e <strong>onde assistir legalmente</strong> (assinatura, grátis, aluguel ou compra). Filme completo só quando é <strong>oficial e gratuito</strong>; pirataria, nunca.</p>
+      <div class="perm-row">
+        <span class="perm-text"><strong>Permitir acesso à internet</strong> — ligue aqui mesmo para pesquisar filmes, pôsteres, trailers e plataformas. É a mesma chave da conversa.</span>
+        <label class="switch" aria-label="Permitir acesso à internet para pesquisar filmes">
+          <input type="checkbox" id="film-internet-perm" aria-label="Permitir acesso à internet para pesquisar filmes">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <form class="film-search" id="film-form">
+        <label class="sr-only" for="film-q">Pesquisar filme ou série</label>
+        <input id="film-q" type="search" autocomplete="off" placeholder="Pesquisar filme ou série… ex.: Interestelar, Breaking Bad">
+        <button type="button" class="chip-btn" id="film-voice" aria-label="Pesquisar filme por voz" style="min-height:52px">🎙️ Voz</button>
+        <button type="submit" class="chip-btn solid" style="min-height:52px;padding:0 20px">Buscar</button>
+      </form>
+      <div class="film-cats" id="film-cats" role="group" aria-label="Categorias de filmes"></div>
+      <p class="film-status" id="film-status" role="status"></p>
+      <div id="film-detail"></div>
+      <div class="film-grid" id="film-grid"></div>
+      <p class="hint" style="margin-top:18px">Fontes: pôsteres e sinopses da Wikipedia (PT) e do TVmaze (séries); trailer do canal oficial no YouTube quando confirmado; plataformas do JustWatch (catálogo do Brasil, pode mudar). Toque num pôster para abrir a ficha e assistir ao trailer sem sair da Nova 2.</p>
+    </main>
+  </div>
+
   <div class="view" id="view-emuladores" hidden>
     <main class="wrap">
       <h2 class="page-title">Emuladores Android e PC</h2>
-      <p class="page-sub">Teste seus apps aqui dentro: no <strong>celular Android simulado</strong> (tela inicial, tocar, voltar, home e recentes) e no <strong>PC simulado</strong> (área de trabalho, janela, minimizar, maximizar e barra de tarefas). Rode os apps e sites que a Nova gerou, envie um arquivo <strong>HTML</strong> seu ou um <strong>APK</strong> para analisar.</p>
-      <p class="panel-sub"><strong>Limite honesto:</strong> Android completo e APK nativo não rodam dentro de uma página — isso exige emulador de verdade no computador (Android Studio, BlueStacks) ou um celular. Aqui o app web/HTML roda de verdade na tela simulada, e o APK é <strong>analisado por dentro</strong> (pacote, telas, código e bibliotecas) para você conferir antes de instalar. Nada é enviado para fora: o arquivo fica no seu aparelho.</p>
+      <p class="page-sub">Teste seus apps aqui dentro: no <strong>celular Android simulado</strong> (tela inicial, tocar, voltar, home e recentes) e no <strong>PC simulado</strong> (área de trabalho, janela, minimizar, maximizar e barra de tarefas). Na <strong>Play Store do celular</strong> você pesquisa, instala e abre apps de verdade aqui dentro (apps da Nova e versões web oficiais, com ícone na tela inicial). No <strong>Chrome do PC</strong>, abas, barra de endereço e sites reais com leitura universal. Rode também os apps e sites que a Nova gerou, envie um arquivo <strong>HTML</strong> seu ou um <strong>APK</strong> para analisar.</p>
+      <p class="panel-sub"><strong>Limite honesto:</strong> Android completo e APK nativo não rodam dentro de uma página — isso exige emulador de verdade no computador (Android Studio, BlueStacks) ou um celular. Aqui o app web/HTML roda de verdade na tela simulada, a Play Store instala apps da Nova e versões web oficiais (APK nativo da loja real não roda em página — abre a versão web oficial, sem fingir), e o APK enviado é <strong>analisado por dentro</strong> (pacote, telas, código e bibliotecas) para você conferir antes de instalar. Nada é enviado para fora: o arquivo fica no seu aparelho.</p>
       <div class="emu-grid">
         <section class="panel" aria-label="Emulador de Android">
           <h3>📱 Android</h3>
@@ -834,6 +951,7 @@
             <div class="panel-actions">
               <button type="button" class="chip-btn solid" id="emu-android-open">Abrir no Android</button>
               <button type="button" class="chip-btn" id="emu-android-demo">Testar jogo da cobrinha</button>
+              <button type="button" class="chip-btn solid" id="emu-android-play">▶️ Abrir a Play Store</button>
               <button type="button" class="chip-btn" id="emu-android-rotate">Girar a tela</button>
               <label class="chip-btn emu-file">Enviar HTML ou APK
                 <input type="file" id="emu-android-file" accept=".html,.htm,.apk" hidden></label>
@@ -852,6 +970,7 @@
             <div class="panel-actions">
               <button type="button" class="chip-btn solid" id="emu-pc-open">Abrir no PC</button>
               <button type="button" class="chip-btn" id="emu-pc-demo">Testar site de pizzaria</button>
+              <button type="button" class="chip-btn solid" id="emu-pc-chrome">🌐 Abrir o Chrome</button>
               <button type="button" class="chip-btn" id="emu-pc-full">Tela cheia</button>
               <label class="chip-btn emu-file">Enviar HTML
                 <input type="file" id="emu-pc-file" accept=".html,.htm" hidden></label>
@@ -1533,6 +1652,8 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="agent-chip" id="new-conversation-btn">+ Nova conversa</button>
         <button type="button" class="agent-chip" id="open-history-btn">Histórico guardado</button>
         <button type="button" class="agent-chip" id="open-som-btn">Música e áudio</button>
+        <button type="button" class="agent-chip" id="open-filmes-btn">🎬 Filmes e séries</button>
+        <button type="button" class="agent-chip" id="open-emu-btn">▶️ Play Store e Chrome</button>
         <button type="button" class="agent-chip" id="call-mode-btn">📞 Conversar só por áudio</button>
         <button type="button" class="agent-chip" id="notices-btn" aria-label="Avisos da Nova 2">🔔 Avisos <span class="notice-badge" id="notices-badge" hidden>0</span></button>
         <button type="button" class="agent-chip" id="mode-btn" aria-label="Trocar modo: normal, criança ou idoso">Modo: normal</button>
@@ -5310,7 +5431,8 @@ function defaultLearning() {
     version: 1, updatedAt: 0, interactions: 0, likes: 0, dislikes: 0,
     topics: {}, agents: {}, styles: {}, facts: [], corrections: [],
     feedback: [], routeModes: {}, destinations: {}, productCats: {},
-    creations: {}, speech: { informal: 0, formal: 0, words: 0, msgs: 0 }
+    creations: {}, speech: { informal: 0, formal: 0, words: 0, msgs: 0 },
+    filmList: [], filmRecents: [], emuInstalled: [], chromeBookmarks: []
   };
 }
 function ensureLearning(profile) {
@@ -6764,6 +6886,8 @@ function setInternetAllowed(allowed, announce) {
   var browserToggle = $("browser-internet-perm");
   if (chatToggle) chatToggle.checked = state.internetAllowed;
   if (browserToggle) browserToggle.checked = state.internetAllowed;
+  var filmToggle = $("film-internet-perm");
+  if (filmToggle) filmToggle.checked = state.internetAllowed;
   if (announce) {
     showFeedback(state.internetAllowed
       ? "Permissão ligada: os agentes podem pesquisar na internet e trazer fontes."
@@ -6942,7 +7066,7 @@ function initBrowser() {
    gerados e arquivos HTML do usuario, tocando e navegando aqui dentro.
    APK nativo nao roda em pagina: e analisado por dentro (pacote ZIP),
    com o limite dito na tela, sem fingir emulacao completa. */
-var emuState = { androidStack: [], androidRecents: [], pcTitle: "", pcHtml: "", pcMin: false, pcMax: false };
+var emuState = { androidStack: [], androidRecents: [], pcTitle: "", pcHtml: "", pcApp: "", pcMin: false, pcMax: false };
 var EMU_DEMOS = [
   { id: "snake", label: "Cobrinha", ico: "🐍", make: function () { return genApp("crie um jogo da cobrinha completo"); } },
   { id: "calc", label: "Calculadora", ico: "🧮", make: function () { return genApp("crie um app de calculadora"); } },
@@ -6990,7 +7114,7 @@ function renderEmulators() {
 function emuAndroidHome() {
   var screen = $("emu-android-screen");
   if (!screen) return;
-  var apps = EMU_DEMOS.map(function (d) {
+  var apps = playHomeIconsHtml() + EMU_DEMOS.map(function (d) {
     return '<button type="button" class="emu-app" data-emu-android-demo="' + d.id + '">' +
       '<span class="emu-ico" aria-hidden="true">' + d.ico + "</span>" + esc(d.label) + "</button>";
   }).join("");
@@ -7003,7 +7127,7 @@ function emuAndroidHome() {
     "<p>" + esc(new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })) +
     "<br>Toque num app para abrir e usar aqui dentro.</p>" +
     '<div class="emu-apps">' + apps + "</div></div>";
-  $("emu-android-status").textContent = "Tela inicial do Android simulado. Toque num app, ou abra uma criação sua abaixo.";
+  $("emu-android-status").textContent = "Tela inicial do Android simulado: Play Store para instalar apps, Chrome, seus apps instalados e criações. Toque num ícone para abrir aqui dentro.";
   emuUpdateClocks();
 }
 function emuAndroidOpen(title, html) {
@@ -7102,6 +7226,13 @@ function emuPcDesktop() {
   var desktop = $("emu-pc-desktop");
   if (!desktop) return;
   var icons = '<div class="emu-pc-icons">' +
+    '<button type="button" class="emu-app" data-emu-pc-chrome="1"><span class="emu-ico" aria-hidden="true">🌐</span>Google Chrome</button>' +
+    emuInstalled().map(function (id) {
+      var item = playItem(id);
+      if (!item || item.kind !== "web") return "";
+      return '<button type="button" class="emu-app" data-emu-pc-launch="' + esc(id) + '">' +
+        '<span class="emu-ico" aria-hidden="true">' + item.ico + "</span>" + esc(item.name.slice(0, 16)) + "</button>";
+    }).join("") +
     '<button type="button" class="emu-app" data-emu-pc-demo="site"><span class="emu-ico" aria-hidden="true">🍕</span>Site pizzaria</button>' +
     '<button type="button" class="emu-app" data-emu-pc-demo="calc"><span class="emu-ico" aria-hidden="true">🧮</span>Calculadora</button>' +
     emuCreations().slice(0, 4).map(function (c) {
@@ -7110,7 +7241,14 @@ function emuPcDesktop() {
         esc(c.title.slice(0, 18)) + "</button>";
     }).join("") + "</div>";
   var win = "";
-  if (emuState.pcHtml && !emuState.pcMin) {
+  if (emuState.pcApp === "chrome" && !emuState.pcMin) {
+    win = '<div class="emu-window' + (emuState.pcMax ? " max" : "") + '">' +
+      '<div class="emu-titlebar"><span class="emu-win-title">🌐 Google Chrome</span>' +
+      '<button type="button" data-emu-pc-min="1" aria-label="Minimizar janela">—</button>' +
+      '<button type="button" data-emu-pc-max="1" aria-label="Maximizar ou restaurar janela">▢</button>' +
+      '<button type="button" data-emu-pc-close="1" aria-label="Fechar janela">✕</button></div>' +
+      chromeWindowHtml() + "</div>";
+  } else if (emuState.pcHtml && !emuState.pcMin) {
     win = '<div class="emu-window' + (emuState.pcMax ? " max" : "") + '">' +
       '<div class="emu-titlebar"><span class="emu-win-title">' + esc(emuState.pcTitle) + "</span>" +
       '<button type="button" data-emu-pc-min="1" aria-label="Minimizar janela">—</button>' +
@@ -7120,8 +7258,8 @@ function emuPcDesktop() {
   }
   desktop.innerHTML = icons + win +
     '<div class="emu-taskbar"><button type="button" class="emu-start" data-emu-pc-start="1">⊞ Iniciar</button>' +
-    (emuState.pcHtml
-      ? '<button type="button" class="emu-task-app" data-emu-pc-restore="1">' + esc(emuState.pcTitle) + "</button>"
+    ((emuState.pcHtml || emuState.pcApp === "chrome")
+      ? '<button type="button" class="emu-task-app" data-emu-pc-restore="1">' + esc(emuState.pcTitle || "Google Chrome") + "</button>"
       : "") +
     '<span class="emu-clock" id="emu-pc-clock"></span></div>';
   var frame = $("emu-pc-frame");
@@ -7129,6 +7267,7 @@ function emuPcDesktop() {
   emuUpdateClocks();
 }
 function emuPcOpen(title, html) {
+  emuState.pcApp = "";
   emuState.pcTitle = title;
   emuState.pcHtml = html;
   emuState.pcMin = false;
@@ -7229,7 +7368,7 @@ function initEmulators() {
       return;
     }
     if (e.target.closest("[data-emu-pc-close]")) {
-      emuState.pcHtml = ""; emuState.pcTitle = ""; emuState.pcMin = false; emuPcDesktop();
+      emuState.pcHtml = ""; emuState.pcTitle = ""; emuState.pcApp = ""; emuState.pcMin = false; emuPcDesktop();
       $("emu-pc-status").textContent = "Janela fechada. Área de trabalho do PC simulado pronta para outro app.";
       return;
     }
@@ -8058,7 +8197,8 @@ var TABS = [
   { id: "web", label: "Web · sites", icon: "globe" },
   { id: "lupa", label: "Lupa · pesquisa e YouTube", icon: "search" },
   { id: "navegador", label: "Navegador da Nova", icon: "compass" },
-  { id: "emuladores", label: "Emuladores Android e PC", icon: "phone" },
+  { id: "filmes", label: "Filmes e séries", icon: "film" },
+  { id: "emuladores", label: "Emuladores · Play Store e Chrome", icon: "phone" },
   { id: "pena", label: "Pena · textos", icon: "pen" },
   { id: "reverso", label: "Reverso · código", icon: "code" },
   { id: "som", label: "Som · música, áudio e voz", icon: "music" },
@@ -8181,6 +8321,7 @@ function setTab(tab) {
   $("view-agente").hidden = !isAgentPage;
   $("view-relogio").hidden = tab !== "relogio";
   $("view-navegador").hidden = tab !== "navegador";
+  $("view-filmes").hidden = tab !== "filmes";
   $("view-emuladores").hidden = tab !== "emuladores";
   $("view-instalar").hidden = tab !== "instalar";
   $("view-som").hidden = tab !== "som";
@@ -8194,6 +8335,12 @@ function setTab(tab) {
   else if (isAgentPage) { state.agentId = AGENT_PAGES[tab].agent; renderChips(); renderAgentPage(); }
   else if (tab === "relogio") updateClock();
   else if (tab === "navegador") renderBrowser();
+  else if (tab === "filmes") {
+    var filmPerm = $("film-internet-perm");
+    if (filmPerm) filmPerm.checked = !!state.internetAllowed;
+    filmRenderCats();
+    if (!filmState.loaded && !filmState.items.length) filmLoadCategory(filmState.cat || "emalta");
+  }
   else if (tab === "emuladores") renderEmulators();
   else if (tab === "instalar") renderInstall();
   else if (tab === "loja") renderLoja();
@@ -12208,9 +12355,9 @@ function filmIsGeneric(title, text) {
 var FILM_SUGGESTIONS = [
   { title: "Interestelar", year: 2014, genre: "ficção científica",
     why: "ficção científica emocionante sobre viagem no espaço, tempo e família — daquelas que prendem do começo ao fim" },
-  { title: "Viva – A Vida é uma Festa", year: 2017, genre: "animação/família",
+  { title: "Frozen: Uma Aventura Congelante", year: 2017, genre: "animação/família",
     why: "animação linda e emocionante sobre música, família e memória, para assistir com qualquer idade" },
-  { title: "O Auto da Compadecida", year: 2000, genre: "comédia",
+  { title: "O Auto da Compadecida (filme)", year: 2000, genre: "comédia",
     why: "comédia brasileira clássica, engraçada do começo ao fim, com João Grilo e Chicó" },
   { title: "Mad Max: Estrada da Fúria", year: 2015, genre: "ação",
     why: "ação sem pausa, perseguição o filme inteiro e visual impressionante" },
@@ -12285,7 +12432,7 @@ function filmJustWatchUrl(title) {
    sem inventar plataforma nenhuma. */
 function filmWhereToWatch(title) {
   var query = "query{popularTitles(country:BR,first:3,filter:{searchQuery:" +
-    JSON.stringify(title) + "}){edges{node{content(country:BR,language:\"pt_BR\"){title} " +
+    JSON.stringify(title) + "}){edges{node{content(country:BR,language:\"pt-BR\"){title} " +
     "offers(country:BR,platform:WEB){monetizationType standardWebURL package{clearName}}}}}}";
   return fetchWithTimeout("https://apis.justwatch.com/graphql", 9000, {
     method: "POST", headers: { "Content-Type": "application/json" },
@@ -12619,6 +12766,7 @@ function runFilm(request) {
           " — o catálogo de streaming muda toda hora, então prefiro te dar a fonte a inventar uma plataforma. " +
           "O botão **Onde assistir legalmente** no cartão abre essa fonte.");
       }
+      lines.push("🎬 Quer pesquisar igual app de vídeo? Na tela **Filmes e séries** do menu (ou no botão **+**) você busca pelo nome, vê pôsteres, ficha, trailer e onde assistir legalmente.");
       addMessage("lupa", lines.join("\n\n"));
       addCreation(youtubeCreation(ordered, request.query, true, title,
         { wikiUrl: wiki ? wiki.url : "", providers: providers }));
@@ -12634,6 +12782,1106 @@ function runFilm(request) {
       addCreation(youtubeCreation([], request.query, true, title, {}));
       showFeedback("Pesquisa do filme indisponível agora. Use os botões do cartão.", 9000);
     });
+}
+
+
+/* ---------- Filmes e séries: busca estilo app de vídeo (Seekee) ----------
+   Pesquisar pelo nome/ator/clima, grade de pôsteres reais, ficha com
+   sinopse, trailer tocando aqui dentro e onde assistir legalmente.
+   Fontes gratuitas sem chave: Wikipedia PT (filmes), TVmaze (séries),
+   YouTube (trailer oficial/filme completo oficial) e JustWatch
+   (plataformas no Brasil). Pirataria nunca: completo só oficial/grátis. */
+var FILM_CATS = [
+  { id: "emalta", label: "🔥 Em alta", titles: ["Dune: Part Two", "Oppenheimer (filme)", "Barbie (filme)", "Divertida Mente 2", "Deadpool & Wolverine", "John Wick: Capítulo 4", "Avatar: O Caminho da Água", "Top Gun: Maverick", "Joker (filme)", "Vingadores: Ultimato", "Homem-Aranha: Sem Volta para Casa", "Interestelar"] },
+  { id: "acao", label: "Ação", titles: ["Mad Max: Estrada da Fúria", "John Wick: Capítulo 4", "Mission: Impossible – Dead Reckoning Part One", "Top Gun: Maverick", "Tropa de Elite (filme)", "Duro de Matar", "Fast X", "Gladiador"] },
+  { id: "comedia", label: "Comédia", titles: ["O Auto da Compadecida (filme)", "Se Eu Fosse Você", "Minha Mãe É uma Peça", "Deadpool & Wolverine", "As Branquelas", "Todo Mundo em Pânico", "Debi & Lóide", "Esqueceram de Mim"] },
+  { id: "drama", label: "Drama", titles: ["Um Sonho de Liberdade", "Forrest Gump", "Central do Brasil", "Cidade de Deus (filme)", "A Lista de Schindler", "O Poderoso Chefão", "Titanic (filme de 1997)", "À Espera de um Milagre"] },
+  { id: "terror", label: "Terror", titles: ["Invocação do Mal", "It: A Coisa", "Corra!", "Um Lugar Silencioso", "O Exorcista", "A Bruxa de Blair", "Hereditário", "Halloween (filme de 2018)"] },
+  { id: "romance", label: "Romance", titles: ["Orgulho e Preconceito (filme de 2005)", "Titanic (filme de 1997)", "Diário de uma Paixão", "Como Eu Era Antes de Você", "Questão de Tempo", "Um Lugar Chamado Notting Hill", "Simplesmente Acontece", "500 Dias com Ela"] },
+  { id: "ficcao", label: "Ficção", titles: ["Interestelar", "Matrix", "Dune: Part Two", "Blade Runner 2049", "A Chegada", "Perdido em Marte", "Gravidade (filme)", "Ex Machina (filme)"] },
+  { id: "animacao", label: "Animação", titles: ["Divertida Mente 2", "Frozen: Uma Aventura Congelante", "Toy Story 4", "Procurando Nemo", "Shrek", "Homem-Aranha no Aranhaverso", "Up: Altas Aventuras", "Moana"] },
+  { id: "brasil", label: "🇧🇷 Brasileiro", titles: ["O Auto da Compadecida (filme)", "Cidade de Deus (filme)", "Tropa de Elite (filme)", "Central do Brasil", "Minha Mãe É uma Peça", "Que Horas Ela Volta?", "Bacurau", "Ainda Estou Aqui (filme de 2024)"] },
+  { id: "series", label: "Séries", series: ["Breaking Bad", "Stranger Things", "The Last of Us", "Wednesday", "Money Heist", "Dark", "The Boys", "Game of Thrones", "Friends", "The Office"] },
+  { id: "minhalista", label: "♥ Minha lista" }
+];
+var filmState = { cat: "emalta", items: [], detail: null, loaded: false, seq: 0 };
+function filmList() {
+  var L = learning();
+  if (!Array.isArray(L.filmList)) L.filmList = [];
+  if (!Array.isArray(L.filmRecents)) L.filmRecents = [];
+  return L;
+}
+function filmInList(item) {
+  return filmList().filmList.some(function (x) { return x.key === item.key; });
+}
+function filmYearOf(extract) {
+  var m = String(extract || "").match(/(?:filme|série|serie|animação|documentário)[^0-9]{0,40}((?:19|20)\d\d)/i) ||
+    String(extract || "").match(/\b((?:19|20)\d\d)\b/);
+  return m ? m[1] : "";
+}
+function filmCleanTitle(title) {
+  return String(title || "").replace(/\s*\((filme|série|serie|telenovela)[^)]*\)\s*$/i, "").trim();
+}
+function wikiFilmItems(pages) {
+  return (pages || []).map(function (pg) {
+    var extract = (pg.extract || "").replace(/\s+/g, " ").trim();
+    return {
+      key: "wiki:" + pg.pageid, title: filmCleanTitle(pg.title),
+      year: filmYearOf(extract),
+      poster: pg.thumbnail && pg.thumbnail.source ? pg.thumbnail.source : "",
+      syn: extract, genres: "", rating: "",
+      kind: /série|serie de televisão|telenovela/i.test(extract.slice(0, 220)) ? "Série" : "Filme",
+      source: "Wikipedia", url: pg.fullurl || ("https://pt.wikipedia.org/wiki/" + encodeURIComponent(pg.title.replace(/ /g, "_"))),
+      index: pg.index || 99
+    };
+  });
+}
+function wikiFilmSearch(query) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&generator=search" +
+    "&gsrsearch=" + encodeURIComponent(query) + "&gsrlimit=14&gsrnamespace=0" +
+    "&prop=pageimages%7Cextracts%7Cinfo&piprop=thumbnail&pithumbsize=400" +
+    "&exintro=1&explaintext=1&exchars=700&inprop=url&format=json&origin=*";
+  return fetchWithTimeout(url, 20000).then(function (r) {
+    if (!r.ok) throw new Error("wiki " + r.status); return r.json();
+  }).then(function (j) {
+    var pages = Object.keys((j && j.query && j.query.pages) || {})
+      .map(function (k) { return j.query.pages[k]; })
+      .sort(function (a, b) { return (a.index || 99) - (b.index || 99); });
+    return wikiFilmItems(pages).filter(function (it) {
+      return /(filme|série|serie|telenovela|animação|documentário|cinema)/i.test(it.syn.slice(0, 320));
+    });
+  });
+}
+function wikiFilmTitles(titles) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&redirects=1&titles=" +
+    encodeURIComponent(titles.join("|")) +
+    "&prop=pageimages%7Cextracts%7Cinfo&piprop=thumbnail&pithumbsize=400" +
+    "&exintro=1&explaintext=1&exchars=700&inprop=url&format=json&origin=*";
+  return fetchWithTimeout(url, 20000).then(function (r) {
+    if (!r.ok) throw new Error("wiki " + r.status); return r.json();
+  }).then(function (j) {
+    var pages = Object.keys((j && j.query && j.query.pages) || {})
+      .map(function (k) { return j.query.pages[k]; })
+      .filter(function (pg) { return pg && pg.extract && !pg.missing; });
+    var items = wikiFilmItems(pages);
+    items.sort(function (a, b) {
+      var ia = titles.findIndex(function (t) { return norm(filmCleanTitle(t)) === norm(a.title); });
+      var ib = titles.findIndex(function (t) { return norm(filmCleanTitle(t)) === norm(b.title); });
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    return items;
+  });
+}
+function tvmazeItem(show) {
+  var syn = String(show.summary || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return {
+    key: "tvmaze:" + show.id, title: show.name || "Série",
+    year: (show.premiered || "").slice(0, 4),
+    poster: show.image ? (show.image.original || show.image.medium || "") : "",
+    syn: syn, genres: (show.genres || []).join(", "),
+    rating: show.rating && show.rating.average ? Number(show.rating.average).toFixed(1) : "",
+    kind: "Série", source: "TVmaze", url: show.url || "",
+    tvmazeId: show.id, runtime: show.averageRuntime || show.runtime || ""
+  };
+}
+function tvmazeSearch(query) {
+  return fetchWithTimeout("https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(query), 18000)
+    .then(function (r) { if (!r.ok) throw new Error("tvmaze " + r.status); return r.json(); })
+    .then(function (j) {
+      return (Array.isArray(j) ? j : []).slice(0, 8).map(function (x) { return tvmazeItem(x.show || {}); });
+    });
+}
+function filmRenderCats() {
+  var box = $("film-cats");
+  if (!box) return;
+  box.innerHTML = FILM_CATS.map(function (c) {
+    return '<button type="button" class="film-cat" data-film-cat="' + c.id + '" aria-pressed="' +
+      (filmState.cat === c.id) + '">' + esc(c.label) + "</button>";
+  }).join("");
+  var recents = filmList().filmRecents.slice(0, 6);
+  var old = $("film-recents");
+  if (old) old.remove();
+  if (recents.length) {
+    var div = document.createElement("div");
+    div.className = "film-cats"; div.id = "film-recents";
+    div.innerHTML = '<span style="align-self:center;color:var(--dim);font-size:13px;font-weight:700">Recentes:</span>' +
+      recents.map(function (q) {
+        return '<button type="button" class="film-cat" data-film-recent="' + esc(q) + '">' + esc(q) + "</button>";
+      }).join("");
+    box.parentNode.insertBefore(div, box.nextSibling);
+  }
+}
+function filmCardHtml(item, i) {
+  return '<button type="button" class="film-card" data-film-open="' + i + '" aria-label="Abrir ficha de ' + esc(item.title) + '">' +
+    '<span class="film-poster">' +
+    (item.poster ? '<img src="' + esc(safeHttpsUrl(item.poster)) + '" alt="Pôster de ' + esc(item.title) + '" loading="lazy">'
+      : '<span class="film-noimg" aria-hidden="true">🎬</span>') +
+    '<span class="film-badge">' + esc(item.kind) + "</span>" +
+    (item.rating ? '<span class="film-rate">★ ' + esc(item.rating) + "</span>" : "") +
+    '<span class="film-play" aria-hidden="true">▶</span></span>' +
+    "<h4>" + esc(item.title) + "</h4>" +
+    "<p>" + esc([item.year, item.genres].filter(Boolean).join(" · ") || item.kind) + "</p></button>";
+}
+function filmRenderGrid(statusText) {
+  var grid = $("film-grid");
+  if (!grid) return;
+  if (statusText != null) $("film-status").textContent = statusText;
+  grid.innerHTML = filmState.items.map(filmCardHtml).join("");
+}
+function filmNeedInternet(actionText) {
+  $("film-detail").innerHTML = "";
+  filmState.items = [];
+  $("film-grid").innerHTML =
+    '<div class="browser-result" style="grid-column:1/-1"><h4>Permissão de internet desligada</h4>' +
+    "<p>Para " + esc(actionText) + " eu preciso pesquisar pôsteres, trailers e plataformas na internet. " +
+    "Ligue a chave aqui em cima ou toque no botão — sem permissão, eu não pesquiso.</p>" +
+    '<div class="panel-actions"><button type="button" class="chip-btn solid" data-film-enable="1">Ligar a internet e pesquisar filmes</button></div></div>';
+  $("film-status").textContent = "Permissão de internet desligada: ligue para pesquisar filmes aqui dentro.";
+}
+function filmLoadCategory(catId) {
+  filmState.cat = catId;
+  filmRenderCats();
+  $("film-detail").innerHTML = "";
+  filmState.detail = null;
+  if (catId === "minhalista") {
+    filmState.items = filmList().filmList.slice();
+    filmRenderGrid(filmState.items.length
+      ? "♥ Sua lista: " + filmState.items.length + " título(s) guardado(s) neste ID. Toque num pôster para abrir a ficha."
+      : "Sua lista está vazia. Abra um filme e toque em ♥ Guardar na minha lista.");
+    return;
+  }
+  if (!state.internetAllowed) { filmNeedInternet("mostrar os filmes"); return; }
+  var cat = FILM_CATS.filter(function (c) { return c.id === catId; })[0] || FILM_CATS[0];
+  var seq = ++filmState.seq;
+  filmState.items = [];
+  filmRenderGrid("Carregando " + cat.label.replace(/^[^\wÀ-ÿ]+/, "") + " com pôsteres reais…");
+  var job = cat.series
+    ? Promise.all(cat.series.map(function (name) {
+        return fetchWithTimeout("https://api.tvmaze.com/singlesearch/shows?q=" + encodeURIComponent(name), 18000)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (show) { return show ? tvmazeItem(show) : null; })
+          .catch(function () { return null; });
+      })).then(function (list) { return list.filter(Boolean); })
+    : wikiFilmTitles(cat.titles);
+  job.then(function (items) {
+    if (seq !== filmState.seq) return;
+    filmState.items = items;
+    filmState.loaded = true;
+    filmRenderGrid(items.length
+      ? cat.label + ": toque num pôster para ver a ficha, assistir ao trailer aqui e descobrir onde assistir legalmente."
+      : "Não consegui carregar esta categoria agora (serviço gratuito). Tente outra ou pesquise pelo nome.");
+  }).catch(function () {
+    if (seq !== filmState.seq) return;
+    filmRenderGrid("A fonte de pôsteres não respondeu agora. Pesquise pelo nome do filme ou tente de novo em instantes.");
+  });
+}
+function filmSearch(query) {
+  query = String(query || "").trim();
+  if (!query) return;
+  if (!state.internetAllowed) { filmNeedInternet("pesquisar “" + query + "”"); return; }
+  var L = filmList();
+  L.filmRecents = [query].concat(L.filmRecents.filter(function (q) { return norm(q) !== norm(query); })).slice(0, 8);
+  filmState.cat = "";
+  filmRenderCats();
+  $("film-detail").innerHTML = "";
+  filmState.detail = null;
+  var seq = ++filmState.seq;
+  filmState.items = [];
+  filmRenderGrid("Pesquisando “" + query + "” em filmes e séries, com pôsteres…");
+  Promise.all([
+    wikiFilmSearch(query + " filme").catch(function () { return []; }),
+    wikiFilmSearch(query).catch(function () { return []; }),
+    tvmazeSearch(query).catch(function () { return []; })
+  ]).then(function (res) {
+    if (seq !== filmState.seq) return;
+    var seen = {}, items = [];
+    res[0].concat(res[2], res[1]).forEach(function (it) {
+      var k = norm(it.title);
+      if (!k || seen[k]) return;
+      seen[k] = true; items.push(it);
+    });
+    var qn = norm(query);
+    items.sort(function (a, b) {
+      var sa = (norm(a.title) === qn ? 0 : norm(a.title).indexOf(qn) === 0 ? 1 : 2) + (a.poster ? 0 : 0.5);
+      var sb = (norm(b.title) === qn ? 0 : norm(b.title).indexOf(qn) === 0 ? 1 : 2) + (b.poster ? 0 : 0.5);
+      return sa - sb;
+    });
+    filmState.items = items.slice(0, 18);
+    filmRenderGrid(filmState.items.length
+      ? "Resultados para “" + query + "”: toque num pôster para abrir a ficha e assistir ao trailer aqui dentro."
+      : "Nada encontrado para “" + query + "”. Confira o nome ou tente pelo ator, gênero ou clima (ex.: “filme de terror”).");
+    learnBump(learning().topics, "filmes e vídeos", 1);
+  });
+}
+function filmOpenDetail(item) {
+  filmState.detail = item;
+  var box = $("film-detail");
+  var inList = filmInList(item);
+  box.innerHTML =
+    '<article class="film-detail" aria-label="Ficha de ' + esc(item.title) + '">' +
+    '<div class="film-detail-top">' +
+    '<div class="film-detail-poster">' +
+    (item.poster ? '<img src="' + esc(safeHttpsUrl(item.poster)) + '" alt="Pôster de ' + esc(item.title) + '">'
+      : '<div class="film-noimg" style="height:100%;display:flex;align-items:center;justify-content:center;font-size:44px">🎬</div>') +
+    "</div>" +
+    '<div class="film-detail-main"><h3>' + esc(item.title) + "</h3>" +
+    '<p class="film-meta">' + esc([item.kind, item.year, item.genres,
+      item.rating ? "★ " + item.rating + " (TVmaze)" : "",
+      item.runtime ? item.runtime + " min por episódio" : ""].filter(Boolean).join(" · ")) +
+    " · fonte: " + esc(item.source) + "</p>" +
+    '<p class="film-syn">' + esc(item.syn ? item.syn.slice(0, 900) : "Sinopse não disponível nesta fonte — o trailer e onde assistir estão logo abaixo.") + "</p>" +
+    "</div></div>" +
+    '<div id="film-player-box"></div>' +
+    '<div class="film-providers" id="film-providers"><span style="color:var(--dim);font-size:14px">Procurando onde assistir legalmente no Brasil…</span></div>' +
+    '<div class="film-eps" id="film-eps"></div>' +
+    '<div class="panel-actions">' +
+    '<button type="button" class="chip-btn solid" data-film-trailer="1" style="min-height:48px">▶ Assistir trailer aqui</button>' +
+    '<a class="chip-btn" href="' + esc(filmJustWatchUrl(item.title)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">📺 Onde assistir legalmente</a>' +
+    '<button type="button" class="chip-btn" data-film-list="1">' + (inList ? "♥ Na minha lista (remover)" : "♥ Guardar na minha lista") + "</button>" +
+    (item.url ? '<a class="chip-btn" href="' + esc(safeHttpsUrl(item.url)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Ficha na fonte</a>' : "") +
+    '<button type="button" class="chip-btn ghost" data-film-close="1">Fechar ficha</button>' +
+    "</div></article>";
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  /* Plataformas legais (JustWatch) — sem inventar: se não responder,
+     fica o botão da fonte. */
+  filmWhereToWatch(item.title).then(function (providers) {
+    var pbox = $("film-providers");
+    if (!pbox || filmState.detail !== item) return;
+    pbox.innerHTML = providers.length
+      ? providers.map(function (pr) {
+          var inner = esc(pr.name) + " <small>" + esc(pr.kind) + "</small>";
+          return pr.url
+            ? '<a class="film-provider" href="' + esc(pr.url) + '" target="_blank" rel="noopener noreferrer">' + inner + "</a>"
+            : '<span class="film-provider">' + inner + "</span>";
+        }).join("") +
+        '<span style="align-self:center;color:var(--dim);font-size:12.5px">fonte: JustWatch · catálogo do Brasil, pode mudar</span>'
+      : '<span style="color:var(--dim);font-size:14px">Confira as plataformas atuais no botão <strong>Onde assistir legalmente</strong> (JustWatch) — o catálogo muda toda hora e eu não invento plataforma.</span>';
+  });
+  if (item.tvmazeId) {
+    fetchWithTimeout("https://api.tvmaze.com/shows/" + item.tvmazeId + "/episodes", 18000)
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (eps) {
+        var ebox = $("film-eps");
+        if (!ebox || filmState.detail !== item || !Array.isArray(eps) || !eps.length) return;
+        var seasons = {};
+        eps.forEach(function (ep) { seasons[ep.season] = (seasons[ep.season] || 0) + 1; });
+        ebox.innerHTML = "<strong style=\"color:var(--text)\">Temporadas e episódios:</strong> " +
+          Object.keys(seasons).sort(function (a, b) { return a - b; })
+            .map(function (s) { return "T" + s + " (" + seasons[s] + " ep.)"; }).join(" · ") +
+          " — total de " + eps.length + " episódios (fonte: TVmaze).";
+      }).catch(function () {});
+  }
+}
+function filmPlayTrailer(item) {
+  var pbox = $("film-player-box");
+  if (!pbox) return;
+  if (!state.internetAllowed) {
+    pbox.innerHTML = '<p class="film-eps">Ligue a permissão de internet aqui em cima para eu buscar o trailer oficial.</p>';
+    return;
+  }
+  pbox.innerHTML = '<p class="film-eps" role="status">Procurando o trailer oficial de ' + esc(item.title) + "…</p>";
+  var trailerSearch = searchYouTube(item.title + " trailer oficial dublado", true)
+    .catch(function () { return searchYouTube(item.title + " trailer oficial", true); })
+    .catch(function () { return []; });
+  var fullSearch = searchYouTube(item.title + " filme completo oficial", true)
+    .catch(function () { return []; });
+  Promise.all([trailerSearch, fullSearch]).then(function (res) {
+    if (filmState.detail !== item) return;
+    var ranked = rankFilmResults(res[0].concat(res[1]), item.title);
+    var fullLegal = ranked.filter(function (r) { return r.filmFullLegal; })[0];
+    var nonFan = ranked.filter(function (r) { return !r.filmFan; });
+    var chosen = fullLegal || nonFan[0] || ranked[0] || null;
+    if (!chosen || !chosen.videoId) {
+      pbox.innerHTML = '<p class="film-eps">As buscas públicas do YouTube não responderam agora, então não vou inventar um trailer. ' +
+        '<a href="https://www.youtube.com/results?search_query=' + encodeURIComponent(item.title + " trailer oficial") +
+        '" target="_blank" rel="noopener noreferrer">Abrir a busca oficial do YouTube</a> ou tente de novo.</p>';
+      return;
+    }
+    pbox.innerHTML =
+      '<div class="film-player"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(chosen.videoId) +
+      '?rel=0&autoplay=1" title="' + esc(chosen.title) + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' +
+      '<p class="film-eps" style="padding-top:10px"><strong style="color:var(--text)">' +
+      esc(chosen.filmFullLegal ? "🎬 Filme completo oficial e gratuito" : "▶ " + (chosen.filmLabel || "Trailer")) +
+      "</strong> · canal " + esc(chosen.channel || "YouTube") + " — tocando aqui dentro da Nova 2." +
+      (chosen.filmFullLegal ? "" : " Não achei o filme completo gratuito em canal oficial, então não indico cópia pirata.") + "</p>";
+    pbox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+function openFilmes(query) {
+  setTab("filmes");
+  if (query) {
+    $("film-q").value = query;
+    filmSearch(query);
+  } else if (!filmState.loaded && !filmState.items.length) {
+    filmLoadCategory(filmState.cat === "minhalista" ? "emalta" : filmState.cat);
+  } else {
+    filmRenderCats();
+  }
+}
+function initFilmes() {
+  if (!$("film-form")) return;
+  var perm = $("film-internet-perm");
+  if (perm) {
+    perm.checked = !!state.internetAllowed;
+    perm.addEventListener("change", function (e) {
+      setInternetAllowed(!!e.target.checked, true);
+      if (state.internetAllowed) filmLoadCategory(filmState.cat || "emalta");
+    });
+  }
+  $("film-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    filmSearch($("film-q").value);
+  });
+  $("film-voice").addEventListener("click", function () {
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Recognition) {
+      showFeedback("Este navegador não oferece busca por voz aqui. Digite o nome do filme.", 8000);
+      $("film-q").focus();
+      return;
+    }
+    var rec = new Recognition();
+    rec.lang = "pt-BR";
+    rec.interimResults = false;
+    $("film-status").textContent = "Ouvindo… fale o nome do filme ou da série.";
+    rec.onresult = function (ev) {
+      var said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+      if (said) { $("film-q").value = said; filmSearch(said); }
+    };
+    rec.onerror = function () {
+      $("film-status").textContent = "Não consegui ouvir agora. Digite o nome do filme ou toque em Voz de novo.";
+    };
+    try { rec.start(); } catch (err) { $("film-status").textContent = "Microfone indisponível agora. Digite o nome do filme."; }
+  });
+  $("view-filmes").addEventListener("click", function (e) {
+    var catBtn = e.target.closest("[data-film-cat]");
+    if (catBtn) { filmLoadCategory(catBtn.getAttribute("data-film-cat")); return; }
+    var recentBtn = e.target.closest("[data-film-recent]");
+    if (recentBtn) {
+      $("film-q").value = recentBtn.getAttribute("data-film-recent");
+      filmSearch($("film-q").value);
+      return;
+    }
+    if (e.target.closest("[data-film-enable]")) {
+      setInternetAllowed(true, true);
+      var q = $("film-q").value.trim();
+      if (q) filmSearch(q); else filmLoadCategory(filmState.cat || "emalta");
+      return;
+    }
+    var openBtn = e.target.closest("[data-film-open]");
+    if (openBtn) {
+      var item = filmState.items[Number(openBtn.getAttribute("data-film-open"))];
+      if (item) filmOpenDetail(item);
+      return;
+    }
+    if (e.target.closest("[data-film-trailer]") && filmState.detail) {
+      filmPlayTrailer(filmState.detail);
+      return;
+    }
+    if (e.target.closest("[data-film-list]") && filmState.detail) {
+      var L = filmList();
+      var it = filmState.detail;
+      if (filmInList(it)) {
+        L.filmList = L.filmList.filter(function (x) { return x.key !== it.key; });
+        showFeedback("Removido da sua lista.");
+      } else {
+        L.filmList = [it].concat(L.filmList).slice(0, 60);
+        showFeedback("♥ “" + it.title + "” guardado na sua lista, neste ID.");
+      }
+      filmOpenDetail(it);
+      if (filmState.cat === "minhalista") {
+        filmState.items = L.filmList.slice();
+        filmRenderGrid();
+      }
+      return;
+    }
+    if (e.target.closest("[data-film-close]")) {
+      $("film-detail").innerHTML = "";
+      filmState.detail = null;
+    }
+  });
+  filmRenderCats();
+}
+
+/* ---------- Play Store no celular emulado + Chrome no PC emulado ----------
+   Instalar e abrir de verdade dentro dos emuladores: apps da Nova
+   (gerados aqui) e versões web oficiais (PWA/site) instalam com ícone
+   na tela inicial e abrem rodando na tela simulada, guardados por ID.
+   Honesto na tela: APK nativo da Play Store real e programa .exe não
+   rodam dentro de página gratuita — nesses casos abre a versão web
+   oficial do app dentro do emulador, sem fingir instalação nativa. */
+var PLAY_CATALOG = [
+  { id: "snake", name: "Jogo da Cobrinha", ico: "🐍", cat: "Jogos", kind: "nova", prompt: "crie um jogo da cobrinha completo", desc: "O clássico jogo da cobrinha, completo e jogável aqui dentro: coma, cresça e não bata na parede.", rating: "4,8", size: "0,4 MB" },
+  { id: "memoria", name: "Jogo da Memória", ico: "🧠", cat: "Jogos", kind: "nova", prompt: "crie um jogo da memória", desc: "Vire as cartas e ache os pares. Treina memória e concentração.", rating: "4,7", size: "0,3 MB" },
+  { id: "calc", name: "Calculadora", ico: "🧮", cat: "Ferramentas", kind: "nova", prompt: "crie um app de calculadora", desc: "Calculadora completa com as quatro operações, porcentagem e parênteses.", rating: "4,9", size: "0,2 MB" },
+  { id: "lista", name: "Lista de Compras", ico: "🛒", cat: "Ferramentas", kind: "nova", prompt: "crie um app de lista de compras com soma", desc: "Adicione itens com preço, marque o que já pegou e veja o total somado na hora.", rating: "4,8", size: "0,3 MB" },
+  { id: "tarefas", name: "Minhas Tarefas", ico: "✅", cat: "Ferramentas", kind: "nova", prompt: "crie um app de tarefas", desc: "Anote tarefas, marque as concluídas e acompanhe seu progresso.", rating: "4,7", size: "0,3 MB" },
+  { id: "pomo", name: "Cronômetro e Pomodoro", ico: "🍅", cat: "Ferramentas", kind: "nova", prompt: "crie um app de pomodoro", desc: "Cronômetro com iniciar, pausar, zerar e marcar voltas — foco de verdade.", rating: "4,6", size: "0,3 MB" },
+  { id: "gastos", name: "Controle de Gastos", ico: "💰", cat: "Ferramentas", kind: "nova", prompt: "crie um app de controle de gastos", desc: "Registre entradas e saídas e veja seu saldo sem planilha complicada.", rating: "4,7", size: "0,4 MB" },
+  { id: "senhas", name: "Gerador de Senhas", ico: "🔐", cat: "Ferramentas", kind: "nova", prompt: "crie um app gerador de senhas", desc: "Gere senhas fortes na hora, direto no aparelho simulado.", rating: "4,8", size: "0,2 MB" },
+  { id: "imc", name: "Calculadora de IMC", ico: "❤️", cat: "Ferramentas", kind: "nova", prompt: "crie um app de imc", desc: "Informe peso e altura e veja seu IMC com a classificação na hora.", rating: "4,6", size: "0,2 MB" },
+  { id: "notas", name: "Bloco de Notas", ico: "📝", cat: "Ferramentas", kind: "nova", prompt: "crie um app bloco de notas", desc: "Anote ideias rapidamente, sem complicação.", rating: "4,5", size: "0,2 MB" },
+  { id: "youtube", name: "YouTube", ico: "▶️", cat: "Música e vídeo", kind: "web", url: "https://www.youtube.com/", desc: "Versão web oficial do YouTube aberta dentro do celular emulado. O APK nativo não roda em página; aqui abre o site oficial.", rating: "4,1", size: "web" },
+  { id: "spotify", name: "Spotify", ico: "🎵", cat: "Música e vídeo", kind: "web", url: "https://open.spotify.com/", desc: "Versão web oficial do Spotify dentro do emulador. Login e assinatura só no site oficial.", rating: "4,3", size: "web" },
+  { id: "whatsapp", name: "WhatsApp", ico: "💬", cat: "Social", kind: "web", url: "https://web.whatsapp.com/", desc: "WhatsApp Web oficial dentro do emulador: a leitura mostra o caminho; conectar sua conta é só no site oficial, nunca senha aqui.", rating: "4,2", size: "web" },
+  { id: "instagram", name: "Instagram", ico: "📸", cat: "Social", kind: "web", url: "https://www.instagram.com/", desc: "Versão web oficial do Instagram dentro do emulador, em modo leitura quando ele bloqueia embutir.", rating: "3,9", size: "web" },
+  { id: "telegram", name: "Telegram", ico: "✈️", cat: "Social", kind: "web", url: "https://web.telegram.org/", desc: "Telegram Web oficial dentro do emulador. Conta e código só no site oficial.", rating: "4,4", size: "web" },
+  { id: "maps", name: "Google Maps", ico: "🗺️", cat: "Ferramentas", kind: "web", url: "https://www.google.com/maps", desc: "Mapas na versão web dentro do emulador. Para rota completa com trânsito e vista da rua, use a aba Mapa da Nova 2.", rating: "4,0", size: "web" },
+  { id: "gmail", name: "Gmail", ico: "✉️", cat: "Ferramentas", kind: "web", url: "https://mail.google.com/", desc: "Gmail web oficial. Login nunca dentro da Nova: a leitura explica e o botão leva ao site oficial.", rating: "4,2", size: "web" },
+  { id: "meteorostar", name: "Meteorostar", ico: "☄️", cat: "Loja", kind: "web", url: "https://meteorostar.com/", desc: "A loja Meteorostar dentro do celular emulado: catálogo completo aqui dentro; comprar é na página oficial do produto.", rating: "5,0", size: "web" },
+  { id: "wikipedia", name: "Wikipedia", ico: "📚", cat: "Ferramentas", kind: "web", url: "https://pt.wikipedia.org/wiki/Capivara", desc: "Wikipedia em português aberta e legível dentro do emulador.", rating: "4,6", size: "web" },
+  { id: "filmes", name: "Filmes e Séries da Nova", ico: "🎬", cat: "Música e vídeo", kind: "nova-tab", tab: "filmes", desc: "Pesquise filme igual app de vídeo: pôsteres, ficha, trailer aqui dentro e onde assistir legalmente.", rating: "5,0", size: "0,5 MB" }
+];
+var playState = { q: "", cat: "Todos", detailId: null };
+function emuInstalled() {
+  var L = learning();
+  if (!Array.isArray(L.emuInstalled)) L.emuInstalled = [];
+  return L.emuInstalled;
+}
+function playCatalog() {
+  var creations = emuCreations().map(function (c) {
+    return { id: "creation:" + c.id, name: c.title, ico: c.kind === "app" ? "📱" : "🌐",
+      cat: "Meus apps", kind: "creation", creationId: c.id,
+      desc: "App/site que a Nova 2 gerou para você. Instala no celular emulado e abre rodando aqui dentro.",
+      rating: "5,0", size: "seu" };
+  });
+  return creations.concat(PLAY_CATALOG);
+}
+function playItem(id) {
+  return playCatalog().filter(function (x) { return x.id === id; })[0] || null;
+}
+function playIsInstalled(id) { return emuInstalled().indexOf(id) >= 0; }
+function playHomeIconsHtml() {
+  var html = '<button type="button" class="emu-app" data-play-open-store="1">' +
+    '<span class="emu-ico" aria-hidden="true" style="background:#fff">▶️</span>Play Store</button>' +
+    '<button type="button" class="emu-app" data-emu-android-chrome="1">' +
+    '<span class="emu-ico" aria-hidden="true">🌐</span>Chrome</button>';
+  html += emuInstalled().map(function (id) {
+    var item = playItem(id);
+    if (!item) return "";
+    return '<button type="button" class="emu-app" data-play-launch="' + esc(id) + '">' +
+      '<span class="emu-ico" aria-hidden="true">' + item.ico + "</span>" +
+      esc(item.name.slice(0, 16)) + "</button>";
+  }).join("");
+  return html;
+}
+function playOpenStore() {
+  playState.detailId = null;
+  playRenderStore();
+  $("emu-android-status").textContent =
+    "Play Store do celular emulado: pesquise, veja a ficha e instale — o ícone vai para a tela inicial e o app abre rodando aqui dentro.";
+}
+function playRenderStore() {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  if (playState.detailId) { playRenderDetail(playItem(playState.detailId)); return; }
+  var cats = ["Todos", "Jogos", "Ferramentas", "Social", "Música e vídeo", "Loja", "Meus apps", "Instalados"];
+  var q = norm(playState.q);
+  var items = playCatalog().filter(function (item) {
+    if (playState.cat === "Instalados" && !playIsInstalled(item.id)) return false;
+    if (playState.cat !== "Todos" && playState.cat !== "Instalados" && item.cat !== playState.cat) return false;
+    if (q && norm(item.name + " " + item.cat + " " + item.desc).indexOf(q) < 0) return false;
+    return true;
+  });
+  screen.innerHTML =
+    '<div class="play-app"><div class="play-head">' +
+    "<h4>▶️ Google Play <span style=\"font-size:12px;color:#5b6485;font-weight:700\">no celular da Nova</span></h4>" +
+    '<form class="play-search" id="play-search-form">' +
+    '<input id="play-q" type="search" placeholder="Pesquisar apps e jogos" aria-label="Pesquisar apps na Play Store do emulador" value="' + esc(playState.q) + '">' +
+    '<button type="submit">Buscar</button></form>' +
+    '<div class="play-cats">' + cats.map(function (cat) {
+      return '<button type="button" class="play-cat" data-play-cat="' + esc(cat) + '" aria-pressed="' +
+        (playState.cat === cat) + '">' + esc(cat) + "</button>";
+    }).join("") + "</div></div>" +
+    '<p class="play-note"><strong>Instala e abre aqui dentro:</strong> apps da Nova e versões web oficiais ganham ícone na tela inicial e rodam neste celular. ' +
+    "APK nativo da Play Store real não roda dentro de página gratuita — nesses casos eu abro a <strong>versão web oficial</strong> do app, sem fingir instalação nativa.</p>" +
+    '<div class="play-list">' +
+    (items.length ? items.map(function (item) {
+      var installed = playIsInstalled(item.id);
+      return '<div class="play-item" role="button" tabindex="0" data-play-detail="' + esc(item.id) + '" aria-label="Ver ficha de ' + esc(item.name) + '">' +
+        '<span class="play-ico" aria-hidden="true">' + item.ico + "</span>" +
+        '<span class="play-item-main"><h5>' + esc(item.name) + "</h5>" +
+        "<p>★ " + esc(item.rating) + " · " + esc(item.cat) + " · " + esc(item.size) +
+        (item.kind === "web" ? " · versão web oficial" : item.kind === "creation" ? " · seu app da Nova" : " · app da Nova") + "</p></span>" +
+        '<button type="button" class="play-install' + (installed ? " open" : "") + '" data-play-install="' + esc(item.id) + '">' +
+        (installed ? "Abrir" : "Instalar") + "</button></div>";
+    }).join("")
+    : '<div class="play-item"><span class="play-item-main"><h5>Nenhum app com essa busca</h5>' +
+      "<p>Peça para a Nova criar esse app de verdade e ele aparece aqui em Meus apps para instalar.</p></span>" +
+      '<button type="button" class="play-install" data-play-create="1">Criar com a Nova</button></div>') +
+    "</div></div>";
+  var form = $("play-search-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    playState.q = $("play-q").value.trim();
+    playRenderStore();
+  });
+}
+function playRenderDetail(item) {
+  var screen = $("emu-android-screen");
+  if (!screen || !item) { playState.detailId = null; playRenderStore(); return; }
+  var installed = playIsInstalled(item.id);
+  screen.innerHTML =
+    '<div class="play-app"><div class="play-head"><h4>▶️ Google Play</h4></div>' +
+    '<div class="play-detail">' +
+    '<div class="play-detail-top"><span class="play-ico" aria-hidden="true">' + item.ico + "</span>" +
+    "<div><h4>" + esc(item.name) + "</h4>" +
+    '<p style="margin:4px 0 0;color:#5b6485">★ ' + esc(item.rating) + " · " + esc(item.cat) + " · " + esc(item.size) +
+    (item.kind === "web" ? " · versão web oficial" : " · roda aqui dentro") + "</p></div></div>" +
+    "<p>" + esc(item.desc) + "</p>" +
+    (item.kind === "web"
+      ? "<p><strong>Como funciona aqui:</strong> instala o ícone neste celular e abre a versão web oficial dentro do emulador (em modo leitura quando o site bloqueia embutir). O APK nativo da loja real não roda em página — eu não finjo que instalou nativo.</p>"
+      : "<p><strong>Como funciona aqui:</strong> instala neste celular emulado, ganha ícone na tela inicial, fica guardado no seu ID e abre rodando de verdade na tela simulada.</p>") +
+    '<div id="play-install-zone"></div>' +
+    '<div class="play-actions">' +
+    (installed
+      ? '<button type="button" class="solid" data-play-launch="' + esc(item.id) + '">Abrir</button>' +
+        '<button type="button" class="danger" data-play-uninstall="' + esc(item.id) + '">Desinstalar</button>'
+      : '<button type="button" class="solid" data-play-install="' + esc(item.id) + '">Instalar</button>') +
+    (item.url ? '<a href="' + esc(safeHttpsUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">Site oficial</a>' : "") +
+    '<button type="button" data-play-back="1">Voltar à loja</button>' +
+    "</div></div></div>";
+}
+function playInstall(id) {
+  var item = playItem(id);
+  if (!item) return;
+  if (playIsInstalled(id)) { playLaunch(id); return; }
+  playState.detailId = id;
+  playRenderDetail(item);
+  var zone = $("play-install-zone");
+  var steps = ["Baixando " + item.name + "…", "Verificando o pacote…", "Instalando neste celular…", "Criando ícone na tela inicial…"];
+  var i = 0;
+  function tick() {
+    if (!zone || playState.detailId !== id) return;
+    zone.innerHTML = '<p role="status" style="font-weight:700">' + esc(steps[Math.min(i, steps.length - 1)]) + "</p>" +
+      '<div class="play-progress"><span style="width:' + Math.round(((i + 1) / steps.length) * 100) + '%"></span></div>';
+    i++;
+    if (i < steps.length) { setTimeout(tick, 420); return; }
+    setTimeout(function () {
+      if (!playIsInstalled(id)) emuInstalled().push(id);
+      learnBump(learning().topics, "tecnologia", 1);
+      playRenderDetail(item);
+      $("emu-android-status").textContent =
+        "✅ " + item.name + " instalado no celular emulado, com ícone na tela inicial (●). Toque em Abrir para usar aqui dentro.";
+      showFeedback(item.name + " instalado no celular emulado. Toque em Abrir!", 8000);
+    }, 420);
+  }
+  tick();
+}
+function playLaunch(id) {
+  var item = playItem(id);
+  if (!item) return;
+  if (item.kind === "nova-tab") { openFilmes(); return; }
+  if (item.kind === "creation") {
+    var c = creationById(item.creationId);
+    if (c && c.html) { emuAndroidOpen(c.title, c.html); return; }
+  }
+  if (item.kind === "nova") {
+    var app = genApp(item.prompt);
+    emuAndroidOpen(app.title || item.name, app.html);
+    return;
+  }
+  if (item.kind === "web") { emuAndroidWeb(item.name, item.url); return; }
+}
+function playUninstall(id) {
+  var item = playItem(id);
+  var L = learning();
+  L.emuInstalled = emuInstalled().filter(function (x) { return x !== id; });
+  playRenderDetail(item);
+  $("emu-android-status").textContent =
+    (item ? item.name : "App") + " desinstalado do celular emulado. O ícone saiu da tela inicial.";
+}
+/* Navegador dentro do celular emulado (apps web instalados + Chrome):
+   site que permite abre embutido; site que bloqueia abre em leitura
+   universal aqui dentro — nunca tela em branco. */
+var emuWebState = { title: "", url: "", history: [], index: -1 };
+function emuAndroidWeb(title, url) {
+  emuWebState.title = title;
+  emuWebState.history = emuWebState.history.slice(0, emuWebState.index + 1);
+  emuWebState.history.push(url);
+  emuWebState.index = emuWebState.history.length - 1;
+  emuWebState.url = url;
+  emuRenderWeb();
+}
+function emuRenderWeb() {
+  var screen = $("emu-android-screen");
+  if (!screen) return;
+  var url = emuWebState.url;
+  var host = browserHost(url);
+  var blocked = browserBlocked(url) || browserIsGoogle(url) || browserIsMeteorostar(url);
+  screen.innerHTML =
+    '<div class="chrome-app"><div class="chrome-bar">' +
+    '<button type="button" class="chrome-nav" data-emu-web-back="1" aria-label="Voltar" ' +
+    (emuWebState.index <= 0 ? "disabled" : "") + ">←</button>" +
+    '<button type="button" class="chrome-nav" data-emu-web-fwd="1" aria-label="Avançar" ' +
+    (emuWebState.index >= emuWebState.history.length - 1 ? "disabled" : "") + ">→</button>" +
+    '<form class="chrome-omni" id="emu-web-form"><input id="emu-web-address" type="text" inputmode="url" autocomplete="off" ' +
+    'value="' + esc(url) + '" aria-label="Endereço ou pesquisa no Chrome do celular"></form>' +
+    '<a class="chrome-nav" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="' +
+    esc(safeHttpsUrl(url)) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir no navegador do aparelho">↗</a></div>' +
+    '<div class="chrome-content" id="emu-web-content">' +
+    (blocked
+      ? '<div class="chrome-page"><h4>' + esc(emuWebState.title || host) + "</h4>" +
+        "<p>" + esc(host) + " bloqueia abrir embutido dentro de outra página. Então eu trago a <strong>versão de leitura oficial</strong> aqui dentro do celular — texto, imagens e links clicáveis, sem tela em branco. Login, senha e compra só no site oficial (↗).</p>" +
+        '<div class="play-actions">' +
+        (state.internetAllowed
+          ? '<button type="button" class="solid" data-emu-web-read="1">📖 Ler aqui dentro</button>'
+          : '<button type="button" class="solid" data-emu-web-enable="1">Ligar a internet e ler aqui</button>') +
+        (browserIsMeteorostar(url) ? '<button type="button" data-emu-web-shop="1">Ver catálogo aqui</button>' : "") +
+        "</div><div id=\"emu-web-reader\"></div></div>"
+      : '<iframe title="' + esc(emuWebState.title || host) + ' dentro do celular emulado" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer" src="' +
+        esc(browserEmbedUrl(url)) + '"></iframe>') +
+    "</div>" +
+    '<div class="chrome-status">' + esc(emuWebState.title || host) + " · " + esc(host) +
+    (blocked ? " · modo leitura da Nova (site bloqueia embutir)" : " · site real aberto aqui dentro") + "</div></div>";
+  var form = $("emu-web-form");
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var target = normalizeBrowserInput($("emu-web-address").value);
+    if (!target) return;
+    if (target.type === "search") {
+      emuAndroidWeb("Busca: " + target.query, "https://www.google.com/search?q=" + encodeURIComponent(target.query));
+      emuWebSearch(target.query);
+      return;
+    }
+    emuAndroidWeb(browserHost(target.url), target.url);
+  });
+  $("emu-android-status").textContent =
+    "“" + (emuWebState.title || host) + "” aberto dentro do celular emulado" +
+    (blocked ? " em modo leitura, porque o site bloqueia embutir." : ", site real na tela simulada.");
+  if (blocked && state.internetAllowed && !browserIsGoogle(url)) emuWebRead();
+  if (browserIsGoogle(url) && state.internetAllowed) {
+    var q = "";
+    try { q = new URL(url).searchParams.get("q") || ""; } catch (err) {}
+    if (q) emuWebSearch(q);
+  }
+}
+function emuWebRead() {
+  var box = $("emu-web-reader");
+  if (!box) return;
+  box.innerHTML = "<p role=\"status\">Trazendo a leitura de " + esc(browserHost(emuWebState.url)) + " para cá…</p>";
+  browserFetchPage(emuWebState.url).then(function (page) {
+    if (!$("emu-web-reader")) return;
+    box.innerHTML =
+      (page.images.length ? '<img src="' + esc(safeHttpsUrl(page.images[0])) + '" alt="' + esc(page.title) + '" loading="lazy">' : "") +
+      (page.desc ? "<p><strong>" + esc(page.desc) + "</strong></p>" : "") +
+      page.blocks.slice(0, 10).map(function (b) { return "<p>" + esc(b) + "</p>"; }).join("") +
+      page.links.slice(0, 8).map(function (l) {
+        return '<button type="button" class="chrome-result" data-emu-web-open="' + esc(l.url) + '"><h5>' +
+          esc(l.label) + "</h5><p>" + esc(browserHost(l.url)) + " · abrir aqui dentro</p></button>";
+      }).join("");
+  }).catch(function () {
+    if ($("emu-web-reader")) {
+      box.innerHTML = "<p>A leitura direta não respondeu agora. Pesquisando o tema aqui dentro:</p>";
+      emuWebSearch(browserHost(emuWebState.url).replace(/\.(com|org|net|br|io).*$/, "").replace(/[-.]/g, " "));
+    }
+  });
+}
+function emuWebSearch(query) {
+  var content = $("emu-web-content");
+  if (!content) return;
+  if (!state.internetAllowed) {
+    content.innerHTML = '<div class="chrome-page"><h4>Permissão de internet desligada</h4>' +
+      "<p>Ligue para pesquisar “" + esc(query) + "” aqui dentro.</p>" +
+      '<div class="play-actions"><button type="button" class="solid" data-emu-web-enable="1">Ligar a internet e pesquisar</button></div></div>';
+    return;
+  }
+  content.innerHTML = '<div class="chrome-page"><h4>Pesquisando “' + esc(query) + "”…</h4></div>";
+  webResearch(query).then(function (res) {
+    if (!$("emu-web-content")) return;
+    var pages = (res.pages || []).slice(0, 5);
+    content.innerHTML = '<div class="chrome-page"><h4>Resultados para “' + esc(query) + "”</h4>" +
+      "<p>Pesquisa da Nova com fontes, dentro do celular emulado.</p>" +
+      (pages.length ? pages.map(function (pg) {
+        return '<button type="button" class="chrome-result" data-emu-web-open="' + esc(pg.url) + '"><h5>' +
+          esc(pg.title) + "</h5><p>" + esc((pg.extract || "").slice(0, 240)) + "…</p><p>" +
+          esc(browserHost(pg.url)) + "</p></button>";
+      }).join("") : "<p>Nada confiável encontrado agora. Tente outras palavras.</p>") + "</div>";
+  }).catch(function () {
+    if ($("emu-web-content")) {
+      $("emu-web-content").innerHTML = '<div class="chrome-page"><h4>A pesquisa não respondeu agora</h4><p>Tente de novo em instantes.</p></div>';
+    }
+  });
+}
+function emuWebShop() {
+  var box = $("emu-web-reader");
+  if (!box) return;
+  var catalog = (typeof browserShop !== "undefined" && browserShop.catalog) || METEOROSTAR_CATALOG;
+  box.innerHTML = "<p><strong>Catálogo da Meteorostar aqui dentro</strong> — comprar é na página oficial do produto.</p>" +
+    catalog.slice(0, 12).map(function (prod) {
+      return '<a class="chrome-result" style="display:block;text-decoration:none" href="' + esc(safeHttpsUrl(prod.url)) +
+        '" target="_blank" rel="noopener noreferrer"><h5>' + esc(prod.name) + "</h5><p>" +
+        esc(fmtBRL(prod.price)) + " · " + esc(prod.cat || "Meteorostar") + " · comprar na loja oficial ↗</p></a>";
+    }).join("");
+}
+
+/* Chrome do PC emulado: abas, barra de endereço/pesquisa, voltar,
+   avançar, recarregar, favoritos e leitura universal dos sites reais. */
+var chromeState = { tabs: [], active: 0 };
+function chromeTab() {
+  if (!chromeState.tabs.length) {
+    chromeState.tabs.push({ history: [], index: -1, title: "Nova guia", content: "", status: "" });
+    chromeState.active = 0;
+  }
+  return chromeState.tabs[chromeState.active];
+}
+function chromeBookmarks() {
+  var L = learning();
+  if (!Array.isArray(L.chromeBookmarks)) L.chromeBookmarks = [];
+  return L.chromeBookmarks;
+}
+function chromeOpen() {
+  emuState.pcApp = "chrome";
+  emuState.pcTitle = "Google Chrome";
+  emuState.pcHtml = "";
+  emuState.pcMin = false;
+  chromeTab();
+  emuPcDesktop();
+  $("emu-pc-status").textContent =
+    "Chrome aberto no PC emulado: abas, barra de endereço/pesquisa, voltar/avançar/recarregar e favoritos. Site que bloqueia embutir abre em leitura universal aqui dentro, sem tela em branco.";
+}
+function chromeNtpHtml() {
+  var shortcuts = [
+    ["🔎", "Google", "https://www.google.com/"],
+    ["▶️", "YouTube", "https://www.youtube.com/"],
+    ["☄️", "Meteorostar", "https://meteorostar.com/"],
+    ["📚", "Wikipedia", "https://pt.wikipedia.org/wiki/Capivara"],
+    ["🗺️", "OpenStreetMap", "https://www.openstreetmap.org/"],
+    ["🎬", "Filmes da Nova", "nova:filmes"]
+  ];
+  var marks = chromeBookmarks();
+  return '<div class="chrome-ntp"><h4>Google Chrome</h4>' +
+    "<p>Digite um site ou pesquise na barra acima. Sites reais abrem aqui dentro; os que bloqueiam embutir (Google, lojas, redes) abrem em <strong>leitura universal</strong> com texto, imagens e links clicáveis. Login e compra só no site oficial.</p>" +
+    (state.internetAllowed ? "" :
+      '<div class="play-actions" style="justify-content:center"><button type="button" class="solid" data-chrome-enable="1">Ligar a internet para navegar</button></div>') +
+    '<div class="chrome-shortcuts">' + shortcuts.map(function (s) {
+      return '<button type="button" class="chrome-shortcut" data-chrome-open="' + esc(s[2]) + '">' +
+        '<span class="s-ico" aria-hidden="true">' + s[0] + "</span>" + esc(s[1]) + "</button>";
+    }).join("") + "</div>" +
+    (marks.length ? "<p><strong>Favoritos:</strong></p><div class=\"chrome-shortcuts\">" + marks.map(function (m) {
+      return '<button type="button" class="chrome-shortcut" data-chrome-open="' + esc(m.url) + '">' +
+        '<span class="s-ico" aria-hidden="true">⭐</span>' + esc(m.title.slice(0, 18)) + "</button>";
+    }).join("") + "</div>" : "") +
+    "</div>";
+}
+function chromeWindowHtml() {
+  var tab = chromeTab();
+  var entry = tab.index >= 0 ? tab.history[tab.index] : "";
+  var isSearch = entry.indexOf("nova-busca:") === 0;
+  var address = isSearch ? decodeURIComponent(entry.slice("nova-busca:".length)) : entry;
+  var fav = entry && !isSearch && chromeBookmarks().some(function (m) { return m.url === entry; });
+  return '<div class="chrome-app">' +
+    '<div class="chrome-tabs" role="tablist" aria-label="Guias do Chrome">' +
+    chromeState.tabs.map(function (t, i) {
+      return '<button type="button" class="chrome-tab' + (i === chromeState.active ? " active" : "") +
+        '" data-chrome-tab="' + i + '" role="tab" aria-selected="' + (i === chromeState.active) + '">' +
+        '<span class="t">' + esc(t.title || "Nova guia") + "</span>" +
+        (chromeState.tabs.length > 1 ? '<span class="x" data-chrome-close-tab="' + i + '" aria-label="Fechar guia">✕</span>' : "") +
+        "</button>";
+    }).join("") +
+    '<button type="button" class="chrome-newtab" data-chrome-new-tab="1" aria-label="Nova guia">+</button></div>' +
+    '<div class="chrome-bar">' +
+    '<button type="button" class="chrome-nav" data-chrome-back="1" aria-label="Voltar" ' + (tab.index <= 0 ? "disabled" : "") + ">←</button>" +
+    '<button type="button" class="chrome-nav" data-chrome-fwd="1" aria-label="Avançar" ' + (tab.index >= tab.history.length - 1 ? "disabled" : "") + ">→</button>" +
+    '<button type="button" class="chrome-nav" data-chrome-reload="1" aria-label="Recarregar">↻</button>' +
+    '<form class="chrome-omni" id="chrome-form"><input id="chrome-address" type="text" inputmode="url" autocomplete="off" ' +
+    'placeholder="Pesquisar no Google ou digitar um endereço" aria-label="Barra de endereço e pesquisa do Chrome" value="' + esc(address) + '"></form>' +
+    '<button type="button" class="chrome-nav" data-chrome-fav="1" aria-label="Favoritar esta página" title="Favoritar">' + (fav ? "⭐" : "☆") + "</button>" +
+    (entry && !isSearch ? '<a class="chrome-nav" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="' +
+      esc(safeHttpsUrl(entry)) + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir no navegador do aparelho">↗</a>' : "") +
+    "</div>" +
+    '<div class="chrome-content" id="chrome-content">' + (tab.content || chromeNtpHtml()) + "</div>" +
+    '<div class="chrome-status">' + esc(tab.status || "Chrome do PC emulado · leitura universal da Nova para sites que bloqueiam embutir") + "</div></div>";
+}
+function chromeRefresh() {
+  if (emuState.pcApp === "chrome") emuPcDesktop();
+}
+function chromeNavigate(raw, fromHistory) {
+  var tab = chromeTab();
+  var target = normalizeBrowserInput(raw);
+  if (!target) return;
+  if (target.type === "url" && target.url === "nova:filmes") { openFilmes(); return; }
+  if (!state.internetAllowed) {
+    tab.content = '<div class="chrome-page"><h4>Permissão de internet desligada</h4>' +
+      "<p>Para abrir sites reais no Chrome do PC emulado, ligue a permissão. Sem permissão, eu não acesso site nenhum.</p>" +
+      '<div class="play-actions"><button type="button" class="solid" data-chrome-enable="1">Ligar a internet e navegar</button></div></div>';
+    tab.status = "Permissão de internet desligada.";
+    chromeRefresh();
+    return;
+  }
+  if (target.type === "search") { chromeSearch(target.query, fromHistory); return; }
+  var url = target.url;
+  if (!fromHistory) {
+    tab.history = tab.history.slice(0, tab.index + 1);
+    tab.history.push(url);
+    tab.index = tab.history.length - 1;
+  }
+  if (browserIsGoogle(url)) {
+    var q = "";
+    try { q = new URL(url).searchParams.get("q") || ""; } catch (err) {}
+    if (q) { chromeSearch(q, true); return; }
+    tab.title = "Google · pesquisa da Nova";
+    tab.content = '<div class="chrome-page"><h4>Pesquisa da Nova</h4>' +
+      "<p>O Google bloqueia a página dele abrir embutida em outro site. Pesquise na barra de endereço acima: eu trago resultados com fontes e cada um abre aqui dentro do Chrome emulado.</p>" +
+      '<div class="play-actions">' + ["capivaras", "filme para assistir", "notícias do Brasil", "preço de liquidificador"].map(function (s) {
+        return '<button type="button" data-chrome-search-chip="' + esc(s) + '">' + esc(s) + "</button>";
+      }).join("") + "</div></div>";
+    tab.status = "Google bloqueia embutir: pesquisa da Nova aqui dentro.";
+    chromeRefresh();
+    return;
+  }
+  if (browserIsMeteorostar(url)) {
+    tab.title = "Meteorostar";
+    var catalog = (typeof browserShop !== "undefined" && browserShop.catalog) || METEOROSTAR_CATALOG;
+    tab.content = '<div class="chrome-page"><h4>☄️ Meteorostar dentro do Chrome</h4>' +
+      "<p>A loja recusa abrir embutida, então trouxe o catálogo para cá. Comprar é na página oficial do produto.</p>" +
+      catalog.slice(0, 15).map(function (prod) {
+        return '<a class="chrome-result" style="display:block;text-decoration:none" href="' + esc(safeHttpsUrl(prod.url)) +
+          '" target="_blank" rel="noopener noreferrer"><h5>' + esc(prod.name) + "</h5><p>" +
+          esc(fmtBRL(prod.price)) + " · " + esc(prod.cat || "Meteorostar") + " · comprar na loja oficial ↗</p></a>";
+      }).join("") + "</div>";
+    tab.status = "Meteorostar: catálogo aqui dentro; pagamento só na loja oficial.";
+    chromeRefresh();
+    return;
+  }
+  tab.title = browserHost(url);
+  if (browserBlocked(url)) {
+    tab.content = '<div class="chrome-page"><h4>' + esc(browserHost(url)) + "</h4>" +
+      "<p role=\"status\">Este site bloqueia abrir embutido — trazendo a <strong>leitura universal</strong> dele aqui dentro…</p></div>";
+    tab.status = "Leitura universal de " + browserHost(url) + "…";
+    chromeRefresh();
+    chromeRead(url);
+    return;
+  }
+  tab.content = '<iframe title="' + esc(browserHost(url)) + ' no Chrome do PC emulado" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer" src="' +
+    esc(browserEmbedUrl(url)) + '"></iframe>' +
+    '<div class="chrome-page" style="padding-top:10px"><p>Se ficar em branco, o site bloqueou a abertura embutida.</p>' +
+    '<div class="play-actions"><button type="button" class="solid" data-chrome-read="1">📖 Ler aqui dentro</button></div></div>';
+  tab.status = browserHost(url) + " · site real aberto no Chrome emulado";
+  chromeRefresh();
+}
+function chromeRead(url) {
+  var tab = chromeTab();
+  browserFetchPage(url).then(function (page) {
+    if (chromeTab() !== tab) return;
+    tab.title = page.title.slice(0, 48);
+    tab.content = '<article class="chrome-page"><h4>📖 ' + esc(page.title) + "</h4>" +
+      "<p>Versão de leitura dentro do Chrome emulado · fonte: " + esc(browserHost(url)) +
+      " · login, senha e compra só no site oficial.</p>" +
+      (page.images.length ? '<img src="' + esc(safeHttpsUrl(page.images[0])) + '" alt="' + esc(page.title) + '" loading="lazy">' : "") +
+      (page.desc ? "<p><strong>" + esc(page.desc) + "</strong></p>" : "") +
+      page.blocks.map(function (b) { return "<p>" + esc(b) + "</p>"; }).join("") +
+      (page.links.length ? "<h4>Continuar lendo aqui dentro</h4>" + page.links.map(function (l) {
+        return '<button type="button" class="chrome-result" data-chrome-open="' + esc(l.url) + '"><h5>' +
+          esc(l.label) + "</h5><p>" + esc(browserHost(l.url)) + "</p></button>";
+      }).join("") : "") +
+      '<div class="play-actions"><a href="' + esc(safeHttpsUrl(url)) + '" target="_blank" rel="noopener noreferrer">Abrir a fonte oficial ↗</a></div></article>';
+    tab.status = "Leitura de " + browserHost(url) + " aqui dentro · ← volta, → avança";
+    chromeRefresh();
+  }).catch(function () {
+    if (chromeTab() !== tab) return;
+    tab.status = "A leitura direta não respondeu — pesquisando o tema com fontes.";
+    chromeSearch(browserHost(url).replace(/\.(com|org|net|br|io).*$/, "").replace(/[-.]/g, " "), true);
+  });
+}
+function chromeSearch(query, fromHistory) {
+  var tab = chromeTab();
+  var entry = "nova-busca:" + encodeURIComponent(query);
+  if (!fromHistory) {
+    tab.history = tab.history.slice(0, tab.index + 1);
+    tab.history.push(entry);
+    tab.index = tab.history.length - 1;
+  }
+  tab.title = "Busca: " + query;
+  tab.content = '<div class="chrome-page"><h4>Pesquisando “' + esc(query) + "”…</h4></div>";
+  tab.status = "Pesquisa da Nova com fontes, dentro do Chrome emulado.";
+  chromeRefresh();
+  webResearch(query).then(function (res) {
+    if (chromeTab() !== tab) return;
+    var pages = (res.pages || []).slice(0, 6);
+    var images = (res.images || []).slice(0, 3);
+    tab.content = '<div class="chrome-page"><h4>Resultados para “' + esc(query) + "”</h4>" +
+      "<p>Pesquisa da Nova com fontes. Toque num resultado para abrir aqui dentro.</p>" +
+      (pages.length ? pages.map(function (pg) {
+        return '<button type="button" class="chrome-result" data-chrome-open="' + esc(pg.url) + '"><h5>' +
+          esc(pg.title) + "</h5><p>" + esc((pg.extract || "").slice(0, 320)) + "…</p><p>" +
+          esc(browserHost(pg.url)) + "</p></button>";
+      }).join("") : "<p>Nada confiável encontrado agora. Tente outras palavras.</p>") +
+      images.map(function (im) {
+        return '<div class="chrome-result"><img src="' + esc(safeHttpsUrl(im.url)) + '" alt="' + esc(im.title) +
+          '" loading="lazy"><h5>' + esc(im.title) + "</h5><p>Imagem: " + esc(im.credit) + "</p></div>";
+      }).join("") + "</div>";
+    chromeRefresh();
+  }).catch(function () {
+    if (chromeTab() !== tab) return;
+    tab.content = '<div class="chrome-page"><h4>A pesquisa não respondeu agora</h4><p>Serviço gratuito ocupado. Tente de novo em instantes.</p></div>';
+    chromeRefresh();
+  });
+}
+function chromeGo(delta) {
+  var tab = chromeTab();
+  var next = tab.index + delta;
+  if (next < 0 || next >= tab.history.length) return;
+  tab.index = next;
+  var entry = tab.history[tab.index];
+  if (entry.indexOf("nova-busca:") === 0) {
+    chromeSearch(decodeURIComponent(entry.slice("nova-busca:".length)), true);
+  } else {
+    chromeNavigate(entry, true);
+  }
+}
+function initPlayChrome() {
+  var screen = $("emu-android-screen");
+  if (screen) {
+    screen.addEventListener("click", function (e) {
+      var installBtn = e.target.closest("[data-play-install]");
+      if (installBtn) { e.stopPropagation(); playInstall(installBtn.getAttribute("data-play-install")); return; }
+      var launchBtn = e.target.closest("[data-play-launch]");
+      if (launchBtn) { playLaunch(launchBtn.getAttribute("data-play-launch")); return; }
+      var uninstallBtn = e.target.closest("[data-play-uninstall]");
+      if (uninstallBtn) { playUninstall(uninstallBtn.getAttribute("data-play-uninstall")); return; }
+      if (e.target.closest("[data-play-open-store]")) { playOpenStore(); return; }
+      if (e.target.closest("[data-emu-android-chrome]")) {
+        emuWebState.history = []; emuWebState.index = -1;
+        emuAndroidWeb("Google Chrome", "https://www.google.com/");
+        return;
+      }
+      var detailBtn = e.target.closest("[data-play-detail]");
+      if (detailBtn) {
+        playState.detailId = detailBtn.getAttribute("data-play-detail");
+        playRenderDetail(playItem(playState.detailId));
+        return;
+      }
+      var catBtn = e.target.closest("[data-play-cat]");
+      if (catBtn) { playState.cat = catBtn.getAttribute("data-play-cat"); playRenderStore(); return; }
+      if (e.target.closest("[data-play-back]")) { playState.detailId = null; playRenderStore(); return; }
+      if (e.target.closest("[data-play-create]")) {
+        var q = playState.q || "meu app";
+        setTab("conversa");
+        submit("Crie um app de " + q, "dev");
+        showFeedback("Pedindo para a Nova criar “" + q + "”. Depois ele aparece na Play Store em Meus apps para instalar.", 9000);
+        return;
+      }
+      if (e.target.closest("[data-emu-web-back]")) {
+        if (emuWebState.index > 0) {
+          emuWebState.index--;
+          emuWebState.url = emuWebState.history[emuWebState.index];
+          emuRenderWeb();
+        }
+        return;
+      }
+      if (e.target.closest("[data-emu-web-fwd]")) {
+        if (emuWebState.index < emuWebState.history.length - 1) {
+          emuWebState.index++;
+          emuWebState.url = emuWebState.history[emuWebState.index];
+          emuRenderWeb();
+        }
+        return;
+      }
+      if (e.target.closest("[data-emu-web-read]")) { emuWebRead(); return; }
+      if (e.target.closest("[data-emu-web-shop]")) { emuWebShop(); return; }
+      if (e.target.closest("[data-emu-web-enable]")) {
+        setInternetAllowed(true, true);
+        emuRenderWeb();
+        return;
+      }
+      var webOpen = e.target.closest("[data-emu-web-open]");
+      if (webOpen) {
+        var u = webOpen.getAttribute("data-emu-web-open");
+        emuAndroidWeb(browserHost(u), u);
+      }
+    });
+  }
+  var desktop = $("emu-pc-desktop");
+  if (desktop) {
+    desktop.addEventListener("click", function (e) {
+      if (e.target.closest("[data-emu-pc-chrome]")) { chromeOpen(); return; }
+      var pcLaunch = e.target.closest("[data-emu-pc-launch]");
+      if (pcLaunch) {
+        var item = playItem(pcLaunch.getAttribute("data-emu-pc-launch"));
+        if (item && item.kind === "web") { chromeOpen(); chromeNavigate(item.url); }
+        else if (item) playLaunch(item.id);
+        return;
+      }
+      var closeTab = e.target.closest("[data-chrome-close-tab]");
+      if (closeTab) {
+        e.stopPropagation();
+        var idx = Number(closeTab.getAttribute("data-chrome-close-tab"));
+        chromeState.tabs.splice(idx, 1);
+        if (chromeState.active >= chromeState.tabs.length) chromeState.active = chromeState.tabs.length - 1;
+        chromeRefresh();
+        return;
+      }
+      var tabBtn = e.target.closest("[data-chrome-tab]");
+      if (tabBtn) { chromeState.active = Number(tabBtn.getAttribute("data-chrome-tab")); chromeRefresh(); return; }
+      if (e.target.closest("[data-chrome-new-tab]")) {
+        chromeState.tabs.push({ history: [], index: -1, title: "Nova guia", content: "", status: "" });
+        chromeState.active = chromeState.tabs.length - 1;
+        chromeRefresh();
+        var addr = $("chrome-address");
+        if (addr) addr.focus();
+        return;
+      }
+      if (e.target.closest("[data-chrome-back]")) { chromeGo(-1); return; }
+      if (e.target.closest("[data-chrome-fwd]")) { chromeGo(1); return; }
+      if (e.target.closest("[data-chrome-reload]")) {
+        var tab = chromeTab();
+        var entry = tab.index >= 0 ? tab.history[tab.index] : "";
+        if (!entry) { tab.content = ""; chromeRefresh(); }
+        else if (entry.indexOf("nova-busca:") === 0) chromeSearch(decodeURIComponent(entry.slice("nova-busca:".length)), true);
+        else chromeNavigate(entry, true);
+        return;
+      }
+      if (e.target.closest("[data-chrome-enable]")) {
+        setInternetAllowed(true, true);
+        var t2 = chromeTab();
+        t2.content = "";
+        chromeRefresh();
+        return;
+      }
+      if (e.target.closest("[data-chrome-read]")) {
+        var t3 = chromeTab();
+        var e3 = t3.index >= 0 ? t3.history[t3.index] : "";
+        if (e3 && e3.indexOf("nova-busca:") !== 0) chromeRead(e3);
+        return;
+      }
+      if (e.target.closest("[data-chrome-fav]")) {
+        var t4 = chromeTab();
+        var e4 = t4.index >= 0 ? t4.history[t4.index] : "";
+        if (!e4 || e4.indexOf("nova-busca:") === 0) {
+          showFeedback("Abra um site primeiro para favoritar no Chrome emulado.");
+          return;
+        }
+        var marks = chromeBookmarks();
+        if (marks.some(function (m) { return m.url === e4; })) {
+          learning().chromeBookmarks = marks.filter(function (m) { return m.url !== e4; });
+          showFeedback("Favorito removido do Chrome emulado.");
+        } else {
+          marks.push({ url: e4, title: t4.title || browserHost(e4) });
+          showFeedback("⭐ Favoritado no Chrome emulado, guardado neste ID.");
+        }
+        chromeRefresh();
+        return;
+      }
+      var chip = e.target.closest("[data-chrome-search-chip]");
+      if (chip) { chromeSearch(chip.getAttribute("data-chrome-search-chip")); return; }
+      var openBtn = e.target.closest("[data-chrome-open]");
+      if (openBtn) {
+        var u2 = openBtn.getAttribute("data-chrome-open");
+        if (u2 === "nova:filmes") { openFilmes(); return; }
+        chromeNavigate(u2);
+      }
+    });
+    desktop.addEventListener("submit", function (e) {
+      if (e.target && e.target.id === "chrome-form") {
+        e.preventDefault();
+        chromeNavigate($("chrome-address").value);
+      }
+    });
+  }
+  var playBtn = $("emu-android-play");
+  if (playBtn) playBtn.addEventListener("click", playOpenStore);
+  var chromeBtn = $("emu-pc-chrome");
+  if (chromeBtn) chromeBtn.addEventListener("click", chromeOpen);
 }
 
 /* ---------- Engenharia reversa com limites ----------
@@ -13389,6 +14637,8 @@ function initPerfil() {
   renderNotices();
   initBrowser();
   initEmulators();
+  initFilmes();
+  initPlayChrome();
   initInstall();
   initGemini();
   checkServer();
@@ -14743,6 +15993,15 @@ function detectSpecialIntent(text, chosenAgent) {
   }
   var generatingVideo = /(gere|gera|gerar|crie|cria|criar|faca|faz|fazer|anime|produza|monte|monta).{0,40}(video|animacao|clipe|personagem|avatar|mascote|boneco|app|jogo|site|imagem)/.test(p) ||
     !!speechIntentOf(text);
+  if (/(play store|playstore|loja de aplicativos|instalar (um )?app no (celular|emulador|android))/.test(p)) {
+    return { agent: "dev", special: { type: "playstore" } };
+  }
+  if (/chrome/.test(p) && /(emulador|pc|computador|abrir|abre)/.test(p)) {
+    return { agent: "dev", special: { type: "chrome-emu" } };
+  }
+  if (/(seekee|tela de filmes|abrir (os )?filmes|pesquisar filme igual|app de filme)/.test(p)) {
+    return { agent: "lupa", special: { type: "filmes", query: "" } };
+  }
   var wantsFilm = !generatingVideo &&
     (/(assistir|ver|quero ver).{0,30}(filme|serie)/.test(p) ||
      /(filme|serie).{0,40}(completo|gratis|online|dublado|legendado|assistir|traga|aqui)/.test(p) ||
@@ -14820,6 +16079,26 @@ function runSpecialIntent(result, text) {
   }
   if (special.type === "task") { runTask(text); return; }
   if (special.type === "youtube") { runYouTube(special.request); return; }
+  if (special.type === "filmes") {
+    openFilmes(special.query || "");
+    addMessage("lupa", "Abri a tela **🎬 Filmes e séries** aqui dentro, igual app de vídeo: pesquise pelo nome, ator ou clima, toque num pôster para ver a ficha, assistir ao **trailer aqui dentro** e descobrir **onde assistir legalmente**. Filme completo só oficial e gratuito — pirataria, nunca.");
+    renderTimeline(true);
+    return;
+  }
+  if (special.type === "playstore") {
+    setTab("emuladores");
+    playOpenStore();
+    addMessage("dev", "Abri a **▶️ Play Store dentro do celular emulado**: pesquise o app, veja a ficha, toque em **Instalar** — o ícone vai para a tela inicial e o app **abre rodando aqui dentro**, guardado no seu ID. Apps da Nova e versões web oficiais instalam de verdade neste emulador; APK nativo da loja real não roda em página gratuita, então nesses casos abre a versão web oficial, sem fingir.");
+    renderTimeline(true);
+    return;
+  }
+  if (special.type === "chrome-emu") {
+    setTab("emuladores");
+    chromeOpen();
+    addMessage("dev", "Abri o **🌐 Chrome dentro do PC emulado**: abas, barra de endereço/pesquisa, voltar, avançar, recarregar e favoritos. Sites reais abrem aqui dentro; os que bloqueiam embutir abrem em **leitura universal** com texto, imagens e links clicáveis — sem tela em branco. Login e compra só no site oficial.");
+    renderTimeline(true);
+    return;
+  }
   if (special.type === "emulator") {
     setTab("emuladores");
     addMessage("dev", "Abri os **Emuladores Android e PC** aqui dentro 📱🖥️ No Android simulado você toca nos apps, usa voltar/home/recentes e gira a tela; no PC simulado abre janela, minimiza, maximiza e usa a barra de tarefas. Rode os apps e sites que eu gerei, envie um HTML seu ou um APK para eu analisar por dentro. Limite honesto: APK nativo não roda em página — para isso é celular ou emulador no computador.");
@@ -16892,6 +18171,10 @@ function setPlusPanel(open) {
   btn.setAttribute("aria-label", open ? "Fechar opções da conversa" : "Abrir opções da conversa");
 }
 function initPlusPanel() {
+  var filmesBtn = $("open-filmes-btn");
+  if (filmesBtn) filmesBtn.addEventListener("click", function () { openFilmes(); });
+  var emuBtn = $("open-emu-btn");
+  if (emuBtn) emuBtn.addEventListener("click", function () { setTab("emuladores"); });
   var btn = $("plus-btn"), panel = $("plus-panel");
   if (!btn || !panel) return;
   btn.addEventListener("click", function () { setPlusPanel(panel.hidden); });
@@ -16904,7 +18187,7 @@ function initPlusPanel() {
     setPlusPanel(false);
   });
   /* Opção que navega ou abre outra tela: fecha o painel atrás dela. */
-  ["new-conversation-btn", "open-history-btn", "open-som-btn",
+  ["new-conversation-btn", "open-history-btn", "open-som-btn", "open-filmes-btn", "open-emu-btn",
    "call-mode-btn", "notices-btn", "clock-pill"].forEach(function (id) {
     var el = $(id);
     if (el) el.addEventListener("click", function () { setPlusPanel(false); });
