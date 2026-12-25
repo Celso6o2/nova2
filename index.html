@@ -854,6 +854,80 @@
   .street-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}
   .street-actions a.chip-btn{text-decoration:none}
   .street-empty{padding:6px 14px 14px;line-height:1.6}
+  /* Mapa e vista da rua grandes, com o CENTRO livre: nenhum botão,
+     selo ou minimapa no meio da foto/mapa. Controles só nos cantos,
+     discretos e recolhíveis, sem cobrir o chão onde se toca. */
+  #view-mapa .fn-wrap{max-width:1240px}
+  @media (max-width:860px){#view-mapa .wrap{padding-left:8px;padding-right:8px}}
+  .map-panel{padding:14px}
+  @media (max-width:560px){.map-panel{padding:10px}}
+  #map-canvas{height:clamp(540px,80dvh,880px)}
+  @media (max-width:560px){#map-canvas{height:max(500px,74dvh)}}
+  .map-wrap.map-fake-full{position:fixed;inset:0;z-index:9998;border-radius:0;border:0}
+  .map-wrap.map-fake-full #map-canvas{height:100dvh}
+  .map-wrap:fullscreen{background:var(--surface)}
+  .map-wrap:fullscreen #map-canvas{height:100%}
+  .map-full-btn{position:absolute;left:10px;top:10px;z-index:7;background:rgba(10,14,35,.86);
+    color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;
+    font-weight:800;font-size:13.5px;min-height:44px;backdrop-filter:blur(4px)}
+  .map-rain-badge{top:62px}
+  .street-view{border-radius:20px}
+  .street-stage{height:clamp(520px,84dvh,920px);aspect-ratio:auto;margin-top:10px}
+  @media (max-width:560px){
+    .street-stage{height:max(480px,78dvh);aspect-ratio:auto}
+    .street-stage.street-fake-full{height:100dvh}
+  }
+  .street-stage.street-fake-full{height:100dvh}
+  .street-photo-wrap{position:absolute;inset:0;overflow:hidden;background:#0b1026}
+  .street-photo-wrap::before{content:"";position:absolute;inset:-28px;
+    background-image:var(--street-bg,none);background-size:cover;background-position:center;
+    filter:blur(24px) brightness(.5) saturate(1.1);opacity:.9}
+  .street-stage.is-pano .street-photo-wrap::before{display:none}
+  .street-photo{position:relative;z-index:1;background:transparent;
+    transition:filter .35s ease}
+  .street-photo-wrap{transition:filter .35s ease}
+  .street-walk-hint{display:none !important}
+  .street-hint-bar{left:10px;top:10px;max-width:calc(100% - 84px);opacity:.94}
+  .street-stage.walked .street-hint-bar{opacity:.55}
+  .street-join-notice{left:10px;right:70px;top:54px;transform:none;text-align:left;
+    max-width:560px}
+  .street-loading{left:auto;right:70px;top:10px;transform:none;max-width:calc(100% - 150px)}
+  .street-jump-warn{position:absolute;left:10px;right:70px;top:54px;z-index:6;
+    background:rgba(69,26,3,.96);color:#fff;border:1.5px solid #f59e0b;border-radius:16px;
+    padding:12px 14px;max-width:620px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .street-jump-warn p{margin:0 0 10px;line-height:1.5;font-size:14.5px}
+  .street-jump-warn .street-jump-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .street-jump-warn .chip-btn{background:rgba(255,255,255,.14);color:#fff;
+    border-color:rgba(255,255,255,.4);min-height:48px;padding:10px 16px;font-weight:800}
+  .street-jump-warn .chip-btn.solid{background:#f59e0b;color:#1c1005;border-color:transparent}
+  .street-minimap{width:104px;height:72px;opacity:.92}
+  @media (max-width:560px){.street-minimap{width:76px;height:54px}}
+  .street-stage-tools{top:10px;right:10px;bottom:auto;flex-direction:column;align-items:flex-end}
+  .street-stage-tools .chip-btn{width:48px;height:48px;min-width:48px;min-height:48px;
+    padding:0;border-radius:14px;background:rgba(10,14,35,.8);backdrop-filter:blur(4px);
+    font-size:17px}
+  .street-stage.controls-collapsed .street-tool-extra,
+  .street-stage.controls-collapsed .street-hint-bar,
+  .street-stage.controls-collapsed .street-minimap{display:none !important}
+  .street-deadend-bar{margin:12px 14px 0;border:1px solid #d97706;border-radius:16px;
+    padding:14px 16px;line-height:1.55;background:var(--surface-alt)}
+  .street-deadend-bar p{margin:0 0 12px}
+  .street-deadend-bar .street-deadend-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .street-deadend-bar .chip-btn{min-height:48px;padding:10px 16px;font-weight:700}
+  .street-deadend-infull{position:absolute;left:10px;right:70px;bottom:10px;z-index:6;
+    margin:0;background:rgba(10,14,35,.95);color:#fff;max-width:620px}
+  .street-deadend-infull .chip-btn{background:rgba(255,255,255,.14);color:#fff;
+    border-color:rgba(255,255,255,.4)}
+  .street-deadend-infull .chip-btn.solid{background:var(--accent);
+    color:var(--on-accent);border-color:transparent}
+  .street-brightness{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:12px 14px 0;font-size:14px;font-weight:700}
+  .street-brightness input[type=range]{flex:1 1 150px;min-width:130px;
+    accent-color:var(--accent);min-height:40px}
+  .street-brightness .bright-note{color:var(--dim);font-weight:600;font-size:13.5px}
+  @media (prefers-reduced-motion:reduce){
+    .street-photo,.street-photo-wrap{transition:none}
+  }
   /* Filmes e séries (busca estilo app de vídeo: pôsteres, ficha, trailer) */
   .film-search{display:flex;gap:8px;margin-top:14px}
   .film-search input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9999px;padding:13px 18px;font:inherit;font-size:16px;background:var(--surface);color:var(--text);min-height:52px}
@@ -2010,10 +2084,11 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <p class="hint" id="map-status" role="status">Busque um lugar, use sua localização ou peça na conversa: “rota de casa ao trabalho”.</p>
       </section>
 
-      <section class="panel" aria-labelledby="map-title">
+      <section class="panel map-panel" aria-labelledby="map-title">
         <h3 id="map-title">Mapa ao vivo: 2D, 3D e vista da rua</h3>
-        <div class="map-wrap">
+        <div class="map-wrap" id="map-wrap">
           <div id="map-canvas" aria-label="Mapa interativo"></div>
+          <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶ Tela cheia</button>
           <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
           <div class="map-rain-badge" id="map-rain-badge" hidden></div>
         </div>
@@ -2021,6 +2096,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-full-mode">⛶ Mapa em tela cheia</button>
         </div>
         <div class="panel-actions">
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
@@ -20096,7 +20172,7 @@ var mapState = {
   simulating: false, simTimer: null, simMeters: 0, nearAnchor: null,
   routeAlternatives: []
 };
-var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {}, keepView: false, enterZoom: 0, refocus: false, walkedOnce: false, applyView: null, joining: false, joinNotice: "", deadEnd: 0, triedEnds: {}, photoAspect: 0 };
+var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {}, keepView: false, enterZoom: 0, refocus: false, walkedOnce: false, applyView: null, joining: false, joinNotice: "", deadEnd: 0, triedEnds: {}, photoAspect: 0, brightness: null, autoBrightness: 1, brightCache: {}, showMinimap: true, controlsCollapsed: false, pendingJump: null, jumpConfirmed: "" };
 function savedPlaces() {
   if (!state.profile) return [];
   if (!state.profile.savedPlaces) state.profile.savedPlaces = [];
@@ -20264,12 +20340,22 @@ function streetFetchJson(url, ms) {
       .then(once);
   });
 }
+function streetPhotoHour(raw) {
+  var m = String(raw || "").match(/[T ](\d{1,2}):\d{2}/);
+  return m ? Number(m[1]) : null;
+}
+function streetIsNight(hour) {
+  return hour != null && (hour < 6 || hour >= 19);
+}
 function streetPhotoScore(p) {
   var ageDays = p.date
     ? Math.max(0, (Date.now() - Date.parse(p.date)) / 86400000) : 3650;
   var score = p.dist + Math.min(420, ageDays * 0.12);
   if (p.pano) score -= 90; /* foto 360 vale mais: dá para girar */
   if (p.width && p.width < 1600) score += 40;
+  /* Rua clara primeiro: foto de noite só se não houver de dia perto. */
+  if (streetIsNight(p.hour)) score += 150;
+  else if (p.hour != null && (p.hour < 8 || p.hour >= 17)) score += 45;
   return score;
 }
 function kartaPhoto(row, place) {
@@ -20282,6 +20368,7 @@ function kartaPhoto(row, place) {
     license: "CC BY-SA", lat: lat, lng: lng, url: url,
     thumb: row.imageThUrl || row.imageLthUrl || url,
     date: String(row.shotDate || row.dateAdded || "").slice(0, 10),
+    hour: streetPhotoHour(row.shotDate || row.dateAdded),
     heading: isFinite(Number(row.heading)) ? Number(row.heading) : null,
     sequenceId: String(row.sequenceId || ""),
     seqIndex: isFinite(Number(row.sequenceIndex)) ? Number(row.sequenceIndex) : null,
@@ -20340,6 +20427,7 @@ function fetchPanoramaxCandidates(place) {
         lat: lat, lng: lng, url: url,
         thumb: (assets.thumb && assets.thumb.href) || url,
         date: String(props.datetime || props.datetimetz || "").slice(0, 10),
+        hour: streetPhotoHour(props.datetime || props.datetimetz),
         heading: isFinite(Number(props["view:azimuth"]))
           ? Number(props["view:azimuth"]) : null,
         sequenceId: String(f.collection || ""),
@@ -20391,7 +20479,7 @@ function thinStreetWalk(ordered, start) {
   if (startPos < 0) return { photos: [start], index: 0 };
   var forward = [ordered[startPos]], last = ordered[startPos];
   for (var i = startPos + 1; i < ordered.length && forward.length < 60; i++) {
-    if (haversineKm(last, ordered[i]) * 1000 >= 14) {
+    if (haversineKm(last, ordered[i]) * 1000 >= 11) {
       forward.push(ordered[i]);
       last = ordered[i];
     }
@@ -20399,7 +20487,7 @@ function thinStreetWalk(ordered, start) {
   var backward = [];
   last = ordered[startPos];
   for (var k = startPos - 1; k >= 0 && backward.length < 60; k--) {
-    if (haversineKm(last, ordered[k]) * 1000 >= 14) {
+    if (haversineKm(last, ordered[k]) * 1000 >= 11) {
       backward.unshift(ordered[k]);
       last = ordered[k];
     }
@@ -20539,6 +20627,132 @@ function streetPhotoAddress(photo) {
       show(text);
     }).catch(function () { streetState.addressCache[key] = ""; });
 }
+/* Foto escura (túnel, noite, sombra): mede a luz da própria foto e
+   clareia a exposição de forma suave e automática — é a mesma foto
+   real, só mais clara. Se a fonte não deixar medir, usa o horário da
+   foto. O usuário pode ajustar no controle de brilho ou no ☀. */
+function streetBrightnessValue() {
+  return streetState.brightness != null
+    ? streetState.brightness : (streetState.autoBrightness || 1);
+}
+function applyStreetBrightness() {
+  var img = $("street-photo-img"), wrap = $("street-photo-wrap");
+  var photo = streetState.photos[streetState.index];
+  if (!img || !photo) return;
+  var b = streetBrightnessValue();
+  var f = "brightness(" + b.toFixed(2) + ") contrast(" +
+    (b > 1.12 ? "1.04" : "1.02") + ") saturate(1.05)";
+  if (photo.pano && wrap) { wrap.style.filter = f; img.style.filter = "none"; }
+  else { img.style.filter = f; if (wrap) wrap.style.filter = "none"; }
+  var slider = $("street-brightness-range");
+  if (slider && document.activeElement !== slider) {
+    slider.value = String(Math.round(b * 100));
+  }
+  var note = $("street-bright-note");
+  if (note) {
+    note.textContent = streetState.brightness != null
+      ? "Brilho manual: " + Math.round(b * 100) + "%"
+      : (b > 1.14
+        ? "Foto escura: clareei a exposição automaticamente (" +
+          Math.round(b * 100) + "%). É a mesma foto real."
+        : "Brilho automático ligado.");
+  }
+}
+function streetAutoBrightnessFor(photo, lum, darkShare) {
+  if (lum == null) {
+    if (streetIsNight(photo.hour)) return 1.32;
+    if (photo.hour != null && (photo.hour < 8 || photo.hour >= 17)) return 1.16;
+    return 1.05;
+  }
+  var b = lum >= 0.44 ? 1.03 : lum >= 0.34 ? 1.14 : lum >= 0.24 ? 1.28
+    : lum >= 0.15 ? 1.42 : 1.55;
+  if (darkShare > 0.55 && b < 1.4) b = 1.4;
+  return b;
+}
+function analyzeStreetBrightness(photo, applyIfCurrent) {
+  if (!photo) return;
+  function settle(value) {
+    streetState.brightCache[photo.url] = value;
+    var current = streetState.photos[streetState.index];
+    if (applyIfCurrent && current && current.url === photo.url) {
+      streetState.autoBrightness = value;
+      applyStreetBrightness();
+    }
+  }
+  if (streetState.brightCache[photo.url] != null) {
+    settle(streetState.brightCache[photo.url]);
+    return;
+  }
+  /* Provisório pelo horário, para não piscar escuro e depois clarear. */
+  if (applyIfCurrent) {
+    streetState.autoBrightness = streetAutoBrightnessFor(photo, null, 0);
+    applyStreetBrightness();
+  }
+  var probe = new Image();
+  try { probe.crossOrigin = "anonymous"; } catch (e) {}
+  probe.onload = function () {
+    try {
+      var canvas = document.createElement("canvas");
+      canvas.width = 64; canvas.height = 36;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(probe, 0, 0, 64, 36);
+      var data = ctx.getImageData(0, 0, 64, 36).data;
+      var sum = 0, dark = 0, count = 0;
+      for (var i = 0; i < data.length; i += 16) {
+        var lum = (0.2126 * data[i] + 0.7152 * data[i + 1] +
+          0.0722 * data[i + 2]) / 255;
+        sum += lum; count++;
+        if (lum < 0.16) dark++;
+      }
+      settle(streetAutoBrightnessFor(photo, sum / Math.max(1, count),
+        dark / Math.max(1, count)));
+    } catch (e) {
+      settle(streetAutoBrightnessFor(photo, null, 0));
+    }
+  };
+  probe.onerror = function () {
+    settle(streetAutoBrightnessFor(photo, null, 0));
+  };
+  probe.src = photo.thumb || photo.url;
+}
+/* Antes de andar: a próxima foto é mesmo o passo seguinte? Se houver
+   buraco grande (túnel sem foto, trecho faltando), troca de sequência,
+   de fonte ou de data, avisa ANTES e só atravessa com confirmação —
+   nunca teletransporta em silêncio de dentro do túnel para fora. */
+function streetStepWarning(from, to) {
+  if (!from || !to) return null;
+  var gap = haversineKm(from, to) * 1000;
+  var seqChange = from.source !== to.source ||
+    !!(from.sequenceId && to.sequenceId &&
+      from.sequenceId !== to.sequenceId);
+  var dateChange = !!(from.date && to.date && from.date !== to.date);
+  var seqJump = !seqChange && from.seqIndex != null && to.seqIndex != null &&
+    Math.abs(to.seqIndex - from.seqIndex) > 30;
+  if (gap <= 55 && !seqChange && !dateChange && !seqJump) return null;
+  var parts = [];
+  if (gap > 55) {
+    parts.push("a próxima foto fica a " + fmtDistance(gap) +
+      " daqui — há um trecho sem fotos no meio (pode ser túnel, " +
+      "cruzamento ou falha de GPS de quem fotografou)");
+  } else {
+    parts.push("a próxima foto fica a " + fmtDistance(gap) + " daqui");
+  }
+  if (seqChange || dateChange) {
+    parts.push("e é de outro trajeto: foto de " +
+      (fmtPhotoDate(to.date) || "data não informada") + " (" + to.source +
+      "), antes era " + (fmtPhotoDate(from.date) || "sem data") +
+      " (" + from.source + ")");
+  } else if (seqJump) {
+    parts.push("e faltam fotos no meio desta sequência");
+  }
+  return {
+    gap: gap,
+    key: from.url + ">" + to.url,
+    text: "Atenção: " + parts.join(" ") +
+      ". Se continuar, a cena pode mudar de uma vez (por exemplo, " +
+      "sair do túnel de repente). Quer atravessar esse trecho mesmo assim?"
+  };
+}
 function renderStreetView(message) {
   var box = $("street-view");
   if (!box) return;
@@ -20555,10 +20769,10 @@ function renderStreetView(message) {
   var html = '<div class="street-head"><h4>📷 Vista da rua de verdade' +
     (place ? " — " + esc(place.name) : "") + "</h4>" +
     "<p>Foto real da rua, como na vida real — não é o prédio desenhado do 3D. " +
-    "Sem apertar botão: <strong>arraste</strong> com o mouse ou o dedo para girar a câmera, " +
-    "<strong>clique ou toque no chão da rua</strong> para andar para frente, " +
-    "roda do mouse ou pinça para zoom e setas do teclado para andar e girar. " +
-    "Você anda foto a foto, em ordem, pelo mesmo trajeto; no fim dele eu emendo sozinha na continuação da rua e aviso se a data mudar. A foto abre inteira, sem corte: dê zoom para olhar de perto e toque em “Ver inteira” para voltar." +
+    "O meio da foto fica livre: <strong>arraste</strong> com o mouse ou o dedo para girar a câmera e " +
+    "<strong>clique ou toque no chão da rua</strong> para andar para frente, uma foto de cada vez, em ordem, pelo mesmo trajeto. " +
+    "Os controles ficam só nos cantos (o botão ⋯ recolhe todos). Se houver um buraco nas fotos — túnel ou trecho sem foto — eu aviso antes de atravessar, sem salto de cena. " +
+    "Foto escura eu clareio automaticamente. A foto abre inteira, sem corte; para ficar bem maior, toque em <strong>Tela cheia</strong> (no celular, vire o aparelho deitado)." +
     (placeInfo ? "<br><strong>Ponto pedido:</strong> " + esc(placeInfo) : "") +
     "</p></div>";
   if (targets.length > 1) {
@@ -20584,50 +20798,68 @@ function renderStreetView(message) {
     var startPhoto = streetState.photos[streetState.startIndex] || photo;
     var dateText = fmtPhotoDate(photo.date);
     var walked = haversineKm(startPhoto, photo) * 1000;
+    var jumpWarn = streetState.pendingJump &&
+      streetState.pendingJump.fromIndex === streetState.index
+      ? streetState.pendingJump : null;
+    var deadHtml = streetState.deadEnd
+      ? '<div class="street-deadend-bar' +
+        (streetState.fakeFull ? " street-deadend-infull" : "") +
+        '" role="group" aria-label="Fim das fotos desta rua aqui">' +
+        "<p><strong>Aqui acabam as fotos de rua que achei</strong> " +
+        (streetState.deadEnd > 0 ? "para frente" : "para trás") +
+        ", mesmo procurando a continuação perto daqui. Não vou inventar uma foto.</p>" +
+        '<div class="street-deadend-actions">' +
+        '<button type="button" class="chip-btn solid" id="street-dead-back">' +
+        (streetState.deadEnd > 0 ? "← Voltar andando" : "Andar para frente →") + "</button>" +
+        '<button type="button" class="chip-btn" id="street-dead-nearby">📷 Procurar rua perto</button>' +
+        '<button type="button" class="chip-btn" id="street-dead-map">🗺️ Abrir no mapa</button>' +
+        "</div></div>" : "";
     html += '<div class="street-stage' + (streetState.walkedOnce ? " walked" : "") +
       (streetState.fakeFull ? " street-fake-full" : "") +
+      (photo.pano ? " is-pano" : "") +
+      (streetState.controlsCollapsed ? " controls-collapsed" : "") +
       '" id="street-stage" tabindex="0" role="group" ' +
       'aria-label="Foto real da rua. Arraste para girar a câmera, clique no chão para andar para frente, ' +
       'seta para cima anda, seta para baixo volta, setas laterais giram.">' +
+      '<div class="street-photo-wrap" id="street-photo-wrap" style="--street-bg:url(\'' +
+      esc(String(photo.thumb || photo.url).replace(/'/g, "%27")) + '\')">' +
       '<img class="street-photo" id="street-photo-img" src="' + esc(photo.url) +
       '" alt="Foto real da rua perto de ' +
-      esc(place ? place.name : "lugar escolhido") + '" draggable="false">' +
-      '<div class="street-hint-bar" id="street-hint-bar">Arraste para girar · clique no chão para andar</div>' +
+      esc(place ? place.name : "lugar escolhido") + '" draggable="false"></div>' +
+      '<div class="street-hint-bar" id="street-hint-bar">Arraste para girar · toque no chão para andar</div>' +
       '<div class="street-ground-marker" id="street-ground-marker" aria-hidden="true"></div>' +
-      (streetState.deadEnd ? "" :
-        '<div class="street-walk-hint" aria-hidden="true"><span class="chev">' +
-        '<svg width="26" height="14" viewBox="0 0 26 14" fill="none">' +
-        '<path d="M3 11 L13 3 L23 11" stroke="#fff" stroke-width="3.4" ' +
-        'stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-        "<span>clique no chão</span></div>") +
-      (streetState.joinNotice
-        ? '<div class="street-join-notice" role="status">' +
-          esc(streetState.joinNotice) + "</div>" : "") +
-      (streetState.deadEnd
-        ? '<div class="street-deadend" role="group" aria-label="Fim das fotos desta rua aqui">' +
-          "<p><strong>Aqui acabam as fotos de rua que achei</strong> " +
-          (streetState.deadEnd > 0 ? "para frente" : "para trás") +
-          ", mesmo procurando a continuação perto daqui. Não vou inventar uma foto.</p>" +
-          '<div class="street-deadend-actions">' +
-          '<button type="button" class="chip-btn solid" id="street-dead-back">' +
-          (streetState.deadEnd > 0 ? "← Voltar andando" : "Andar para frente →") + "</button>" +
-          '<button type="button" class="chip-btn" id="street-dead-nearby">📷 Procurar rua perto</button>' +
-          '<button type="button" class="chip-btn" id="street-dead-map">🗺️ Abrir no mapa</button>' +
-          "</div></div>" : "") +
+      (jumpWarn
+        ? '<div class="street-jump-warn" role="alertdialog" ' +
+          'aria-label="Aviso de trecho sem fotos">' +
+          "<p>⚠️ <strong>" + esc(jumpWarn.text) + "</strong></p>" +
+          '<div class="street-jump-actions">' +
+          '<button type="button" class="chip-btn solid" id="street-jump-go">Continuar mesmo assim →</button>' +
+          '<button type="button" class="chip-btn" id="street-jump-stay">Ficar aqui</button>' +
+          "</div></div>"
+        : (streetState.joinNotice
+          ? '<div class="street-join-notice" role="status">' +
+            esc(streetState.joinNotice) + "</div>" : "")) +
       '<div class="street-loading" id="street-loading" hidden>Carregando a próxima foto…</div>' +
-      streetMinimapHtml(place, photo) +
+      (streetState.showMinimap ? streetMinimapHtml(place, photo) : "") +
+      (streetState.fakeFull ? deadHtml : "") +
       '<div class="street-stage-tools">' +
-      '<button type="button" class="chip-btn" id="street-zoom-out" aria-label="Diminuir zoom da foto">−</button>' +
-      '<button type="button" class="chip-btn" id="street-zoom-in" aria-label="Aumentar zoom da foto">+</button>' +
-      '<button type="button" class="chip-btn" id="street-fit" aria-label="Ver a foto inteira, sem corte">⌂<span class="street-full-label"> Ver inteira</span></button>' +
-      '<button type="button" class="chip-btn" id="street-full" aria-label="Tela cheia">⛶<span class="street-full-label"> Tela cheia</span></button>' +
+      '<button type="button" class="chip-btn" id="street-tools-toggle" ' +
+      'aria-label="Mostrar ou esconder os controles dos cantos" aria-expanded="' +
+      (streetState.controlsCollapsed ? "false" : "true") + '">⋯</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-zoom-in" aria-label="Aumentar zoom da foto" title="Zoom +">+</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-zoom-out" aria-label="Diminuir zoom da foto" title="Zoom −">−</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-fit" aria-label="Ver a foto inteira, sem corte" title="Ver inteira">⌂</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-bright-btn" aria-label="Ajustar o brilho da foto" title="Brilho da foto">☀</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-minimap-btn" aria-label="Mostrar ou esconder o minimapa do canto" title="Minimapa">🗺</button>' +
+      '<button type="button" class="chip-btn street-tool-extra" id="street-full" aria-label="Foto em tela cheia" title="Tela cheia">⛶</button>' +
       "</div></div>" +
+      (streetState.fakeFull ? "" : deadHtml) +
       '<p class="street-caption"><strong>Foto ' + (streetState.index + 1) + " de " +
       streetState.photos.length + " neste caminho</strong>" +
       (dateText ? " · tirada em <strong>" + dateText + "</strong>" : "") +
-      " · a " + fmtDistance(photo.dist) + " do ponto marcado (✕ no minimapa)" +
+      " · a " + fmtDistance(photo.dist) + " do ponto marcado" +
       (compassText(photo.heading) ? " · " + compassText(photo.heading) : "") +
-      (photo.pano ? " · <strong>foto 360°</strong>: arraste para girar ao redor e clique no chão para andar" : " · foto inteira, sem corte: pinça ou roda do mouse dá zoom, arrastando você olha de perto, “Ver inteira” volta, e clique no chão anda") +
+      (photo.pano ? " · <strong>foto 360°</strong>: arraste para girar ao redor e toque no chão para andar" : " · foto inteira, sem corte: pinça ou roda do mouse dá zoom, “⌂” no canto volta a ver inteira, e tocar no chão anda") +
       "<br>Teclado: <strong>↑</strong> anda · <strong>↓</strong> volta · <strong>← →</strong> gira · " +
       "<strong>+ −</strong> zoom. No celular, toque no chão para andar e toque com dois dedos para voltar. " +
       "Os botões abaixo são só reserva." +
@@ -20637,9 +20869,16 @@ function renderStreetView(message) {
       "<br>Fonte: foto real de rua do <a href=\"" + esc(photo.sourceUrl) +
       "\" target=\"_blank\" rel=\"noopener\">" + esc(photo.source) + "</a> (" +
       esc(photo.license) + "). Confira a data: a rua pode ter mudado desde a foto.</p>" +
+      '<div class="street-brightness">' +
+      '<label for="street-brightness-range">☀ Brilho da foto</label>' +
+      '<input type="range" id="street-brightness-range" min="80" max="170" step="5" value="' +
+      Math.round(streetBrightnessValue() * 100) + '">' +
+      '<button type="button" class="chip-btn" id="street-bright-auto">Automático</button>' +
+      '<span class="bright-note" id="street-bright-note"></span></div>' +
       '<div class="street-actions">' +
       '<button type="button" class="chip-btn" id="street-prev">← Voltar andando</button>' +
       '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua →</button>' +
+      '<button type="button" class="chip-btn solid" id="street-full-2">⛶ Tela cheia (foto bem maior)</button>' +
       '<button type="button" class="chip-btn" id="street-back-point">📍 Voltar ao ponto</button>' +
       '<button type="button" class="chip-btn" id="street-newest">🕐 Trajeto mais novo</button>' +
       '<button type="button" class="chip-btn" id="street-nearest">📍 Trajeto mais perto</button>' +
@@ -20699,6 +20938,60 @@ function renderStreetView(message) {
   streetPreload(streetState.photos[streetState.index - 2]);
   streetPhotoAddress(current);
   initStreetStage(current);
+  analyzeStreetBrightness(current, true);
+  analyzeStreetBrightness(streetState.photos[streetState.index + 1], false);
+  analyzeStreetBrightness(streetState.photos[streetState.index - 1], false);
+  var toolsToggle = $("street-tools-toggle");
+  if (toolsToggle) toolsToggle.addEventListener("click", function () {
+    streetState.controlsCollapsed = !streetState.controlsCollapsed;
+    var stageEl = $("street-stage");
+    if (stageEl) stageEl.classList.toggle("controls-collapsed",
+      streetState.controlsCollapsed);
+    toolsToggle.setAttribute("aria-expanded",
+      streetState.controlsCollapsed ? "false" : "true");
+  });
+  var minimapBtn = $("street-minimap-btn");
+  if (minimapBtn) minimapBtn.addEventListener("click", function () {
+    streetState.showMinimap = !streetState.showMinimap;
+    streetState.keepView = true;
+    renderStreetView();
+  });
+  var brightBtn = $("street-bright-btn");
+  if (brightBtn) brightBtn.addEventListener("click", function () {
+    var steps = [null, 1.15, 1.35, 1.55, 0.95];
+    var at = steps.indexOf(streetState.brightness);
+    streetState.brightness = steps[(at + 1) % steps.length];
+    applyStreetBrightness();
+    showFeedback(streetState.brightness == null
+      ? "Brilho automático ligado: foto escura eu clareio sozinha."
+      : "Brilho da foto em " + Math.round(streetState.brightness * 100) + "%.",
+      4000);
+  });
+  var brightRange = $("street-brightness-range");
+  if (brightRange) brightRange.addEventListener("input", function () {
+    streetState.brightness = Number(brightRange.value) / 100;
+    applyStreetBrightness();
+  });
+  var brightAuto = $("street-bright-auto");
+  if (brightAuto) brightAuto.addEventListener("click", function () {
+    streetState.brightness = null;
+    analyzeStreetBrightness(
+      streetState.photos[streetState.index], true);
+    applyStreetBrightness();
+  });
+  var jumpGo = $("street-jump-go"), jumpStay = $("street-jump-stay");
+  if (jumpGo) jumpGo.addEventListener("click", function () {
+    var pending = streetState.pendingJump;
+    if (!pending) return;
+    streetState.jumpConfirmed = pending.key;
+    streetState.pendingJump = null;
+    goStreet(pending.delta);
+  });
+  if (jumpStay) jumpStay.addEventListener("click", function () {
+    streetState.pendingJump = null;
+    streetState.keepView = true;
+    renderStreetView();
+  });
   var prev = $("street-prev"), next = $("street-next");
   if (prev) prev.addEventListener("click", function () { goStreet(-1); });
   if (next) next.addEventListener("click", function () { goStreet(1); });
@@ -20732,6 +21025,8 @@ function renderStreetView(message) {
     streetState.view = { scale: 1, x: 0, y: 0 };
     streetState.joinNotice = "";
     streetState.deadEnd = 0;
+    streetState.pendingJump = null;
+    streetState.jumpConfirmed = "";
     renderStreetView();
   });
   maybePrefetchStreetExtension();
@@ -20773,11 +21068,12 @@ function initStreetStage(photo) {
     }
     streetState.viewFor = photo.url;
   }
-  if (photo.pano) {
+  var photoWrap = $("street-photo-wrap");
+  if (photo.pano && photoWrap) {
     /* Foto 360: a imagem equirretangular se repete na horizontal e
        arrastar gira ao redor sem parar (dá a volta completa). */
-    stage.style.backgroundImage = "url(" + photo.url + ")";
-    stage.style.backgroundRepeat = "repeat-x";
+    photoWrap.style.backgroundImage = "url(" + photo.url + ")";
+    photoWrap.style.backgroundRepeat = "repeat-x";
     img.style.opacity = "0";
   }
   function contentSize() {
@@ -20796,9 +21092,9 @@ function initStreetStage(photo) {
     var maxY = Math.max(0, (cs.h * v.scale - stage.clientHeight) / 2);
     if (!photo.pano) v.x = Math.max(-maxX, Math.min(maxX, v.x));
     v.y = Math.max(-maxY, Math.min(maxY, v.y));
-    if (photo.pano) {
-      stage.style.backgroundSize = "auto " + Math.round(100 * v.scale) + "%";
-      stage.style.backgroundPosition = v.x + "px calc(50% + " + v.y + "px)";
+    if (photo.pano && photoWrap) {
+      photoWrap.style.backgroundSize = "auto " + Math.round(100 * v.scale) + "%";
+      photoWrap.style.backgroundPosition = v.x + "px calc(50% + " + v.y + "px)";
     } else {
       img.style.transform = "translate(" + v.x + "px," + v.y + "px) scale(" + v.scale + ")";
     }
@@ -20856,7 +21152,8 @@ function initStreetStage(photo) {
     inertiaId = 0;
   }
   stage.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button") || e.target.closest(".street-deadend")) return;
+    if (e.target.closest("button") || e.target.closest(".street-jump-warn") ||
+        e.target.closest(".street-stage-tools")) return;
     stopInertia();
     stage.classList.remove("moving");
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -20942,6 +21239,7 @@ function initStreetStage(photo) {
       /* Clique/toque curto: no chão anda; em cima, só chama a atenção
          para a dica (arrastar é que gira). */
       var rel = relPos(e);
+      if (streetState.pendingJump) return;
       if (rel.y >= 0.52 && rel.y <= 1.08) {
         if (g.shift) { goStreet(-1); return; }
         goStreet(1);
@@ -20984,7 +21282,7 @@ function initStreetStage(photo) {
     apply();
   }, { passive: false });
   stage.addEventListener("dblclick", function (e) {
-    if (e.target.closest("button") || e.target.closest(".street-minimap")) return;
+    if (e.target.closest("button") || e.target.closest(".street-jump-warn")) return;
     /* No chão, clique duplo já andou duas vezes; zoom é na parte de cima. */
     if (relPos(e).y >= 0.52) return;
     stage.classList.add("moving");
@@ -21003,7 +21301,11 @@ function initStreetStage(photo) {
       apply();
       setTimeout(function () { stage.classList.remove("moving"); }, 420);
     }
-    if (key === "ArrowUp" || key === "w" || key === "W" || key === " ") {
+    if (key === "Enter" && streetState.pendingJump) {
+      e.preventDefault();
+      var jumpGoBtn = $("street-jump-go");
+      if (jumpGoBtn) jumpGoBtn.click();
+    } else if (key === "ArrowUp" || key === "w" || key === "W" || key === " ") {
       e.preventDefault(); goStreet(1);
     } else if (key === "ArrowDown" || key === "s" || key === "S") {
       e.preventDefault(); goStreet(-1);
@@ -21046,20 +21348,29 @@ function initStreetStage(photo) {
     streetState.fakeFull = !!on;
     stage.classList.toggle("street-fake-full", !!on);
     document.body.style.overflow = on ? "hidden" : "";
-    var label = full && full.querySelector(".street-full-label");
-    if (label) label.textContent = on ? " Sair" : " Tela cheia";
+    var bigBtn = $("street-full-2");
+    if (bigBtn) bigBtn.textContent = on
+      ? "✕ Sair da tela cheia" : "⛶ Tela cheia (foto bem maior)";
+    var cornerBtn = $("street-full");
+    if (cornerBtn) {
+      cornerBtn.textContent = on ? "✕" : "⛶";
+      cornerBtn.setAttribute("aria-label",
+        on ? "Sair da tela cheia" : "Foto em tela cheia");
+    }
     requestAnimationFrame(apply);
     try { stage.focus({ preventScroll: true }); } catch (err) {}
   }
   streetState.setFakeFull = setStreetFakeFull;
-  var full = $("street-full");
-  if (full) {
-    var fl = full.querySelector(".street-full-label");
-    if (fl && streetState.fakeFull) fl.textContent = " Sair";
-    full.addEventListener("click", function () {
+  ["street-full", "street-full-2"].forEach(function (id) {
+    var btn = $(id);
+    if (!btn) return;
+    if (streetState.fakeFull) {
+      btn.textContent = id === "street-full" ? "✕" : "✕ Sair da tela cheia";
+    }
+    btn.addEventListener("click", function () {
       setStreetFakeFull(!streetState.fakeFull);
     });
-  }
+  });
   if (streetState.fakeFull) document.body.style.overflow = "hidden";
   stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 }
@@ -21141,11 +21452,12 @@ function streetContinuationCandidates(dir) {
       var diff = streetAngleDiff(toCand, bearing);
       var ahead = gap * Math.cos(diff * Math.PI / 180);
       var lateral = Math.abs(gap * Math.sin(diff * Math.PI / 180));
-      if (ahead < 5 || lateral > 110) return; /* outra rua / para trás */
+      if (ahead < 5 || lateral > 80) return; /* outra rua / para trás */
       var seqKey = cand.sequenceId ? cand.source + "|" + cand.sequenceId : "";
       var dateDays = (cand.date && end.date)
         ? Math.abs(Date.parse(cand.date) - Date.parse(end.date)) / 86400000 : 900;
-      var score = gap + lateral * 2.2 + Math.min(180, dateDays * 0.25);
+      var score = gap * 1.5 + lateral * 2.4 + Math.min(180, dateDays * 0.25);
+      if (streetIsNight(cand.hour) && !streetIsNight(end.hour)) score += 110;
       if (seqKey && seqKey === endSeq) score -= 160;      /* mesma sequência: perfeito */
       else if (seqKey && existingSeqs[seqKey]) score += 220; /* já passamos por ela */
       if (cand.source !== end.source) score += 35;
@@ -21172,9 +21484,13 @@ function streetSpliceContinuation(dir, cand, gap) {
     if (at < 0) { ordered = [cand]; at = 0; }
     var existingUrls = {};
     streetState.photos.forEach(function (ph) { existingUrls[ph.url] = 1; });
-    var segment = [], maxAhead = 0, lastKept = end;
+    var segment = [], maxAhead = 0, lastKept = end, stopped = false;
     ordered.slice(at).forEach(function (ph) {
-      if (existingUrls[ph.url] || segment.length >= 80) return;
+      if (stopped || existingUrls[ph.url] || segment.length >= 80) return;
+      if (segment.length && haversineKm(lastKept, ph) * 1000 > 450) {
+        stopped = true; /* buraco enorme: para aqui, sem teletransporte */
+        return;
+      }
       var d = haversineKm(end, ph) * 1000;
       var diff = streetAngleDiff(streetBearing(end, ph), bearing);
       var ahead = d * Math.cos(diff * Math.PI / 180);
@@ -21194,6 +21510,10 @@ function streetSpliceContinuation(dir, cand, gap) {
       streetState.photos = segment.slice().reverse().concat(streetState.photos);
       streetState.index += segment.length;
       streetState.startIndex += segment.length;
+      if (streetState.pendingJump) {
+        streetState.pendingJump.fromIndex += segment.length;
+        streetState.pendingJump.target += segment.length;
+      }
     }
     var same = cand.source === end.source && cand.date === end.date;
     streetState.pendingJoin = {
@@ -21333,14 +21653,38 @@ function goStreet(delta) {
       if (!streetState.open) return;
       if (ok) { goStreet(delta); return; }
       streetState.deadEnd = delta;
+      streetState.pendingJump = null;
       renderStreetView();
       showFeedback("Aqui acabam as fotos de rua que achei " +
         (delta > 0 ? "para frente" : "para trás") +
-        ". Na foto tem opções: voltar, procurar rua perto ou abrir no mapa.", 9000);
+        ". Logo abaixo da foto tem opções: voltar, procurar rua perto ou abrir no mapa.", 9000);
     });
     return;
   }
   var photo = streetState.photos[target];
+  var currentPhoto = streetState.photos[streetState.index];
+  var stepWarn = streetStepWarning(currentPhoto, photo);
+  if (stepWarn && streetState.jumpConfirmed !== stepWarn.key) {
+    /* Buraco/troca de trajeto: avisa no topo da foto e espera a
+       pessoa decidir. Nada de sair do túnel do nada. */
+    streetState.pendingJump = {
+      delta: delta, target: target, fromIndex: streetState.index,
+      key: stepWarn.key, text: stepWarn.text
+    };
+    streetState.keepView = true;
+    renderStreetView();
+    return;
+  }
+  streetState.pendingJump = null;
+  streetState.jumpConfirmed = "";
+  analyzeStreetBrightness(photo, false);
+  var gapNotice = stepWarn
+    ? "Trecho atravessado com o seu OK: esta foto fica a " +
+      fmtDistance(stepWarn.gap) + " da anterior" +
+      (photo.date && currentPhoto.date && photo.date !== currentPhoto.date
+        ? ", de " + fmtPhotoDate(photo.date) + " (" + photo.source + ")"
+        : "") + ". A rua continua daqui."
+    : "";
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var startedAt = Date.now();
@@ -21355,7 +21699,13 @@ function goStreet(delta) {
     streetState.index = target;
     streetState.deadEnd = 0;
     streetState.prefetchChain = 0;
-    if (streetState.pendingJoin &&
+    if (gapNotice) {
+      streetState.joinNotice = gapNotice;
+      if (streetState.pendingJoin &&
+          streetState.photos[target].url === streetState.pendingJoin.atUrl) {
+        streetState.pendingJoin = null;
+      }
+    } else if (streetState.pendingJoin &&
         streetState.photos[target].url === streetState.pendingJoin.atUrl) {
       streetState.joinNotice = streetState.pendingJoin.text;
       streetState.pendingJoin = null;
@@ -21415,6 +21765,8 @@ function switchStreetStart(candidate, label) {
   streetState.enterZoom = 0;
   streetState.joinNotice = "";
   streetState.pendingJoin = null;
+  streetState.pendingJump = null;
+  streetState.jumpConfirmed = "";
   streetState.deadEnd = 0;
   streetState.triedEnds = {};
   streetState.prefetchChain = 0;
@@ -21447,6 +21799,8 @@ function openStreetView(place, label, scroll) {
   streetState.enterZoom = 0;
   streetState.joinNotice = "";
   streetState.pendingJoin = null;
+  streetState.pendingJump = null;
+  streetState.jumpConfirmed = "";
   streetState.deadEnd = 0;
   streetState.triedEnds = {};
   streetState.prefetchChain = 0;
@@ -22716,6 +23070,53 @@ function updateMap3DControls() {
     .forEach(function (id) { var el = $(id); if (el) el.hidden = !mapState.view3d; });
   var hint = $("map-3d-hint");
   if (hint) hint.hidden = !mapState.view3d;
+}
+function updateMapFullLabels() {
+  var wrap = $("map-wrap");
+  var on = !!document.fullscreenElement ||
+    !!(wrap && wrap.classList.contains("map-fake-full"));
+  var corner = $("map-full"), mode = $("map-full-mode");
+  if (corner) {
+    corner.textContent = on ? "✕ Sair" : "⛶ Tela cheia";
+    corner.setAttribute("aria-label",
+      on ? "Sair da tela cheia do mapa" : "Mapa em tela cheia");
+  }
+  if (mode) mode.textContent = on
+    ? "✕ Sair da tela cheia" : "⛶ Mapa em tela cheia";
+  return on;
+}
+function setMapFakeFull(on) {
+  var wrap = $("map-wrap");
+  if (!wrap) return;
+  wrap.classList.toggle("map-fake-full", !!on);
+  document.body.style.overflow = on ? "hidden" : "";
+  updateMapFullLabels();
+  setTimeout(function () {
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+  }, 90);
+}
+function toggleMapFull() {
+  var wrap = $("map-wrap");
+  if (!wrap) return;
+  if (document.fullscreenElement) {
+    if (document.exitFullscreen) document.exitFullscreen();
+    return;
+  }
+  if (wrap.classList.contains("map-fake-full")) {
+    setMapFakeFull(false);
+    return;
+  }
+  if (wrap.requestFullscreen) {
+    try {
+      var result = wrap.requestFullscreen();
+      if (result && result.catch) {
+        result.catch(function () { setMapFakeFull(true); });
+      }
+      setTimeout(updateMapFullLabels, 350);
+      return;
+    } catch (e) { /* cai para o modo que ocupa a tela */ }
+  }
+  setMapFakeFull(true);
 }
 function mountNovaMap() {
   var host = $("map-canvas");
@@ -24053,6 +24454,9 @@ function initMapa() {
   $("map-street").addEventListener("click", function () {
     if (streetState.open) {
       streetState.open = false;
+      streetState.fakeFull = false;
+      streetState.pendingJump = null;
+      document.body.style.overflow = "";
       renderStreetView();
       renderLiveBar();
       return;
@@ -24147,6 +24551,22 @@ function initMapa() {
     showFeedback("Rota salva como “" + name + "”. Depois peça pelo nome, escrevendo ou falando.", 8000);
   });
   $("map-track").addEventListener("click", startTracking);
+  var mapFullBtn = $("map-full"), mapFullMode = $("map-full-mode");
+  if (mapFullBtn) mapFullBtn.addEventListener("click", toggleMapFull);
+  if (mapFullMode) mapFullMode.addEventListener("click", toggleMapFull);
+  document.addEventListener("fullscreenchange", function () {
+    updateMapFullLabels();
+    setTimeout(function () {
+      try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+    }, 90);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var wrap = $("map-wrap");
+    if (wrap && wrap.classList.contains("map-fake-full")) {
+      setMapFakeFull(false);
+    }
+  });
   $("map-speak-command").addEventListener("click", function () {
     var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition) {
