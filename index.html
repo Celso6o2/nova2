@@ -597,6 +597,31 @@
   .map-estimated{border:1px solid #d97706;border-radius:14px;padding:10px 14px;line-height:1.55}
   .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:560px){.map-grid{grid-template-columns:1fr}}
+  /* Modos do mapa: 2D ao vivo / 3D ao vivo / Vista da rua */
+  .map-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .map-mode-btn{flex:1 1 140px;justify-content:center;font-size:15px;font-weight:700;min-height:50px}
+  .map-mode-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .map-live{margin-top:12px;border:1px solid var(--accent);border-radius:16px;padding:12px 14px;
+    background:var(--surface-alt);line-height:1.55;font-size:15px}
+  .map-live .live-dot{display:inline-block;width:11px;height:11px;border-radius:999px;background:#dc2626;
+    margin-right:7px;animation:typing-bounce 1s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.map-live .live-dot{animation:none}}
+  .map-live strong{font-size:17px}
+  /* Vista da rua: foto real */
+  .street-view{margin-top:14px;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--surface)}
+  .street-head{padding:12px 14px 4px}
+  .street-head h4{margin:0;font-size:17px}
+  .street-head p{margin:4px 0 0;color:var(--dim);font-size:14px;line-height:1.5}
+  .street-targets{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 2px}
+  .street-targets .chip-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
+  .street-route-strip{margin:10px 14px 0;border:1px solid var(--border);border-radius:14px;
+    padding:10px 12px;background:var(--surface-alt);font-size:14px;line-height:1.55}
+  .street-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1026;margin-top:12px}
+  .street-caption{padding:10px 14px 0;font-size:14px;line-height:1.55;color:var(--dim)}
+  .street-caption strong{color:var(--text)}
+  .street-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}
+  .street-actions a.chip-btn{text-decoration:none}
+  .street-empty{padding:6px 14px 14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -1016,7 +1041,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
   <div class="view" id="view-mapa" hidden>
     <main class="wrap">
       <h2 class="page-title">Mapa, rotas e segurança</h2>
-      <p class="page-sub">Mapa em 2D e 3D com rota a pé, de carro, bicicleta ou transporte, chuva no destino, estimativa de trânsito e passo a passo falado em voz humanizada. Salve lugares e rotas com nome — “Casa ao trabalho” — e depois peça pelo nome, escrevendo ou falando.</p>
+      <p class="page-sub">Mapa em <strong>2D ao vivo</strong>, <strong>3D ao vivo</strong> e <strong>vista da rua com foto real</strong>: a linha do caminho fica desenhada do ponto atual até o destino e anda com você em tempo real (com a localização permitida), encolhendo conforme você chega — se sair do caminho, a rota recalcula sozinha. Rota a pé, de carro, bicicleta ou transporte, chuva no destino, estimativa de trânsito e passo a passo falado em voz humanizada. Salve lugares e rotas com nome — “Casa ao trabalho” — e depois peça pelo nome, escrevendo ou falando.</p>
 
       <section class="panel" aria-labelledby="map-search-title">
         <h3 id="map-search-title">Buscar lugar</h3>
@@ -1054,26 +1079,33 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
       </section>
 
       <section class="panel" aria-labelledby="map-title">
-        <h3 id="map-title">Mapa 2D / 3D</h3>
+        <h3 id="map-title">Mapa ao vivo: 2D, 3D e vista da rua</h3>
         <div class="map-wrap">
           <div id="map-canvas" aria-label="Mapa interativo"></div>
           <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
           <div class="map-rain-badge" id="map-rain-badge" hidden></div>
         </div>
+        <div class="map-modes" role="group" aria-label="Modo de ver o mapa">
+          <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D ao vivo</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D ao vivo</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
+        </div>
         <div class="panel-actions">
-          <button type="button" class="chip-btn solid" id="map-2d3d" aria-pressed="false">Ver em 3D</button>
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
           <button type="button" class="chip-btn" id="map-rotate-right" hidden>Girar ⟳</button>
           <button type="button" class="chip-btn" id="map-pitch-up" hidden>Inclinar mais</button>
           <button type="button" class="chip-btn" id="map-pitch-down" hidden>Inclinar menos</button>
           <button type="button" class="chip-btn" id="map-rain-toggle">Chuva: ligada</button>
-          <button type="button" class="chip-btn" id="map-track">Acompanhar minha caminhada</button>
+          <button type="button" class="chip-btn solid" id="map-track">▶ Acompanhar em tempo real</button>
         </div>
-        <p class="hint" id="map-3d-hint" hidden>3D de verdade: prédios com volume e mapa inclinado em perspectiva. Gire e incline com dois dedos, com o botão direito do mouse ou pelos botões Girar/Inclinar. Aproxime o zoom para ver os prédios de perto; a rota fica desenhada sobre o 3D.</p>
+        <div class="map-live" id="map-live" hidden role="status"></div>
+        <p class="hint" id="map-3d-hint" hidden>3D de verdade: prédios com volume e mapa inclinado em perspectiva, com a linha do caminho e a sua posição ao vivo sobre o 3D. Gire e incline com dois dedos, com o botão direito do mouse ou pelos botões Girar/Inclinar. Aproxime o zoom para ver os prédios de perto.</p>
+        <p class="hint">A <strong>linha roxa</strong> é o caminho até o destino. Toque em <strong>Acompanhar em tempo real</strong> e permita a localização: sua posição anda no mapa (2D, 3D e junto da vista da rua), a linha restante encolhe, a distância e o tempo que faltam recalculam — e se você sair do caminho, eu recalculo a rota sozinha.</p>
+        <div class="street-view" id="street-view" hidden></div>
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo. Trânsito em tempo real não é gratuito sem chave: aqui vai estimativa por horário, dita como estimativa, com atalho para conferir ao vivo. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView (colaboração de motoristas, CC BY-SA) — quando não houver foto gratuita perto do ponto, abro a vista da rua do Google Maps como reserva, sem fingir que é foto daqui. A foto pode ser antiga: a data aparece junto dela. Trânsito em tempo real não é gratuito sem chave: aqui vai estimativa por horário, dita como estimativa, com atalho para conferir ao vivo. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
       </section>
 
 
@@ -1103,6 +1135,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn" id="car-share">Usar este celular no carro (ao vivo)</button>
           <button type="button" class="chip-btn" id="car-tracker-connect">Conectar meu rastreador</button>
           <button type="button" class="chip-btn solid" id="car-route">Rota até meu carro</button>
+          <button type="button" class="chip-btn" id="car-street">📷 Vista da rua do meu carro</button>
           <button type="button" class="chip-btn" id="car-copy-location">Copiar localização</button>
           <button type="button" class="chip-btn ghost" id="car-delete">Remover carro</button>
         </div>
@@ -5433,7 +5466,7 @@ function classifySubtask(text) {
   if (/\b(app|aplicativo|jogo|calculadora|lista de compras|pomodoro|quiz|tetris|cobrinha)\b/.test(p) &&
       /(crie|cria|gere|faca|monte|app de|jogo)/.test(p)) return { kind: "app", agent: "dev" };
   if (/\b(musica|som|audio cantado)\b/.test(p) && /(crie|cria|gere|componha|musica de)/.test(p)) return { kind: "music", agent: "som" };
-  if (/(rota|mapa|como chegar|ir (de|da|do)|trajeto)/.test(p)) return { kind: "map", agent: "mapa" };
+  if (/(rota|mapa|como chegar|ir (de|da|do)|trajeto|vista da rua|street view|foto da rua|rua de verdade)/.test(p)) return { kind: "map", agent: "mapa" };
   if (/(comprar|quero|procuro|preco|produto|presente)/.test(p) && /(meteorostar|loja|produto|presente|liquidificador|cachorro|gato)/.test(p)) return { kind: "shop", agent: "lupa" };
   if (/youtube|video sobre|assistir/.test(p)) return { kind: "youtube", agent: "lupa" };
   if (/(traduza|traduzir|traducao)/.test(p)) return { kind: "translate", agent: "pena" };
@@ -11491,7 +11524,7 @@ function detectSpecialIntent(text, chosenAgent) {
     return { agent: "mapa", special: { type: "car" } };
   }
   var wantsMap = chosenAgent === "mapa" ||
-    /(rota|caminho|como chegar|como chego|me leva|mapa|onde estou|salva esse lugar|salve esse lugar|transito|chuva no caminho)/.test(p) &&
+    /(rota|caminho|como chegar|como chego|me leva|mapa|onde estou|salva esse lugar|salve esse lugar|transito|chuva no caminho|vista da rua|street view|foto da rua|rua de verdade|ver a rua)/.test(p) &&
     !/(crie|cria|gere|gera|faca|faz).{0,24}(app|site|jogo|imagem|video|musica)/.test(p);
   if (wantsMap) {
     return { agent: "mapa", special: { type: "map" } };
@@ -11577,8 +11610,14 @@ var mapState = {
   origin: null, dest: null, route: null, steps: [], mode: "foot",
   view3d: false, rainOn: true, handle: null, watchId: null,
   trail: [], tracking: false, lastStepSpoken: -1, weather: null,
-  searchResults: []
+  searchResults: [],
+  /* Ao vivo: posição atual, quanto falta e controle de recálculo.
+     Trocar 2D/3D/vista da rua não apaga nada disto. */
+  livePos: null, liveSpeed: null, liveRemaining: null,
+  offRouteCount: 0, rerouting: false, lastRerouteAt: 0,
+  lastLiveMountAt: 0, lastLiveMountPos: null, arrived: false
 };
+var streetState = { photos: [], index: 0, place: null, label: "", open: false };
 function savedPlaces() {
   if (!state.profile) return [];
   if (!state.profile.savedPlaces) state.profile.savedPlaces = [];
@@ -11606,6 +11645,300 @@ function fmtDuration(seconds) {
   var min = Math.round(seconds / 60);
   if (min < 60) return min + " min";
   return Math.floor(min / 60) + "h" + (min % 60 ? " " + (min % 60) + "min" : "");
+}
+/* ---------- Linha da rota ao vivo ----------
+   Projeta a posição atual sobre o desenho da rota: quanto já andou,
+   quanto falta, a que distância está da linha (para detectar saída
+   do caminho) e o desenho só do trecho restante, que encolhe
+   conforme a pessoa anda/dirige. Funções puras, testáveis. */
+function routeProjection(coords, pos) {
+  if (!coords || coords.length < 2 || !pos) return null;
+  var kx = 111320 * Math.cos(pos.lat * Math.PI / 180), ky = 110540;
+  function xy(c) { return [(c[0] - pos.lng) * kx, (c[1] - pos.lat) * ky]; }
+  var best = null, travelled = 0;
+  for (var i = 1; i < coords.length; i++) {
+    var a = xy(coords[i - 1]), b = xy(coords[i]);
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var len2 = dx * dx + dy * dy;
+    var segLen = Math.sqrt(len2);
+    var t = len2 ? Math.max(0, Math.min(1, (-a[0] * dx - a[1] * dy) / len2)) : 0;
+    var px = a[0] + dx * t, py = a[1] + dy * t;
+    var dist = Math.sqrt(px * px + py * py);
+    if (!best || dist < best.offRouteMeters) {
+      best = {
+        segment: i, t: t, offRouteMeters: dist,
+        travelledMeters: travelled + segLen * t,
+        point: { lat: pos.lat + py / ky, lng: pos.lng + px / kx }
+      };
+    }
+    travelled += segLen;
+  }
+  best.totalMeters = travelled;
+  best.remainingMeters = Math.max(0, travelled - best.travelledMeters);
+  return best;
+}
+function remainingRouteCoords(coords, proj, pos) {
+  if (!coords || !proj) return coords;
+  var rest = [];
+  if (pos) rest.push([pos.lng, pos.lat]);
+  rest.push([proj.point.lng, proj.point.lat]);
+  for (var i = proj.segment; i < coords.length; i++) rest.push(coords[i]);
+  return rest;
+}
+function liveRemainingInfo() {
+  if (!mapState.route || !mapState.route.geometry || !mapState.livePos) return null;
+  var coords = mapState.route.geometry.coordinates;
+  var proj = routeProjection(coords, mapState.livePos);
+  if (!proj) return null;
+  var share = proj.totalMeters > 0 ? proj.remainingMeters / proj.totalMeters : 0;
+  return {
+    projection: proj,
+    distance: proj.remainingMeters,
+    duration: Math.max(0, (mapState.route.duration || 0) * share),
+    offRouteMeters: proj.offRouteMeters
+  };
+}
+function renderLiveBar(message) {
+  var bar = $("map-live");
+  if (!bar) return;
+  var info = mapState.liveRemaining;
+  var strip0 = $("street-route-strip");
+  if (strip0) strip0.innerHTML = streetRouteStripHtml();
+  if (!mapState.tracking && !info && !message) { bar.hidden = true; return; }
+  bar.hidden = false;
+  var modeName = mapState.view3d ? "3D ao vivo" : "2D ao vivo";
+  if (streetState.open) modeName += " + vista da rua";
+  var html = '<span class="live-dot" aria-hidden="true"></span>';
+  if (info && mapState.dest) {
+    var eta = new Date(Date.now() + info.duration * 1000)
+      .toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    html += "<strong>Faltam " + fmtDistance(info.distance) + "</strong> · cerca de <strong>" +
+      fmtDuration(info.duration) + "</strong> até " + esc(mapState.dest.name) +
+      " · chegada prevista ~" + eta;
+    if (mapState.liveSpeed != null && mapState.liveSpeed > 0.5) {
+      html += " · você a " + Math.round(mapState.liveSpeed * 3.6) + " km/h";
+    }
+    html += "<br>Linha do caminho ao vivo (" + modeName + "): a parte roxa é o que falta; " +
+      "ela encolhe conforme você anda" +
+      (info.offRouteMeters > 45
+        ? " · você está a " + fmtDistance(info.offRouteMeters) + " da linha do caminho"
+        : "") + ".";
+  } else if (mapState.tracking) {
+    html += "<strong>Acompanhando você em tempo real</strong> (" + modeName + "). " +
+      (mapState.dest
+        ? "Assim que sua posição chegar, mostro quanto falta até " + esc(mapState.dest.name) + "."
+        : "Calcule uma rota e a linha do caminho passa a andar com você, encolhendo até o destino.");
+  } else if (mapState.route && mapState.dest) {
+    html += "<strong>Linha do caminho:</strong> " + fmtDistance(mapState.route.distance) +
+      " · cerca de " + fmtDuration(mapState.route.duration) + " até " +
+      esc(mapState.dest.name) + " (" + modeName + ").";
+  }
+  if (message) html += "<br><strong>" + esc(message) + "</strong>";
+  bar.innerHTML = html;
+  var strip = $("street-route-strip");
+  if (strip) strip.innerHTML = streetRouteStripHtml();
+}
+function streetRouteStripHtml() {
+  if (!mapState.route || !mapState.origin || !mapState.dest) {
+    return "Sem rota calculada ainda: calcule uma rota e a <strong>linha do caminho</strong> " +
+      "aparece aqui junto da foto, andando com você em tempo real.";
+  }
+  var info = mapState.liveRemaining;
+  var html = "🧭 <strong>Linha do caminho:</strong> " + esc(mapState.origin.name) +
+    " → " + esc(mapState.dest.name) + " · " + fmtDistance(mapState.route.distance) +
+    " · cerca de " + fmtDuration(mapState.route.duration) + " " + modeLabel(mapState.mode) + ".";
+  if (info) {
+    html += "<br><span class=\"live-dot\" aria-hidden=\"true\"></span><strong>Ao vivo: faltam " +
+      fmtDistance(info.distance) + "</strong> · cerca de <strong>" +
+      fmtDuration(info.duration) + "</strong> — a linha roxa no mapa (2D e 3D) é esse trecho que falta.";
+  } else if (mapState.tracking) {
+    html += "<br>Acompanhamento ligado: a linha vai encolher conforme você anda.";
+  } else {
+    html += "<br>Toque em <strong>Acompanhar em tempo real</strong> para a linha andar com você.";
+  }
+  return html;
+}
+
+/* ---------- Vista da rua: foto real ----------
+   Fonte gratuita e embutível: KartaView (fotos de rua de
+   contribuidores, CC BY-SA, sem chave). Se não houver foto perto
+   do ponto, a reserva honesta é abrir a vista da rua do Google
+   Maps fora da página — nunca fingimos foto que não existe. */
+function googleStreetUrl(place) {
+  return "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" +
+    place.lat + "," + place.lng;
+}
+function fetchStreetPhotos(place) {
+  var radii = [250, 600, 1200];
+  function attempt(idx) {
+    if (idx >= radii.length) return Promise.resolve([]);
+    var radius = radii[idx];
+    var url = "https://api.kartaview.org/2.0/photo/?lat=" + place.lat +
+      "&lng=" + place.lng + "&radius=" + radius;
+    return fetchWithTimeout(url, 16000).then(function (r) {
+      if (!r.ok) throw new Error("foto da rua " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var rows = (j && j.result && j.result.data) || [];
+      var photos = rows.map(function (row) {
+        var p = { lat: Number(row.lat), lng: Number(row.lng) };
+        return {
+          lat: p.lat, lng: p.lng,
+          url: row.imageLthUrl || row.fileurlLTh || row.imageProcUrl || "",
+          date: String(row.dateAdded || "").slice(0, 10),
+          dist: isFinite(p.lat) && isFinite(p.lng)
+            ? haversineKm(place, p) * 1000 : Infinity
+        };
+      }).filter(function (p) {
+        return p.url && isFinite(p.dist) && p.dist <= radius + 80;
+      }).sort(function (a, b) { return a.dist - b.dist; });
+      if (!photos.length) return attempt(idx + 1);
+      /* Fotos espaçadas, para “andar pela rua” trocando de foto
+         em vez de ver dez fotos do mesmo metro. */
+      var picked = [];
+      photos.forEach(function (p) {
+        if (picked.length >= 14) return;
+        var near = picked.some(function (q) {
+          return haversineKm(p, q) * 1000 < 22;
+        });
+        if (!near) picked.push(p);
+      });
+      if (picked.length < 4) {
+        photos.forEach(function (p) {
+          if (picked.length < 8 && picked.indexOf(p) < 0) picked.push(p);
+        });
+        picked.sort(function (a, b) { return a.dist - b.dist; });
+      }
+      return picked;
+    }).catch(function () { return attempt(idx + 1); });
+  }
+  return attempt(0);
+}
+function streetTargets() {
+  var targets = [];
+  if (mapState.dest) targets.push({ key: "dest", label: "Destino / lugar buscado", place: mapState.dest });
+  if (mapState.origin) targets.push({ key: "origin", label: "Origem", place: mapState.origin });
+  var car = typeof carPlace === "function" ? carPlace() : null;
+  if (car) targets.push({ key: "car", label: "Meu carro", place: car });
+  if (streetState.place && !targets.some(function (t) {
+    return Math.abs(t.place.lat - streetState.place.lat) < 1e-9 &&
+      Math.abs(t.place.lng - streetState.place.lng) < 1e-9;
+  })) {
+    targets.unshift({ key: "atual", label: streetState.label || "Lugar escolhido", place: streetState.place });
+  }
+  return targets;
+}
+function fmtPhotoDate(iso) {
+  var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
+}
+function renderStreetView(message) {
+  var box = $("street-view");
+  if (!box) return;
+  box.hidden = !streetState.open;
+  var btn = $("map-street");
+  if (btn) btn.setAttribute("aria-pressed", streetState.open ? "true" : "false");
+  if (!streetState.open) { box.innerHTML = ""; return; }
+  var place = streetState.place;
+  var targets = streetTargets();
+  var html = '<div class="street-head"><h4>📷 Vista da rua de verdade' +
+    (place ? " — " + esc(place.name) : "") + "</h4>" +
+    "<p>Foto real da rua, como na vida real — não é o prédio desenhado do 3D. " +
+    "O mapa e a linha do caminho continuam ao vivo aqui em cima, nos modos 2D e 3D.</p></div>";
+  if (targets.length > 1) {
+    html += '<div class="street-targets" role="group" aria-label="De qual ponto ver a rua">' +
+      targets.map(function (t) {
+        var active = place && Math.abs(t.place.lat - place.lat) < 1e-9 &&
+          Math.abs(t.place.lng - place.lng) < 1e-9;
+        return '<button type="button" class="chip-btn" data-street-target="' + t.key +
+          '" aria-pressed="' + (active ? "true" : "false") + '">' + esc(t.label) + "</button>";
+      }).join("") + "</div>";
+  }
+  html += '<div class="street-route-strip" id="street-route-strip">' +
+    streetRouteStripHtml() + "</div>";
+  if (message) {
+    html += '<div class="street-empty"><p>' + esc(message) + "</p></div>";
+  } else if (streetState.photos.length) {
+    var photo = streetState.photos[streetState.index];
+    var dateText = fmtPhotoDate(photo.date);
+    html += '<img class="street-photo" src="' + esc(photo.url) + '" alt="Foto real da rua perto de ' +
+      esc(place ? place.name : "lugar escolhido") + '" loading="lazy">' +
+      '<p class="street-caption"><strong>Foto ' + (streetState.index + 1) + " de " +
+      streetState.photos.length + "</strong> · tirada a " + fmtDistance(photo.dist) +
+      " do ponto marcado" + (dateText ? " · em <strong>" + dateText + "</strong>" : "") +
+      "<br>Fonte: foto real de rua do <a href=\"https://kartaview.org/\" target=\"_blank\" " +
+      "rel=\"noopener\">KartaView</a> (colaboração de motoristas, licença CC BY-SA). " +
+      "Confira a data: a rua pode ter mudado desde a foto.</p>" +
+      '<div class="street-actions">' +
+      '<button type="button" class="chip-btn" id="street-prev">← Foto anterior</button>' +
+      '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua →</button>' +
+      (place ? '<a class="chip-btn" target="_blank" rel="noopener" href="' +
+        esc(googleStreetUrl(place)) + '">Abrir no Google Street View</a>' : "") +
+      '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
+      "</div>";
+  } else {
+    html += '<div class="street-empty"><p><strong>Não achei foto gratuita de rua perto deste ponto</strong> ' +
+      "na fonte aberta (KartaView). Não vou fingir uma foto: a reserva honesta é abrir a " +
+      "vista da rua do Google Maps, que tem cobertura maior, fora da página.</p>" +
+      '<div class="street-actions" style="padding:4px 0 0">' +
+      (place ? '<a class="chip-btn solid" target="_blank" rel="noopener" href="' +
+        esc(googleStreetUrl(place)) + '">Abrir vista da rua no Google Maps</a>' : "") +
+      '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
+      "</div></div>";
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("[data-street-target]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var target = streetTargets().filter(function (t) {
+        return t.key === chip.getAttribute("data-street-target");
+      })[0];
+      if (target) openStreetView(target.place, target.label, false);
+    });
+  });
+  var prev = $("street-prev"), next = $("street-next"), close = $("street-close");
+  if (prev) prev.addEventListener("click", function () {
+    streetState.index = (streetState.index - 1 + streetState.photos.length) %
+      streetState.photos.length;
+    renderStreetView();
+  });
+  if (next) next.addEventListener("click", function () {
+    streetState.index = (streetState.index + 1) % streetState.photos.length;
+    renderStreetView();
+  });
+  if (close) close.addEventListener("click", function () {
+    streetState.open = false;
+    renderStreetView();
+    renderLiveBar();
+  });
+}
+function openStreetView(place, label, scroll) {
+  if (!place || !isFinite(place.lat) || !isFinite(place.lng)) {
+    showFeedback("Busque um lugar, calcule uma rota ou use sua localização antes de ver a rua.", 8000);
+    return Promise.resolve(false);
+  }
+  streetState.place = place;
+  streetState.label = label || place.name;
+  streetState.photos = [];
+  streetState.index = 0;
+  streetState.open = true;
+  renderStreetView("Procurando foto real da rua perto de " + place.name + "…");
+  if (scroll !== false) {
+    var box = $("street-view");
+    if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  return fetchStreetPhotos(place).then(function (photos) {
+    if (!streetState.open || streetState.place !== place) return false;
+    streetState.photos = photos;
+    streetState.index = 0;
+    renderStreetView();
+    renderLiveBar();
+    showFeedback(photos.length
+      ? "Vista da rua aberta: foto real perto de " + place.name +
+        ". Toque em “Andar pela rua” para ver as próximas fotos."
+      : "Sem foto gratuita perto de " + place.name +
+        ": deixei o botão para abrir a vista da rua no Google Maps.", 9000);
+    return photos.length > 0;
+  });
 }
 function geocodeNominatim(query) {
   return fetchWithTimeout("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=pt-BR&countrycodes=br&q=" +
@@ -12060,11 +12393,9 @@ function applyMap2D() {
   mapCameraKey("ArrowDown", 40, 7);
 }
 function updateMap3DControls() {
-  var btn = $("map-2d3d");
-  if (btn) {
-    btn.textContent = mapState.view3d ? "Ver em 2D" : "Ver em 3D";
-    btn.setAttribute("aria-pressed", mapState.view3d ? "true" : "false");
-  }
+  var btn2d = $("map-mode-2d"), btn3d = $("map-mode-3d");
+  if (btn2d) btn2d.setAttribute("aria-pressed", mapState.view3d ? "false" : "true");
+  if (btn3d) btn3d.setAttribute("aria-pressed", mapState.view3d ? "true" : "false");
   ["map-rotate-left", "map-rotate-right", "map-pitch-up", "map-pitch-down"]
     .forEach(function (id) { var el = $(id); if (el) el.hidden = !mapState.view3d; });
   var hint = $("map-3d-hint");
@@ -12079,7 +12410,15 @@ function mountNovaMap() {
   }
   host.innerHTML = "";
   var places = [];
-  if (mapState.origin) places.push({ label: mapState.origin.name, lat: mapState.origin.lat, lng: mapState.origin.lng });
+  if (mapState.livePos) {
+    places.push({ label: "Você está aqui (ao vivo)",
+      lat: mapState.livePos.lat, lng: mapState.livePos.lng });
+  }
+  if (mapState.origin && !(mapState.livePos &&
+      Math.abs(mapState.origin.lat - mapState.livePos.lat) < 0.0002 &&
+      Math.abs(mapState.origin.lng - mapState.livePos.lng) < 0.0002)) {
+    places.push({ label: mapState.origin.name, lat: mapState.origin.lat, lng: mapState.origin.lng });
+  }
   if (mapState.dest) places.push({ label: mapState.dest.name, lat: mapState.dest.lat, lng: mapState.dest.lng });
   savedPlaces().forEach(function (p) {
     places.push({ label: p.name, lat: p.lat, lng: p.lng });
@@ -12112,19 +12451,49 @@ function mountNovaMap() {
   }
   if (mapState.route && mapState.route.geometry) {
     var estimated = !!mapState.route.estimated;
+    var routeCoords = mapState.route.geometry.coordinates;
+    var liveInfo = mapState.livePos ? liveRemainingInfo() : null;
+    if (liveInfo) mapState.liveRemaining = liveInfo;
+    if (liveInfo && liveInfo.projection.travelledMeters > 25) {
+      /* Trecho já andado, apagado: a linha viva é só o que falta. */
+      overlays.push({
+        id: "nova-route-done",
+        data: { type: "Feature", properties: {},
+          geometry: { type: "LineString", coordinates: routeCoords } },
+        layers: [{ id: "nova-route-done-line", type: "line", source: "nova-route-done",
+          paint: { "line-color": "#64748b", "line-width": 5, "line-opacity": 0.4 },
+          layout: { "line-cap": "round", "line-join": "round" } }]
+      });
+    }
+    var shownCoords = liveInfo
+      ? remainingRouteCoords(routeCoords, liveInfo.projection, mapState.livePos)
+      : routeCoords;
     overlays.push({
-      id: "nova-route", data: { type: "Feature", geometry: mapState.route.geometry, properties: {} },
+      id: "nova-route",
+      data: { type: "Feature", properties: {},
+        geometry: { type: "LineString", coordinates: shownCoords } },
       layers: [
         { id: "nova-route-casing", type: "line", source: "nova-route",
-          paint: { "line-color": "#ffffff", "line-width": 10, "line-opacity": 0.9 },
+          paint: { "line-color": "#ffffff", "line-width": 12, "line-opacity": 0.92 },
           layout: { "line-cap": "round", "line-join": "round" } },
         { id: "nova-route-line", type: "line", source: "nova-route",
           paint: { "line-color": estimated ? "#d97706" : "#4f46e5",
-            "line-width": 6, "line-opacity": 0.95,
+            "line-width": 7.5, "line-opacity": 0.97,
             "line-dasharray": estimated ? [1.6, 1.6] : [1, 0] },
           layout: { "line-cap": "round", "line-join": "round" } }
       ]
     });
+    if (mapState.livePos) {
+      overlays.push({
+        id: "nova-live-dot",
+        data: { type: "Feature", properties: {},
+          geometry: { type: "Point",
+            coordinates: [mapState.livePos.lng, mapState.livePos.lat] } },
+        layers: [{ id: "nova-live-dot-layer", type: "circle", source: "nova-live-dot",
+          paint: { "circle-radius": 10, "circle-color": "#2563eb",
+            "circle-stroke-color": "#ffffff", "circle-stroke-width": 3.5 } }]
+      });
+    }
   }
   if (mapState.trail.length > 1) {
     overlays.push({
@@ -12144,7 +12513,12 @@ function mountNovaMap() {
   }
   if (!window.MapHelpers || !window.HatchMaps) { unavailable(); return; }
   var options = { places: places, baseStyle: "light", overlays: overlays };
-  if (mapState.view3d) {
+  if (mapState.livePos && mapState.tracking) {
+    /* Ao vivo, o mapa segue a pessoa no 2D e no 3D: centro na
+       posição atual, linha do caminho saindo dela até o destino. */
+    options.center = { lat: mapState.livePos.lat, lng: mapState.livePos.lng };
+    options.zoom = mapState.mode === "driving" ? 15.4 : 16.3;
+  } else if (mapState.view3d) {
     /* 3D pede aproximação: centro no destino/origem e zoom de rua,
        onde os prédios têm altura para mostrar volume. */
     var focus = mapState.dest || mapState.origin || defaultPlace;
@@ -12205,6 +12579,7 @@ function renderSavedMapItems() {
         '<p class="history-meta">' + esc(p.fullName || (p.lat.toFixed(5) + ", " + p.lng.toFixed(5))) + "</p>" +
         '<div class="panel-actions">' +
         '<button type="button" class="chip-btn solid" data-map-go-place="' + idx + '">Ir para cá</button>' +
+        '<button type="button" class="chip-btn" data-map-street-place="' + idx + '">📷 Vista da rua</button>' +
         '<button type="button" class="chip-btn" data-map-rename-place="' + idx + '">Renomear</button>' +
         '<button type="button" class="chip-btn ghost" data-map-delete-place="' + idx + '">Excluir</button>' +
         "</div></article>";
@@ -12251,6 +12626,8 @@ function renderRouteResult() {
     "<p>🚦 <strong>Trânsito:</strong> " + esc(traffic.label) + "<br>" + esc(traffic.note) + "</p>" +
     '<div class="panel-actions">' +
     '<button type="button" class="chip-btn solid" id="map-speak-steps">Ouvir passo a passo</button>' +
+    '<button type="button" class="chip-btn" id="map-street-origin">📷 Vista da rua da origem</button>' +
+    '<button type="button" class="chip-btn" id="map-street-dest">📷 Vista da rua do destino</button>' +
     (mapState.route.estimated
       ? '<button type="button" class="chip-btn solid" id="map-retry-route">Tentar de novo</button>'
       : "") +
@@ -12265,6 +12642,14 @@ function renderRouteResult() {
       mapState.dest.lat + "," + mapState.dest.lng + ',13z/data=!5m1!1e1">Conferir trânsito ao vivo</a>' +
     "</div>";
   $("map-speak-steps").addEventListener("click", speakRouteSteps);
+  var streetOriginBtn = $("map-street-origin"), streetDestBtn = $("map-street-dest");
+  if (streetOriginBtn) streetOriginBtn.addEventListener("click", function () {
+    openStreetView(mapState.origin, "Origem");
+  });
+  if (streetDestBtn) streetDestBtn.addEventListener("click", function () {
+    openStreetView(mapState.dest, "Destino");
+  });
+  renderLiveBar();
   var retryBtn = $("map-retry-route");
   if (retryBtn) retryBtn.addEventListener("click", function () {
     calculateRoute(mapState.origin, mapState.dest, mapState.mode, false)
@@ -12359,8 +12744,14 @@ function calculateRoute(origin, dest, mode, announce) {
     }
     mapState.steps = res[0].steps;
     mapState.weather = res[1];
+    mapState.arrived = false;
+    mapState.offRouteCount = 0;
+    mapState.liveRemaining = mapState.livePos ? liveRemainingInfo() : null;
     mountNovaMap();
     renderRouteResult();
+    renderLiveBar(mapState.tracking
+      ? "Rota (re)calculada: a linha do caminho continua ao vivo com você."
+      : "Linha do caminho desenhada. Toque em Acompanhar em tempo real para ela andar com você.");
     if (status) status.textContent = (res[0].estimated
       ? "Serviços de rota fora do ar: deixei uma estimativa em linha reta, rotulada, com botão para tentar de novo. "
       : "Rota pronta: ") + fmtDistance(res[0].distance) +
@@ -12451,6 +12842,41 @@ function runMapCommand(text) {
     });
     return;
   }
+  if (/(vista da rua|street view|foto da rua|rua de verdade|ver a rua|mostra a rua)/.test(p)) {
+    var streetMatch = text.match(/(?:vista da rua|street view|foto da rua|rua de verdade|ver a rua|mostra a rua)(?:\s+(?:de|da|do|em|na|no|para))?\s*(.*)$/i);
+    var streetText = streetMatch ? streetMatch[1].replace(/[.!?]+$/, "").trim() : "";
+    var openFor = function (place, label) {
+      addMessage("mapa",
+        "Abrindo a **vista da rua de verdade** 📷 de **" + place.name + "**: foto real da rua " +
+        "(fonte gratuita KartaView, com a data da foto). Se não houver foto gratuita perto do ponto, " +
+        "deixo o botão para abrir a vista da rua do Google Maps. A linha do caminho e o " +
+        "acompanhamento ao vivo continuam no mapa, em 2D ou 3D.");
+      renderTimeline(); renderNav(); syncComposer();
+      setTab("mapa");
+      openStreetView(place, label);
+    };
+    if (/meu carro/.test(p) && typeof carPlace === "function" && carPlace()) {
+      openFor(carPlace(), "Meu carro");
+    } else if (streetText && streetText.length > 2 && !/^(ai|aí|la|lá|aqui|destino|origem)$/.test(norm(streetText))) {
+      resolvePlaceText(streetText).then(function (place) {
+        mapState.dest = place;
+        syncMapFields(mapState.origin, place, mapState.mode);
+        mountNovaMap();
+        openFor(place, "Lugar buscado");
+      }).catch(function (err) { mapCommandError(err, streetText); });
+    } else if (mapState.dest || mapState.origin) {
+      openFor(mapState.dest || mapState.origin,
+        mapState.dest ? "Destino / lugar buscado" : "Origem");
+    } else if (typeof carPlace === "function" && carPlace()) {
+      openFor(carPlace(), "Meu carro");
+    } else {
+      addMessage("mapa",
+        "Me diga de onde você quer ver a rua de verdade — por exemplo: “vista da rua da Avenida Paulista, São Paulo”. " +
+        "Também funciona depois de buscar um lugar, calcular uma rota (origem e destino) ou cadastrar seu carro com posição, na aba **Mapa**.");
+      renderTimeline(); renderNav(); syncComposer();
+    }
+    return;
+  }
   var namedRoute = savedRoutes().filter(function (r) {
     return p.indexOf(norm(r.name)) >= 0;
   })[0];
@@ -12499,9 +12925,103 @@ function runMapCommand(text) {
   }
   addMessage("mapa",
     "Abri o Mapa para você! 🗺️ Busque um lugar, use **Minha localização**, escolha a pé/carro/bicicleta/transporte e calcule a rota — " +
-    "eu mostro chuva no destino, estimativa de trânsito, passo a passo falado e orientações de segurança. " +
+    "a **linha do caminho** fica desenhada e, com **Acompanhar em tempo real**, anda com você encolhendo até o destino, " +
+    "recalculando sozinha se você sair do caminho. Troque entre **2D ao vivo**, **3D ao vivo** e **vista da rua (foto real)** sem perder a rota. " +
+    "Eu mostro chuva no destino, estimativa de trânsito, passo a passo falado e orientações de segurança. " +
     "Salve lugares e rotas com nome (ex.: “Casa ao trabalho”) e depois peça pelo nome, escrevendo ou falando no modo ligação.");
   renderTimeline(); renderNav(); syncComposer();
+}
+/* Acompanhamento em tempo real: a posição anda no mapa (2D, 3D e
+   junto da vista da rua), a linha restante encolhe, distância/tempo
+   que faltam recalculam a cada posição e, se sair do caminho, a
+   rota recalcula sozinha a partir de onde a pessoa está. */
+function maybeRerouteLive(here, info) {
+  if (!info || !mapState.dest || mapState.rerouting || mapState.arrived) return;
+  var threshold = mapState.mode === "driving" ? 120 :
+    mapState.mode === "bike" ? 80 : 60;
+  if (info.offRouteMeters <= threshold || info.distance < 150) {
+    mapState.offRouteCount = 0;
+    return;
+  }
+  mapState.offRouteCount++;
+  var now = Date.now();
+  if (mapState.offRouteCount < 2 || now - mapState.lastRerouteAt < 20000) {
+    renderLiveBar("Você saiu da linha do caminho (" +
+      fmtDistance(info.offRouteMeters) + " dela). Se continuar fora, recalculo a rota sozinha.");
+    return;
+  }
+  mapState.rerouting = true;
+  mapState.lastRerouteAt = now;
+  mapState.offRouteCount = 0;
+  renderLiveBar("Você saiu do caminho: recalculando a rota daqui até " +
+    mapState.dest.name + "…");
+  showFeedback("Você saiu do caminho: recalculando a rota sozinha, daqui até " +
+    mapState.dest.name + ".", 8000);
+  var from = { name: "Minha localização (agora)", lat: here.lat, lng: here.lng };
+  calculateRoute(from, mapState.dest, mapState.mode, false).then(function () {
+    mapState.rerouting = false;
+    mapState.liveRemaining = liveRemainingInfo();
+    mountNovaMap();
+    renderLiveBar("Nova rota pronta: siga a linha roxa. Faltam " +
+      (mapState.liveRemaining ? fmtDistance(mapState.liveRemaining.distance) : "") + ".");
+    speakText("Você saiu do caminho, então recalculei a rota. Siga a nova linha até " +
+      mapState.dest.name + ".");
+  }).catch(function () {
+    mapState.rerouting = false;
+    renderLiveBar("Não consegui recalcular agora; continue seguindo a linha ou toque em Calcular rota de novo.");
+  });
+}
+function onLivePosition(pos) {
+  var here = { name: "Você está aqui", lat: pos.coords.latitude, lng: pos.coords.longitude };
+  mapState.livePos = here;
+  mapState.liveSpeed = pos.coords.speed != null && isFinite(pos.coords.speed)
+    ? pos.coords.speed : null;
+  if (!mapState.origin) mapState.origin = { name: "Minha localização", lat: here.lat, lng: here.lng };
+  var last = mapState.trail[mapState.trail.length - 1];
+  if (!last || haversineKm(last, here) > 0.01) mapState.trail.push(here);
+  var info = mapState.route ? liveRemainingInfo() : null;
+  mapState.liveRemaining = info;
+  /* Redesenha o mapa com a posição nova e a linha menor, sem
+     exagero: só quando andou um trecho e passou um respiro —
+     trocar 2D/3D/vista da rua nunca para este acompanhamento. */
+  var now = Date.now();
+  var moved = mapState.lastLiveMountPos
+    ? haversineKm(mapState.lastLiveMountPos, here) * 1000 : Infinity;
+  if (moved >= 25 && now - mapState.lastLiveMountAt >= 5000) {
+    mapState.lastLiveMountAt = now;
+    mapState.lastLiveMountPos = here;
+    mountNovaMap();
+  }
+  var walked = 0;
+  for (var i = 1; i < mapState.trail.length; i++) {
+    walked += haversineKm(mapState.trail[i - 1], mapState.trail[i]);
+  }
+  $("map-status").textContent = "Ao vivo: " + fmtDistance(walked * 1000) + " percorridos" +
+    (info && mapState.dest
+      ? " · faltam " + fmtDistance(info.distance) + " pela linha do caminho até " +
+        mapState.dest.name + " (cerca de " + fmtDuration(info.duration) + ")."
+      : mapState.dest
+        ? " · faltam cerca de " + fmtDistance(haversineKm(here, mapState.dest) * 1000) +
+          " em linha reta até " + mapState.dest.name + "."
+        : ".");
+  renderLiveBar();
+  if (mapState.dest && !mapState.arrived &&
+      ((info && info.distance < 40) || haversineKm(here, mapState.dest) < 0.04)) {
+    mapState.arrived = true;
+    renderLiveBar("Você chegou a " + mapState.dest.name + "! 🎉");
+    speakText("Você chegou a " + mapState.dest.name + ". Parabéns pelo caminho!");
+    showFeedback("Você chegou a " + mapState.dest.name + "!", 9000);
+    mountNovaMap();
+    return;
+  }
+  mapState.steps.forEach(function (step, idx) {
+    if (step.lat != null && idx > mapState.lastStepSpoken &&
+        haversineKm(here, step) < 0.04) {
+      mapState.lastStepSpoken = idx;
+      speakText(step.text);
+    }
+  });
+  maybeRerouteLive(here, info);
 }
 function startTracking() {
   if (!navigator.geolocation) {
@@ -12510,36 +13030,19 @@ function startTracking() {
   if (mapState.tracking) { stopTracking(); return; }
   mapState.trail = [];
   mapState.tracking = true;
-  $("map-track").textContent = "Parar acompanhamento";
-  $("map-status").textContent = "Acompanhando sua caminhada… ande que eu desenho seu caminho e aviso os passos.";
-  mapState.watchId = navigator.geolocation.watchPosition(function (pos) {
-    var here = { name: "Você está aqui", lat: pos.coords.latitude, lng: pos.coords.longitude };
-    var last = mapState.trail[mapState.trail.length - 1];
-    if (!last || haversineKm(last, here) > 0.015) {
-      mapState.trail.push(here);
-      mapState.origin = here;
-      mountNovaMap();
-      var walked = 0;
-      for (var i = 1; i < mapState.trail.length; i++) walked += haversineKm(mapState.trail[i - 1], mapState.trail[i]);
-      $("map-status").textContent = "Caminhando: " + fmtDistance(walked * 1000) + " percorridos" +
-        (mapState.dest ? " · faltam cerca de " + fmtDistance(haversineKm(here, mapState.dest) * 1000) +
-          " em linha reta até " + mapState.dest.name + "." : ".");
-      if (mapState.dest && haversineKm(here, mapState.dest) < 0.05) {
-        speakText("Você chegou perto de " + mapState.dest.name + ". Parabéns pelo caminho!");
-        showFeedback("Você chegou! Toque em Salvar onde estou para guardar este lugar.", 9000);
-      }
-      mapState.steps.forEach(function (step, idx) {
-        if (step.lat != null && idx > mapState.lastStepSpoken &&
-            haversineKm(here, step) < 0.04) {
-          mapState.lastStepSpoken = idx;
-          speakText(step.text);
-        }
-      });
-    }
-  }, function () {
-    showFeedback("Localização não liberada para acompanhar a caminhada.", 8000);
+  mapState.arrived = false;
+  mapState.offRouteCount = 0;
+  mapState.lastLiveMountAt = 0;
+  mapState.lastLiveMountPos = null;
+  $("map-track").textContent = "⏸ Parar acompanhamento ao vivo";
+  $("map-status").textContent = "Acompanhando você em tempo real… permita a localização: " +
+    "sua posição anda no mapa, a linha do caminho encolhe e eu aviso quanto falta. " +
+    "Vale no 2D, no 3D e junto da vista da rua.";
+  renderLiveBar();
+  mapState.watchId = navigator.geolocation.watchPosition(onLivePosition, function () {
+    showFeedback("Localização não liberada para acompanhar em tempo real. Permita o acesso e toque de novo.", 9000);
     stopTracking();
-  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
 }
 function stopTracking() {
   mapState.tracking = false;
@@ -12548,10 +13051,11 @@ function stopTracking() {
   }
   mapState.watchId = null;
   var btn = $("map-track");
-  if (btn) btn.textContent = "Acompanhar minha caminhada";
+  if (btn) btn.textContent = "▶ Acompanhar em tempo real";
   if (mapState.trail.length) {
-    $("map-status").textContent = "Acompanhamento parado. Seu caminho ficou desenhado — salve onde você foi com o botão Salvar onde estou.";
+    $("map-status").textContent = "Acompanhamento parado. Seu caminho e a linha da rota continuam desenhados — toque em Acompanhar em tempo real para voltar a andar com você.";
   }
+  renderLiveBar();
 }
 function initMapa() {
   renderSavedMapItems();
@@ -12648,19 +13152,64 @@ function initMapa() {
   $("map-search").addEventListener("keydown", function (e) {
     if (e.key === "Enter") { e.preventDefault(); $("map-search-btn").click(); }
   });
-  $("map-2d3d").addEventListener("click", function () {
-    mapState.view3d = !mapState.view3d;
+  /* Trocar 2D ao vivo / 3D ao vivo / vista da rua sem perder
+     rota, posição, linha restante nem o acompanhamento. */
+  function setMapView3d(on) {
+    if (mapState.view3d === on) { updateMap3DControls(); return; }
+    mapState.view3d = on;
     updateMap3DControls();
     mountNovaMap();
-    if (!mapState.view3d) setTimeout(applyMap2D, 700);
-    showFeedback(mapState.view3d
-      ? "Mapa em 3D: prédios com volume, inclinado. Gire e incline com dois dedos, botão direito do mouse ou os botões Girar/Inclinar."
-      : "Mapa em 2D, visto de cima.", 8000);
-    $("map-status").textContent = mapState.view3d
-      ? "Visão 3D ligada: mapa inclinado com prédios em perspectiva" +
-        (mapState.route ? " e a rota desenhada sobre o 3D" : "") +
+    if (!on) setTimeout(applyMap2D, 700);
+    renderLiveBar();
+    showFeedback(on
+      ? "3D ao vivo: prédios com volume, linha do caminho e sua posição sobre o 3D. Gire/incline com dois dedos ou os botões."
+      : "2D ao vivo: mapa visto de cima, linha do caminho e sua posição continuam ao vivo.", 8000);
+    $("map-status").textContent = on
+      ? "3D ao vivo ligado: mapa inclinado com prédios em perspectiva" +
+        (mapState.route ? ", linha do caminho desenhada sobre o 3D" : "") +
+        (mapState.tracking ? " e acompanhamento em tempo real continua" : "") +
         ". Aproxime o zoom para ver os prédios; gire/incline com dois dedos ou os botões."
-      : "Visão 2D: mapa visto de cima.";
+      : "2D ao vivo: mapa visto de cima" +
+        (mapState.route ? ", linha do caminho desenhada" : "") +
+        (mapState.tracking ? " e acompanhamento em tempo real continua" : "") + ".";
+  }
+  $("map-mode-2d").addEventListener("click", function () { setMapView3d(false); });
+  $("map-mode-3d").addEventListener("click", function () { setMapView3d(true); });
+  $("map-street").addEventListener("click", function () {
+    if (streetState.open) {
+      streetState.open = false;
+      renderStreetView();
+      renderLiveBar();
+      return;
+    }
+    var typed = $("map-search").value.trim() || $("map-dest").value.trim();
+    var current = mapState.dest || mapState.origin ||
+      (typeof carPlace === "function" ? carPlace() : null);
+    if (typed && (!current || norm(typed) !== norm(current.name)) &&
+        norm(typed) !== "minha localizacao") {
+      $("map-status").textContent = "Procurando “" + typed + "” para ver a rua de verdade…";
+      resolvePlaceText(typed).then(function (place) {
+        mapState.dest = place;
+        $("map-dest").value = place.name;
+        mountNovaMap();
+        openStreetView(place, "Lugar buscado");
+      }).catch(function () {
+        if (current) openStreetView(current, "Lugar marcado");
+        else {
+          showFeedback("Não achei esse lugar. Busque com rua e cidade e toque em Vista da rua de novo.", 9000);
+          $("map-search").focus();
+        }
+      });
+      return;
+    }
+    if (current) {
+      openStreetView(current,
+        current === mapState.dest ? "Destino / lugar buscado" :
+        current === mapState.origin ? "Origem" : "Meu carro");
+      return;
+    }
+    showFeedback("Busque um lugar, calcule uma rota ou use sua localização — aí eu mostro a foto real da rua.", 9000);
+    $("map-search").focus();
   });
   $("map-rotate-left").addEventListener("click", function () {
     mapCameraKey("ArrowLeft", 37, 2);
@@ -12737,6 +13286,7 @@ function initMapa() {
     try { recognition.start(); } catch (err) {}
   });
   document.addEventListener("click", function (e) {
+    var streetPlace = e.target.closest("[data-map-street-place]");
     var goPlace = e.target.closest("[data-map-go-place]");
     var renamePlace = e.target.closest("[data-map-rename-place]");
     var deletePlace = e.target.closest("[data-map-delete-place]");
@@ -12744,7 +13294,10 @@ function initMapa() {
     var renameRoute = e.target.closest("[data-map-rename-route]");
     var deleteRoute = e.target.closest("[data-map-delete-route]");
     var stepBtn = e.target.closest("[data-map-step]");
-    if (goPlace) {
+    if (streetPlace) {
+      var savedStreetPlace = savedPlaces()[Number(streetPlace.getAttribute("data-map-street-place"))];
+      if (savedStreetPlace) openStreetView(savedStreetPlace, "Lugar salvo");
+    } else if (goPlace) {
       var place = savedPlaces()[Number(goPlace.getAttribute("data-map-go-place"))];
       if (!place) return;
       mapState.dest = place;
@@ -13010,6 +13563,14 @@ function initCarro() {
       mountNovaMap();
       $("map-status").textContent = "Seu carro está marcado no mapa. Libere sua localização ou escreva a origem para calcular a rota até ele.";
     });
+  });
+  $("car-street").addEventListener("click", function () {
+    var place = carPlace();
+    if (!place) {
+      showFeedback("Ainda não tenho a posição do seu carro. Conecte o celular no carro ou o rastreador para ver a rua onde ele está.", 9000);
+      return;
+    }
+    openStreetView(place, "Meu carro");
   });
   $("car-copy-location").addEventListener("click", function () {
     var place = carPlace();
