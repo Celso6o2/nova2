@@ -4467,11 +4467,18 @@ var FEATURE_SYNONYMS = {
   cadastro:["cadastrar","cadastro","salvar","adicionar"], login:["login","entrar","conta"]
 };
 function textGameControlsIn(html) {
-  var btns = String(html || "").match(/<button[^>]*>([\s\S]*?)<\/button>/gi) || [];
+  var btns = String(html || "").match(/<button[^>]*>[\s\S]*?<\/button>/gi) || [];
   return btns.some(function (b) {
+    var open = (b.match(/<button[^>]*>/i) || [""])[0];
     var label = norm(b.replace(/<[^>]+>/g, " ")).trim();
-    return /^(acelerar|frear|freio|virar|pular|atacar|atirar|mover|andar|correr|esquerda|direita|cima|baixo|pausar|continuar|som ligado|som desligado)$/.test(label) ||
-      /\b(acelerar|frear|pular|atirar)\b/.test(label);
+    if (/^(acelerar|frear|freio|virar|pular|atacar|atirar|mover|andar|correr|esquerda|direita|cima|baixo|pausar|continuar|som ligado|som desligado)$/.test(label) ||
+        /\b(acelerar|frear|pular|atirar)\b/.test(label)) return true;
+    /* Letra solta (A/B/X/Y) em botão de ação/pedal também é proibida:
+       controle de jogo é ícone (seta, espada, estrela, pedal), sem letra.
+       Teclado de letras da forca/quiz não é controle e não entra aqui. */
+    var isControl = /class="[^"]*\b(gbtn|pedal|dpad|gamepad|abxy)\b/.test(open) ||
+      /aria-label="[^"]*(acelerar|frear|pular|atacar|atirar|virar|mover|defender|especial)/i.test(open);
+    return isControl && /^[a-z]$/.test(label);
   });
 }
 function validateCreationAgainstSpec(html, spec) {
@@ -4517,7 +4524,7 @@ function specAccent(spec, fallback) {
 }
 
 /* Jogo de plataforma/ação do Dev: controles visuais de jogo de verdade
-   (direcional + botões redondos A/B/X/Y, pausa e som por ícone).
+   (direcional + botões redondos com ícones (sem letras), pausa e som por ícone).
    Nenhum botão de controle com texto explicando a função. */
 function genPlatformGame(prompt, spec) {
   var title = spec.name || (/plataforma/.test(spec.p) ? "Aventura de Plataforma"
@@ -4543,14 +4550,14 @@ function genPlatformGame(prompt, spec) {
     '<button data-hold="right" aria-label="Andar para a direita">▶</button>' +
     '<span></span><button data-hold="down" aria-label="Abaixar">▼</button><span></span></div>' +
     '<div class="abxy">' +
-    '<button class="gbtn gbtn-x" data-tap="attack" aria-label="Atacar">X</button>' +
-    '<button class="gbtn gbtn-y" data-hold="jump" aria-label="Pular">Y</button>' +
-    '<button class="gbtn gbtn-b" data-tap="attack" aria-label="Atacar">B</button>' +
-    '<button class="gbtn gbtn-a" data-hold="jump" aria-label="Pular">A</button>' +
+    '<button class="gbtn gbtn-x" data-tap="attack" aria-label="Atacar">⚔</button>' +
+    '<button class="gbtn gbtn-y" data-hold="jump" aria-label="Pular">⤴</button>' +
+    '<button class="gbtn gbtn-b" data-tap="attack" aria-label="Atacar">✦</button>' +
+    '<button class="gbtn gbtn-a" data-hold="jump" aria-label="Pular">⬆</button>' +
     "</div></div>" +
     '<details style="margin-top:14px"><summary>Ajuda</summary>' +
-    '<p style="line-height:1.6;margin:10px 0 0">No celular, use o <strong>direcional</strong> e os botões ' +
-    '<strong>A/Y</strong> para pular e <strong>B/X</strong> para atacar. No PC: <strong>setas ou A/D</strong> andam, ' +
+    '<p style="line-height:1.6;margin:10px 0 0">No celular, use o <strong>direcional</strong> e os botões redondos coloridos: ' +
+    'a <strong>seta curva</strong> pula e a <strong>espada</strong> ataca. No PC: <strong>setas ou A/D</strong> andam, ' +
     '<strong>espaço/W</strong> pula, <strong>J</strong> ataca, <strong>P</strong> pausa. Colete as estrelas, ' +
     'desvie ou ataque os inimigos e chegue à bandeira. Cair ou encostar no inimigo tira uma vida.</p></details></div>';
   var js = `
@@ -4704,7 +4711,7 @@ else if(k==='arrowright'||k==='d')keys.right=false;
 else if(k==='arrowup'||k==='w'||k===' ')keys.jump=false;});
 score=0;lives=3;level=1;buildLevel();hud();draw();`;
   var app = makeApp(title,
-    "Jogo de plataforma completo conforme o pedido: correr, pular, atacar, coletar estrelas, vidas, fases e bandeira — com direcional e botões redondos A/B/X/Y no celular e teclado no PC.",
+    "Jogo de plataforma completo conforme o pedido: correr, pular, atacar, coletar estrelas, vidas, fases e bandeira — com direcional e botões redondos com ícones, sem letras, no celular e teclado no PC.",
     specAccent(spec, "#16a34a"), "Corra, pule, colete e chegue à bandeira!", body, js);
   app.spec = spec;
   return app;
@@ -5058,10 +5065,10 @@ function genBlockWorldGame() {
     '<button data-hold="right" aria-label="Andar para a direita">▶</button>' +
     '<span></span><span></span><span></span></div>' +
     '<div class="abxy">' +
-    '<button class="gbtn gbtn-x" id="restart" aria-label="Novo mundo">X</button>' +
-    '<button class="gbtn gbtn-y" data-hold="jump" aria-label="Pular">Y</button>' +
+    '<button class="gbtn gbtn-x" id="restart" aria-label="Novo mundo">↻</button>' +
+    '<button class="gbtn gbtn-y" data-hold="jump" aria-label="Pular">⤴</button>' +
     '<button class="gbtn gbtn-b" id="mode" aria-label="Alternar quebrar ou colocar bloco">⛏️</button>' +
-    '<button class="gbtn gbtn-a" data-hold="jump" aria-label="Pular">A</button>' +
+    '<button class="gbtn gbtn-a" data-hold="jump" aria-label="Pular">⬆</button>' +
     '</div></div></div>' +
     '<div class="card"><p style="margin:0;line-height:1.65"><strong>Como jogar:</strong> ' +
     'no <strong>PC</strong>, ande com <strong>A/D ou setas</strong>, pule com <strong>W, seta para cima ou espaço</strong>, ' +
@@ -5362,7 +5369,7 @@ function genRealistic3DGame(prompt, p) {
     '<button data-hold="brake" class="pedal pedal-brake" aria-label="Frear">' +
     '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></button>' +
     '<button data-hold="gas" class="pedal pedal-gas" aria-label="Acelerar">' +
-    '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l7-14 7 14"/><path d="M8.5 13h7"/></svg></button>' +
+    '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17.5a9.5 9.5 0 1 1 17 0"/><path d="M12 15.5l4.6-5.2"/><circle cx="12" cy="15.5" r="1.7" fill="#fff" stroke="none"/><path d="M5.2 13.8l1.6.7M7.4 8.2l1.2 1.3M12 5.6v1.9M16.6 8.2l-1.2 1.3M18.8 13.8l-1.6.7"/></svg></button>' +
     '</div></div>' +
     '<div class="g3-tools">' +
     '<button id="g3-cam" aria-label="Trocar câmera" title="Câmera">📷</button>' +
@@ -6927,8 +6934,10 @@ me=H/2-37;cpu=H/2-37;scoreMe=0;scoreCpu=0;resetBall(1);draw();`;
       '<button data-move="1" aria-label="Mudar para a direita">▶</button>' +
       '<span></span><span></span><span></span></div>' +
       '<div class="pedals">' +
-      '<button data-hold="brake" class="pedal pedal-brake" aria-label="Frear">●</button>' +
-      '<button data-hold="gas" class="pedal pedal-gas" aria-label="Acelerar">▲</button>' +
+      '<button data-hold="brake" class="pedal pedal-brake" aria-label="Frear">' +
+      '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></button>' +
+      '<button data-hold="gas" class="pedal pedal-gas" aria-label="Acelerar">' +
+      '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 17.5a9.5 9.5 0 1 1 17 0"/><path d="M12 15.5l4.6-5.2"/><circle cx="12" cy="15.5" r="1.7" fill="#fff" stroke="none"/><path d="M5.2 13.8l1.6.7M7.4 8.2l1.2 1.3M12 5.6v1.9M16.6 8.2l-1.2 1.3M18.8 13.8l-1.6.7"/></svg></button>' +
       '</div></div>') +
       '<div class="card"><details><summary>Ajuda</summary><p style="margin:10px 0 0;line-height:1.6">Troque de pista com o <strong>direcional</strong>, as <strong>setas</strong> ou deslizando o dedo. Segure o <strong>pedal verde</strong> para acelerar e o <strong>vermelho</strong> para frear. Desvie dos carros!</p></details></div>';
     js = `
@@ -7214,16 +7223,16 @@ document.getElementById('restart').onclick=newSeries;newSeries();`;
       '<p id="status" style="text-align:center;font-weight:700;margin:0;line-height:1.55">Sua vez! Escolha um golpe.</p>' +
       '<div class="gamepad" style="justify-content:center" aria-label="Controle da batalha">' +
       '<div class="abxy">' +
-      '<button class="gbtn gbtn-x" data-act="special" aria-label="Golpe especial">X</button>' +
-      '<button class="gbtn gbtn-y" data-act="special" aria-label="Golpe especial">Y</button>' +
-      '<button class="gbtn gbtn-b" data-act="defend" aria-label="Defender">B</button>' +
-      '<button class="gbtn gbtn-a" data-act="attack" aria-label="Atacar">A</button>' +
+      '<button class="gbtn gbtn-x" data-act="special" aria-label="Golpe especial">★</button>' +
+      '<button class="gbtn gbtn-y" data-act="special" aria-label="Golpe especial">✦</button>' +
+      '<button class="gbtn gbtn-b" data-act="defend" aria-label="Defender">🛡</button>' +
+      '<button class="gbtn gbtn-a" data-act="attack" aria-label="Atacar">⚔</button>' +
       '</div></div>' +
       '<div class="icon-tools"><button id="restart" aria-label="Nova batalha">↻</button></div>' +
       '<details style="margin-top:12px"><summary>Ajuda</summary>' +
-      '<p style="line-height:1.6;margin:10px 0 0"><strong>A</strong> ataca (dano 8–16) · ' +
-      '<strong>X/Y</strong> golpe especial (dano 15–28, pode errar) · ' +
-      '<strong>B</strong> defende e recupera 10 de vida.</p></details></div>';
+      '<p style="line-height:1.6;margin:10px 0 0">A <strong>espada</strong> ataca (dano 8–16) · ' +
+      'a <strong>estrela</strong> é o golpe especial (dano 15–28, pode errar) · ' +
+      'o <strong>escudo</strong> defende e recupera 10 de vida.</p></details></div>';
     js = `
 var myHp,cpuHp,over,turn;
 function render(){document.getElementById('my-bar').style.width=Math.max(0,myHp)+'%';
@@ -7274,12 +7283,12 @@ document.getElementById('restart').onclick=newBattle;newBattle();`;
       '<button data-move="1" aria-label="Mover para a direita">▶</button>' +
       '<span></span><span></span><span></span></div>' +
       '<div class="abxy">' +
-      '<button class="gbtn gbtn-x" data-fire="1" aria-label="Atirar">X</button>' +
-      '<button class="gbtn gbtn-y" data-fire="1" aria-label="Atirar">Y</button>' +
-      '<button class="gbtn gbtn-b" data-fire="1" aria-label="Atirar">B</button>' +
-      '<button class="gbtn gbtn-a" id="fire" aria-label="Atirar">A</button>' +
+      '<button class="gbtn gbtn-x" data-fire="1" aria-label="Atirar">◎</button>' +
+      '<button class="gbtn gbtn-y" data-fire="1" aria-label="Atirar">✦</button>' +
+      '<button class="gbtn gbtn-b" data-fire="1" aria-label="Atirar">★</button>' +
+      '<button class="gbtn gbtn-a" id="fire" aria-label="Atirar">✹</button>' +
       '</div></div>') +
-      '<div class="card"><details><summary>Ajuda</summary><p style="margin:10px 0 0;line-height:1.6">Mova a nave com o <strong>direcional</strong>, <strong>setas</strong> ou <strong>mouse/dedo</strong>, e atire com <strong>A/B/X/Y</strong> ou <strong>espaço</strong>. Não deixe os invasores passarem!</p></details></div>';
+      '<div class="card"><details><summary>Ajuda</summary><p style="margin:10px 0 0;line-height:1.6">Mova a nave com o <strong>direcional</strong>, <strong>setas</strong> ou <strong>mouse/dedo</strong>, e atire com os <strong>botões redondos coloridos</strong> ou <strong>espaço</strong>. Não deixe os invasores passarem!</p></details></div>';
     js = `
 var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=420,H=480;
 var ship,bullets,enemies,score,lives,frame,playing=false,paused=false,raf=null,keys={},stars=[];
@@ -11985,8 +11994,21 @@ function selectedEditableCreation() {
   var open = editableCreations().filter(function (x) { return expanded[x.id]; })[0];
   return open || null;
 }
+/* Comando que começa pedindo criação ("Crie um app de receitas com
+   favoritos: lista…, ingredientes…, adicionar receita…") é SEMPRE app/
+   jogo/site NOVO — mesmo detalhado, longo, cheio de "adicionar/buscar"
+   nas funções e mesmo com outro app aberto. Só é edição quando a pessoa
+   pede para adicionar/mudar NESSE app ou seleciona uma criação. */
+function isNewCreationCommand(text) {
+  var p = norm(text).trim()
+    .replace(/^((oi|ola|nova|dev|web|por favor|pfv|entao|agora)[,\s]+)+/, "");
+  if (/^(crie|cria|criar|gere|gera|gerar|faca|faz|fazer|monte|monta|montar|produza|produz|produzir|desenvolva|desenvolver|construa|construir|programa|programar)\s+(para mim\s+|pra mim\s+|me\s+)?(um\s+|uma\s+|o\s+|a\s+)?(novo\s+|nova\s+|outro\s+|outra\s+)?(app|aplicativo|jogo|joguinho|game|site|pagina)\b/.test(p)) return true;
+  if (/^(quero|queria|preciso|precisava)\s+(de\s+)?(um|uma)\s+(novo\s+|nova\s+)?(app|aplicativo|jogo|joguinho|game|site|pagina)\b/.test(p)) return true;
+  return false;
+}
 function editCreationIntent(text, chosenAgent) {
   var p = norm(text);
+  if (isNewCreationCommand(text)) return null;
   if (/(crie|cria|gere|gera|monte|monta)\s+(um\s+|uma\s+)?(novo|nova|outro|outra)\b/.test(p)) return null;
   var verb = /(adiciona|adicionar|adicionando|coloca|colocar|inclui|incluir|muda|mudar|troca|trocar|remove|remover|tira|tirar|apaga|apagar|aumenta|aumentar|diminui|diminuir|melhora|melhorar|ajusta|ajustar|edita|editar|altera|alterar|poe|põe|bota|botar)/.test(p);
   if (!verb) return null;
@@ -12008,11 +12030,17 @@ function editFeatureLabel(request) {
   var label = m ? m[1].replace(/\s+(nesse|neste|nessa|nesta|nele|nela|aqui|no app|no jogo|no site).*$/i, "").trim() : "nova função";
   return label.slice(0, 60) || "nova função";
 }
-function patchCreationHtml(creation, request) {
+function patchSingleCreationHtml(creation, request) {
   var html = creation.html;
   var p = norm(request);
   var label = editFeatureLabel(request);
   var slug = norm(label).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "funcao";
+  if (/favorit/.test(p)) slug = "favoritos";
+  else if (/(busca|buscar|pesquisar|procurar)/.test(p)) slug = "busca";
+  else if (/(grafico|relatorio|estatistica)/.test(p)) slug = "grafico";
+  else if (/login|entrar com/.test(p)) slug = "login";
+  else if (/historico|registro/.test(p)) slug = "historico";
+  else if (/som|musica|efeito sonoro/.test(p)) slug = "som";
   var removing = /(remove|remover|tira|tirar|apaga|apagar|retira|retirar)/.test(p);
   if (removing) {
     var marker = new RegExp("<section[^>]*data-nova-edit=\"" + slug + "\"[\\s\\S]*?</section>\\s*<script>[\\s\\S]*?<\\/script>", "i");
@@ -12114,10 +12142,10 @@ function patchCreationHtml(creation, request) {
       '<button type="button" data-nova-key="ArrowRight" aria-label="Para a direita">▶</button>' +
       '<span></span><button type="button" data-nova-key="ArrowDown" aria-label="Para baixo">▼</button><span></span></div>' +
       '<div class="abxy">' +
-      '<button type="button" class="gbtn gbtn-x" data-nova-key="KeyJ" aria-label="Atacar">X</button>' +
-      '<button type="button" class="gbtn gbtn-y" data-nova-key="Space" aria-label="Pular">Y</button>' +
-      '<button type="button" class="gbtn gbtn-b" data-nova-key="KeyJ" aria-label="Atacar">B</button>' +
-      '<button type="button" class="gbtn gbtn-a" data-nova-key="Space" aria-label="Pular">A</button>' +
+      '<button type="button" class="gbtn gbtn-x" data-nova-key="KeyJ" aria-label="Atacar">⚔</button>' +
+      '<button type="button" class="gbtn gbtn-y" data-nova-key="Space" aria-label="Pular">⤴</button>' +
+      '<button type="button" class="gbtn gbtn-b" data-nova-key="KeyJ" aria-label="Atacar">✦</button>' +
+      '<button type="button" class="gbtn gbtn-a" data-nova-key="Space" aria-label="Pular">⬆</button>' +
       "</div></div></section>";
     script = "(function(){var got=0;var star=document.getElementById('nova-edit-star');" +
       "var status=document.getElementById('nova-edit-level-status');" +
@@ -12161,6 +12189,126 @@ function patchCreationHtml(creation, request) {
     ? html.replace(/<\/main>/i, injected + "</main>")
     : html.replace(/<\/body>/i, injected + "</body>");
   return { html: out, change: "adicionei **" + label + "**", known: true };
+}
+/* Pedido combinado ("adiciona busca e um gráfico nesse app") aplica
+   TODAS as mudanças de uma vez, uma por uma sobre o mesmo HTML, e
+   confere cada uma no resultado antes de entregar. Se alguma não
+   entrar, nada é entregue pela metade. */
+var EDIT_FEATURES = [
+  ["favoritos", /favorit/, "adiciona favoritos nesse app"],
+  ["busca", /(busca|buscar|pesquisar|procurar)/, "adiciona busca nesse app"],
+  ["grafico", /(grafico|relatorio|estatistica)/, "adiciona um grafico nesse app"],
+  ["login", /(login|entrar com)/, "adiciona login nesse app"],
+  ["historico", /(historico|registro)/, "adiciona historico nesse app"],
+  ["fases", /(fase|nivel|controle|joystick|direcional|item coletavel|moeda|estrela|personagem|inimigo)/,
+    "adiciona uma fase extra nesse jogo"],
+  ["som", /(som|musica|efeito sonoro)/, "adiciona som nesse app"],
+  ["categorias", /(categoria|filtro)/, "adiciona categorias nesse app"],
+  ["alertas", /(alerta|lembrete|notificacao)/, "adiciona alertas nesse app"],
+  ["chat", /(chat|mensagem)/, "adiciona chat nesse app"],
+  ["mapa", /(mapa|localizacao)/, "adiciona mapa nesse app"],
+  ["foto", /(foto|imagem)/, "adiciona foto nesse app"]
+];
+function requestedEditFeatures(request) {
+  var p = norm(request);
+  var found = [];
+  EDIT_FEATURES.forEach(function (f) {
+    var m = p.match(f[1]);
+    if (m) found.push({ key: f[0], at: p.indexOf(m[0]), synthetic: f[2] });
+  });
+  found.sort(function (a, b) { return a.at - b.at; });
+  return found;
+}
+function patchCreationHtml(creation, request) {
+  var p = norm(request);
+  var removing = /(remove|remover|tira|tirar|apaga|apagar|retira|retirar)/.test(p);
+  var feats = requestedEditFeatures(request);
+  var colorName = Object.keys(DEV_COLORS).filter(function (c) {
+    return new RegExp("\\b" + c + "\\b").test(p);
+  })[0];
+  var wantsColor = !removing && colorName && /(cor|tema|fundo)/.test(p);
+  var wantsRename = !removing && /(muda|troca|altera|renomeia)/.test(p) &&
+    /(?:nome|titulo)\s+(?:para|pra|de|:)/.test(p);
+  /* Parte desconhecida de pedido combinado ("busca e ranking") também
+     entra: cada trecho vira sua própria mudança, nada fica de fora. */
+  if (/(\se\s|,)/.test(p)) {
+    var segments = String(request)
+      .replace(/\s+(nesse|neste|nessa|nesta|nele|nela|no app|no jogo|no site|do app|do jogo)\b.*$/i, "")
+      .split(/\s*,\s*|\s+e\s+/i);
+    segments.forEach(function (seg) {
+      var clean = seg.trim()
+        .replace(/^(adiciona|adicionar|coloca|colocar|inclui|incluir|muda|troca|remove|remover|tira|tirar|poe|bota)\s+/i, "")
+        .replace(/^(um|uma|o|a)\s+/i, "").trim();
+      var cp = norm(clean);
+      if (!clean || cp.split(/\s+/).length > 4) return;
+      if (/^(app|jogo|site|aplicativo)$/.test(cp)) return;
+      if (wantsColor && /(cor|tema|fundo)/.test(cp)) return;
+      if (wantsRename && /(nome|titulo)/.test(cp)) return;
+      var knownSeg = EDIT_FEATURES.some(function (f) { return f[1].test(cp); });
+      if (knownSeg) return;
+      var key = norm(editFeatureLabel("adiciona " + clean + " nesse app"))
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      if (key && !feats.some(function (f) { return f.key === key; })) {
+        feats.push({ key: key, at: 999 + feats.length,
+          synthetic: "adiciona " + clean + " nesse app" });
+      }
+    });
+  }
+  var total = feats.length + (wantsColor ? 1 : 0) + (wantsRename ? 1 : 0);
+  if (total <= 1) return patchSingleCreationHtml(creation, request);
+  var current = { html: creation.html, title: creation.title, kind: creation.kind };
+  var changes = [], newTitle = "";
+  function applyOne(subRequest) {
+    var patch = patchSingleCreationHtml(current, subRequest);
+    if (!patch.known) return false;
+    current.html = patch.html;
+    if (patch.newTitle) { current.title = patch.newTitle; newTitle = patch.newTitle; }
+    changes.push(patch.change);
+    return true;
+  }
+  if (wantsRename) {
+    var renameMatch = request.match(/(?:nome|titulo|título)\s+(?:para|pra|de|:)\s*["“']?([^"”'.,;]+)/i);
+    var renameName = renameMatch
+      ? renameMatch[1].replace(/\s+e\s+(adiciona|coloca|inclui|muda).*$/i, "").trim() : "";
+    if (!renameName || !applyOne("muda o nome para " + renameName)) {
+      return { html: creation.html, change: "", known: false };
+    }
+  }
+  if (wantsColor && !applyOne("muda a cor para " + colorName)) {
+    return { html: creation.html, change: "", known: false };
+  }
+  for (var i = 0; i < feats.length; i++) {
+    var sub = removing
+      ? "remove " + feats[i].key + " desse app"
+      : feats[i].synthetic;
+    if (!applyOne(sub)) return { html: creation.html, change: "", known: false };
+  }
+  /* Conferência de cada mudança pedida no HTML final. */
+  var missing = feats.filter(function (f) {
+    var present = current.html.indexOf('data-nova-edit="' + f.key + '"') >= 0;
+    return removing ? present : !present;
+  });
+  if (wantsColor && current.html.indexOf(DEV_COLORS[colorName]) < 0) {
+    missing.push({ key: "cor" });
+  }
+  if (wantsRename && (!newTitle || current.html.indexOf(esc(newTitle)) < 0)) {
+    missing.push({ key: "nome" });
+  }
+  if (missing.length) return { html: creation.html, change: "", known: false };
+  return { html: current.html, known: true, newTitle: newTitle || undefined,
+    change: changes.join(" e ") +
+      " — conferi cada mudança pedida (" +
+      feats.map(function (f) { return f.key; }).join(", ") +
+      (wantsColor ? ", cor" : "") + (wantsRename ? ", nome" : "") +
+      ") e todas entraram" };
+}
+function editFeaturesPresent(html, request) {
+  var text = visibleTextOf(html);
+  var keys = devSpec(request).featureKeys;
+  return keys.every(function (k) {
+    var syns = FEATURE_SYNONYMS[k] || [k];
+    return syns.some(function (syn) { return text.indexOf(syn) >= 0; });
+  });
 }
 function preservationCheck(oldHtml, newHtml, creation) {
   var oldWords = visibleTextOf(oldHtml).split(/\s+/).filter(function (w) { return w.length > 3; });
@@ -12233,9 +12381,9 @@ function runEditCreation(special, text) {
   startBusy(agentId, agentById(agentId).name + " editando “" + target.title + "” sem trocar o resto…");
   var system = "Você é o " + agentById(agentId).name + " da Nova 2 editando um HTML existente. " +
     "Responda SOMENTE com o HTML completo editado, sem explicações e sem markdown. " +
-    "PRESERVE nome, tema, telas, funções, visual e textos que já existem; aplique SOMENTE a mudança pedida. " +
+    "PRESERVE nome, tema, telas, funções, visual e textos que já existem; aplique TODAS as mudanças pedidas de uma vez (se pedirem busca E gráfico, entram os dois), conferindo cada uma antes de responder, e nada além do pedido. " +
     "Nunca substitua por outro app/jogo/site. Sem bibliotecas, CDN, imagens externas, localStorage ou links externos. " +
-    "Em jogo, controles são visuais de verdade: direcional/setas, joystick quando fizer sentido, botões redondos A/B/X/Y, pedais em corrida, pausa e som por ícone, aria-label invisível; nada de botão escrito Acelerar/Pular/Atirar como controle principal.";
+    "Em jogo, controles são visuais de verdade: direcional/setas, joystick quando fizer sentido, botões redondos com ícones sem nenhuma letra (seta de pulo, espada, estrela), pedais com ícone de velocidade em corrida, pausa e som por ícone, aria-label invisível; nada de botão escrito Acelerar/Pular/Atirar nem letra solta como controle principal.";
   var userPrompt = "Mudança pedida: " + text + "\n\nHTML atual de “" + target.title + "”:\n" +
     target.html.slice(0, 26000);
   fetchAiText(system, userPrompt, function (stage, progress) {
@@ -12243,6 +12391,7 @@ function runEditCreation(special, text) {
   }, true).then(function (reply) {
     var html = extractAiHtml(reply);
     if (!html || !preservationCheck(target.html, html, target) ||
+        !editFeaturesPresent(html, text) ||
         (target.kind === "app" && textGameControlsIn(html))) {
       throw new Error("edição não preservou a criação");
     }
@@ -16357,7 +16506,7 @@ function generateCustomCreation(agentId, promptText, fallback) {
       (spec.contexts.length ? "Contexto obrigatório: " + spec.contexts.join(", ") + ". " : "") +
       (spec.colors.length ? "Cores obrigatórias: " + spec.colors.join(", ") + ". " : "") +
       "Todos os botões, controles e regras implementados em JavaScript puro, sem bibliotecas, sem CDN, sem imagens externas, sem localStorage, sem links para outros sites e sem redirecionar para fora. " +
-      "Se for jogo, controles são visuais de jogo de verdade: direcional/setas, joystick analógico quando fizer sentido, botões redondos de ação tipo A/B/X/Y com símbolos, pedais de acelerar/frear em corrida, ícone de pulo/ataque/tiro, pausa e som por ícone, aparência tátil com cor, sombra e estado apertado, posicionados como controle no celular e PC. " +
+      "Se for jogo, controles são visuais de jogo de verdade: direcional/setas, joystick analógico quando fizer sentido, botões redondos de ação só com ícones, sem nenhuma letra dentro (nada de A, B, X ou Y escritos), pedais de acelerar/frear em corrida com ícone de velocímetro/freio sem letra, ícone de pulo/ataque/tiro, pausa e som por ícone, aparência tátil com cor, sombra e estado apertado, posicionados como controle no celular e PC. " +
       "Nada de botão escrito Acelerar, Virar, Pular, Atirar, Frear ou Pausar como controle principal; explicação só em ajuda recolhível <details> e acessibilidade por aria-label invisível. " +
       "CSS e JavaScript inline, português brasileiro, bonito no celular e no computador, placar/estado quando fizer sentido e recomeçar por ícone em jogos. Máximo de 450 linhas."
     : "Você é a Web, agente criadora de sites da Nova 2. Responda SOMENTE com um arquivo HTML completo e válido, sem explicações e sem blocos de código markdown. " +
@@ -22081,8 +22230,8 @@ function streetPhotoScore(p) {
     ? Math.max(0, (Date.now() - Date.parse(p.date)) / 86400000) : 3650;
   var score = p.dist + Math.min(420, ageDays * 0.12);
   if (p.pano) score -= 90; /* foto 360 vale mais: dá para girar */
-  if (p.width >= 3000) score -= 30;
-  else if (p.width >= 2048) score -= 12;
+  if (p.width >= 3000) score -= 55;
+  else if (p.width >= 2048) score -= 28;
   else if (p.width && p.width < 1200) score += 70;
   else if (p.width && p.width < 1600) score += 40;
   /* Em frente ao lugar: câmera olhando para o ponto vale mais;
@@ -22102,6 +22251,13 @@ function streetPhotoScore(p) {
     if (p._darkShare > 0.62) score += 220;
     else if (p._darkShare > 0.5) score += 90;
   }
+  /* Foto nítida primeiro: borrada/desfocada perde para uma clara e
+     nítida um pouco mais longe, em vez de abrir tremida no MASP. */
+  if (p._sharp != null) {
+    if (p._sharp < 0.010) score += 150;
+    else if (p._sharp < 0.018) score += 65;
+    else if (p._sharp > 0.050) score -= 45;
+  }
   /* Rua clara primeiro: foto de noite só se não houver de dia perto. */
   if (streetIsNight(p.hour)) score += 150;
   else if (p.hour != null && (p.hour < 8 || p.hour >= 17)) score += 45;
@@ -22114,8 +22270,12 @@ function streetFaceDiff(lat, lng, heading, place) {
 function kartaPhoto(row, place) {
   var lat = Number(row.lat), lng = Number(row.lng);
   if (!isFinite(lat) || !isFinite(lng)) return null;
-  var url = row.imageProcUrl || row.fileurlProc || row.imageLthUrl || "";
-  if (!url || url.indexOf("{{") >= 0) return null;
+  var hdUrls = [row.imageProcUrl, row.fileurlProc, row.fileurl,
+    row.imageLthUrl].filter(function (u, i, arr) {
+      return u && u.indexOf("{{") < 0 && arr.indexOf(u) === i;
+    });
+  var url = hdUrls[0] || "";
+  if (!url) return null;
   return {
     source: "KartaView", sourceUrl: "https://kartaview.org/",
     license: "CC BY-SA", lat: lat, lng: lng, url: url,
@@ -22127,7 +22287,9 @@ function kartaPhoto(row, place) {
     seqIndex: isFinite(Number(row.sequenceIndex)) ? Number(row.sequenceIndex) : null,
     pano: /SPHERE|EQUIRECT/i.test(String(row.projection || "")),
     width: Number(row.width) || 0,
-    fallbackUrl: row.fileurlProc || "",
+    declaredWidth: Number(row.width) || 0,
+    hdUrls: hdUrls,
+    fallbackUrl: hdUrls[1] || "",
     faceDiff: streetFaceDiff(lat, lng,
       isFinite(Number(row.heading)) ? Number(row.heading) : null, place),
     dist: place ? haversineKm(place, { lat: lat, lng: lng }) * 1000 : 0
@@ -22171,9 +22333,12 @@ function fetchPanoramaxCandidates(place) {
       var c = (f.geometry && f.geometry.coordinates) || [];
       var props = f.properties || {};
       var assets = f.assets || {};
-      var url = (assets.hd && assets.hd.href) ||
-        props["geovisio:image"] ||
-        (assets.sd && assets.sd.href) || "";
+      var hdUrls = [(assets.hd && assets.hd.href),
+        props["geovisio:image"],
+        (assets.sd && assets.sd.href)].filter(function (u, i, arr) {
+          return u && arr.indexOf(u) === i;
+        });
+      var url = hdUrls[0] || "";
       var lat = Number(c[1]), lng = Number(c[0]);
       if (!url || !isFinite(lat) || !isFinite(lng)) return null;
       var fov = props["pers:interior_orientation"] &&
@@ -22191,8 +22356,10 @@ function fetchPanoramaxCandidates(place) {
         seqIndex: isFinite(Number(props["geovisio:rank_in_collection"]))
           ? Number(props["geovisio:rank_in_collection"]) : null,
         pano: fov >= 300,
-        width: (assets.hd && assets.hd.href) ? 4096 : 1024,
-        fallbackUrl: (assets.sd && assets.sd.href) || "",
+        width: 0,
+        declaredWidth: 0,
+        hdUrls: hdUrls,
+        fallbackUrl: hdUrls[1] || "",
         faceDiff: streetFaceDiff(lat, lng,
           isFinite(Number(props["view:azimuth"]))
             ? Number(props["view:azimuth"]) : null, place),
@@ -22406,7 +22573,8 @@ function streetPhotoAddress(photo) {
 function streetProbeLuminance(photo) {
   if (!photo) return Promise.resolve(null);
   if (photo._lum != null) {
-    return Promise.resolve({ lum: photo._lum, darkShare: photo._darkShare || 0 });
+    return Promise.resolve({ lum: photo._lum, darkShare: photo._darkShare || 0,
+      sharp: photo._sharp != null ? photo._sharp : null });
   }
   if (photo._lumPromise) return photo._lumPromise;
   photo._lumPromise = new Promise(function (resolve) {
@@ -22414,7 +22582,10 @@ function streetProbeLuminance(photo) {
     function finish(value) {
       if (done) return;
       done = true;
-      if (value) { photo._lum = value.lum; photo._darkShare = value.darkShare; }
+      if (value) {
+        photo._lum = value.lum; photo._darkShare = value.darkShare;
+        if (value.sharp != null) photo._sharp = value.sharp;
+      }
       resolve(value);
     }
     setTimeout(function () { finish(null); }, 4500);
@@ -22423,19 +22594,31 @@ function streetProbeLuminance(photo) {
     probe.onload = function () {
       try {
         var canvas = document.createElement("canvas");
-        canvas.width = 64; canvas.height = 36;
+        canvas.width = 96; canvas.height = 54;
         var ctx = canvas.getContext("2d");
-        ctx.drawImage(probe, 0, 0, 64, 36);
-        var data = ctx.getImageData(0, 0, 64, 36).data;
+        ctx.drawImage(probe, 0, 0, 96, 54);
+        var data = ctx.getImageData(0, 0, 96, 54).data;
+        var gray = new Float32Array(96 * 54);
         var sum = 0, dark = 0, count = 0;
-        for (var i = 0; i < data.length; i += 16) {
+        for (var i = 0; i < data.length; i += 4) {
           var lum = (0.2126 * data[i] + 0.7152 * data[i + 1] +
             0.0722 * data[i + 2]) / 255;
+          gray[i / 4] = lum;
           sum += lum; count++;
           if (lum < 0.16) dark++;
         }
+        /* Nitidez = quanto a imagem muda de um pixel para o vizinho.
+           Foto borrada/desfocada muda pouco; rua nítida muda bastante. */
+        var grad = 0, gradCount = 0;
+        for (var y = 0; y < 54; y++) {
+          for (var x = 1; x < 96; x++) {
+            grad += Math.abs(gray[y * 96 + x] - gray[y * 96 + x - 1]);
+            gradCount++;
+          }
+        }
         finish({ lum: sum / Math.max(1, count),
-          darkShare: dark / Math.max(1, count) });
+          darkShare: dark / Math.max(1, count),
+          sharp: grad / Math.max(1, gradCount) });
       } catch (e) { finish(null); }
     };
     probe.onerror = function () { finish(null); };
@@ -22570,6 +22753,51 @@ function streetStepWarning(from, to) {
       "sair do túnel de repente). Quer atravessar esse trecho mesmo assim?"
   };
 }
+/* Resolução honesta: vale o arquivo que carregou e está na tela
+   (naturalWidth), nunca a largura dos metadados da fonte — era isso
+   que declarava 3072px numa foto exibida menor e borrada. Se outra
+   versão do mesmo arquivo for maior, ela entra no lugar sozinha. */
+function streetResolutionText(photo) {
+  if (photo && photo.displayWidth) {
+    return "Foto exibida em " + photo.displayWidth + "×" +
+      (photo.displayHeight || "?") + "px — é o arquivo real carregado " +
+      "aqui, na maior versão que a fonte entregou desta foto, sem " +
+      "reduzir nem comprimir na exibição.";
+  }
+  return "Conferindo a resolução real do arquivo desta foto…";
+}
+function streetUpgradeResolution(img, photo) {
+  if (!img || !photo || photo._hdChecked) return;
+  photo._hdChecked = true;
+  var current = img.naturalWidth || 0;
+  var alts = (photo.hdUrls || []).filter(function (u) {
+    return u && u !== photo.url && u !== img.src;
+  });
+  if (!current || !alts.length) return;
+  var best = null;
+  var pending = alts.length;
+  alts.forEach(function (u) {
+    var probe = new Image();
+    probe.onload = function () {
+      if (probe.naturalWidth > current * 1.05 &&
+          (!best || probe.naturalWidth > best.w)) {
+        best = { url: u, w: probe.naturalWidth };
+      }
+      if (--pending === 0 && best &&
+          streetState.photos[streetState.index] === photo) {
+        photo.url = best.url;
+        streetState.viewFor = best.url;
+        var wrap = $("street-photo-wrap");
+        if (photo.pano && wrap) {
+          wrap.style.backgroundImage = "url(" + best.url + ")";
+        }
+        img.src = best.url;
+      }
+    };
+    probe.onerror = function () { pending--; };
+    probe.src = u;
+  });
+}
 function renderStreetView(message) {
   var box = $("street-view");
   if (!box) return;
@@ -22702,11 +22930,8 @@ function renderStreetView(message) {
       '<span id="street-photo-address"></span>' +
       (walked >= 15 ? "<br>Você andou " + fmtDistance(walked) +
         " desde a foto inicial, foto a foto, em ordem." : "") +
-      (photo.source === "KartaView" && photo.width >= 2048
-        ? "<br>Foto na maior resolução da fonte (" + photo.width + "px de largura)."
-        : photo.width >= 2048
-          ? "<br>Foto na maior resolução disponível da fonte."
-          : "") +
+      '<br><span id="street-photo-res">' +
+      esc(streetResolutionText(photo)) + "</span>" +
       "<br>Fonte: foto real de rua do <a href=\"" + esc(photo.sourceUrl) +
       "\" target=\"_blank\" rel=\"noopener\">" + esc(photo.source) + "</a> (" +
       esc(photo.license) + "). Confira a data: a rua pode ter mudado desde a foto.</p>" +
@@ -22976,7 +23201,14 @@ function initStreetStage(photo) {
   function noteAspect() {
     if (img.naturalWidth && img.naturalHeight) {
       streetState.photoAspect = img.naturalWidth / img.naturalHeight;
+      photo.displayWidth = img.naturalWidth;
+      photo.displayHeight = img.naturalHeight;
+      var resEl = $("street-photo-res");
+      if (resEl && streetState.photos[streetState.index] === photo) {
+        resEl.textContent = streetResolutionText(photo);
+      }
       apply();
+      streetUpgradeResolution(img, photo);
     }
   }
   img.addEventListener("load", noteAspect);
