@@ -418,6 +418,11 @@
     color:#f1f5f9;border-color:rgba(255,255,255,.35)}
   .remote-apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .remote-steps{margin:10px 0 0;padding-left:20px;line-height:1.65;color:var(--dim)}
+  .emu-chooser{margin-top:14px;border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--surface-alt)}
+  .emu-online{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+  .emu-online-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+  .emu-online-card p{margin:0;color:var(--dim);font-size:14px;line-height:1.55;flex:1}
+  .emu-online-card a.chip-btn{text-decoration:none;justify-content:center}
   .remote-steps strong{color:var(--text)}
   /* Páginas próprias das funções da Nova */
   .fn-wrap{max-width:880px}
@@ -766,7 +771,18 @@
   .street-targets .chip-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
   .street-route-strip{margin:10px 14px 0;border:1px solid var(--border);border-radius:14px;
     padding:10px 12px;background:var(--surface-alt);font-size:14px;line-height:1.55}
-  .street-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b1026;margin-top:12px}
+  .street-stage{position:relative;margin-top:12px;overflow:hidden;background:#0b1026;aspect-ratio:16/9;touch-action:none;cursor:grab}
+  .street-stage:active{cursor:grabbing}
+  .street-stage:fullscreen{aspect-ratio:auto;width:100%;height:100%}
+  .street-photo{display:block;width:100%;height:100%;object-fit:cover;background:#0b1026;user-select:none;-webkit-user-drag:none;will-change:transform}
+  .street-loading{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,14,35,.88);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;max-width:calc(100% - 24px);text-align:center;z-index:3}
+  .street-minimap{position:absolute;left:10px;bottom:10px;width:132px;height:92px;border-radius:12px;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:2}
+  @media (max-width:560px){.street-minimap{width:104px;height:73px}}
+  .street-stage-tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}
+  .street-stage-tools .chip-btn{background:rgba(10,14,35,.85);color:#fff;border-color:transparent;min-width:44px;min-height:44px;justify-content:center;font-weight:800}
+  .street-search{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 0}
+  .street-search input{flex:1 1 220px;min-width:0;border:1px solid var(--border);border-radius:9999px;padding:11px 16px;font:inherit;font-size:15px;background:var(--surface);color:var(--text);min-height:48px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .street-caption{padding:10px 14px 0;font-size:14px;line-height:1.55;color:var(--dim)}
   .street-caption strong{color:var(--text)}
   .street-actions{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px;align-items:center}
@@ -949,7 +965,7 @@
           </button>
         </div>
         <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps, jogos</strong> e <strong>sites completos</strong> — cada um conforme o seu comando —, com uma equipe de agentes especialistas. Na aba <strong>Loja</strong>, você pega minha <strong>API</strong> para vender na sua loja online: eu atendo os clientes, sugiro produtos e gero vídeo de marketing. Também busco <strong>vídeos no YouTube</strong> para assistir aqui, trago <strong>trailer e onde assistir filme legalmente</strong>, analiso código com <strong>engenharia reversa</strong>, gero <strong>música e áudio</strong>, traduzo áudio falado e cantado, crio projeto de <strong>sistema operacional do zero</strong> e guardo seu <strong>histórico</strong> no seu perfil com ID próprio.</p>
-        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Atalho do WhatsApp no simulado (sem QR/conversas)</span><span>Android real por servidor, tela ao vivo</span><span>Blender 3D: gera modelo p/ jogos</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>Filmes e séries com pôsteres</span><span>Atalho do WhatsApp no simulado (sem QR/conversas)</span><span>Emulador Android de verdade (PC e online)</span><span>Android real por servidor, tela ao vivo</span><span>Blender 3D: gera modelo p/ jogos</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
         <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave, e as criações nascem e abrem aqui dentro — nada de link para outro site nem vídeo tirado da internet como se fosse gerado. A imagem tenta primeiro o FLUX em GPU gratuita (sem marca visível); se a cota dele acabar, entra a rota reserva, que põe uma marquinha do serviço no canto, e eu aviso no cartão. O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia — quando a cota de um modelo acaba, troco de rota sozinha e, se todas acabarem, aviso com honestidade em vez de entregar slide ou vídeo mudo.</p>
         <details class="limits">
           <summary>O que eu consigo fazer — e meus limites honestos</summary>
@@ -1137,6 +1153,48 @@
           <div class="step"><strong>2 · Ponte da Nova</strong>Programa pequeno do pacote baixável: manda a tela e recebe seus toques.</div>
           <div class="arrow" aria-hidden="true">→</div>
           <div class="step"><strong>3 · Tela aqui na Nova</strong>Você usa o Android real sem sair desta página.</div>
+        </div>
+        <div class="emu-chooser">
+          <h3 style="margin:4px 0 6px">🎮 Emulador Android de verdade: escolha o seu</h3>
+          <p class="panel-sub" style="margin:0 0 10px">Pesquisei e liguei o caminho real e grátis: <strong>todos</strong> estes emuladores conversam com a Nova pela <strong>mesma ponte</strong> — ela <strong>acha o emulador sozinha</strong> no computador (BlueStacks e LDPlayer na porta 5555, MEmu na 21503, Nox na 62001, MuMu na 7555/16384, Android Studio automático). <strong>Melhor completo e grátis: Android Studio</strong> (oficial, imagem com Play Store verdadeira). <strong>Mais fácil para jogos e apps: BlueStacks ou LDPlayer</strong> (Play Store já vem dentro). O Android <strong>simulado</strong> lá embaixo é só desenho da página — emulador de verdade é este aqui e os online logo abaixo.</p>
+          <div class="remote-form">
+            <label>Qual emulador você vai usar?
+              <select id="remote-emu" aria-label="Escolher emulador Android">
+                <option value="studio">Android Studio (oficial do Google) — recomendado</option>
+                <option value="bluestacks">BlueStacks 5/10 — fácil, jogos e apps</option>
+                <option value="ldplayer">LDPlayer — leve, bom para PC fraco</option>
+                <option value="memu">MEmu Play — leve</option>
+                <option value="nox">NoxPlayer</option>
+                <option value="mumu">MuMu Player</option>
+                <option value="celular">Meu celular Android (USB)</option>
+              </select></label>
+          </div>
+          <div id="remote-emu-steps" aria-live="polite"></div>
+          <h3 style="margin:18px 0 6px">🌐 Emulador de verdade no navegador (sem instalar nada)</h3>
+          <p class="panel-sub" style="margin:0 0 10px">Estes rodam Android de verdade <strong>no servidor deles</strong> e mostram a tela no seu navegador. Atalho direto, grátis para começar — mas sessão online é <strong>temporária</strong>: <strong>não</strong> coloque sua conta Google nem seu WhatsApp pessoal neles. WhatsApp e Play Store com sua conta: só no emulador do <strong>seu computador</strong> acima, pela ponte.</p>
+          <div class="emu-online">
+            <div class="emu-online-card">
+              <strong>ApkOnline</strong>
+              <p>Grátis, sem conta. Abre um Android no navegador e roda APK que você enviar. Bom para testar app rápido. Sem Play Store.</p>
+              <a class="chip-btn solid" href="https://www.apkonline.net/" target="_blank" rel="noopener noreferrer">Abrir ApkOnline</a>
+            </div>
+            <div class="emu-online-card">
+              <strong>Appetize.io</strong>
+              <p>Android de verdade no navegador para testar APK. Plano grátis com minutos limitados por mês e sessão curta (confira no site). Precisa criar conta grátis lá.</p>
+              <a class="chip-btn solid" href="https://appetize.io/" target="_blank" rel="noopener noreferrer">Abrir Appetize.io</a>
+            </div>
+            <div class="emu-online-card">
+              <strong>now.gg / BlueStacks 10</strong>
+              <p>Jogos Android de verdade rodando na nuvem, grátis no navegador. É para jogar os jogos do catálogo deles, não para instalar qualquer APK.</p>
+              <a class="chip-btn solid" href="https://now.gg/" target="_blank" rel="noopener noreferrer">Abrir now.gg</a>
+            </div>
+            <div class="emu-online-card">
+              <strong>Browserling</strong>
+              <p>Android online para testar site/app no navegador, sessão grátis curtinha (poucos minutos). Bom só para olhar rápido.</p>
+              <a class="chip-btn solid" href="https://www.browserling.com/android-testing" target="_blank" rel="noopener noreferrer">Abrir Browserling</a>
+            </div>
+          </div>
+          <p class="panel-sub" style="margin:10px 0 0"><strong>Passo a passo simples do online:</strong> toque no atalho → espere o Android carregar → no ApkOnline/Appetize envie o APK oficial do app e toque nele; no now.gg escolha o jogo e toque em jogar. Fechou a aba, a sessão acaba e nada fica salvo.</p>
         </div>
         <div class="remote-grid">
           <div>
@@ -1914,7 +1972,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView (colaboração de motoristas, CC BY-SA) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
       </section>
 
 
@@ -19971,7 +20029,7 @@ var mapState = {
   simulating: false, simTimer: null, simMeters: 0, nearAnchor: null,
   routeAlternatives: []
 };
-var streetState = { photos: [], index: 0, place: null, label: "", open: false };
+var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {} };
 function savedPlaces() {
   if (!state.profile) return [];
   if (!state.profile.savedPlaces) state.profile.savedPlaces = [];
@@ -20119,74 +20177,204 @@ function streetRouteStripHtml() {
 }
 
 /* ---------- Vista da rua: foto real ----------
-   Fonte gratuita e embutível: KartaView (fotos de rua de
-   contribuidores, CC BY-SA, sem chave), buscando num raio cada vez
-   maior. Se não houver foto perto do ponto, avisamos com
-   honestidade — nunca fingimos foto que não existe. */
-function fetchStreetPhotos(place) {
-  /* Começa bem perto do ponto; se a foto perto for antiga, abre um
-     pouco o raio atrás de foto mais nova e junta as duas buscas. */
-  var radii = [180, 350, 700];
-  function photoScore(p) {
-    var ageDays = p.date
-      ? Math.max(0, (Date.now() - Date.parse(p.date)) / 86400000) : 3650;
-    return p.dist + Math.min(400, ageDays * 0.12);
+   Fontes abertas e gratuitas, sem chave: KartaView e Panoramax.
+   Regra simples: andar segue o MESMO trajeto (mesma sequência, mesma
+   data, na ordem da rua) — nunca pula de ano nem de cena. Foto mais
+   nova / mais perto troca o trajeto inteiro, não mistura fotos.
+   Se não houver foto perto do ponto, avisamos com honestidade. */
+function streetFetchJson(url, ms) {
+  function once() {
+    return fetchWithTimeout(url, ms || 16000).then(function (resp) {
+      if (!resp.ok) throw new Error("fonte de fotos " + resp.status);
+      return resp.json();
+    });
   }
-  function attempt(idx, collected) {
-    collected = collected || [];
-    if (idx >= radii.length) return Promise.resolve(collected);
-    var radius = radii[idx];
-    var url = "https://api.kartaview.org/2.0/photo/?lat=" + place.lat +
-      "&lng=" + place.lng + "&radius=" + radius;
-    return fetchWithTimeout(url, 16000).then(function (r) {
-      if (!r.ok) throw new Error("foto da rua " + r.status);
-      return r.json();
-    }).then(function (j) {
-      var rows = (j && j.result && j.result.data) || [];
-      var photos = rows.map(function (row) {
-        var p = { lat: Number(row.lat), lng: Number(row.lng) };
-        return {
-          lat: p.lat, lng: p.lng,
-          url: row.imageProcUrl || row.fileurl || row.imageLthUrl ||
-            row.fileurlLTh || "",
-          date: String(row.dateAdded || "").slice(0, 10),
-          dist: isFinite(p.lat) && isFinite(p.lng)
-            ? haversineKm(place, p) * 1000 : Infinity
-        };
-      }).filter(function (p) {
-        return p.url && isFinite(p.dist) && p.dist <= radius + 80;
-      }).sort(function (a, b) { return photoScore(a) - photoScore(b); });
-      var merged = collected.concat(photos.filter(function (p) {
-        return !collected.some(function (q) { return q.url === p.url; });
-      })).sort(function (a, b) { return photoScore(a) - photoScore(b); });
-      var newestAgeDays = merged.reduce(function (best, p) {
-        var age = p.date
-          ? Math.max(0, (Date.now() - Date.parse(p.date)) / 86400000) : 9999;
-        return Math.min(best, age);
-      }, 9999);
-      if ((!merged.length || newestAgeDays > 1460) && idx + 1 < radii.length) {
-        return attempt(idx + 1, merged);
-      }
-      /* Fotos espaçadas, para “andar pela rua” trocando de foto
-         em vez de ver dez fotos do mesmo metro. A primeira é a
-         melhor no equilíbrio perto + nova. */
-      var picked = [];
-      merged.forEach(function (p) {
-        if (picked.length >= 14) return;
-        var near = picked.some(function (q) {
-          return haversineKm(p, q) * 1000 < 22;
-        });
-        if (!near) picked.push(p);
+  return once().catch(function () {
+    return new Promise(function (resolve) { setTimeout(resolve, 900); })
+      .then(once);
+  });
+}
+function streetPhotoScore(p) {
+  var ageDays = p.date
+    ? Math.max(0, (Date.now() - Date.parse(p.date)) / 86400000) : 3650;
+  var score = p.dist + Math.min(420, ageDays * 0.12);
+  if (p.pano) score -= 90; /* foto 360 vale mais: dá para girar */
+  if (p.width && p.width < 1600) score += 40;
+  return score;
+}
+function kartaPhoto(row, place) {
+  var lat = Number(row.lat), lng = Number(row.lng);
+  if (!isFinite(lat) || !isFinite(lng)) return null;
+  var url = row.imageProcUrl || row.fileurlProc || row.imageLthUrl || "";
+  if (!url || url.indexOf("{{") >= 0) return null;
+  return {
+    source: "KartaView", sourceUrl: "https://kartaview.org/",
+    license: "CC BY-SA", lat: lat, lng: lng, url: url,
+    thumb: row.imageThUrl || row.imageLthUrl || url,
+    date: String(row.shotDate || row.dateAdded || "").slice(0, 10),
+    heading: isFinite(Number(row.heading)) ? Number(row.heading) : null,
+    sequenceId: String(row.sequenceId || ""),
+    seqIndex: isFinite(Number(row.sequenceIndex)) ? Number(row.sequenceIndex) : null,
+    pano: /SPHERE|EQUIRECT/i.test(String(row.projection || "")),
+    width: Number(row.width) || 0,
+    dist: place ? haversineKm(place, { lat: lat, lng: lng }) * 1000 : 0
+  };
+}
+function fetchKartaCandidates(place) {
+  function radius(r) {
+    return streetFetchJson("https://api.kartaview.org/2.0/photo/?lat=" + place.lat +
+      "&lng=" + place.lng + "&radius=" + r, 16000).then(function (j) {
+      return (((j && j.result && j.result.data) || [])
+        .map(function (row) { return kartaPhoto(row, place); })
+        .filter(function (p) { return p && p.dist <= r + 90; }));
+    });
+  }
+  return radius(350).then(function (photos) {
+    var newest = photos.reduce(function (best, p) {
+      return p.date > best ? p.date : best;
+    }, "");
+    var old = !newest || (Date.now() - Date.parse(newest)) > 1460 * 86400000;
+    if (photos.length >= 3 && !old) return photos;
+    return radius(500).then(function (more) {
+      var seen = {};
+      return photos.concat(more).filter(function (p) {
+        if (seen[p.url]) return false;
+        seen[p.url] = 1;
+        return true;
       });
-      if (picked.length < 4) {
-        merged.forEach(function (p) {
-          if (picked.length < 8 && picked.indexOf(p) < 0) picked.push(p);
+    }).catch(function () { return photos; });
+  }).catch(function () { return radius(500).catch(function () { return []; }); });
+}
+function fetchPanoramaxCandidates(place) {
+  var dLat = 0.0032, dLng = 0.0032 / Math.max(0.2, Math.cos(place.lat * Math.PI / 180));
+  var bbox = [place.lng - dLng, place.lat - dLat, place.lng + dLng, place.lat + dLat]
+    .map(function (v) { return v.toFixed(6); }).join(",");
+  return fetchWithTimeout("https://api.panoramax.xyz/api/search?bbox=" + bbox +
+    "&limit=100", 14000).then(function (resp) {
+    if (!resp.ok) throw new Error("panoramax " + resp.status);
+    return resp.json();
+  }).then(function (j) {
+    return ((j && j.features) || []).map(function (f) {
+      var c = (f.geometry && f.geometry.coordinates) || [];
+      var props = f.properties || {};
+      var assets = f.assets || {};
+      var url = (assets.sd && assets.sd.href) ||
+        (assets.hd && assets.hd.href) || props["geovisio:image"] || "";
+      var lat = Number(c[1]), lng = Number(c[0]);
+      if (!url || !isFinite(lat) || !isFinite(lng)) return null;
+      var fov = props["pers:interior_orientation"] &&
+        Number(props["pers:interior_orientation"].field_of_view);
+      return {
+        source: "Panoramax", sourceUrl: "https://panoramax.xyz/",
+        license: props.license || "licença aberta da foto",
+        lat: lat, lng: lng, url: url,
+        thumb: (assets.thumb && assets.thumb.href) || url,
+        date: String(props.datetime || props.datetimetz || "").slice(0, 10),
+        heading: isFinite(Number(props["view:azimuth"]))
+          ? Number(props["view:azimuth"]) : null,
+        sequenceId: String(f.collection || ""),
+        seqIndex: isFinite(Number(props["geovisio:rank_in_collection"]))
+          ? Number(props["geovisio:rank_in_collection"]) : null,
+        pano: fov >= 300, width: 2048,
+        dist: haversineKm(place, { lat: lat, lng: lng }) * 1000
+      };
+    }).filter(function (p) { return p && p.dist <= 520; });
+  }).catch(function () { return []; });
+}
+function fetchStreetCandidates(place) {
+  return Promise.all([fetchKartaCandidates(place), fetchPanoramaxCandidates(place)])
+    .then(function (lists) {
+      var seen = {}, all = [];
+      lists[0].concat(lists[1]).forEach(function (p) {
+        if (seen[p.url]) return;
+        seen[p.url] = 1;
+        all.push(p);
+      });
+      all.sort(function (a, b) { return streetPhotoScore(a) - streetPhotoScore(b); });
+      /* Guarda os melhores no equilíbrio perto+nova E os mais novos E
+         os mais perto, para os botões de trajeto serem de verdade. */
+      var keep = [], kept = {};
+      function add(list) {
+        list.forEach(function (p) {
+          if (!kept[p.url]) { kept[p.url] = 1; keep.push(p); }
         });
       }
-      return picked;
-    }).catch(function () { return attempt(idx + 1, collected); });
+      add(all.slice(0, 30));
+      add(all.slice().sort(function (a, b) {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      }).slice(0, 10));
+      add(all.slice().sort(function (a, b) { return a.dist - b.dist; }).slice(0, 10));
+      keep.sort(function (a, b) { return streetPhotoScore(a) - streetPhotoScore(b); });
+      return keep;
+    });
+}
+/* Monta o "andar": fotos do mesmo trajeto, em ordem, espaçadas para
+   andar de verdade (sem dez fotos do mesmo metro), com a foto inicial
+   no meio para poder ir e voltar. */
+function thinStreetWalk(ordered, start) {
+  var startPos = ordered.indexOf(start);
+  if (startPos < 0) {
+    ordered.forEach(function (p, i) {
+      if (startPos < 0 && p.url === start.url) startPos = i;
+    });
   }
-  return attempt(0);
+  if (startPos < 0) return { photos: [start], index: 0 };
+  var forward = [ordered[startPos]], last = ordered[startPos];
+  for (var i = startPos + 1; i < ordered.length && forward.length < 60; i++) {
+    if (haversineKm(last, ordered[i]) * 1000 >= 14) {
+      forward.push(ordered[i]);
+      last = ordered[i];
+    }
+  }
+  var backward = [];
+  last = ordered[startPos];
+  for (var k = startPos - 1; k >= 0 && backward.length < 60; k--) {
+    if (haversineKm(last, ordered[k]) * 1000 >= 14) {
+      backward.unshift(ordered[k]);
+      last = ordered[k];
+    }
+  }
+  return { photos: backward.concat(forward), index: backward.length };
+}
+function loadStreetWalk(start, place) {
+  if (start.source === "Panoramax" && start.sequenceId) {
+    var same = streetState.candidates.filter(function (p) {
+      return p.source === "Panoramax" && p.sequenceId === start.sequenceId &&
+        p.seqIndex != null;
+    }).sort(function (a, b) { return a.seqIndex - b.seqIndex; });
+    return Promise.resolve(thinStreetWalk(same.length ? same : [start], start));
+  }
+  if (!start.sequenceId || start.seqIndex == null) {
+    return Promise.resolve({ photos: [start], index: 0 });
+  }
+  var page = Math.floor(start.seqIndex / 100) + 1;
+  var pages = [page];
+  if (start.seqIndex % 100 < 20 && page > 1) pages.unshift(page - 1);
+  if (start.seqIndex % 100 > 80) pages.push(page + 1);
+  return Promise.all(pages.map(function (pg) {
+    return streetFetchJson("https://api.kartaview.org/2.0/photo/?sequenceId=" +
+      encodeURIComponent(start.sequenceId) + "&page=" + pg, 18000)
+      .then(function (j) {
+        return ((j && j.result && j.result.data) || [])
+          .map(function (row) { return kartaPhoto(row, place); })
+          .filter(Boolean);
+      }).catch(function () { return []; });
+  })).then(function (lists) {
+    var seen = {}, ordered = [];
+    lists.forEach(function (list) {
+      list.forEach(function (p) {
+        if (seen[p.url]) return;
+        seen[p.url] = 1;
+        ordered.push(p);
+      });
+    });
+    ordered.sort(function (a, b) { return a.seqIndex - b.seqIndex; });
+    if (!ordered.length) return { photos: [start], index: 0 };
+    var startInWalk = ordered.filter(function (p) {
+      return p.seqIndex === start.seqIndex;
+    })[0] || start;
+    return thinStreetWalk(ordered, startInWalk);
+  });
 }
 function streetTargets() {
   var targets = [];
@@ -20206,6 +20394,80 @@ function fmtPhotoDate(iso) {
   var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
 }
+function compassText(heading) {
+  if (heading == null || !isFinite(heading)) return "";
+  var names = ["norte", "nordeste", "leste", "sudeste",
+    "sul", "sudoeste", "oeste", "noroeste"];
+  var h = ((heading % 360) + 360) % 360;
+  return "olhando para o " + names[Math.round(h / 45) % 8] +
+    " (" + Math.round(h) + "°)";
+}
+/* Minimapa simples: linha do trajeto, ✕ = ponto pedido, seta = foto
+   atual e para onde ela olha, N = norte. */
+function streetMinimapHtml(place, photo) {
+  var pts = streetState.photos.concat(place ? [place] : []);
+  if (!pts.length) return "";
+  var lats = pts.map(function (p) { return p.lat; });
+  var lngs = pts.map(function (p) { return p.lng; });
+  var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
+  var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
+  var padLat = Math.max(0.0004, (maxLat - minLat) * 0.15);
+  var padLng = Math.max(0.0004, (maxLng - minLng) * 0.15);
+  minLat -= padLat; maxLat += padLat; minLng -= padLng; maxLng += padLng;
+  function xy(p) {
+    return [((p.lng - minLng) / (maxLng - minLng) * 100).toFixed(1),
+      ((1 - (p.lat - minLat) / (maxLat - minLat)) * 70).toFixed(1)];
+  }
+  var line = streetState.photos.map(function (p) { return xy(p).join(","); }).join(" ");
+  var cur = xy(photo), tgt = place ? xy(place) : null;
+  var arrow = "";
+  if (photo.heading != null) {
+    var rad = photo.heading * Math.PI / 180;
+    arrow = '<line x1="' + cur[0] + '" y1="' + cur[1] + '" x2="' +
+      (Number(cur[0]) + Math.sin(rad) * 11).toFixed(1) + '" y2="' +
+      (Number(cur[1]) - Math.cos(rad) * 11).toFixed(1) +
+      '" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  return '<svg class="street-minimap" viewBox="0 0 100 70" role="img" ' +
+    'aria-label="Minimapa: posição da foto no trajeto e direção que ela olha">' +
+    '<rect width="100" height="70" fill="#101a33"/>' +
+    (line ? '<polyline points="' + line + '" fill="none" stroke="#8b5cf6" stroke-width="2"/>' : "") +
+    (tgt ? '<text x="' + tgt[0] + '" y="' + tgt[1] +
+      '" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle" dy="3">✕</text>' : "") +
+    arrow +
+    '<circle cx="' + cur[0] + '" cy="' + cur[1] + '" r="3.4" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>' +
+    '<text x="94" y="10" fill="#fff" font-size="8" font-weight="bold" text-anchor="middle">N↑</text></svg>';
+}
+function streetPreload(photo) {
+  if (!photo || streetState.preloaded[photo.url]) return;
+  streetState.preloaded[photo.url] = 1;
+  var img = new Image();
+  img.src = photo.url;
+}
+function streetPhotoAddress(photo) {
+  var key = photo.lat.toFixed(4) + "," + photo.lng.toFixed(4);
+  function show(text) {
+    var el = $("street-photo-address");
+    if (el && streetState.photos[streetState.index] === photo) {
+      el.textContent = text ? " · endereço aprox. da foto: " + text : "";
+    }
+  }
+  if (streetState.addressCache[key] != null) {
+    show(streetState.addressCache[key]);
+    return;
+  }
+  fetchWithTimeout("https://nominatim.openstreetmap.org/reverse?format=jsonv2" +
+    "&zoom=18&accept-language=pt-BR&lat=" + photo.lat + "&lon=" + photo.lng, 10000)
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      var a = (j && j.address) || {};
+      var street = [a.road, a.house_number].filter(Boolean).join(", ");
+      var text = [street, a.suburb || a.neighbourhood,
+        a.city || a.town || a.municipality].filter(Boolean).join(" · ");
+      streetState.addressCache[key] = text;
+      show(text);
+    }).catch(function () { streetState.addressCache[key] = ""; });
+}
 function renderStreetView(message) {
   var box = $("street-view");
   if (!box) return;
@@ -20215,10 +20477,17 @@ function renderStreetView(message) {
   if (!streetState.open) { box.innerHTML = ""; return; }
   var place = streetState.place;
   var targets = streetTargets();
+  var placeInfo = place
+    ? (place.address || place.fullName || "") +
+      " · " + place.lat.toFixed(5) + ", " + place.lng.toFixed(5)
+    : "";
   var html = '<div class="street-head"><h4>📷 Vista da rua de verdade' +
     (place ? " — " + esc(place.name) : "") + "</h4>" +
     "<p>Foto real da rua, como na vida real — não é o prédio desenhado do 3D. " +
-    "O mapa e a linha do caminho continuam ao vivo aqui em cima, nos modos 2D e 3D.</p></div>";
+    "Arraste a foto para olhar ao redor, use zoom e ande pelo mesmo trajeto, " +
+    "na mesma data, sem pular de cena." +
+    (placeInfo ? "<br><strong>Ponto pedido:</strong> " + esc(placeInfo) : "") +
+    "</p></div>";
   if (targets.length > 1) {
     html += '<div class="street-targets" role="group" aria-label="De qual ponto ver a rua">' +
       targets.map(function (t) {
@@ -20228,31 +20497,61 @@ function renderStreetView(message) {
           '" aria-pressed="' + (active ? "true" : "false") + '">' + esc(t.label) + "</button>";
       }).join("") + "</div>";
   }
+  html += '<form class="street-search" id="street-search-form">' +
+    '<label class="sr-only" for="street-search-input">Ver a rua de outro endereço ou lugar</label>' +
+    '<input id="street-search-input" type="search" autocomplete="off" ' +
+    'placeholder="Outro endereço com número ou lugar — ex.: Av. Paulista, 1578, São Paulo">' +
+    '<button type="submit" class="chip-btn solid">Ver esta rua</button></form>';
   html += '<div class="street-route-strip" id="street-route-strip">' +
     streetRouteStripHtml() + "</div>";
   if (message) {
     html += '<div class="street-empty"><p>' + esc(message) + "</p></div>";
   } else if (streetState.photos.length) {
     var photo = streetState.photos[streetState.index];
+    var startPhoto = streetState.photos[streetState.startIndex] || photo;
     var dateText = fmtPhotoDate(photo.date);
-    html += '<img class="street-photo" src="' + esc(photo.url) + '" alt="Foto real da rua perto de ' +
-      esc(place ? place.name : "lugar escolhido") + '" loading="lazy">' +
+    var walked = haversineKm(startPhoto, photo) * 1000;
+    var atStart = streetState.index === 0;
+    var atEnd = streetState.index >= streetState.photos.length - 1;
+    html += '<div class="street-stage" id="street-stage">' +
+      '<img class="street-photo" id="street-photo-img" src="' + esc(photo.url) +
+      '" alt="Foto real da rua perto de ' +
+      esc(place ? place.name : "lugar escolhido") + '" draggable="false">' +
+      '<div class="street-loading" id="street-loading" hidden>Carregando a próxima foto…</div>' +
+      streetMinimapHtml(place, photo) +
+      '<div class="street-stage-tools">' +
+      '<button type="button" class="chip-btn" id="street-zoom-out" aria-label="Diminuir zoom da foto">−</button>' +
+      '<button type="button" class="chip-btn" id="street-zoom-in" aria-label="Aumentar zoom da foto">+</button>' +
+      '<button type="button" class="chip-btn" id="street-full">⛶ Tela cheia</button>' +
+      "</div></div>" +
       '<p class="street-caption"><strong>Foto ' + (streetState.index + 1) + " de " +
-      streetState.photos.length + "</strong> · tirada a " + fmtDistance(photo.dist) +
-      " do ponto marcado" + (dateText ? " · em <strong>" + dateText + "</strong>" : "") +
-      "<br>Fonte: foto real de rua do <a href=\"https://kartaview.org/\" target=\"_blank\" " +
-      "rel=\"noopener\">KartaView</a> (colaboração de motoristas, licença CC BY-SA). " +
-      "Confira a data: a rua pode ter mudado desde a foto.</p>" +
+      streetState.photos.length + " no mesmo trajeto</strong>" +
+      (dateText ? " · tirada em <strong>" + dateText + "</strong>" : "") +
+      " · a " + fmtDistance(photo.dist) + " do ponto marcado (✕ no minimapa)" +
+      (compassText(photo.heading) ? " · " + compassText(photo.heading) : "") +
+      (photo.pano ? " · <strong>foto 360°</strong>: arraste para girar ao redor" : " · arraste para olhar ao redor da foto") +
+      '<span id="street-photo-address"></span>' +
+      (walked >= 15 ? "<br>Você andou " + fmtDistance(walked) +
+        " desde a foto inicial, no mesmo trajeto e na mesma data." : "") +
+      "<br>Fonte: foto real de rua do <a href=\"" + esc(photo.sourceUrl) +
+      "\" target=\"_blank\" rel=\"noopener\">" + esc(photo.source) + "</a> (" +
+      esc(photo.license) + "). Confira a data: a rua pode ter mudado desde a foto.</p>" +
       '<div class="street-actions">' +
-      '<button type="button" class="chip-btn" id="street-prev">← Foto anterior</button>' +
-      '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua →</button>' +
-      '<button type="button" class="chip-btn" id="street-newest">🕐 Foto mais nova</button>' +
-      '<button type="button" class="chip-btn" id="street-nearest">📍 Foto mais perto</button>' +
+      '<button type="button" class="chip-btn" id="street-prev"' +
+      (atStart ? " disabled" : "") + ">← Voltar andando</button>" +
+      '<button type="button" class="chip-btn solid" id="street-next"' +
+      (atEnd ? " disabled" : "") + ">Andar pela rua →</button>" +
+      '<button type="button" class="chip-btn" id="street-back-point">📍 Voltar ao ponto</button>' +
+      '<button type="button" class="chip-btn" id="street-newest">🕐 Trajeto mais novo</button>' +
+      '<button type="button" class="chip-btn" id="street-nearest">📍 Trajeto mais perto</button>' +
       '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
-      "</div>";
+      "</div>" +
+      (atEnd && streetState.photos.length > 1
+        ? '<p class="street-caption">Fim deste trajeto. Use “Trajeto mais novo” ' +
+          "ou busque outro endereço para continuar vendo a rua.</p>" : "");
   } else {
     html += '<div class="street-empty"><p><strong>Não achei foto real de rua perto deste ponto</strong> ' +
-      "na fonte aberta de fotos (KartaView), mesmo buscando num raio maior. " +
+      "nas fontes abertas de fotos (KartaView e Panoramax), mesmo buscando num raio maior. " +
       "Não vou fingir uma foto: o mapa 2D/3D e a linha do caminho continuam ao vivo aqui em cima, " +
       "e você pode tentar um ponto mais movimentado da cidade, onde há mais fotos de rua.</p>" +
       '<div class="street-actions" style="padding:4px 0 0">' +
@@ -20268,33 +20567,211 @@ function renderStreetView(message) {
       if (target) openStreetView(target.place, target.label, false);
     });
   });
-  var prev = $("street-prev"), next = $("street-next"), close = $("street-close");
-  var newestBtn = $("street-newest"), nearestBtn = $("street-nearest");
-  if (newestBtn) newestBtn.addEventListener("click", function () {
-    streetState.photos.sort(function (a, b) {
-      return String(b.date || "").localeCompare(String(a.date || ""));
+  var searchForm = $("street-search-form");
+  if (searchForm) searchForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = $("street-search-input").value.trim();
+    if (!text) return;
+    renderStreetView("Procurando o ponto exato de " + text + "…");
+    resolvePlaceText(text).then(function (found) {
+      openStreetView(found, "Endereço buscado", false);
+    }).catch(function () {
+      renderStreetView();
+      showFeedback("Não achei esse endereço. Tente rua, número e cidade — ex.: Av. Paulista, 1578, São Paulo.", 9000);
     });
-    streetState.index = 0;
-    renderStreetView();
   });
-  if (nearestBtn) nearestBtn.addEventListener("click", function () {
-    streetState.photos.sort(function (a, b) { return a.dist - b.dist; });
-    streetState.index = 0;
-    renderStreetView();
-  });
-  if (prev) prev.addEventListener("click", function () {
-    streetState.index = (streetState.index - 1 + streetState.photos.length) %
-      streetState.photos.length;
-    renderStreetView();
-  });
-  if (next) next.addEventListener("click", function () {
-    streetState.index = (streetState.index + 1) % streetState.photos.length;
-    renderStreetView();
-  });
+  var close = $("street-close");
   if (close) close.addEventListener("click", function () {
     streetState.open = false;
+    streetState.requestId++;
     renderStreetView();
     renderLiveBar();
+  });
+  if (!streetState.photos.length || message) return;
+  var current = streetState.photos[streetState.index];
+  streetPreload(streetState.photos[streetState.index + 1]);
+  streetPreload(streetState.photos[streetState.index - 1]);
+  streetPhotoAddress(current);
+  initStreetStage(current);
+  var prev = $("street-prev"), next = $("street-next");
+  if (prev) prev.addEventListener("click", function () { goStreet(-1); });
+  if (next) next.addEventListener("click", function () { goStreet(1); });
+  var backPoint = $("street-back-point");
+  if (backPoint) backPoint.addEventListener("click", function () {
+    streetState.index = streetState.startIndex;
+    streetState.view = { scale: current.pano ? 1.7 : 1.3, x: 0, y: 0 };
+    renderStreetView();
+  });
+  var newestBtn = $("street-newest"), nearestBtn = $("street-nearest");
+  if (newestBtn) newestBtn.addEventListener("click", function () {
+    switchStreetStart(streetState.candidates.slice().sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || "")) ||
+        a.dist - b.dist;
+    })[0], "trajeto mais novo");
+  });
+  if (nearestBtn) nearestBtn.addEventListener("click", function () {
+    switchStreetStart(streetState.candidates.slice().sort(function (a, b) {
+      return a.dist - b.dist;
+    })[0], "trajeto mais perto");
+  });
+}
+/* Arrastar para olhar ao redor + zoom (botões, roda e pinça simples).
+   Foto plana: zoom/pan de verdade. Foto 360: arrastar gira a vista. */
+function initStreetStage(photo) {
+  var stage = $("street-stage"), img = $("street-photo-img");
+  if (!stage || !img) return;
+  if (streetState.viewFor !== photo.url) {
+    /* Foto plana já abre um pouco ampliada: arrastar mexe de verdade
+       desde o primeiro toque, sem precisar dar zoom antes. */
+    streetState.view = { scale: photo.pano ? 1.7 : 1.3, x: 0, y: 0 };
+    streetState.viewFor = photo.url;
+  }
+  if (photo.pano) {
+    /* Foto 360: a imagem equirretangular se repete na horizontal e
+       arrastar gira ao redor sem parar (dá a volta completa). */
+    stage.style.backgroundImage = "url(" + photo.url + ")";
+    stage.style.backgroundRepeat = "repeat-x";
+    img.style.opacity = "0";
+  }
+  function apply() {
+    var v = streetState.view;
+    v.scale = Math.max(1, Math.min(4, v.scale));
+    var maxX = stage.clientWidth * (v.scale - 1) / 2 + (photo.pano ? stage.clientWidth * 0.35 : 0);
+    var maxY = stage.clientHeight * (v.scale - 1) / 2;
+    if (!photo.pano) v.x = Math.max(-maxX, Math.min(maxX, v.x));
+    v.y = Math.max(-maxY, Math.min(maxY, v.y));
+    if (photo.pano) {
+      stage.style.backgroundSize = "auto " + Math.round(120 * v.scale / 1.7) + "%";
+      stage.style.backgroundPosition = v.x + "px calc(50% + " + v.y + "px)";
+    } else {
+      img.style.transform = "translate(" + v.x + "px," + v.y + "px) scale(" + v.scale + ")";
+    }
+    stage.classList.toggle("zoomed", v.scale > 1.02 || photo.pano);
+  }
+  apply();
+  img.addEventListener("error", function () {
+    if (photo.thumb && img.src !== photo.thumb) { img.src = photo.thumb; return; }
+    var loading = $("street-loading");
+    if (loading) {
+      loading.hidden = false;
+      loading.textContent = "Esta foto não carregou na fonte. Toque em Andar pela rua para a próxima.";
+    }
+  });
+  var pointers = {}, pinchDist = 0;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("button")) return;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointermove", function (e) {
+    var prev = pointers[e.pointerId];
+    if (!prev) return;
+    var ids = Object.keys(pointers);
+    if (ids.length === 2) {
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist) streetState.view.scale *= d / pinchDist;
+      pinchDist = d;
+    } else {
+      streetState.view.x += e.clientX - prev.x;
+      streetState.view.y += e.clientY - prev.y;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    }
+    apply();
+  });
+  function endPointer(e) {
+    delete pointers[e.pointerId];
+    if (Object.keys(pointers).length < 2) pinchDist = 0;
+  }
+  stage.addEventListener("pointerup", endPointer);
+  stage.addEventListener("pointercancel", endPointer);
+  stage.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    streetState.view.scale *= e.deltaY < 0 ? 1.12 : 0.89;
+    apply();
+  }, { passive: false });
+  stage.addEventListener("dblclick", function (e) {
+    if (e.target.closest("button")) return;
+    streetState.view = streetState.view.scale > 1.6 && !photo.pano
+      ? { scale: 1.3, x: 0, y: 0 } : { scale: 2.4, x: 0, y: 0 };
+    apply();
+  });
+  var zoomIn = $("street-zoom-in"), zoomOut = $("street-zoom-out");
+  if (zoomIn) zoomIn.addEventListener("click", function () {
+    streetState.view.scale *= 1.3; apply();
+  });
+  if (zoomOut) zoomOut.addEventListener("click", function () {
+    streetState.view.scale /= 1.3; apply();
+  });
+  var full = $("street-full");
+  if (full) full.addEventListener("click", function () {
+    if (stage.requestFullscreen) {
+      stage.requestFullscreen().then(apply).catch(function () {
+        showFeedback("Este navegador não liberou a tela cheia aqui; a foto continua na página.", 7000);
+      });
+    }
+  });
+}
+/* Andar sem tela preta: a próxima foto já vem pré-carregada; se ainda
+   estiver carregando, a foto atual fica na tela com o aviso por cima. */
+function goStreet(delta) {
+  var target = streetState.index + delta;
+  if (target < 0 || target >= streetState.photos.length || streetState.loading) return;
+  var photo = streetState.photos[target];
+  function show() {
+    streetState.loading = false;
+    streetState.index = target;
+    renderStreetView();
+  }
+  var probe = new Image();
+  var done = false;
+  var timer = setTimeout(function () {
+    if (!done) { done = true; show(); }
+  }, 6000);
+  probe.onload = function () {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    show();
+  };
+  probe.onerror = function () {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    show();
+  };
+  streetState.loading = true;
+  var loading = $("street-loading");
+  if (loading && !probe.complete) loading.hidden = false;
+  probe.src = photo.url;
+  if (probe.complete && probe.naturalWidth) {
+    done = true;
+    clearTimeout(timer);
+    show();
+  }
+}
+function switchStreetStart(candidate, label) {
+  if (!candidate || !streetState.place) return;
+  var currentStart = streetState.photos[streetState.startIndex];
+  if (currentStart && candidate.sequenceId &&
+      candidate.sequenceId === currentStart.sequenceId &&
+      candidate.source === currentStart.source) {
+    showFeedback("Você já está no " + label + " (" +
+      fmtPhotoDate(candidate.date) + ", a " + fmtDistance(candidate.dist) +
+      " do ponto). Ande pelas fotos dele.", 8000);
+    return;
+  }
+  var requestId = ++streetState.requestId;
+  renderStreetView("Abrindo o " + label + " — foto de " +
+    fmtPhotoDate(candidate.date) + ", a " + fmtDistance(candidate.dist) +
+    " do ponto…");
+  loadStreetWalk(candidate, streetState.place).then(function (walk) {
+    if (requestId !== streetState.requestId || !streetState.open) return;
+    streetState.photos = walk.photos;
+    streetState.index = walk.index;
+    streetState.startIndex = walk.index;
+    renderStreetView();
   });
 }
 function openStreetView(place, label, scroll) {
@@ -20302,28 +20779,41 @@ function openStreetView(place, label, scroll) {
     showFeedback("Busque um lugar, calcule uma rota ou use sua localização antes de ver a rua.", 8000);
     return Promise.resolve(false);
   }
+  var requestId = ++streetState.requestId;
   streetState.place = place;
   streetState.label = label || place.name;
   streetState.photos = [];
+  streetState.candidates = [];
   streetState.index = 0;
+  streetState.startIndex = 0;
   streetState.open = true;
   renderStreetView("Procurando foto real da rua perto de " + place.name + "…");
   if (scroll !== false) {
     var box = $("street-view");
     if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
-  return fetchStreetPhotos(place).then(function (photos) {
-    if (!streetState.open || streetState.place !== place) return false;
-    streetState.photos = photos;
-    streetState.index = 0;
-    renderStreetView();
-    renderLiveBar();
-    showFeedback(photos.length
-      ? "Vista da rua aberta: foto real perto de " + place.name +
-        ". Toque em “Andar pela rua” para ver as próximas fotos."
-      : "Sem foto real de rua perto de " + place.name +
-        " na fonte aberta. O mapa e a rota continuam ao vivo aqui.", 9000);
-    return photos.length > 0;
+  return fetchStreetCandidates(place).then(function (candidates) {
+    if (requestId !== streetState.requestId || !streetState.open) return false;
+    streetState.candidates = candidates;
+    if (!candidates.length) {
+      renderStreetView();
+      renderLiveBar();
+      showFeedback("Sem foto real de rua perto de " + place.name +
+        " nas fontes abertas. O mapa e a rota continuam ao vivo aqui.", 9000);
+      return false;
+    }
+    return loadStreetWalk(candidates[0], place).then(function (walk) {
+      if (requestId !== streetState.requestId || !streetState.open) return false;
+      streetState.photos = walk.photos;
+      streetState.index = walk.index;
+      streetState.startIndex = walk.index;
+      renderStreetView();
+      renderLiveBar();
+      showFeedback("Vista da rua aberta: foto real de " +
+        fmtPhotoDate(candidates[0].date) + " perto de " + place.name +
+        ". Arraste para olhar ao redor e toque em “Andar pela rua”.", 9000);
+      return true;
+    });
   });
 }
 function placeScore(query, place) {
@@ -21726,7 +22216,7 @@ function runMapCommand(text) {
     var openFor = function (place, label) {
       addMessage("mapa",
         "Abrindo a **vista da rua de verdade** 📷 de **" + place.name + "**: foto real da rua " +
-        "(fonte gratuita KartaView, com a data da foto). Se não houver foto gratuita perto do ponto, " +
+        "(fontes abertas KartaView e Panoramax, com a data da foto; andar segue o mesmo trajeto). Se não houver foto gratuita perto do ponto, " +
         "aviso com honestidade, sem fingir foto. A linha do caminho e o " +
         "acompanhamento ao vivo continuam no mapa, em 2D ou 3D.");
       renderTimeline(); renderNav(); syncComposer();
@@ -22276,8 +22766,11 @@ function initMapa() {
         current === mapState.origin ? "Origem" : "Meu carro");
       return;
     }
-    showFeedback("Busque um lugar, calcule uma rota ou use sua localização — aí eu mostro a foto real da rua.", 9000);
-    $("map-search").focus();
+    /* Simples e direto: sem busca ainda, mostra a rua do ponto que
+       já está no mapa (Av. Paulista). Para outro lugar, é só buscar
+       ou usar a caixinha de endereço dentro da vista da rua. */
+    openStreetView({ name: "Av. Paulista, São Paulo (ponto mostrado no mapa)",
+      lat: -23.561414, lng: -46.655881 }, "Ponto do mapa");
   });
   $("map-rotate-left").addEventListener("click", function () {
     mapCameraKey("ArrowLeft", 37, 2);
@@ -24428,6 +24921,111 @@ function initAiTools() {
 var remoteState = { connected: false, mode: "ponte", base: "", token: "",
   polling: false, timer: 0, frameUrl: "", errors: 0, frames: 0, fpsT: 0,
   ws: null, down: null };
+/* Emuladores Android de verdade: passo a passo simples de cada um.
+   Todos ligam na Nova pela mesma ponte, que acha o emulador sozinha
+   nas portas conhecidas. Links só dos sites oficiais. */
+var REMOTE_EMULATORS = {
+  studio: {
+    name: "Android Studio (oficial)",
+    url: "https://developer.android.com/studio",
+    steps: [
+      "Baixe e instale o <strong>Android Studio</strong> no site oficial (grátis).",
+      "Abra ele → <strong>Device Manager</strong> → <strong>Create device</strong> → escolha um celular → imagem do sistema <strong>com Google Play</strong> (ícone da Play Store) → Finish.",
+      "Toque no <strong>▶ play</strong> do celular virtual e espere a tela inicial do Android.",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte no mesmo computador e toque em <strong>Testar conexão</strong> — ela acha o emulador sozinha.",
+      "Conecte a tela ao vivo: toque, teclado, instalar APK, <strong>Play Store verdadeira</strong> e <strong>WhatsApp</strong> (login só dentro deles)."
+    ],
+    note: "É o mais completo e o único oficial do Google. Pesa mais que os outros, mas é o caminho certo para Play Store + WhatsApp com sua conta."
+  },
+  bluestacks: {
+    name: "BlueStacks 5/10",
+    url: "https://www.bluestacks.com",
+    steps: [
+      "Baixe o <strong>BlueStacks</strong> no site oficial (grátis, tem anúncios) e instale.",
+      "Abra ele e espere o Android carregar. A <strong>Play Store verdadeira já vem dentro</strong>.",
+      "Ligue a ligação com a Nova: engrenagem <strong>Configurações → Avançado → Android Debug Bridge (ADB)</strong> → ligue e <strong>Salvar</strong>. Anote a porta que aparece (normalmente <strong>5555</strong>).",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong> — ela conecta sozinha na porta do BlueStacks.",
+      "Na tela ao vivo da Nova: instale APK, abra a Play Store e o WhatsApp de verdade."
+    ],
+    note: "Fácil e bom para jogos. Se a porta mostrada não for 5555, a ponte tenta as portas vizinhas; confira se o ADB ficou ligado."
+  },
+  ldplayer: {
+    name: "LDPlayer",
+    url: "https://www.ldplayer.net",
+    steps: [
+      "Baixe o <strong>LDPlayer</strong> no site oficial (grátis, só Windows) e instale.",
+      "Abra ele e espere o Android carregar. A <strong>Play Store verdadeira já vem dentro</strong>.",
+      "Ligue a ligação com a Nova: <strong>Configurações → Outras configurações → Depuração ADB</strong> → <strong>Abrir conexão local</strong> → Salvar e <strong>reinicie o LDPlayer</strong>.",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong> — ela conecta sozinha (porta 5555).",
+      "Na tela ao vivo da Nova: toque, teclado, APK, Play Store e WhatsApp de verdade."
+    ],
+    note: "Leve, bom para PC fraco. Sem reiniciar depois de ligar o ADB, a ponte não acha ele."
+  },
+  memu: {
+    name: "MEmu Play",
+    url: "https://www.memuplay.com",
+    steps: [
+      "Baixe o <strong>MEmu Play</strong> no site oficial (grátis, só Windows) e instale.",
+      "Abra ele e espere o Android carregar (Play Store dentro).",
+      "A ligação com a Nova já vem ligada (porta <strong>21503</strong>). Se não achar: Configurações → rede/ADB ligado.",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong>.",
+      "Na tela ao vivo da Nova: toque, teclado, APK, Play Store e WhatsApp de verdade."
+    ],
+    note: "Leve para PC antigo. Baixe só do site oficial para não pegar instalador falso."
+  },
+  nox: {
+    name: "NoxPlayer",
+    url: "https://www.bignox.com",
+    steps: [
+      "Baixe o <strong>NoxPlayer</strong> no site oficial (grátis) e instale.",
+      "Abra ele e espere o Android carregar (Play Store dentro).",
+      "A ligação com a Nova já vem ligada (porta <strong>62001</strong>).",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong>.",
+      "Na tela ao vivo da Nova: toque, teclado, APK, Play Store e WhatsApp de verdade."
+    ],
+    note: "Baixe só do site oficial (bignox.com): existem sites falsos com nome parecido."
+  },
+  mumu: {
+    name: "MuMu Player",
+    url: "https://www.mumuplayer.com",
+    steps: [
+      "Baixe o <strong>MuMu Player</strong> no site oficial e instale (confira no site o que é grátis na sua plataforma).",
+      "Abra ele e espere o Android carregar.",
+      "Ligue a depuração ADB nas configurações dele, se pedir.",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong> — ela tenta as portas do MuMu (7555 e 16384).",
+      "Na tela ao vivo da Nova: toque, teclado, APK e apps de verdade."
+    ],
+    note: "Android mais novo e rápido para jogos. Em algumas plataformas parte dele é paga — não precisa pagar para ligar na Nova."
+  },
+  celular: {
+    name: "Meu celular Android",
+    url: "",
+    steps: [
+      "No celular: <strong>Configurações → Sobre o telefone</strong> → toque 7 vezes em <strong>Número da versão</strong> para liberar o modo desenvolvedor.",
+      "<strong>Configurações → Opções do desenvolvedor → Depuração USB</strong> → ligue.",
+      "Conecte o celular no computador com cabo USB e aceite o aviso <strong>Permitir depuração USB</strong> na tela dele.",
+      "Baixe o <strong>pacote da ponte</strong> aqui embaixo, rode a ponte e toque em <strong>Testar conexão</strong>.",
+      "A tela do seu celular de verdade aparece aqui na Nova, com toque e teclado."
+    ],
+    note: "É o seu aparelho de verdade, com seus apps e sua conta. A ponte só mostra a tela e manda seus toques."
+  }
+};
+function renderRemoteEmulator(key) {
+  var box = $("remote-emu-steps");
+  var emu = REMOTE_EMULATORS[key] || REMOTE_EMULATORS.studio;
+  if (!box) return;
+  box.innerHTML = '<ol class="remote-steps">' +
+    emu.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") +
+    "</ol>" +
+    '<p class="panel-sub" style="margin:8px 0 0">' + emu.note +
+    " <strong>WhatsApp honesto:</strong> instale o oficial pela Play Store verdadeira dentro do emulador e use seu número de verdade; o WhatsApp pode pedir verificação extra em emulador — isso é regra dele, a Nova não burla." +
+    "</p>" +
+    (emu.url
+      ? '<div class="panel-actions"><a class="chip-btn solid" href="' + emu.url +
+        '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">⬇ Baixar ' +
+        esc(emu.name) + " no site oficial (grátis)</a></div>"
+      : "");
+}
 function remoteStatus(msg) { var el = $("remote-status"); if (el) el.textContent = msg; }
 function remoteBadge(text) { var el = $("remote-live-badge"); if (el) el.textContent = text; }
 function remoteNormalize(raw, mode) {
@@ -24480,7 +25078,7 @@ function remoteReadForm() {
   return remoteState.base;
 }
 function remoteNoServerMsg() {
-  return "Sem servidor Android ligado neste endereço — erro de verdade, nenhuma tela fingida. Confira: 1) o Android real está ligado (emulador oficial ou celular); 2) a ponte está rodando no computador (janela dela aberta); 3) o endereço está certo (no mesmo PC: http://localhost:8766; do celular: endereço https:// do túnel). Depois toque em Testar conexão de novo.";
+  return "Sem servidor Android ligado neste endereço — erro de verdade, nenhuma tela fingida. Confira: 1) o emulador de verdade está aberto (Android Studio, BlueStacks, LDPlayer, MEmu, Nox, MuMu) ou o celular conectado, com a depuração ADB ligada nele; 2) a ponte está rodando no computador (janela dela aberta); 3) o endereço está certo (no mesmo PC: http://localhost:8766; do celular: endereço https:// do túnel). Depois toque em Testar conexão de novo.";
 }
 function remoteTest() {
   if (!remoteReadForm()) {
@@ -24503,10 +25101,10 @@ function remoteTest() {
           return false;
         }
         if (!r.data.device) {
-          remoteStatus("✅ Ponte ligada e respondendo — mas nenhum Android está conectado nela ainda. Inicie o emulador oficial (Android Studio → Device Manager) ou conecte seu celular com depuração USB, e teste de novo.");
+          remoteStatus("✅ Ponte ligada e respondendo — mas nenhum Android está conectado nela ainda. Abra seu emulador (Android Studio, BlueStacks, LDPlayer, MEmu, Nox ou MuMu), confira se a depuração ADB está ligada nele (passo a passo no seletor de emulador acima) ou conecte seu celular com depuração USB, e teste de novo. A ponte procura sozinha nas portas dos emuladores.");
           return false;
         }
-        remoteStatus("✅ Android REAL encontrado: " + (r.data.model || r.data.device) +
+        remoteStatus("✅ Android REAL encontrado: " + (r.data.emulator ? r.data.emulator + " · " : "") + (r.data.model || r.data.device) +
           (r.data.android ? " · Android " + r.data.android : "") +
           (r.data.width ? " · tela " + r.data.width + "×" + r.data.height : "") +
           ". Toque em Conectar tela ao vivo.");
@@ -24873,9 +25471,33 @@ Nada aqui compra servidor nem finge Android nativo na pagina.
 No seu computador e gratis. Servidor na nuvem ligado 24h e o que
 custaria mensalidade, se um dia voce quiser.
 
+QUAL EMULADOR USAR (todos gratis, todos ligam nesta ponte)
+----------------------------------------------------------
+- Android Studio (oficial do Google): o mais completo, imagem com
+  Play Store VERDADEIRA. Recomendado.
+- BlueStacks 5/10 (bluestacks.com): facil, jogos e apps, Play Store
+  dentro. Ligue: Configuracoes > Avancado > Android Debug Bridge.
+- LDPlayer (ldplayer.net, Windows): leve. Ligue: Configuracoes >
+  Outras configuracoes > Depuracao ADB > Abrir conexao local,
+  salve e reinicie o LDPlayer.
+- MEmu Play (memuplay.com, Windows): leve, ligacao ja vem ligada.
+- NoxPlayer (bignox.com): ligacao ja vem ligada.
+- MuMu Player (mumuplayer.com): rapido; confira o que e gratis
+  na sua plataforma.
+A ponte ACHA o emulador sozinha: ela tenta as portas conhecidas
+(5555 BlueStacks/LDPlayer, 21503 MEmu, 62001 Nox, 7555/16384 MuMu)
+e o Android Studio aparece automatico. Baixe emulador SO do site
+oficial. WhatsApp: instale o oficial pela Play Store verdadeira
+dentro do emulador, com seu numero de verdade; ele pode pedir
+verificacao extra em emulador (regra dele, nao se burla).
+Emulador online no navegador (ApkOnline, Appetize, now.gg,
+Browserling): atalhos na Nova, sessao temporaria, SEM sua conta
+Google/WhatsApp pessoal neles.
+
 PASSO A PASSO SIMPLES (Windows, Mac ou Linux)
 ---------------------------------------------
-1. Instale o Android Studio (gratis, developer.android.com/studio).
+1. Instale o Android Studio (gratis, developer.android.com/studio)
+   ou um dos emuladores acima, do site oficial dele.
 2. Abra Device Manager > Create device > escolha um celular >
    imagem do sistema COM Google Play (icone da Play Store) > Finish.
    Essa imagem tem a Play Store VERDADEIRA.
@@ -24938,7 +25560,12 @@ PROBLEMAS COMUNS
 - "nenhum Android ligado": emulador fechado ou celular sem
   depuracao USB. Inicie o emulador e teste de novo.
 - "adb nao encontrado": instale o Android Studio; a ponte procura
-  o adb nas pastas padrao dele.
+  o adb nas pastas padrao dele e nas pastas dos emuladores
+  (BlueStacks, LDPlayer, MEmu, Nox, MuMu).
+- Emulador aberto mas ponte nao acha: ligue a depuracao ADB nas
+  configuracoes do emulador (BlueStacks/LDPlayer vem desligada)
+  e reinicie o emulador. Com varios Androids ligados, escolha um:
+  python3 ponte_nova_android.py --dispositivo 127.0.0.1:5555
 - Tela lenta: e a velocidade do seu PC/rede (captura de tela via
   adb). Para fluidez maxima, ws-scrcpy e a opcao avancada: a Nova
   tambem conecta na tela web dele (tipo de conexao na tela).
@@ -24983,8 +25610,8 @@ services:
 var REMOTE_BRIDGE_PY = String.raw`#!/usr/bin/env python3
 # Ponte da Nova 2 - Android REAL na tela da Nova
 # =================================================
-# Liga um Android de verdade (emulador oficial do Android Studio ou
-# celular seu com depuracao USB) na pagina da Nova 2:
+# Liga um Android de verdade (Android Studio, BlueStacks, LDPlayer,
+# MEmu, Nox, MuMu ou celular seu com depuracao USB) na Nova 2:
 #   tela ao vivo, toque, arrastar, voltar/home/recentes, digitar,
 #   instalar APK de verdade (adb install) e abrir apps.
 #
@@ -25004,6 +25631,15 @@ from urllib.parse import quote, urlparse
 
 TOKEN = ""
 ADB = None
+SELECTED = ""          # --dispositivo: forca um Android especifico
+LAST_CONNECT_TRY = 0   # nao martelar as portas a cada quadro
+# Portas ADB conhecidas dos emuladores (a ponte tenta sozinha):
+EMULATOR_PORTS = [
+    (5555, "BlueStacks/LDPlayer"), (5557, "BlueStacks/LDPlayer (2a janela)"),
+    (21503, "MEmu"), (21513, "MEmu (2a janela)"),
+    (62001, "Nox"), (59865, "Nox 64-bit"),
+    (7555, "MuMu"), (16384, "MuMu 12"),
+]
 KEYS = {"back": 4, "home": 3, "recents": 187, "power": 26,
         "volup": 24, "voldown": 25, "enter": 66, "backspace": 67,
         "menu": 82, "search": 84, "camera": 27}
@@ -25019,6 +25655,14 @@ def find_adb():
         os.path.join(home, "Library/Android/sdk/platform-tools/adb"),
         os.path.join(os.environ.get("LOCALAPPDATA", ""), "Android/Sdk/platform-tools/adb.exe"),
         "/usr/lib/android-sdk/platform-tools/adb",
+        # adb que vem dentro dos emuladores (reserva, se nao houver o oficial):
+        "C:/Program Files/BlueStacks_nxt/HD-Adb.exe",
+        "C:/Program Files/BlueStacks/HD-Adb.exe",
+        "C:/LDPlayer/LDPlayer9/adb.exe",
+        "C:/LDPlayer/LDPlayer4.0/adb.exe",
+        "C:/Program Files/Microvirt/MEmu/adb.exe",
+        "C:/Program Files (x86)/Nox/bin/nox_adb.exe",
+        "C:/Program Files/Nox/bin/nox_adb.exe",
     ]:
         if cand and os.path.isfile(cand):
             return cand
@@ -25032,16 +25676,67 @@ def adb(*args, timeout=30, binary=False):
         return r.stdout
     return (r.stdout + r.stderr).decode("utf-8", "replace").strip()
 
-def device():
+def devices():
     out = adb("devices", timeout=10)
+    found = []
     for line in out.splitlines()[1:]:
         parts = line.split()
         if len(parts) >= 2 and parts[1] == "device":
-            return parts[0]
-    return None
+            found.append(parts[0])
+    return found
+
+def connect_known_emulators():
+    # Tenta as portas dos emuladores abertos. Porta fechada falha
+    # rapido e e ignorada; emulador aberto entra na lista do adb.
+    global LAST_CONNECT_TRY
+    now = time.time()
+    if now - LAST_CONNECT_TRY < 20:
+        return
+    LAST_CONNECT_TRY = now
+    for port, _name in EMULATOR_PORTS:
+        try:
+            adb("connect", "127.0.0.1:%d" % port, timeout=6)
+        except Exception:
+            pass
+
+def device():
+    found = devices()
+    if not found:
+        connect_known_emulators()
+        found = devices()
+    if not found:
+        return None
+    if SELECTED and SELECTED in found:
+        return SELECTED
+    # Mesmo emulador pode aparecer 2x (emulator-5554 e 127.0.0.1:5555):
+    # fica com o nome do emulador oficial e manda tudo com -s, para o
+    # adb nao recusar com "more than one device".
+    for dev in found:
+        if dev.startswith("emulator-"):
+            return dev
+    return found[0]
+
+def emulator_label(dev):
+    if not dev:
+        return ""
+    if dev.startswith("emulator-"):
+        return "Android Studio (emulador oficial)"
+    m = re.match(r"127\.0\.0\.1:(\d+)$", dev)
+    if m:
+        for port, name in EMULATOR_PORTS:
+            if port == int(m.group(1)):
+                return name
+        return "emulador na porta " + m.group(1)
+    return "celular Android"
+
+def adb_dev(*args, timeout=30, binary=False):
+    dev = device()
+    if not dev:
+        raise RuntimeError("nenhum Android ligado (emulador ou celular)")
+    return adb("-s", dev, *args, timeout=timeout, binary=binary)
 
 def shell(*args, timeout=30):
-    return adb("shell", *args, timeout=timeout)
+    return adb_dev("shell", *args, timeout=timeout)
 
 def screen_size():
     out = shell("wm", "size", timeout=10)
@@ -25083,7 +25778,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/status":
                 dev = device()
-                info = {"ok": True, "ponte": "nova2", "device": dev}
+                info = {"ok": True, "ponte": "nova2", "device": dev, "devices": devices(), "emulator": emulator_label(dev)}
                 if dev:
                     info["model"] = shell("getprop", "ro.product.model", timeout=10)
                     info["android"] = shell("getprop", "ro.build.version.release", timeout=10)
@@ -25093,7 +25788,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/frame":
                 if not device():
                     return self.send_json(503, {"ok": False, "error": "nenhum Android ligado (emulador ou celular)"})
-                png = adb("exec-out", "screencap", "-p", timeout=20, binary=True)
+                png = adb_dev("exec-out", "screencap", "-p", timeout=20, binary=True)
                 if not png.startswith(b"\x89PNG"):
                     return self.send_json(503, {"ok": False, "error": "o Android nao entregou a tela agora"})
                 self.send_response(200)
@@ -25131,7 +25826,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     with os.fdopen(fd, "wb") as f:
                         f.write(data)
-                    out = adb("install", "-r", tmp, timeout=300)
+                    out = adb_dev("install", "-r", tmp, timeout=300)
                 finally:
                     try: os.remove(tmp)
                     except OSError: pass
@@ -25199,19 +25894,27 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(500, {"ok": False, "error": str(e)})
 
 def main():
-    global TOKEN, ADB
+    global TOKEN, ADB, SELECTED
     ap = argparse.ArgumentParser(description="Ponte da Nova 2 para Android real")
     ap.add_argument("--porta", type=int, default=8766)
     ap.add_argument("--rede", action="store_true", help="aceitar conexao de outros aparelhos da rede (use token!)")
     ap.add_argument("--token", default=os.environ.get("NOVA_TOKEN", ""))
+    ap.add_argument("--dispositivo", default=os.environ.get("NOVA_DEVICE", ""),
+                    help="forcar um Android (ex.: 127.0.0.1:5555 ou emulator-5554)")
     args = ap.parse_args()
     TOKEN = args.token
+    SELECTED = args.dispositivo
     ADB = find_adb()
     host = "0.0.0.0" if args.rede else "127.0.0.1"
     print("Ponte da Nova 2 - Android REAL")
     print("adb:", ADB or "NAO ENCONTRADO (instale Android Studio / platform-tools)")
     try:
-        print("Android ligado:", device() or "nenhum ainda (inicie o emulador ou conecte o celular)")
+        dev = device()
+        print("Android ligado:", (emulator_label(dev) + " [" + dev + "]") if dev
+              else "nenhum ainda (abra o emulador com ADB ligado ou conecte o celular)")
+        if dev and len(devices()) > 1:
+            print("Outros Androids ligados:", ", ".join(devices()),
+                  "- para trocar: --dispositivo NOME")
     except Exception as e:
         print("Android ligado: erro ao conferir -", e)
     print("Endereco para colar na Nova: http://localhost:%d" % args.porta)
@@ -25232,6 +25935,13 @@ function openRemoteAndroidPanel() {
 }
 function initRemoteAndroid() {
   if (!$("remote-form")) return;
+  var emuSelect = $("remote-emu");
+  if (emuSelect) {
+    renderRemoteEmulator(emuSelect.value);
+    emuSelect.addEventListener("change", function () {
+      renderRemoteEmulator(emuSelect.value);
+    });
+  }
   function tickClock() {
     var el = $("remote-clock");
     if (el) el.textContent = emuClockText();
