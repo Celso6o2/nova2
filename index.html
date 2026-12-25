@@ -404,6 +404,18 @@
     border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;outline:none}
   .editor-text:focus{border-color:var(--accent)}
   .editor-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  /* Diálogo "o que ele deve falar?" ao virar imagem em vídeo */
+  #speech-dialog{position:fixed;inset:0;z-index:70;background:rgba(10,12,28,.62);
+    display:flex;align-items:flex-end;justify-content:center;padding:16px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),16px)}
+  #speech-dialog[hidden]{display:none}
+  .speech-card{width:100%;max-width:520px;background:var(--bg);color:var(--text);
+    border:1px solid var(--border);border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .speech-card h2{margin:0 0 6px;font-size:20px}
+  .speech-card p{margin:0 0 14px;color:var(--dim);font-size:14px;line-height:1.55}
+  .speech-card label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+  .speech-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  @media(min-width:640px){#speech-dialog{align-items:center}}
   .perm-row{display:flex;align-items:center;gap:10px;padding:10px 2px 2px;font-size:13px;line-height:1.4;color:var(--dim)}
   .perm-row .perm-text{flex:1}
   .perm-row strong{color:var(--text)}
@@ -655,7 +667,7 @@
         </div>
         <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps, jogos</strong> e <strong>sites completos</strong> — cada um conforme o seu comando —, com uma equipe de agentes especialistas. Na aba <strong>Loja</strong>, você pega minha <strong>API</strong> para vender na sua loja online: eu atendo os clientes, sugiro produtos e gero vídeo de marketing. Também busco <strong>vídeos no YouTube</strong> para assistir aqui, trago <strong>trailer e onde assistir filme legalmente</strong>, analiso código com <strong>engenharia reversa</strong>, gero <strong>música e áudio</strong>, traduzo áudio falado e cantado, crio projeto de <strong>sistema operacional do zero</strong> e guardo seu <strong>histórico</strong> no seu perfil com ID próprio.</p>
         <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Relógio ao vivo</span><span>Envie e edite sua foto</span><span>Apps, jogos e sites completos</span><span>API para sua loja online</span><span>YouTube aqui dentro</span><span>Música e áudio</span><span>Histórico guardado</span><span>Aprende com você</span></div>
-        <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave: conversa e imagem passam primeiro pelo <strong>servidor da Nova 2</strong> e, se ele estiver na fila, direto pelo serviço de IA (1 geração a cada ~45s por rede — eu espero e tento outras rotas sozinha). O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, com reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia, então dá para gerar poucos vídeos por dia — quando a cota acaba, eu aviso com honestidade em vez de entregar slide.</p>
+        <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave, e as criações nascem e abrem aqui dentro — nada de link para outro site nem vídeo tirado da internet como se fosse gerado. A imagem tenta primeiro o FLUX em GPU gratuita (sem marca visível); se a cota dele acabar, entra a rota reserva, que põe uma marquinha do serviço no canto, e eu aviso no cartão. O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia — quando a cota de um modelo acaba, troco de rota sozinha e, se todas acabarem, aviso com honestidade em vez de entregar slide ou vídeo mudo.</p>
         <details class="limits">
           <summary>O que eu consigo fazer — e meus limites honestos</summary>
           <ul>
@@ -716,6 +728,13 @@
     <main class="wrap">
       <h2 class="page-title">Navegador da Nova</h2>
       <p class="page-sub">Peça um site ou uma pesquisa: ela abre aqui dentro quando o site permite, ou resume a página com fontes e imagens. Muitos sites bloqueiam abrir dentro de outra página — aí use <strong>Abrir no navegador do aparelho</strong>. Login, compra e senha <strong>não</strong> são feitos aqui dentro e nenhuma senha é guardada.</p>
+      <div class="perm-row">
+        <span class="perm-text"><strong>Permitir acesso à internet</strong> — ligue aqui mesmo para pesquisar com fontes e para a IA acessar e resumir páginas neste navegador. É a mesma chave da conversa.</span>
+        <label class="switch" aria-label="Permitir acesso à internet neste navegador">
+          <input type="checkbox" id="browser-internet-perm" aria-label="Permitir acesso à internet neste navegador">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
       <div class="browser-tabs" id="browser-tabs" role="tablist" aria-label="Abas do navegador"></div>
       <form class="browser-bar" id="browser-form">
         <button type="button" class="browser-btn" id="browser-back" aria-label="Voltar">←</button>
@@ -1316,7 +1335,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
       <div class="perm-row">
         <span class="perm-text"><strong>Permitir acesso à internet</strong> — ligue a chave para os agentes pesquisarem na web e trazerem fontes e imagens creditadas. Desligada (como começa), eles não pesquisam e avisam.</span>
         <label class="switch" aria-label="Permitir acesso à internet para pesquisa">
-          <input type="checkbox" id="internet-perm">
+          <input type="checkbox" id="internet-perm" aria-label="Permitir acesso à internet para pesquisa">
           <span class="track" aria-hidden="true"></span>
         </label>
       </div>
@@ -1394,7 +1413,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
     <div class="editor-actions">
       <button type="button" class="chip-btn solid" id="ed-save">Salvar imagem editada</button>
       <button type="button" class="chip-btn" id="ed-download">Baixar editada</button>
-      <button type="button" class="chip-btn" id="ed-video">Virar vídeo real com som</button>
+      <button type="button" class="chip-btn" id="ed-video">Virar vídeo falando</button>
       <button type="button" class="chip-btn" id="ed-rotate">Girar</button>
       <button type="button" class="chip-btn ghost" id="ed-close">Fechar editor</button>
     </div>
@@ -1402,6 +1421,19 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
       <p class="sub" style="margin-bottom:8px">Descreva como quer a nova imagem. A IA gera uma imagem nova a partir da descrição — não é edição dos pixels desta foto (edição por IA de verdade exige chave paga no serviço gratuito).</p>
       <input class="editor-text" id="ed-ai-prompt" type="text" placeholder="Ex.: a mesma praia, mas ao nascer do sol, com um barco">
       <div class="editor-actions"><button type="button" class="chip-btn solid" id="ed-ai">Recriar com IA</button></div>
+    </div>
+  </div>
+</div>
+<div id="speech-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="speech-title">
+  <div class="speech-card">
+    <h2 id="speech-title">Virar vídeo falando</h2>
+    <p>O animal ou personagem da imagem vai se mexer de verdade e falar a frase que você escrever — com a <strong>voz dentro do próprio arquivo</strong>, aqui na Nova 2. Se preferir, gere só o movimento com som ambiente, sem fala.</p>
+    <label for="speech-phrase">O que ele deve falar?</label>
+    <input class="editor-text" id="speech-phrase" type="text" maxlength="140" placeholder="Ex.: Oi! Tudo bem com você?" autocomplete="off">
+    <div class="speech-actions">
+      <button type="button" class="chip-btn solid" id="speech-go">Gerar vídeo falando</button>
+      <button type="button" class="chip-btn" id="speech-novoice">Vídeo sem fala, com som</button>
+      <button type="button" class="chip-btn ghost" id="speech-cancel">Cancelar</button>
     </div>
   </div>
 </div>
@@ -2515,8 +2547,266 @@ var DIR_PAD = '<div class="pad" aria-label="Controles do jogo">' +
   '<button data-dir="down" aria-label="Para baixo">▼</button>' +
   '<button data-dir="right" aria-label="Para a direita">▶</button></div>';
 
+
+/* ---------- Mundo de Blocos da Nova (jogo original) ----------
+   Conceito de mundo de blocos, código e artes 100% próprios: andar,
+   pular, quebrar e colocar blocos, inventário simples, câmera que
+   segue, controles de celular e PC. Abre e joga dentro da página. */
+function genBlockWorldGame() {
+  var body =
+    '<div class="card"><div class="hud"><span id="hud-left">Mundo de Blocos da Nova</span>' +
+    '<span id="hud-right">Bloco: Terra</span></div>' +
+    '<canvas id="cv" class="game" width="720" height="440" tabindex="0" aria-label="Mundo de blocos jogável"></canvas>' +
+    '<p id="status" style="text-align:center;font-weight:700;margin:12px 0 0">Ande, pule, quebre e coloque blocos!</p>' +
+    '<div id="inv" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px" aria-label="Inventário de blocos"></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px">' +
+    '<button data-hold="left" aria-label="Andar para a esquerda" style="min-width:64px">◀</button>' +
+    '<button data-hold="jump" aria-label="Pular" style="min-width:64px">⬆ Pular</button>' +
+    '<button data-hold="right" aria-label="Andar para a direita" style="min-width:64px">▶</button>' +
+    '<button id="mode" class="ghost">Modo: Quebrar ⛏️</button>' +
+    '<button id="restart" class="ghost">Novo mundo</button></div></div>' +
+    '<div class="card"><p style="margin:0;line-height:1.65"><strong>Como jogar:</strong> ' +
+    'no <strong>PC</strong>, ande com <strong>A/D ou setas</strong>, pule com <strong>W, seta para cima ou espaço</strong>, ' +
+    'troque o bloco com as teclas <strong>1 a 7</strong>, clique num bloco para <strong>quebrar</strong> e clique com o ' +
+    '<strong>botão direito</strong> para <strong>colocar</strong> o bloco escolhido. No <strong>celular</strong>, use os botões ' +
+    '◀ ⬆ ▶, alterne <strong>Quebrar/Colocar</strong> e toque no bloco. Quebrar guarda o bloco no inventário; colocar gasta um. ' +
+    'Construa sua casa, torre ou ponte!</p></div>';
+  var js = `
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=720,H=440;
+var T=32,COLS=56,ROWS=20,world=[],camX=0,mode='break',sel=2,mouse=null,frame=0;
+var TYPES={1:{n:'Grama',c:'#4ade80',d:'#8a5a33',t:'#86efac'},2:{n:'Terra',c:'#96613a',d:'#7c4f2c',t:'#b07a4a'},
+3:{n:'Pedra',c:'#9aa3b2',d:'#6b7280',t:'#c3cad6'},4:{n:'Madeira',c:'#a16207',d:'#854d0e',t:'#ca8a04'},
+5:{n:'Folhas',c:'#22c55e',d:'#15803d',t:'#4ade80'},6:{n:'Areia',c:'#fde68a',d:'#f59e0b',t:'#fef3c7'},
+7:{n:'Tábua',c:'#d6a35c',d:'#b45309',t:'#f0c078'},8:{n:'Vidro',c:'#bae6fd',d:'#7dd3fc',t:'#e0f2fe'},
+9:{n:'Rocha firme',c:'#374151',d:'#111827',t:'#4b5563'}};
+var inv={1:0,2:6,3:6,4:4,6:4,7:12,8:4};
+var player={x:3*T,y:6*T,w:22,h:44,vx:0,vy:0,face:1,ground:false};
+var keys={},hold={};
+function idx(x,y){return y*COLS+x;}
+function get(x,y){if(x<0||x>=COLS||y<0||y>=ROWS)return 9;return world[idx(x,y)];}
+function setB(x,y,v){if(x>=0&&x<COLS&&y>=0&&y<ROWS)world[idx(x,y)]=v;}
+function solid(x,y){return get(x,y)!==0;}
+function hash(x,y){var n=(x*374761393+y*668265263)%1000;return Math.abs(n)/1000;}
+function genWorld(){
+world=new Array(COLS*ROWS).fill(0);
+var base=12;
+for(var x=0;x<COLS;x++){
+var h=Math.round(base+Math.sin(x*0.32)*1.6+Math.sin(x*0.11+2)*1.4+(hash(x,7)-0.5)*1.6);
+h=Math.max(8,Math.min(15,h));
+for(var y=h;y<ROWS;y++){
+var v=3;
+if(y===h)v=(x>38&&x<46)?6:1;
+else if(y<h+3)v=(x>38&&x<46)?6:2;
+if(y===ROWS-1)v=9;
+setB(x,y,v);
+}
+if(x%9===4&&x>4&&x<COLS-4&&get(x,h)===1){
+for(var ty=1;ty<=3;ty++)setB(x,h-ty,4);
+for(var lx=-2;lx<=2;lx++)for(var ly=0;ly<3;ly++){
+if(Math.abs(lx)===2&&ly===2)continue;
+if(get(x+lx,h-3-ly)===0)setB(x+lx,h-3-ly,5);
+}
+setB(x,h-6,5);
+}
+}
+player.x=3*T;player.y=4*T;player.vx=0;player.vy=0;camX=0;
+setStatus('Mundo novo pronto! Ande com A/D ou os botões, pule e construa.');
+renderInv();
+}
+function setStatus(t){document.getElementById('status').textContent=t;}
+function renderInv(){
+var box=document.getElementById('inv');box.innerHTML='';
+[1,2,3,4,6,7,8].forEach(function(id,i){
+var b=document.createElement('button');
+b.className=sel===id?'':'ghost';
+b.style.minHeight='44px';b.style.padding='8px 12px';
+b.textContent=(i+1)+' '+TYPES[id].n+': '+(inv[id]||0);
+b.setAttribute('aria-label','Escolher bloco '+TYPES[id].n+', você tem '+(inv[id]||0));
+b.onclick=function(){sel=id;mode='place';syncMode();renderInv();
+setStatus('Bloco escolhido: '+TYPES[id].n+'. Toque num espaço vazio para colocar.');};
+box.appendChild(b);
+});
+document.getElementById('hud-right').textContent='Bloco: '+TYPES[sel].n+' ('+(inv[sel]||0)+')';
+}
+function syncMode(){
+document.getElementById('mode').textContent=mode==='break'?'Modo: Quebrar ⛏️':'Modo: Colocar 🧱';
+}
+function collide(px,py){
+var x0=Math.floor(px/T),x1=Math.floor((px+player.w-1)/T);
+var y0=Math.floor(py/T),y1=Math.floor((py+player.h-1)/T);
+for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)if(solid(x,y))return true;
+return false;
+}
+function step(dt){
+var left=keys.left||hold.left,right=keys.right||hold.right;
+var speed=185;
+player.vx=(right?speed:0)-(left?speed:0);
+if(player.vx>0)player.face=1;if(player.vx<0)player.face=-1;
+player.x+=player.vx*dt;
+if(collide(player.x,player.y)){
+if(player.vx>0)player.x=Math.floor((player.x+player.w)/T)*T-player.w-0.01;
+else if(player.vx<0)player.x=(Math.floor(player.x/T)+1)*T+0.01;
+}
+player.vy=Math.min(620,player.vy+1500*dt);
+player.y+=player.vy*dt;player.ground=false;
+if(collide(player.x,player.y)){
+if(player.vy>0){player.y=Math.floor((player.y+player.h)/T)*T-player.h-0.01;player.ground=true;}
+else if(player.vy<0)player.y=(Math.floor(player.y/T)+1)*T+0.01;
+player.vy=0;
+}
+if((keys.jump||hold.jump)&&player.ground){player.vy=-520;player.ground=false;}
+player.x=Math.max(0,Math.min(COLS*T-player.w,player.x));
+var target=player.x+player.w/2-W/2;
+camX+=(Math.max(0,Math.min(COLS*T-W,target))-camX)*Math.min(1,dt*7);
+}
+function drawBlock(x,y,v){
+var sx=Math.round(x*T-camX),sy=y*T,ty=TYPES[v];
+ctx.fillStyle='rgba(15,23,42,.28)';ctx.fillRect(sx+6,sy+6,T,T);
+ctx.fillStyle=ty.c;ctx.fillRect(sx,sy,T,T);
+ctx.fillStyle=ty.t;ctx.fillRect(sx,sy,T,9);
+ctx.fillStyle=ty.d;ctx.fillRect(sx,sy+T-7,T,7);
+ctx.strokeStyle='rgba(15,23,42,.25)';ctx.strokeRect(sx+0.5,sy+0.5,T-1,T-1);
+ctx.fillStyle='rgba(15,23,42,.18)';
+for(var i=0;i<3;i++){
+var hx=sx+4+hash(x*3+i,y)*22,hy=sy+11+hash(x,y*5+i)*16;
+ctx.fillRect(hx,hy,4,3);
+}
+if(v===8){ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(sx+5,sy+5,12,5);}
+if(v===1){ctx.fillStyle='#65a30d';ctx.fillRect(sx+3,sy+9,3,7);ctx.fillRect(sx+24,sy+9,3,7);}
+}
+function draw(){
+frame++;
+var g=ctx.createLinearGradient(0,0,0,H);
+g.addColorStop(0,'#7dd3fc');g.addColorStop(0.65,'#bae6fd');g.addColorStop(1,'#e0f2fe');
+ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(W-92,66,30,0,7);ctx.fill();
+ctx.fillStyle='rgba(255,255,255,.9)';
+for(var c=0;c<6;c++){
+var cx=((c*190+frame*0.12-camX*0.25)%(W+180)+W+180)%(W+180)-90,cy=38+(c%3)*34;
+ctx.beginPath();ctx.ellipse(cx,cy,42,15,0,0,7);ctx.ellipse(cx+28,cy+4,30,12,0,0,7);ctx.fill();
+}
+ctx.fillStyle='rgba(74,222,128,.45)';
+ctx.beginPath();ctx.moveTo(0,H);
+for(var hx=0;hx<=W;hx+=24){
+ctx.lineTo(hx,318-Math.sin((hx+camX*0.35)*0.012)*34-Math.sin((hx+camX*0.35)*0.004)*22);
+}
+ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+var x0=Math.max(0,Math.floor(camX/T)-1),x1=Math.min(COLS-1,x0+Math.ceil(W/T)+2);
+for(var y=0;y<ROWS;y++)for(var x=x0;x<=x1;x++){
+var v=get(x,y);if(v)drawBlock(x,y,v);
+}
+if(mouse){
+var tx=Math.floor((mouse.x+camX)/T),tyy=Math.floor(mouse.y/T);
+if(reach(tx,tyy)){
+ctx.strokeStyle=mode==='break'?'#ef4444':'#16a34a';ctx.lineWidth=3;
+ctx.strokeRect(tx*T-camX+2,tyy*T+2,T-4,T-4);ctx.lineWidth=1;
+}
+}
+var px=Math.round(player.x-camX),py=Math.round(player.y);
+var walk=(keys.left||keys.right||hold.left||hold.right)&&player.ground?Math.sin(frame*0.35)*5:0;
+ctx.fillStyle='rgba(15,23,42,.25)';ctx.beginPath();ctx.ellipse(px+11,py+46,15,4,0,0,7);ctx.fill();
+ctx.fillStyle='#1d4ed8';ctx.fillRect(px+3,py+30+Math.max(0,walk),7,14-Math.max(0,walk));
+ctx.fillRect(px+13,py+30+Math.max(0,-walk),7,14-Math.max(0,-walk));
+ctx.fillStyle='#f59e0b';ctx.fillRect(px+2,py+16,19,16);
+ctx.fillStyle='#fbbf24';ctx.fillRect(px+(player.face>0?17:0),py+18,6,13);
+ctx.fillStyle='#fcd9b8';ctx.fillRect(px+3,py,17,17);
+ctx.fillStyle='#7c2d12';ctx.fillRect(px+3,py,17,5);
+ctx.fillStyle='#111827';
+ctx.fillRect(px+(player.face>0?14:6),py+8,3,3);
+ctx.fillStyle='#b45309';ctx.fillRect(px+8,py+13,7,2);
+document.getElementById('hud-left').textContent='Posição: '+Math.floor(player.x/T)+', '+Math.floor(player.y/T)+' · '+(mode==='break'?'quebrando':'colocando');
+}
+function reach(tx,ty){
+var cx=player.x+player.w/2,cy=player.y+player.h/2;
+var dx=(tx+0.5)*T-cx,dy=(ty+0.5)*T-cy;
+return Math.sqrt(dx*dx+dy*dy)<=5.2*T;
+}
+function act(tx,ty,place){
+if(tx<0||tx>=COLS||ty<0||ty>=ROWS)return;
+if(!reach(tx,ty)){setStatus('Chegue mais perto desse bloco para alcançar.');return;}
+var v=get(tx,ty);
+if(place){
+if(v!==0){setStatus('Aí já tem um bloco. Escolha um espaço vazio.');return;}
+if(!(inv[sel]>0)){setStatus('Você não tem '+TYPES[sel].n+' no inventário. Quebre blocos para pegar mais.');return;}
+var bx=tx*T,by=ty*T;
+if(bx<player.x+player.w&&bx+T>player.x&&by<player.y+player.h&&by+T>player.y){
+setStatus('Não dá para colocar bloco onde você está.');return;
+}
+setB(tx,ty,sel);inv[sel]--;renderInv();
+setStatus(TYPES[sel].n+' colocado! Restam '+inv[sel]+'.');
+}else{
+if(v===0){setStatus('Aí não tem bloco para quebrar.');return;}
+if(v===9){setStatus('Essa rocha firme não quebra.');return;}
+setB(tx,ty,0);
+if(inv[v]!==undefined)inv[v]++;else inv[v]=1;
+renderInv();
+setStatus(TYPES[v].n+' quebrado e guardado no inventário ('+inv[v]+').');
+}
+}
+function canvasPos(e){
+var r=cv.getBoundingClientRect();
+return {x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cv.addEventListener('pointermove',function(e){mouse=canvasPos(e);});
+cv.addEventListener('pointerdown',function(e){
+e.preventDefault();cv.focus();
+var pos=canvasPos(e);mouse=pos;
+act(Math.floor((pos.x+camX)/T),Math.floor(pos.y/T),e.button===2||mode==='place');
+});
+cv.addEventListener('contextmenu',function(e){e.preventDefault();});
+document.getElementById('mode').onclick=function(){
+mode=mode==='break'?'place':'break';syncMode();
+setStatus(mode==='break'?'Modo quebrar: toque num bloco para quebrar e guardar.':'Modo colocar: toque num espaço vazio para pôr o bloco escolhido.');
+};
+document.getElementById('restart').onclick=function(){genWorld();cv.focus();};
+document.querySelectorAll('[data-hold]').forEach(function(b){
+var k=b.getAttribute('data-hold');
+function on(e){e.preventDefault();hold[k]=true;}
+function off(){hold[k]=false;}
+b.addEventListener('pointerdown',on);
+b.addEventListener('pointerup',off);
+b.addEventListener('pointerleave',off);
+b.addEventListener('pointercancel',off);
+});
+document.addEventListener('keydown',function(e){
+var k=e.key.toLowerCase();
+if(k==='arrowleft'||k==='a'){keys.left=true;e.preventDefault();}
+else if(k==='arrowright'||k==='d'){keys.right=true;e.preventDefault();}
+else if(k==='arrowup'||k==='w'||k===' '){keys.jump=true;e.preventDefault();}
+else if(k>='1'&&k<='7'){sel=[1,2,3,4,6,7,8][Number(k)-1];mode='place';syncMode();renderInv();}
+else if(k==='b'){mode=mode==='break'?'place':'break';syncMode();}
+else if(k==='f'||k==='e'){
+var tx=Math.floor((player.x+player.w/2)/T)+player.face;
+var ty=Math.floor((player.y+14)/T);
+act(tx,ty,k==='e');
+}
+});
+document.addEventListener('keyup',function(e){
+var k=e.key.toLowerCase();
+if(k==='arrowleft'||k==='a')keys.left=false;
+else if(k==='arrowright'||k==='d')keys.right=false;
+else if(k==='arrowup'||k==='w'||k===' ')keys.jump=false;
+});
+var last=performance.now();
+function loop(now){
+var dt=Math.min(0.033,(now-last)/1000);last=now;
+step(dt);draw();
+requestAnimationFrame(loop);
+}
+genWorld();syncMode();renderInv();
+requestAnimationFrame(loop);`;
+  return makeApp("Mundo de Blocos da Nova",
+    "Jogo original de mundo de blocos: ande, pule, quebre e coloque blocos, com inventário simples e controles de celular e PC — aberto e jogável aqui dentro.",
+    "#16a34a", "Ande, pule, quebre e construa com blocos!", body, js);
+}
+
 function genGame(prompt, p) {
   var body, js;
+  /* --- Mundo de blocos original (antes do quebra-blocos) --- */
+  if (!/quebra[- ]?blocos/.test(p) &&
+      /(minecraft|mine ?craft|roblox|terraria|mundo de blocos|jogo de blocos|blocos 3d|construir com blocos|quebrar e colocar blocos|andar.*pular.*blocos)/.test(p)) {
+    return genBlockWorldGame();
+  }
   /* --- Cobrinha --- */
   if (/(cobrinha|snake|serpente)/.test(p)) {
     body = gameCard("Pontos: 0", "Recorde: 0", 400, 400, DIR_PAD) +
@@ -5458,6 +5748,8 @@ function classifySubtask(text) {
     return { kind: "external", agent: "nova" };
   }
   if (reminderIntent(text)) return { kind: "reminder", agent: "nova" };
+  if (speechIntentOf(text)) return { kind: "video", agent: "cine" };
+  if (famousGameOf(p) && /(engenharia reversa|recria|recriar|copia|copiar|igual|parecido|versao|clone|tipo)/.test(p)) return { kind: "reverse", agent: "reverso" };
   if (/\b(video|filme|animacao|clipe)\b/.test(p) && /(gere|cria|crie|faca|produza|video de)/.test(p)) return { kind: "video", agent: "cine" };
   if (/\b(imagem|foto|desenho|logo|banner|arte)\b/.test(p) && /(gere|cria|crie|desenhe|faca|imagem de)/.test(p)) return { kind: "image", agent: "iris" };
   if (/sistema operacional/.test(p)) return { kind: "os", agent: "dev" };
@@ -5468,7 +5760,7 @@ function classifySubtask(text) {
   if (/\b(musica|som|audio cantado)\b/.test(p) && /(crie|cria|gere|componha|musica de)/.test(p)) return { kind: "music", agent: "som" };
   if (/(rota|mapa|como chegar|ir (de|da|do)|trajeto|vista da rua|street view|foto da rua|rua de verdade)/.test(p)) return { kind: "map", agent: "mapa" };
   if (/(comprar|quero|procuro|preco|produto|presente)/.test(p) && /(meteorostar|loja|produto|presente|liquidificador|cachorro|gato)/.test(p)) return { kind: "shop", agent: "lupa" };
-  if (/youtube|video sobre|assistir/.test(p)) return { kind: "youtube", agent: "lupa" };
+  if (/youtube|assistir/.test(p) && !/(crie|cria|gere|gera|produza|faca|faz|monte)/.test(p)) return { kind: "youtube", agent: "lupa" };
   if (/(traduza|traduzir|traducao)/.test(p)) return { kind: "translate", agent: "pena" };
   if (/(analise|analisar|engenharia reversa|explica.*codigo)/.test(p)) return { kind: "reverse", agent: "reverso" };
   if (/(pesquise|pesquisar|busque|procure|noticias|quanto custa|preco de)/.test(p)) return { kind: "research", agent: "lupa" };
@@ -5552,7 +5844,7 @@ function executeSubtask(step) {
       var app = genApp(text);
       addCreation({ kind: "app", title: app.title, prompt: text, summary: app.summary,
         html: app.html, source: "local" });
-      step.detail = "App/jogo pronto: **" + app.title + "** — abra no cartão ou baixe o HTML.";
+      step.detail = "App/jogo pronto e aberto aqui dentro: **" + app.title + "** — use no cartão ou baixe o HTML.";
       step.status = "feito";
       return Promise.resolve();
     }
@@ -5560,7 +5852,7 @@ function executeSubtask(step) {
       var site = genSite(text);
       addCreation({ kind: "site", title: site.title, prompt: text, summary: site.summary,
         html: site.html, source: "local" });
-      step.detail = "Site pronto: **" + site.title + "** — abra no cartão ou baixe o HTML.";
+      step.detail = "Site pronto e aberto aqui dentro: **" + site.title + "** — veja no cartão ou baixe o HTML.";
       step.status = "feito";
       return Promise.resolve();
     }
@@ -5605,6 +5897,13 @@ function executeSubtask(step) {
       step.status = "feito";
       return Promise.resolve();
     case "reverse": {
+      var famous = famousGameOf(p);
+      if (famous) {
+        deliverFamousGameReverse(text, famous, true);
+        step.detail = "Expliquei o conceito sem copiar código/artes protegidos e já criei e abri aqui dentro a versão original jogável: **Mundo de Blocos da Nova** (andar, pular, quebrar e colocar blocos, inventário).";
+        step.status = "feito";
+        return Promise.resolve();
+      }
       var code = (text.match(/[:]\s*([\s\S]{10,})$/) || [])[1] || "";
       if (code && /[{}();=]/.test(code)) {
         var report = analyzeCodeText(code, "trecho da tarefa");
@@ -5705,9 +6004,26 @@ function browserTab() {
   }
   return browserState.tabs[browserState.active];
 }
-function browserCurrentUrl() {
+function browserCurrentEntry() {
   var tab = browserTab();
   return tab.index >= 0 ? tab.history[tab.index] : "";
+}
+function browserSearchEntry(query) { return "nova-busca:" + encodeURIComponent(query); }
+function browserEntryQuery(entry) {
+  return entry && entry.indexOf("nova-busca:") === 0
+    ? decodeURIComponent(entry.slice("nova-busca:".length)) : "";
+}
+function browserCurrentUrl() {
+  var entry = browserCurrentEntry();
+  return browserEntryQuery(entry) ? "" : entry;
+}
+function browserPushHistory(entry, title) {
+  var tab = browserTab();
+  if (tab.history[tab.index] === entry) { tab.title = title; return; }
+  tab.history = tab.history.slice(0, tab.index + 1);
+  tab.history.push(entry);
+  tab.index = tab.history.length - 1;
+  tab.title = title;
 }
 function renderBrowser() {
   var tabsBox = $("browser-tabs");
@@ -5723,7 +6039,8 @@ function renderBrowser() {
   }).join("");
   var url = browserCurrentUrl();
   var tab = browserTab();
-  $("browser-address").value = url || "";
+  var entryQuery = browserEntryQuery(browserCurrentEntry());
+  $("browser-address").value = entryQuery || url || "";
   $("browser-back").disabled = tab.index <= 0;
   $("browser-forward").disabled = tab.index >= tab.history.length - 1;
   var ext = $("browser-external");
@@ -5753,11 +6070,7 @@ function browserNavigate(raw) {
   var target = normalizeBrowserInput(raw);
   if (!target) return;
   if (target.type === "search") { browserSearch(target.query); return; }
-  var tab = browserTab();
-  tab.history = tab.history.slice(0, tab.index + 1);
-  tab.history.push(target.url);
-  tab.index = tab.history.length - 1;
-  tab.title = browserHost(target.url);
+  browserPushHistory(target.url, browserHost(target.url));
   $("browser-results").innerHTML = "";
   $("browser-status").textContent = browserBlocked(target.url)
     ? browserHost(target.url) + " costuma bloquear abrir dentro de outra página. Use “IA: acessar e resumir” para o resumo com fontes, ou abra no navegador do aparelho. Login e compra, só lá fora."
@@ -5765,16 +6078,19 @@ function browserNavigate(raw) {
   learnBump(learning().topics, "tecnologia", 0);
   renderBrowser();
 }
-function browserSearch(query) {
-  var tab = browserTab();
-  tab.title = "Busca: " + query;
+function browserSearch(query, opts) {
+  opts = opts || {};
+  /* A pesquisa entra no histórico: abrir um resultado e tocar em
+     Voltar volta para os resultados já na primeira vez. */
+  if (!opts.fromHistory) browserPushHistory(browserSearchEntry(query), "Busca: " + query);
+  else browserTab().title = "Busca: " + query;
   $("browser-status").textContent = state.internetAllowed
     ? "Pesquisando “" + query + "” com fontes…"
     : "Para pesquisar, ligue a permissão de internet. Toque de novo depois de ligar — eu não pesquiso sem sua permissão.";
   renderBrowser();
   if (!state.internetAllowed) {
     $("browser-results").innerHTML = '<div class="browser-result"><h4>Permissão de internet desligada</h4>' +
-      "<p>Ligue a chave <strong>Permitir acesso à internet</strong> na conversa e pesquise de novo. " +
+      "<p>Ligue a chave <strong>Permitir acesso à internet</strong> aqui em cima, nesta tela do navegador, e pesquise de novo. " +
       "Sem permissão, eu não acesso site nenhum.</p></div>";
     return Promise.resolve();
   }
@@ -5803,11 +6119,54 @@ function browserSearch(query) {
     $("browser-status").textContent = "A pesquisa não respondeu agora (serviço gratuito). Tente de novo.";
   });
 }
+/* Resumo local de reserva: pontua as frases do texto inteiro pelas
+   palavras mais importantes e monta o resumo com as melhores, na ordem
+   original — não é só copiar o começo da página. */
 function summarizePageText(title, text, url) {
   var clean = String(text || "").replace(/\s+/g, " ").trim();
-  var sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean.slice(0, 600)];
-  var summary = sentences.slice(0, 5).join(" ").slice(0, 1100);
-  return { title: title || browserHost(url), summary: summary, url: url };
+  var sentences = (clean.match(/[^.!?]+[.!?]+/g) || [clean.slice(0, 600)])
+    .map(function (x) { return x.trim(); })
+    .filter(function (x) { return x.length > 40 && x.length < 420; });
+  if (!sentences.length) sentences = [clean.slice(0, 600)];
+  var stop = { de:1, a:1, o:1, e:1, do:1, da:1, em:1, um:1, uma:1, para:1, com:1,
+    os:1, as:1, dos:1, das:1, que:1, se:1, por:1, no:1, na:1, nos:1, nas:1,
+    ao:1, aos:1, como:1, mais:1, foi:1, sao:1, ser:1, seu:1, sua:1, pelo:1, pela:1 };
+  var freq = {};
+  norm(clean).split(/[^a-z0-9]+/).forEach(function (w) {
+    if (w.length > 3 && !stop[w]) freq[w] = (freq[w] || 0) + 1;
+  });
+  var scored = sentences.map(function (sentence, i) {
+    var words = norm(sentence).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !stop[w]; });
+    var score = words.reduce(function (acc, w) { return acc + Math.min(freq[w] || 0, 6); }, 0) /
+      Math.max(6, words.length);
+    if (i === 0) score += 0.6; /* a frase de abertura costuma definir o tema */
+    return { sentence: sentence, i: i, score: score };
+  });
+  var picked = scored.slice().sort(function (a, b) { return b.score - a.score; })
+    .slice(0, 4).sort(function (a, b) { return a.i - b.i; });
+  var summary = picked.map(function (x) { return x.sentence; }).join(" ").slice(0, 1200);
+  return { title: title || browserHost(url), summary: summary, url: url, local: true };
+}
+/* Resumo com IA: lê o texto da página e reescreve com as próprias
+   palavras. Se a IA gratuita não responder, entra o resumo local
+   pontuado, identificado como tal. */
+function aiSummarizePage(title, text, url) {
+  var excerpt = String(text || "").replace(/\s+/g, " ").trim().slice(0, 7000);
+  var system = "Você é a Lupa, agente de pesquisa da Nova 2. Resuma a página em português brasileiro, " +
+    "com as suas próprias palavras, sem copiar frases do texto. Estruture assim: um parágrafo curto com a ideia principal " +
+    "e depois 3 a 5 pontos com os fatos mais importantes. Use só o que está no texto; se algo não estiver lá, não invente. " +
+    "Não inclua link nem diga que é uma IA.";
+  return fetchAiText(system,
+    "Página: " + title + " (" + url + ")\n\nTexto da página:\n" + excerpt,
+    function (stage) { $("browser-status").textContent = "A IA está lendo e resumindo a página… " + stage; },
+    true).then(function (reply) {
+      var clean = String(reply || "").trim();
+      var head = excerpt.slice(0, 90);
+      if (clean.length < 120 || clean.indexOf(head) === 0) throw new Error("resumo fraco");
+      return { title: title || browserHost(url), summary: clean, url: url, local: false };
+    }).catch(function () {
+      return summarizePageText(title, text, url);
+    });
 }
 function browserSummarize() {
   var url = browserCurrentUrl();
@@ -5816,7 +6175,7 @@ function browserSummarize() {
     return Promise.resolve();
   }
   if (!state.internetAllowed) {
-    $("browser-status").textContent = "Para a IA acessar a página, ligue a permissão de internet na conversa.";
+    $("browser-status").textContent = "Para a IA acessar a página, ligue a permissão de internet aqui em cima, nesta tela do navegador.";
     return Promise.resolve();
   }
   $("browser-status").textContent = "A IA está acessando " + browserHost(url) + " para resumir…";
@@ -5824,7 +6183,7 @@ function browserSummarize() {
   var makeFetchText = function () {
   if (wiki) {
     return fetchWithTimeout("https://" + wiki[1] + ".wikipedia.org/w/api.php?action=query&prop=extracts" +
-      "&explaintext=1&exchars=1200&titles=" + encodeURIComponent(decodeURIComponent(wiki[2]).replace(/_/g, " ")) +
+      "&explaintext=1&exchars=7000&titles=" + encodeURIComponent(decodeURIComponent(wiki[2]).replace(/_/g, " ")) +
       "&format=json&origin=*", 20000).then(function (r) { return r.json(); }).then(function (j) {
         var pages = (j && j.query && j.query.pages) || {};
         var first = pages[Object.keys(pages)[0]] || {};
@@ -5839,14 +6198,14 @@ function browserSummarize() {
       var title = doc.title || browserHost(url);
       var paras = Array.prototype.map.call(doc.querySelectorAll("p"), function (p) {
         return p.textContent.trim();
-      }).filter(function (t) { return t.length > 60; }).slice(0, 8).join(" ");
+      }).filter(function (t) { return t.length > 60; }).slice(0, 24).join(" ").slice(0, 9000);
       return { title: title, text: paras };
     }).catch(function () {
       return fetchWithTimeout("https://r.jina.ai/" + url, 25000).then(function (r) {
         if (!r.ok) throw new Error("leitor " + r.status);
         return r.text();
       }).then(function (txt) {
-        return { title: browserHost(url), text: txt.replace(/^Title:.*$/m, "").slice(0, 6000) };
+        return { title: browserHost(url), text: txt.replace(/^Title:.*$/m, "").slice(0, 9000) };
       });
     });
   };
@@ -5855,9 +6214,12 @@ function browserSummarize() {
     return new Promise(function (resolve) { setTimeout(resolve, 1600); }).then(attempt);
   }).then(function (res) {
     if (!res.text || res.text.length < 80) throw new Error("sem texto");
-    var s = summarizePageText(res.title, res.text, url);
-    $("browser-results").innerHTML = '<article class="browser-result"><h4>Resumo da IA: ' +
-      esc(s.title) + "</h4><p>" + esc(s.summary) + "</p>" +
+    return aiSummarizePage(res.title, res.text, url);
+  }).then(function (s) {
+    $("browser-results").innerHTML = '<article class="browser-result"><h4>' +
+      (s.local ? "Resumo automático: " : "Resumo da IA: ") +
+      esc(s.title) + "</h4><p>" + richText(s.summary) + "</p>" +
+      (s.local ? "<p>A IA gratuita não respondeu agora, então montei o resumo com as frases mais importantes da página inteira.</p>" : "") +
       '<p style="margin-top:8px">Fonte: <a href="' + esc(safeHttpsUrl(url)) +
       '" target="_blank" rel="noopener noreferrer">' + esc(url) + "</a></p></article>";
     $("browser-status").textContent = "Resumo pronto, com a fonte para conferir.";
@@ -5870,21 +6232,52 @@ function browserSummarize() {
     return browserSearch(browserHost(url).replace(/\.(com|org|net|br|io).*$/, "").replace(/[-.]/g, " "));
   });
 }
+function setInternetAllowed(allowed, announce) {
+  state.internetAllowed = !!allowed;
+  var chatToggle = $("internet-perm");
+  var browserToggle = $("browser-internet-perm");
+  if (chatToggle) chatToggle.checked = state.internetAllowed;
+  if (browserToggle) browserToggle.checked = state.internetAllowed;
+  if (announce) {
+    showFeedback(state.internetAllowed
+      ? "Permissão ligada: os agentes podem pesquisar na internet e trazer fontes."
+      : "Permissão desligada: os agentes não pesquisam na internet e vão avisar.", 7000);
+  }
+}
 function initBrowser() {
+  var browserPerm = $("browser-internet-perm");
+  if (browserPerm) {
+    browserPerm.checked = !!state.internetAllowed;
+    browserPerm.addEventListener("change", function (e) {
+      setInternetAllowed(!!e.target.checked, true);
+      if (state.internetAllowed) {
+        $("browser-status").textContent = "Permissão ligada aqui no navegador: pesquise ou peça o resumo da página.";
+      }
+    });
+  }
   $("browser-form").addEventListener("submit", function (e) {
     e.preventDefault();
     browserNavigate($("browser-address").value);
   });
-  $("browser-back").addEventListener("click", function () {
+  function browserGoHistory(delta) {
     var tab = browserTab();
-    if (tab.index > 0) { tab.index--; tab.title = browserHost(browserCurrentUrl()); renderBrowser(); }
-  });
-  $("browser-forward").addEventListener("click", function () {
-    var tab = browserTab();
-    if (tab.index < tab.history.length - 1) {
-      tab.index++; tab.title = browserHost(browserCurrentUrl()); renderBrowser();
+    var next = tab.index + delta;
+    if (next < 0 || next >= tab.history.length) return;
+    tab.index = next;
+    var query = browserEntryQuery(browserCurrentEntry());
+    if (query) {
+      tab.title = "Busca: " + query;
+      $("browser-results").innerHTML = "";
+      browserSearch(query, { fromHistory: true });
+    } else {
+      tab.title = browserHost(browserCurrentUrl());
+      $("browser-results").innerHTML = "";
+      $("browser-status").textContent = "Abrindo " + browserHost(browserCurrentUrl()) + " aqui dentro…";
+      renderBrowser();
     }
-  });
+  }
+  $("browser-back").addEventListener("click", function () { browserGoHistory(-1); });
+  $("browser-forward").addEventListener("click", function () { browserGoHistory(1); });
   $("browser-reload").addEventListener("click", function () {
     var frame = $("browser-frame");
     var url = browserCurrentUrl();
@@ -6088,6 +6481,19 @@ function think(text, chosenAgent) {
       text: "Combinado! ⏰ Em **" + reminder.human + "** eu te aviso aqui na página: **" +
         reminder.label + "**. Deixe a página aberta para o aviso chegar." };
   }
+  /* Personagem falando ("crie um personagem para falar oi"): é vídeo
+     gerado aqui dentro, com a voz dentro do arquivo — nunca texto com
+     link para fora, nunca vídeo tirado da internet. Só não vale se a
+     pessoa pediu explicitamente YouTube/fonte ou texto escrito. */
+  var speech = speechIntentOf(text);
+  if (speech && chosenAgent !== "pena" && chosenAgent !== "reverso" && chosenAgent !== "som" &&
+      !(/\byoutube\b/.test(p) && /(pesquise|procure|busque|assistir|ver|mostre)/.test(p) &&
+        !/(crie|cria|gere|gera|produza|faca|faz|monte)/.test(p))) {
+    return { agent: "cine",
+      text: "Vou criar o personagem e gerar o vídeo dele falando **\u201c" + speech.phrase +
+        "\u201d**, com a voz dentro do próprio arquivo, aqui na Nova 2. \uD83C\uDFAC\uD83D\uDD0A",
+      creation: { kind: "video", title: cleanTitle(text, "Personagem falando"), prompt: text } };
+  }
   var special = detectSpecialIntent(text, chosenAgent);
   if (special && special.special && special.special.type === "shop" && profileMode() === "crianca") {
     return { agent: "nova", text: "Comprar é coisa de adulto, tá? 🧒 Chama um adulto responsável para ver produtos e preços com você. Quer um desenho, uma historinha ou um jogo enquanto isso?" };
@@ -6104,7 +6510,7 @@ function think(text, chosenAgent) {
       { agent: "cine", re: /\b(video|filme|animacao|clipe|reels|gif)\b/ },
       { agent: "iris", re: /\b(imagem|foto|fotografia|desenho|ilustracao|logo|logotipo|banner|arte|wallpaper|poster|cartaz)\b|papel de parede/ },
       { agent: "web", re: /\b(site|pagina|landing|portfolio)\b|loja virtual|pagina de vendas/ },
-      { agent: "dev", re: /\b(app|aplicativo|calculadora|cronometro|temporizador|pomodoro|conversor|senha|senhas|imc|jogo|quiz|tetris|cobrinha|snake|forca|pong|flappy|2048|piano|lousa|sorteador|sorteio|estoque|flashcards?|habitos?|treino|churrasco|desconto|juros|financiamento|contatos?|receita|meditacao|respiracao|relogio|vendas|pedidos|pdv)\b|lista de (compras|tarefas)|jogo da velha|campo minado|pedra,? papel|bloco de notas|controle de (gastos|estoque|agua)|dividir a conta|gerador de senhas/ }
+      { agent: "dev", re: /\b(app|aplicativo|calculadora|cronometro|temporizador|pomodoro|conversor|senha|senhas|imc|jogo|joguinho|game|minecraft|roblox|quiz|tetris|cobrinha|snake|forca|pong|flappy|2048|piano|lousa|sorteador|sorteio|estoque|flashcards?|habitos?|treino|churrasco|desconto|juros|financiamento|contatos?|receita|meditacao|respiracao|relogio|vendas|pedidos|pdv)\b|lista de (compras|tarefas)|jogo da velha|campo minado|pedra,? papel|bloco de notas|controle de (gastos|estoque|agua)|dividir a conta|gerador de senhas|mundo de blocos|jogo de blocos/ }
     ];
     var best = null;
     for (var ni = 0; ni < nouns.length; ni++) {
@@ -6118,6 +6524,7 @@ function think(text, chosenAgent) {
         if (!best || idx < best.idx) best = { agent: nouns[ni].agent, idx: idx };
       }
     }
+    if (!best && !howQuestion && verb && /\b(personagem|avatar|mascote|boneco|boneca|heroi|heroina)\b/.test(p)) best = { agent: "iris", idx: 0 };
     if (!best && !howQuestion && /\b(desenhe|desenha|desenhar|ilustre|ilustra|ilustrar|pinte|pinta|pintar)\b/.test(p)) best = { agent: "iris", idx: 0 };
     if (!best && !howQuestion && /\b(anime|anima|animar|filme|filma|filmar)\b/.test(p)) best = { agent: "cine", idx: 0 };
     var textFirst = p.search(/\b(legenda|texto|anuncio|mensagem|post|historia|poema)\b/);
@@ -6140,13 +6547,13 @@ function think(text, chosenAgent) {
   if (agent === "dev") {
     var app = genApp(text);
     return { agent: agent,
-      text: "Criado e funcionando! 📱 **" + app.title + "** — " + app.summary + " Toque em “Abrir app aqui” para usar sem sair da Nova 2, ou baixe o HTML para guardar.",
+      text: "Criado, aberto e funcionando aqui dentro da Nova 2! 📱 **" + app.title + "** — " + app.summary + " Use direto no cartão abaixo, sem sair da página, ou baixe o HTML para guardar.",
       creation: { kind: "app", title: app.title, prompt: text, summary: app.summary, html: app.html, custom: !!app.custom } };
   }
   if (agent === "web") {
     var site = genSite(text);
     return { agent: agent,
-      text: "Site pronto! 🌐 **" + site.title + "** — " + site.summary + " Toque em “Abrir site aqui” para ver como ficou, ou baixe o HTML para publicar onde quiser.",
+      text: "Site pronto e aberto aqui dentro da Nova 2! 🌐 **" + site.title + "** — " + site.summary + " Veja no cartão abaixo ou baixe o HTML para publicar onde quiser.",
       creation: { kind: "site", title: site.title, prompt: text, summary: site.summary, html: site.html, custom: !!site.custom } };
   }
   if (agent === "lupa") return { agent: agent, text: genResearch(text) };
@@ -6255,7 +6662,10 @@ function creationById(id) {
 function sourceBadge(c) {
   if (c.kind === "image") {
     if (c.source === "ai") return '<p class="source-badge"><strong>Gerada por IA</strong> · ' +
-      (c.width && c.height ? c.width + "×" + c.height + " · " : "") + "serviço gratuito Pollinations</p>";
+      (c.width && c.height ? c.width + "×" + c.height + " · " : "") +
+      (c.watermark ? "rota reserva Pollinations (marquinha do serviço gratuito no canto)"
+        : "FLUX em GPU gratuita, sem marca visível") +
+      (c.regenerated ? " · nova versão automática (a 1ª veio fora do pedido)" : "") + "</p>";
     if (c.source === "web") return '<p class="source-badge"><strong>Imagem da internet</strong> · fonte pública com crédito abaixo</p>';
     if (c.source === "upload") return '<p class="source-badge"><strong>Sua imagem</strong>' +
       (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
@@ -6269,8 +6679,10 @@ function sourceBadge(c) {
     var dur = c.durationSec ? c.durationSec + "s · " : "";
     var fmt = c.blob ? (c.ext || "mp4").toUpperCase() + " " + fmtSize(c.blob.size) + " · " : "";
     var origin = c.fromImage ? "a partir da sua imagem" : "a partir do seu texto";
-    return '<p class="source-badge"><strong>Vídeo gerado por IA</strong> · ' + esc(model) + " · " +
-      dims + dur + fmt + origin + " · movimento real, som dentro do arquivo</p>";
+    return '<p class="source-badge"><strong>Vídeo gerado por IA aqui dentro</strong> · ' + esc(model) + " · " +
+      dims + dur + fmt + origin + " · movimento real, " +
+      (c.speechPhrase ? "falando “" + esc(c.speechPhrase) + "” com voz dentro do arquivo"
+        : "som dentro do arquivo") + "</p>";
   }
   if (c.kind === "app" || c.kind === "site") {
     return c.source === "ai-code"
@@ -6327,12 +6739,12 @@ function cardHtml(c) {
       ' controls playsinline loop preload="metadata" aria-label="Vídeo com áudio: ' + esc(c.title) + '"></video>';
     html += '<div class="audio-bar"><span class="audio-icon">' + icon("volume", 18) + '</span>' +
       '<span class="audio-status" role="status">' +
-      (c.hasSound === false
-        ? "<strong>Este vídeo saiu sem som</strong> — o movimento é do modelo de IA, mas a trilha não gravou desta vez. Gere outro vídeo para tentar com som."
+      (c.speechPhrase
+        ? "<strong>Falando “" + esc(c.speechPhrase) + "”</strong> — a voz está dentro deste arquivo, conferida antes de entregar. Toque em Tocar com som; o download leva imagem e voz juntos, sem áudio separado."
         : "<strong>O som está dentro deste vídeo</strong> — " +
-          (c.modelSound ? "gerado pelo próprio modelo junto com as imagens"
+          (c.soundKind === "model" ? "gerado pelo próprio modelo junto com as imagens"
             : "trilha de " + esc(soundtrackLabel(c.prompt)) + " gravada dentro do arquivo") +
-          ". Toque em Tocar com som; o download leva imagem e áudio no mesmo arquivo, sem áudio separado.") +
+          ", conferido antes de entregar. Toque em Tocar com som; o download leva imagem e áudio no mesmo arquivo, sem áudio separado.") +
       "</span></div>";
   } else if (c.kind === "youtube") {
     if (c.videoId) {
@@ -6343,10 +6755,21 @@ function cardHtml(c) {
         '<div class="s">Abra a busca oficial do YouTube ou cole o link de um vídeo na conversa que eu embuto aqui.</div></div>';
     }
     if (c.results && c.results.length > 1) {
+      html += '<p class="hint" style="margin:12px 0 0"><strong>Opções do YouTube</strong> — toque em Trocar para este para assistir outro aqui dentro:</p>';
       html += '<div class="yt-results">' + c.results.map(function (r) {
-        return '<button type="button" class="chip-btn yt-result' + (r.videoId === c.videoId ? " solid" : "") +
-          '" data-action="yt-pick" data-id="' + c.id + '" data-video-id="' + esc(r.videoId) + '">' +
-          icon("play", 15) + "<span>" + esc(r.title) + (r.channel ? " · " + esc(r.channel) : "") + "</span></button>";
+        var active = r.videoId === c.videoId;
+        var dur = r.duration ? Math.floor(r.duration / 60) + ":" +
+          ("0" + Math.round(r.duration % 60)).slice(-2) : "";
+        return '<button type="button" class="yt-result' + (active ? " active" : "") +
+          '" data-action="yt-pick" data-id="' + c.id + '" data-video-id="' + esc(r.videoId) +
+          '" aria-pressed="' + active + '" aria-label="' +
+          (active ? "Tocando agora: " : "Trocar para este vídeo: ") + esc(r.title) + '">' +
+          '<img src="https://i.ytimg.com/vi/' + esc(r.videoId) + '/hqdefault.jpg" alt="" loading="lazy">' +
+          '<span class="yt-meta"><span class="yt-title">' + esc(r.title) + "</span>" +
+          '<span class="yt-channel">' + (r.channel ? esc(r.channel) : "YouTube") +
+          (dur ? " · " + dur : "") + (r.gameplay ? " · gameplay/jogo" : "") + "</span>" +
+          '<span class="yt-channel"><strong>' + (active ? "▶ Tocando agora" : "Trocar para este") +
+          "</strong></span></span></button>";
       }).join("") + "</div>";
     }
   } else if (c.kind === "analysis") {
@@ -6388,7 +6811,7 @@ function cardHtml(c) {
       }).join("") + "</div>" +
       '<p class="hint">Transparência: a Meteorostar é a loja parceira prioritária da Nova 2, por isso vem primeiro. Preço, estoque, frete e prazo valem os da página do produto.</p></div>';
   } else if (isOpen && c.html) {
-    html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals allow-downloads allow-popups" data-preview="' + c.id + '"></iframe>' +
+    html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals allow-downloads" data-preview="' + c.id + '"></iframe>' +
       '<p class="hint">Toque fora do cartão para ocultar.</p>';
   } else {
     html += '<div class="banner" style="background:' + agent.gradient + '"><div class="t">' + esc(c.title) + "</div>" +
@@ -6410,7 +6833,7 @@ function cardHtml(c) {
   } else if (c.kind === "image") {
     html += '<button type="button" class="chip-btn" data-action="toggle" data-id="' + c.id + '" aria-expanded="' + isOpen + '">' +
       icon("expand", 16) + "<span>" + (isOpen ? "Reduzir imagem" : "Ampliar imagem") + "</span></button>";
-    html += '<button type="button" class="chip-btn solid" data-action="to-video" data-id="' + c.id + '">' + icon("clapper", 16) + "<span>Virar vídeo real com som</span></button>";
+    html += '<button type="button" class="chip-btn solid" data-action="to-video" data-id="' + c.id + '">' + icon("clapper", 16) + "<span>Virar vídeo falando</span></button>";
     if (c.source === "web" && c.sourceUrl) {
       html += '<a class="chip-btn" href="' + esc(safeHttpsUrl(c.sourceUrl)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("globe", 16) + "<span>Abrir fonte</span></a>";
     }
@@ -6687,12 +7110,13 @@ var AGENT_PAGES = {
       "Gere uma imagem de um cachorro astronauta, estilo desenho",
       "Desenhe uma cidade futurista à noite"] },
   cine: { agent: "cine", title: "Cine · vídeo real com som", kinds: ["video"],
-    examples: ["Gere um vídeo de um cachorro correndo na praia, com som",
-      "Gere um vídeo de uma cachoeira na floresta",
-      "Gere um vídeo de um foguete decolando"] },
+    examples: ["Crie um personagem para falar oi",
+      "Gere um vídeo de um cachorro correndo na praia, com som",
+      "Gere um vídeo de uma cachoeira na floresta"] },
   dev: { agent: "dev", title: "Dev · apps, jogos e sistema operacional", kinds: ["app", "os"],
-    examples: ["Crie um jogo da cobrinha completo", "Crie um app de lista de compras com soma",
-      "Crie um app de pomodoro", "Crie um sistema operacional do zero"] },
+    examples: ["Crie um jogo de mundo de blocos para andar, pular, quebrar e colocar blocos",
+      "Crie um jogo da cobrinha completo", "Crie um app de lista de compras com soma",
+      "Crie um app de pomodoro"] },
   web: { agent: "web", title: "Web · sites completos", kinds: ["site"],
     examples: ["Crie um site para uma barbearia chamada Corte Fino",
       "Crie um site para uma loja de pets", "Crie um site para um restaurante"] },
@@ -6705,8 +7129,8 @@ var AGENT_PAGES = {
       "Escreva uma mensagem de agradecimento para um cliente",
       "Conte uma história curta sobre uma estrela"] },
   reverso: { agent: "reverso", title: "Reverso · engenharia reversa", kinds: ["analysis"],
-    examples: ["Analise este código: function soma(a,b){ return a+b }",
-      "Explique o que este código faz: for i in range(5): print(i)"] },
+    examples: ["Faça engenharia reversa do Minecraft e crie uma versão original jogável",
+      "Analise este código: function soma(a,b){ return a+b }"] },
   equipe: { agent: "equipe", title: "Equipe · tarefas com agentes", kinds: [],
     examples: ["Tarefa: pesquise sobre capivaras; escreva uma legenda sobre capivaras; monte uma lista de compras: ração, areia, brinquedo",
       "Tarefa: crie um app de lista de compras; escreva um anúncio da minha loja; me avisa em 10 minutos para revisar",
@@ -6988,13 +7412,14 @@ function handleCardAction(btn) {
   } else if (action === "edit-image") {
     openEditor(c);
   } else if (action === "to-video") {
-    ensureAudioCtx();
-    generateVideoFromImage(c);
+    openSpeechDialog(c);
   } else if (action === "regenerate") {
     regenerateImage(c);
   } else if (action === "regenerate-video") {
     ensureAudioCtx();
-    generateVideoFromPrompt(c.prompt, c);
+    var srcImage = c.fromImageId ? creationById(c.fromImageId) : null;
+    if (c.speechPhrase && srcImage) generateVideoFromImage(srcImage, c.speechPhrase);
+    else generateVideoFromPrompt(c.prompt, c);
   } else if (action === "play-sound") {
     playVideoWithSound(id);
   } else if (action === "download-video") {
@@ -7033,6 +7458,14 @@ function handleCardAction(btn) {
     showFeedback("Relatório de engenharia reversa baixado.");
   } else if (action === "analysis-recreate") {
     if (busyGuard()) return;
+    var famousRecreate = famousGameOf(norm((c.title || "") + " " + (c.features || "")));
+    if (famousRecreate) {
+      state.timeline.push({ type: "msg", role: "user", agent: "reverso",
+        text: "Recriar versão própria de: " + c.title, time: Date.now() });
+      saveCurrentConversation();
+      deliverFamousGameReverse(c.title, famousRecreate, false);
+      return;
+    }
     var recreatePrompt = "Crie um app original inspirado nesta ideia analisada, sem copiar código, marca nem visual de ninguém: " +
       c.title + (c.features ? ". Funções observadas: " + c.features : "");
     state.timeline.push({ type: "msg", role: "user", agent: "dev",
@@ -7111,7 +7544,11 @@ var PERSONA_PROMPT =
   "lembre do contexto da conversa, pese as consequências antes de recomendar uma decisão (o que pode dar errado se a escolha for ruim), " +
   "admita dúvida quando não souber e corrija o rumo se errar. Tom humano, caloroso e direto, em português brasileiro. " +
   "Nunca afirme ser consciente de verdade: se perguntarem, diga com honestidade que é uma simulação de consciência. " +
-  "Não invente fatos, preços ou notícias; sem fonte, admita a incerteza. Use **negrito** com moderação.";
+  "Não invente fatos, preços ou notícias; sem fonte, admita a incerteza. Use **negrito** com moderação. " +
+  "CRIAÇÕES DENTRO DA NOVA 2: pedido de criar app, jogo, site, imagem, vídeo ou personagem é executado aqui dentro pelos agentes " +
+  "(Íris, Cine, Dev, Web) e o resultado abre nesta página. NUNCA responda a um pedido de criação com link para outro site, " +
+  "nunca mande a pessoa para outra ferramenta e nunca apresente vídeo ou imagem tirados da internet/YouTube como se fossem gerados. " +
+  "Link externo só quando a pessoa pedir fonte, YouTube, loja ou pesquisa. Se algo falhar, avise com honestidade e ofereça tentar de novo aqui dentro.";
 function cleanSubject(text) {
   return text.trim()
     .replace(/^(gere|gera|gerar|gerando|crie|cria|criar|criando|faça|faca|faz|fazer|fazendo|desenhe|desenha|desenhar|produza|produz|produzir|monte|monta|montar|mostre|mostra|mostrar|mande|manda|mandar|quero|queria|preciso de|gostaria de|você pode gerar|você pode criar|você pode fazer|pode gerar|pode criar|pode fazer|anime|anima|animar|filme|filma|filmar)\s+/i, "")
@@ -7119,16 +7556,60 @@ function cleanSubject(text) {
     .replace(/^(imagem|foto|fotografia|desenho|ilustração|ilustracao|vídeo|video|animação|animacao|clipe)\s+(de|do|da|com|para|sobre)\s+/i, "")
     .replace(/[.!?]+$/, "").trim();
 }
+/* Elementos concretos do pedido (personagem, roupa, lugar) viram
+   cláusulas explícitas em inglês no prompt: modelo gratuito entende
+   melhor e não "esquece" o traje, o capacete ou o lugar. */
+var IMAGE_ELEMENTS = [
+  [/\bgato\b|\bgata\b/, "a real cat with clearly visible cat face, ears and whiskers", "o gato"],
+  [/\bcachorro\b|\bcao\b/, "a real dog with clearly visible dog face and ears", "o cachorro"],
+  [/\bastronauta\b/, "wearing a complete white astronaut spacesuit with backpack and a clear glass bubble helmet, the face clearly visible inside the helmet", "o traje e o capacete de astronauta"],
+  [/\bcapacete\b/, "wearing a clear helmet with the face visible inside it", "o capacete"],
+  [/\b(na lua|da lua|superficie da lua|pousando na lua)\b/, "standing on the gray cratered surface of the Moon, black starry sky, planet Earth visible in the sky", "a Lua"],
+  [/\bespaco\b|\borbita\b/, "floating in outer space with stars and planet Earth in the background", "o espaço"],
+  [/\bfoguete\b/, "a big rocket beside the subject, launching pad, smoke and flames", "o foguete"],
+  [/\bpraia\b/, "on a sandy beach with the ocean and waves clearly visible in the background", "a praia"],
+  [/\bfloresta\b|\bmata\b/, "inside a lush green forest with tall trees all around", "a floresta"],
+  [/\bcidade\b/, "in a city street with buildings clearly visible in the background", "a cidade"],
+  [/\bcavalo\b/, "a real horse with mane and tail clearly visible", "o cavalo"],
+  [/\bdinossauro\b/, "a big dinosaur with textured skin clearly visible", "o dinossauro"],
+  [/\bprincesa\b/, "wearing an elegant princess dress and a small crown", "a princesa de vestido e coroa"],
+  [/\bheroi\b|\bsuper[- ]?heroi\b/, "wearing a superhero costume with a flowing cape", "o traje de herói com capa"],
+  [/\brobo\b/, "a friendly robot with metallic body, arms and glowing eyes", "o robô"],
+  [/\bcarro\b/, "a shiny car clearly visible beside the subject", "o carro"],
+  [/\bneve\b|\bnevando\b/, "snow falling, white snow covering the ground", "a neve"],
+  [/\bchuva\b|\bchovendo\b/, "rain falling, wet ground with puddles reflecting light", "a chuva"],
+  [/\bpor do sol\b/, "at sunset with orange and pink sky", "o pôr do sol"],
+  [/\bchapeu\b/, "wearing a hat on the head", "o chapéu"],
+  [/\boculos\b/, "wearing eyeglasses on the face", "os óculos"],
+  [/\basa\b|\basas\b/, "with big visible wings spread open", "as asas"]
+];
+function imageElementsOf(text) {
+  var p = norm(text);
+  var found = [];
+  IMAGE_ELEMENTS.forEach(function (item) {
+    if (item[0].test(p)) found.push({ en: item[1], pt: item[2] });
+  });
+  return found;
+}
 function aiImagePrompt(text) {
   var subject = cleanSubject(text) || text.trim();
   var p = norm(subject);
+  var elements = imageElementsOf(subject);
   var style;
   if (/(desenho|ilustracao|cartoon|anime|logo|logotipo|banner|poster|cartaz)/.test(p)) {
-    style = "detailed digital illustration, vibrant colors, clean composition, high quality, full frame, no border, no frame, no watermark text";
+    style = "detailed digital illustration, vibrant colors, clean composition, high quality, full frame, no border, no frame, no text";
   } else {
-    style = "photorealistic, ultra detailed, sharp focus, cinematic lighting, rich colors, full frame photograph, no border, no frame, no text, no watermark";
+    style = "photorealistic, ultra detailed, sharp focus, cinematic lighting, rich colors, full frame photograph, no border, no frame, no text";
   }
-  return subject + ", " + style;
+  var composition = /(retrato|rosto|close|selfie|logo|logotipo|papel de parede|wallpaper)/.test(p)
+    ? "centered composition, subject filling the frame"
+    : "wide shot showing the WHOLE subject full body and the complete scene around it, " +
+      "environment clearly visible, subject centered and fully in frame, NOT a close-up, NOT cropped, NOT only a face";
+  var must = elements.length
+    ? ". IMPORTANT: the image must clearly show ALL of these together in one single scene, nothing missing: " +
+      elements.map(function (e) { return e.en; }).join("; ") + "."
+    : ".";
+  return subject + must + " " + composition + ", " + style;
 }
 function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
 function setBusyStage(stage, progress) {
@@ -7251,7 +7732,7 @@ function fetchAiImage(promptText, width, height, onStage) {
         var seed = Math.floor(Math.random() * 1000000000);
         return "https://image.pollinations.ai/prompt/" + encodeURIComponent(fullPrompt) +
           "?width=" + w + "&height=" + h + "&seed=" + seed +
-          (model ? "&model=" + model : "") + "&referrer=nova2";
+          (model ? "&model=" + model : "") + "&nologo=true&referrer=nova2";
       }
     };
   }
@@ -7262,6 +7743,14 @@ function fetchAiImage(promptText, width, height, onStage) {
     route("", width, height)
   ];
   return enqueueAi("image", function () {
+    /* Rota principal: FLUX em GPU pública gratuita — qualidade alta e
+       sem marca visível. Se a cota/ fila dela não deixar, cai para a
+       reserva (servidor/Pollinations), que põe marquinha no canto e é
+       avisada com honestidade no cartão. */
+    return fluxImage(fullPrompt, width, height, onStage).catch(function () {
+      return pollinationsImage();
+    });
+    function pollinationsImage() {
     if (onStage) onStage("Gerando imagem com IA pelo servidor da Nova 2…", null);
     var serverUrl = NOVA2_SERVER + "/imagem?prompt=" + encodeURIComponent(fullPrompt) +
       "&width=" + width + "&height=" + height + "&seed=" + Math.floor(Math.random() * 1000000000);
@@ -7270,7 +7759,7 @@ function fetchAiImage(promptText, width, height, onStage) {
       return resp.blob();
     }).then(function (blob) {
       if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
-        return { blob: blob, url: serverUrl, seed: 0 };
+        return { blob: blob, url: serverUrl, seed: 0, route: "pollinations", watermark: true };
       }
       throw new Error("servidor sem imagem");
     }).catch(function () {
@@ -7278,7 +7767,7 @@ function fetchAiImage(promptText, width, height, onStage) {
       return aiRequest("image", routes, function (resp) {
       return resp.blob().then(function (blob) {
         if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
-          return { blob: blob, url: resp.url || "", seed: 0 };
+          return { blob: blob, url: resp.url || "", seed: 0, route: "pollinations", watermark: true };
         }
         throw new Error("resposta sem imagem");
       });
@@ -7289,7 +7778,33 @@ function fetchAiImage(promptText, width, height, onStage) {
       switchRoute: "Sinal oscilou — reconectando por outra rota…"
       });
     });
+    }
   }, onStage);
+}
+/* FLUX.1-schnell em GPU pública gratuita (sem chave): imagem grande,
+   detalhada e sem marca visível. Cota diária pequena sem conta; se ela
+   acabar, a reserva entra sozinha e o cartão avisa da marquinha. */
+var FLUX_SPACE = { base: "https://black-forest-labs-flux-1-schnell.hf.space",
+  api: "infer", fallbackFn: 2, label: "FLUX" };
+function fluxImage(fullPrompt, width, height, onStage) {
+  var w = Math.max(512, Math.min(1024, Math.round(width / 64) * 64));
+  var h = Math.max(512, Math.min(1024, Math.round(height / 64) * 64));
+  var data = [fullPrompt, Math.floor(Math.random() * 1000000), true, w, h, 4];
+  if (onStage) onStage("Gerando imagem com IA (FLUX, sem marca)…", null);
+  return gradioRun(FLUX_SPACE, data, onStage, "Íris · FLUX", 150000).then(function (output) {
+    var file = output && output[0];
+    var url = file && (file.url || (file.path ? FLUX_SPACE.base + "/gradio_api/file=" + file.path : ""));
+    if (!url) throw new Error("FLUX não devolveu a imagem");
+    return fetchWithTimeout(url, 120000).then(function (r) {
+      if (!r.ok) throw new Error("download da imagem respondeu " + r.status);
+      return r.blob();
+    }).then(function (blob) {
+      if (!blob || blob.size < 8000 || blob.type.indexOf("image") !== 0) {
+        throw new Error("imagem do FLUX veio vazia");
+      }
+      return { blob: blob, url: url, seed: 0, route: "flux", watermark: false };
+    });
+  });
 }
 function loadImageFromBlob(blob) {
   return new Promise(function (resolve, reject) {
@@ -7426,7 +7941,7 @@ function fmtEta(seconds) {
 }
 /* Entra na fila do modelo, acompanha o progresso e devolve a saída.
    session_not_found (réplica trocou) tenta de novo sozinho, sem gastar cota. */
-function gradioRun(space, data, onStage, label) {
+function gradioRun(space, data, onStage, label, deadlineMs) {
   function attempt(n) {
     var session = "nova2" + Math.random().toString(36).slice(2, 14);
     if (onStage) onStage(label + " — entrando na fila do modelo…", 6);
@@ -7450,7 +7965,7 @@ function gradioRun(space, data, onStage, label) {
       var reader = resp.body.getReader();
       var decoder = new TextDecoder();
       var buffer = "";
-      var deadline = Date.now() + 12 * 60000;
+      var deadline = Date.now() + (deadlineMs || 12 * 60000);
       function handleLine(line) {
         if (line.indexOf("data:") !== 0) return null;
         var msg;
@@ -7589,16 +8104,18 @@ function capturePoster(blob) {
   });
 }
 /* LTX-2.3: vídeo + som do próprio modelo, texto ou imagem de entrada. */
-function ltxVideo(promptText, img, onStage) {
-  var width = 1280, height = 704;
+function ltxVideo(promptText, img, onStage, opts) {
+  opts = opts || {};
+  var width = opts.small ? 960 : 1280, height = opts.small ? 544 : 704;
   if (img) {
     var ratio = img.naturalWidth / img.naturalHeight;
-    if (ratio < 0.8) { width = 704; height = 1280; }
-    else if (ratio < 1.25) { width = 960; height = 960; }
+    if (ratio < 0.8) { width = opts.small ? 544 : 704; height = opts.small ? 960 : 1280; }
+    else if (ratio < 1.25) { width = opts.small ? 704 : 960; height = width; }
   }
-  var label = "Cine · LTX-2.3";
+  var label = "Cine · LTX-2.3" + (opts.small ? " (versão menor)" : "");
   function runWith(fileData) {
-    var data = [fileData, videoPrompt(promptText, !!img), 5, false,
+    var data = [fileData, opts.promptOverride || videoPrompt(promptText, !!img),
+      opts.small ? 3 : 5, false,
       Math.floor(Math.random() * 1000000), true, height, width];
     return gradioRun(VIDEO_SPACES.ltx, data, onStage, label).then(function (output) {
       var file = output && output[0];
@@ -7607,7 +8124,8 @@ function ltxVideo(promptText, img, onStage) {
       return downloadVideoBlob(url, onStage);
     }).then(function (blob) {
       return { blob: blob, ext: "mp4", model: "LTX-2.3", modelSound: true,
-        hasSound: true, width: width, height: height, durationSec: 5 };
+        hasSound: false, width: width, height: height,
+        durationSec: opts.small ? 3 : 5 };
     });
   }
   if (!img) return runWith(null);
@@ -7620,11 +8138,12 @@ function ltxVideo(promptText, img, onStage) {
   });
 }
 /* Wan 2.2 (reserva): movimento real a partir de imagem; trilha dentro do arquivo. */
-function wanVideo(promptText, img, onStage) {
+function wanVideo(promptText, img, onStage, opts) {
+  opts = opts || {};
   var label = "Cine · Wan 2.2 (reserva)";
   var dataUrl = imageDataUrlForVideo(img);
   function runWith(fileData) {
-    var data = [fileData, videoPrompt(promptText, true), 6,
+    var data = [fileData, opts.promptOverride || videoPrompt(promptText, true), 6,
       "static, still image, slideshow, blurry, low quality, distorted, subtitles, watermark",
       3.5, 1, 1, Math.floor(Math.random() * 1000000), true];
     return gradioRun(VIDEO_SPACES.wan, data, onStage, label).then(function (output) {
@@ -7638,11 +8157,8 @@ function wanVideo(promptText, img, onStage) {
     if (err && err.quota) throw err;
     return uploadImageToSpace(VIDEO_SPACES.wan, dataUrl).then(runWith);
   }).then(function (blob) {
-    return muxSoundtrackOntoVideo(blob, promptText, onStage).then(function (res) {
-      return { blob: res.blob, ext: res.ext, model: "Wan 2.2", modelSound: false,
-        hasSound: res.hasSound, width: res.width, height: res.height,
-        durationSec: res.durationSec };
-    });
+    return { blob: blob, ext: "mp4", model: "Wan 2.2", modelSound: false,
+      hasSound: false, width: 0, height: 0, durationSec: 4 };
   });
 }
 /* Confere nos bytes se a faixa de áudio entrou no arquivo. */
@@ -7673,9 +8189,128 @@ function verifyAudioInBlob(blob, done) {
     }
   } catch (err) { done(false); }
 }
-/* Grava a trilha DENTRO do vídeo real da reserva (o movimento é do modelo;
-   só o som é acrescentado, no mesmo arquivo — nada de áudio separado). */
-function muxSoundtrackOntoVideo(blob, prompt, onStage) {
+
+/* Confere se há som DE VERDADE no arquivo: faixa de áudio presente e
+   volume audível (decodifica e mede o pico). Vídeo mudo não é entregue
+   como pronto — troca de rota ou tenta de novo automaticamente. */
+function verifyAudioAudible(blob) {
+  return new Promise(function (resolve) {
+    verifyAudioInBlob(blob, function (hasTrack) {
+      var ctx = ensureAudioCtx();
+      if (!ctx || !blob.arrayBuffer) {
+        resolve({ track: hasTrack, peak: 0, audible: hasTrack });
+        return;
+      }
+      blob.arrayBuffer().then(function (buf) {
+        return ctx.decodeAudioData(buf.slice(0));
+      }).then(function (audio) {
+        var peak = 0;
+        for (var ch = 0; ch < audio.numberOfChannels; ch++) {
+          var data = audio.getChannelData(ch);
+          var step = Math.max(1, Math.floor(data.length / 200000));
+          for (var i = 0; i < data.length; i += step) {
+            var v = Math.abs(data[i]);
+            if (v > peak) peak = v;
+          }
+        }
+        resolve({ track: hasTrack, peak: peak, audible: peak >= 0.035 });
+      }).catch(function () {
+        /* Não decodificou aqui (formato do aparelho): faixa presente vale. */
+        resolve({ track: hasTrack, peak: 0, audible: hasTrack });
+      });
+    });
+  });
+}
+/* "Crie um personagem para falar oi", "vídeo de um gato falando bom
+   dia", imagem que vira vídeo falando a frase escrita: tudo isso é
+   personagem/animal falando, gerado aqui dentro com voz no arquivo. */
+function speechIntentOf(text) {
+  var raw = String(text || "").trim();
+  var p = norm(raw);
+  var hasChar = /(personagem|avatar|mascote|boneco|boneca|animal|gato|gata|cachorro|cao|passaro|papagaio|urso|coelho|robo|heroi|heroina|menino|menina|homem|mulher|crianca|palhaco|princesa|principe|dinossauro|cavalo)/.test(p);
+  var speechVerb = /(falando|fala|fale|falar|dizendo|diz|diga|dizer|gritando|grita|cantando|canta|conversando)/.test(p);
+  var videoAsk = /\b(video|animacao|clipe|filme)\b/.test(p);
+  var createAsk = /(crie|cria|criar|gere|gera|gerar|faca|faz|fazer|produza|produz|monte|monta|anime|anima|animar|transforme|transforma|quero|queria|manda|mande|mostre|mostra)/.test(p);
+  if (!speechVerb || !(hasChar || videoAsk)) return null;
+  if (/(escreva|escreve|legenda|roteiro|historia|poema)/.test(p) && !videoAsk) return null;
+  if (!createAsk && !videoAsk && !/(para|pra)\s+(falar|dizer)/.test(p) &&
+      !/^\s*(um|uma)?\s*(personagem|avatar|mascote|boneco|boneca|gato|cachorro)/.test(p)) return null;
+  var phrase = "";
+  var quoted = raw.match(/[“"]([^“"]{1,140})[”"]/) || raw.match(/'([^']{1,140})'/);
+  if (quoted) phrase = quoted[1].trim();
+  if (!phrase) {
+    var m = raw.match(/(?:falando|fala|fale|falar|dizendo|diz|diga|dizer|gritando|grita|cantando|canta)\s+(?:que\s+)?(.+)$/i);
+    if (m) {
+      phrase = m[1].trim()
+        .replace(/^(para mim|pra mim|comigo|bem alto|alto)\s+/i, "")
+        .replace(/\s+(para mim|pra mim|comigo)$/i, "")
+        .replace(/[.\s]+$/, "").trim();
+    }
+  }
+  if (!phrase || phrase.length < 2 || /^(comigo|para mim|pra mim|algo|alguma coisa)$/i.test(phrase)) {
+    phrase = "Oi! Tudo bem?";
+  }
+  if (phrase.length > 140) phrase = phrase.slice(0, 140).trim();
+  var character = cleanSubject(raw.split(/\b(falando|fala|fale|falar|dizendo|diz|diga|dizer|gritando|grita|cantando|canta)\b/i)[0])
+    .replace(/\s+(para|pra|de|do|da)$/i, "").trim();
+  if (!character || character.length < 3) character = "um personagem simpático";
+  return { phrase: phrase, character: character };
+}
+function speakingVideoPrompt(speech, fromImage) {
+  return (fromImage
+    ? "The character in the image comes alive, looks directly at the camera, smiles and speaks"
+    : speech.character + " looks directly at the camera, smiles and speaks") +
+    " clearly in Brazilian Portuguese, mouth opening and closing in sync with the words, " +
+    "saying exactly: \"" + speech.phrase + "\". " +
+    "Clear audible voice speaking that exact phrase, natural head movement, friendly expression, " +
+    "photorealistic, ultra detailed, natural lighting, smooth cinematic camera, " +
+    "no music over the voice, no subtitles, no text, no watermark, no still image, no slideshow";
+}
+/* Voz da frase pedida, baixada para gravar DENTRO do arquivo de vídeo.
+   Rotas gratuitas em sequência; cada uma é conferida (decodifica e
+   mede o volume) antes de valer. Sem voz audível, devolve null. */
+function fetchVoiceAudio(phrase, characterText, onStage) {
+  var male = /(homem|menino|masculino|heroi|principe|palhaco|robo)/.test(norm(characterText || ""));
+  var voice = male ? "onyx" : "nova";
+  var routes = [
+    "https://gen.pollinations.ai/audio/" + encodeURIComponent(phrase) + "?voice=" + voice,
+    NOVA2_SERVER + "/voz?texto=" + encodeURIComponent(phrase) + "&voz=" + voice,
+    "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=pt-BR&q=" +
+      encodeURIComponent(phrase.slice(0, 180))
+  ];
+  if (onStage) onStage("Preparando a voz que vai falar “" + phrase + "”…", null);
+  var chain = Promise.reject(new Error("sem voz"));
+  routes.forEach(function (url) {
+    chain = chain.catch(function () {
+      return fetchWithTimeout(url, 60000).then(function (r) {
+        if (!r.ok) throw new Error("voz respondeu " + r.status);
+        return r.blob();
+      }).then(function (blob) {
+        if (!blob || blob.size < 2500) throw new Error("voz vazia");
+        var ctx = ensureAudioCtx();
+        if (!ctx || !blob.arrayBuffer) throw new Error("sem áudio no aparelho");
+        return blob.arrayBuffer().then(function (buf) {
+          return ctx.decodeAudioData(buf.slice(0));
+        });
+      }).then(function (audio) {
+        var peak = 0;
+        var data = audio.getChannelData(0);
+        for (var i = 0; i < data.length; i += 16) {
+          var v = Math.abs(data[i]);
+          if (v > peak) peak = v;
+        }
+        if (peak < 0.04 || audio.duration < 0.2) throw new Error("voz inaudível");
+        return audio;
+      });
+    });
+  });
+  return chain.catch(function () { return null; });
+}
+
+/* Grava o som DENTRO do vídeo real (o movimento é do modelo; o som —
+   trilha da cena ou a voz da frase pedida — entra no mesmo arquivo,
+   nunca áudio separado). Confere faixa e volume antes de valer. */
+function muxAudioOntoVideo(blob, prompt, onStage, voiceBuffer) {
   var fallback = { blob: blob, ext: "mp4", hasSound: false, width: 0, height: 0, durationSec: 4 };
   return new Promise(function (resolve) {
     var ctxAudio = ensureAudioCtx();
@@ -7695,14 +8330,28 @@ function muxSoundtrackOntoVideo(blob, prompt, onStage) {
       var dur = video.duration && isFinite(video.duration) ? video.duration : 3.5;
       fallback.width = vw; fallback.height = vh;
       fallback.durationSec = Math.round(dur);
+      var recordDur = voiceBuffer
+        ? Math.min(15, Math.max(dur, voiceBuffer.duration + 1.1))
+        : dur;
       function begin() {
         try {
+          if (ctxAudio.state !== "running") { finish(fallback); return; }
           var canvas = document.createElement("canvas");
           canvas.width = vw; canvas.height = vh;
           var ctx = canvas.getContext("2d");
           var audioDest = ctxAudio.createMediaStreamDestination();
-          var soundtrack = createSoundtrack(prompt, [audioDest], { duration: dur + 0.15 });
-          if (!soundtrack) { finish(fallback); return; }
+          var soundtrack = null, voiceSource = null;
+          if (voiceBuffer) {
+            voiceSource = ctxAudio.createBufferSource();
+            voiceSource.buffer = voiceBuffer;
+            var voiceGain = ctxAudio.createGain();
+            voiceGain.gain.value = 1;
+            voiceSource.connect(voiceGain);
+            voiceGain.connect(audioDest);
+          } else {
+            soundtrack = createSoundtrack(prompt, [audioDest], { duration: dur + 0.15 });
+            if (!soundtrack) { finish(fallback); return; }
+          }
           var stream = new MediaStream(
             canvas.captureStream(30).getVideoTracks()
               .concat(audioDest.stream.getAudioTracks()));
@@ -7719,24 +8368,31 @@ function muxSoundtrackOntoVideo(blob, prompt, onStage) {
           var rec = new MediaRecorder(stream, options);
           var chunks = [];
           rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-          rec.onerror = function () { soundtrack.stop(); finish(fallback); };
+          rec.onerror = function () { if (soundtrack) soundtrack.stop(); finish(fallback); };
           rec.onstop = function () {
-            soundtrack.stop();
+            if (soundtrack) soundtrack.stop();
             if (!chunks.length) { finish(fallback); return; }
             var out = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
-            verifyAudioInBlob(out, function (hasAudio) {
-              if (!hasAudio) { finish(fallback); return; }
+            verifyAudioAudible(out).then(function (check) {
+              if (!check.audible) { finish(fallback); return; }
               finish({ blob: out, ext: out.type.indexOf("mp4") >= 0 ? "mp4" : "webm",
-                hasSound: true, width: vw, height: vh, durationSec: Math.round(dur) });
+                hasSound: true, width: vw, height: vh,
+                durationSec: Math.round(recordDur) });
             });
           };
-          if (onStage) onStage("Gravando a trilha dentro do vídeo…", 96);
+          if (onStage) onStage(voiceBuffer
+            ? "Gravando a voz dentro do vídeo…"
+            : "Gravando a trilha dentro do vídeo…", 96);
+          video.loop = recordDur > dur + 0.25;
           rec.start(200);
+          if (voiceSource) {
+            try { voiceSource.start(ctxAudio.currentTime + 0.4); } catch (err) {}
+          }
           var startedAt = performance.now();
           (function draw() {
             if (settled) return;
             try { ctx.drawImage(video, 0, 0, vw, vh); } catch (err) {}
-            if (video.ended || performance.now() - startedAt > (dur + 2) * 1000) {
+            if (performance.now() - startedAt > recordDur * 1000 + 250) {
               try { rec.stop(); } catch (err) { finish(fallback); }
               return;
             }
@@ -7754,9 +8410,12 @@ function muxSoundtrackOntoVideo(blob, prompt, onStage) {
       } else begin();
     };
     video.onerror = function () { finish(fallback); };
-    setTimeout(function () { finish(fallback); }, 30000);
+    setTimeout(function () { finish(fallback); }, 45000);
     video.src = url;
   });
+}
+function muxSoundtrackOntoVideo(blob, prompt, onStage) {
+  return muxAudioOntoVideo(blob, prompt, onStage, null);
 }
 
 /* ---------- Enviar mensagem ---------- */
@@ -7815,6 +8474,11 @@ function addCreation(creation) {
   });
   creation.id = state.nextId++;
   creation.time = Date.now();
+  /* App, jogo e site criados já abrem aqui dentro, funcionando no
+     cartão — nada de mandar a pessoa para outro site. */
+  if ((creation.kind === "app" || creation.kind === "site") && creation.html) {
+    expanded[creation.id] = true;
+  }
   if (creation.kind === "video" || creation.kind === "image" || creation.kind === "music") {
     pushNotice("pronto",
       creation.kind === "video" ? "Vídeo pronto" : creation.kind === "image" ? "Imagem pronta" : "Música pronta",
@@ -7847,15 +8511,60 @@ function busyGuard() {
   return true;
 }
 /* Imagem de verdade por IA; reserva local só se o serviço não responder. */
+/* Confere com IA de visão se a imagem tem os elementos pedidos.
+   Sem veredito confiável (fila/cota), entrega a imagem — nunca trava. */
+function verifyImageMatches(res, promptText) {
+  var elements = imageElementsOf(promptText);
+  if (elements.length < 2 || !res.url || !/^https:\/\//.test(res.url)) {
+    return Promise.resolve({ checked: false, ok: true, missing: "" });
+  }
+  setBusyStage("Conferindo se a imagem tem tudo que você pediu…", null);
+  var question = "Look at this image carefully. Does it clearly show ALL of these together: " +
+    elements.map(function (e) { return e.en; }).join("; ") +
+    "? Answer with exactly YES if all are clearly visible, or NO followed by which item is missing or unclear.";
+  var url = "https://text.pollinations.ai/" + encodeURIComponent(question) +
+    "?model=openai&image=" + encodeURIComponent(res.url) + "&referrer=nova2";
+  return fetchWithTimeout(url, 70000).then(function (r) {
+    if (!r.ok) throw new Error("visão respondeu " + r.status);
+    return r.text();
+  }).then(function (txt) {
+    var t = String(txt || "").trim();
+    if (/^yes\b/i.test(t)) return { checked: true, ok: true, missing: "" };
+    if (/^no\b/i.test(t)) return { checked: true, ok: false, missing: t.slice(0, 160) };
+    return { checked: false, ok: true, missing: "" };
+  }).catch(function () { return { checked: false, ok: true, missing: "" }; });
+}
+function imageCreationFrom(res, promptText, title, extra) {
+  return loadImageFromBlob(res.blob).then(function (loaded) {
+    var creation = {
+      kind: "image", source: "ai", title: title, prompt: promptText,
+      blob: res.blob, blobUrl: loaded.url, width: loaded.width, height: loaded.height,
+      aiUrl: res.url, route: res.route || "", watermark: !!res.watermark, summary: ""
+    };
+    if (extra) for (var k in extra) creation[k] = extra[k];
+    return creation;
+  });
+}
 function generateImageCreation(promptText, title) {
   setBusyStage("Gerando imagem com IA…", null);
   return fetchAiImage(promptText, 1024, 768, setBusyStage).then(function (res) {
-    return loadImageFromBlob(res.blob).then(function (loaded) {
-      return {
-        kind: "image", source: "ai", title: title, prompt: promptText,
-        blob: res.blob, blobUrl: loaded.url, width: loaded.width, height: loaded.height,
-        aiUrl: res.url, summary: ""
-      };
+    return verifyImageMatches(res, promptText).then(function (verdict) {
+      if (verdict.checked && !verdict.ok) {
+        /* Veio fora do pedido: gera nova versão sozinha, reforçando
+           cada elemento, antes de entregar qualquer coisa. */
+        var elements = imageElementsOf(promptText);
+        setBusyStage("A imagem veio fora do pedido — gerando nova versão automaticamente, com " +
+          elements.map(function (e) { return e.pt; }).join(", ") + "…", null);
+        var stronger = promptText + " — mostrar claramente, todos juntos na mesma cena: " +
+          elements.map(function (e) { return e.pt; }).join(", ") +
+          ", corpo inteiro visível, cena completa ao redor, nada cortado";
+        return fetchAiImage(stronger, 1024, 768, setBusyStage).then(function (res2) {
+          return imageCreationFrom(res2, promptText, title, { regenerated: true });
+        }).catch(function () {
+          return imageCreationFrom(res, promptText, title, { regenerated: false });
+        });
+      }
+      return imageCreationFrom(res, promptText, title, { checked: verdict.checked });
     });
   }).catch(function () {
     var dataUrl = renderImageDataUrl(promptText);
@@ -7868,8 +8577,12 @@ function generateImageCreation(promptText, title) {
 }
 function imageReadyMessage(c) {
   if (c.source === "ai") {
-    return "Pronto! 🎨 Imagem **gerada por IA** (" + c.width + "×" + c.height + "): **“" + c.title +
-      "”**. Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo real com som**.";
+    return "Pronto! 🎨 Imagem **gerada por IA** (" + c.width + "×" + c.height + "): **“" + c.title + "”**" +
+      (c.regenerated ? " — a primeira versão veio fora do pedido, então gerei esta nova automaticamente, reforçando cada elemento" : "") +
+      ". " + (c.watermark
+        ? "Aviso honesto: esta veio pela rota reserva gratuita (Pollinations), que põe uma marquinha “pollinations.ai” no canto — a marca é do serviço gratuito, não minha; quando a rota FLUX sem marca libera, ela entra sozinha. "
+        : "Veio pela rota FLUX em GPU gratuita, sem marca visível. ") +
+      "Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo real com som** (lá você escreve a fala).";
   }
   return "O serviço gratuito de IA não respondeu agora (fila ou instabilidade), então deixei uma **ilustração local de reserva** — não é geração por IA. Toque em **Gerar com IA** no cartão para tentar de novo; a fila gratuita libera em até ~45 segundos.";
 }
@@ -7899,100 +8612,312 @@ function regenerateImage(c) {
 }
 /* Vídeo normal, gerado por modelo de vídeo de IA — nunca slide. */
 function videoReadyMessage(c) {
-  return "Vídeo pronto — **de verdade**, gerado pelo modelo **" + c.model + "**! 🎬🔊 **“" + c.title + "”** — " +
+  var soundText = c.speechPhrase
+    ? "falando **“" + c.speechPhrase + "”** com a voz audível dentro do próprio arquivo"
+    : c.soundKind === "model" ? "com o som gerado pelo próprio modelo dentro do arquivo"
+    : c.soundKind === "voice" ? "com a voz gravada dentro do arquivo"
+    : "com a trilha gravada dentro do arquivo";
+  return "Vídeo pronto — **de verdade**, gerado pelo modelo **" + c.model + "** aqui dentro da Nova 2! 🎬🔊 **“" + c.title + "”** — " +
     (c.width && c.height ? c.width + "×" + c.height + ", " : "") +
     (c.durationSec ? c.durationSec + " segundos, " : "") +
     "movimento real " + (c.fromImage ? "a partir da sua imagem" : "a partir do seu texto") + ", " +
-    (c.modelSound ? "com o som gerado pelo próprio modelo dentro do arquivo"
-      : c.hasSound ? "com a trilha gravada dentro do arquivo"
-      : "desta vez sem som (a reserva não conseguiu gravar a trilha)") +
+    soundText + " — conferi o som no arquivo antes de entregar, nada de vídeo mudo nem vídeo tirado da internet" +
     " (" + (c.ext || "mp4").toUpperCase() + (c.blob ? ", " + fmtSize(c.blob.size) : "") + "). " +
     "Toque em **Tocar com som** e em **Baixar vídeo com áudio** para guardar no celular — imagem e som juntos, sem áudio separado.\n\n" +
     "Aviso honesto: o vídeo usa GPU pública gratuita, com cota de ~2 minutos por dia sem conta. " +
-    "Se um dia a cota acabar, eu aviso e você tenta de novo depois que ela renova (24h) — slide eu não entrego.";
+    "Se um dia a cota acabar, eu troco de rota sozinha e, se todas acabarem, aviso e você tenta de novo aqui dentro depois que ela renova (24h) — slide e link para outro site eu não entrego.";
 }
-function finishVideoCreation(res, promptText, title, fromImage, posterUrl) {
+function finishVideoCreation(res, promptText, title, fromImage, posterUrl, extra) {
   return capturePoster(res.blob).then(function (poster) {
-    return {
+    var creation = {
       kind: "video", source: "ai-video", title: title, prompt: promptText,
       blob: res.blob, blobUrl: URL.createObjectURL(res.blob), ext: res.ext,
-      model: res.model, modelSound: res.modelSound, hasSound: res.hasSound,
+      model: res.model, modelSound: res.modelSound, hasSound: true,
+      soundKind: res.soundKind || (res.modelSound ? "model" : "soundtrack"),
       width: res.width, height: res.height, durationSec: res.durationSec,
       fromImage: !!fromImage, posterUrl: poster || posterUrl || "", summary: ""
     };
+    if (extra) for (var k in extra) creation[k] = extra[k];
+    return creation;
   });
 }
 function videoFailure(err, retry) {
   endBusy();
   var quota = err && err.quota;
+  var silent = err && err.silent;
   state.timeline.push({
     type: "msg", role: "assistant", agent: "cine", time: Date.now(),
     text: quota
-      ? "Não consegui gerar o vídeo agora: a **cota gratuita de GPU do modelo acabou** por hoje nesta rede " +
-        "(~2 minutos por dia sem conta; renova 24h depois do primeiro uso). Não vou te entregar slide fingindo que é vídeo. " +
-        "Toque em **Tentar de novo** mais tarde, ou gere direto na página do modelo com uma conta gratuita do Hugging Face " +
-        "(5 minutos de GPU por dia): https://huggingface.co/spaces/Lightricks/LTX-2-3"
-      : "Não consegui gerar o vídeo de verdade agora — o modelo gratuito não respondeu" +
+      ? "Não consegui gerar o vídeo agora: tentei aqui dentro o **LTX-2.3**, o **Wan 2.2** de reserva e a versão menor, " +
+        "e a **cota gratuita de GPU dos modelos acabou** por hoje nesta rede (~2 minutos por dia sem conta; renova 24h depois do primeiro uso). " +
+        "Não vou te entregar slide, vídeo mudo nem link para outro site. Toque em **Tentar de novo** aqui na Nova 2 quando a cota renovar."
+      : silent
+      ? "O modelo gerou o movimento, mas o **som não entrou no arquivo** — conferi e não vou entregar vídeo mudo como pronto. " +
+        "Já tentei outra rota com som e gravar de novo automaticamente. Toque em **Tentar de novo** aqui dentro que eu gero outra vez."
+      : "Não consegui gerar o vídeo de verdade agora — tentei aqui dentro o **LTX-2.3**, o **Wan 2.2** de reserva e a versão menor, " +
+        "e os modelos gratuitos não responderam" +
         (err && err.message ? " (" + String(err.message).slice(0, 140) + ")" : "") +
-        ". Não vou te entregar slide fingindo que é vídeo. Toque em **Tentar de novo**: " +
-        "eu entro na fila do LTX-2.3 e, se ele falhar, tento o Wan 2.2 de reserva.",
+        ". Não vou te entregar slide, vídeo tirado da internet nem link para outro site. Toque em **Tentar de novo** aqui na Nova 2.",
     retry: retry
   });
   renderTimeline(); renderNav(); syncComposer();
   showFeedback(quota
-    ? "Cota gratuita de vídeo acabou por hoje. Tente de novo depois que renovar."
-    : "O modelo de vídeo não respondeu. Toque em Tentar de novo.", 9000);
+    ? "Cota gratuita de vídeo acabou por hoje. Tente de novo aqui dentro depois que renovar."
+    : "Não deu para gerar com som agora. Toque em Tentar de novo aqui dentro.", 9000);
 }
 function deliverVideo(creation) {
   endBusy();
   addMessage("cine", videoReadyMessage(creation));
   addCreation(creation);
-  showFeedback("Vídeo real com som pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
+  showFeedback(creation.speechPhrase
+    ? "Vídeo falando pronto, com a voz dentro do arquivo! Tocar com som ou Baixar."
+    : "Vídeo real com som pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
 }
-function generateVideoFromPrompt(promptText, replaceOf) {
-  if (busyGuard()) return;
-  var title = cleanTitle(promptText, "Vídeo gerado");
-  startBusy("cine", "Cine · LTX-2.3 — entrando na fila do modelo de vídeo…");
-  ltxVideo(promptText, null, setBusyStage).then(function (res) {
-    return finishVideoCreation(res, promptText, title, false, "");
-  }).then(deliverVideo).catch(function (ltxErr) {
-    /* Reserva real: gera a imagem com IA e o Wan 2.2 anima com movimento de verdade. */
-    setBusyStage("LTX-2.3 indisponível agora — tentando o Wan 2.2 de reserva…", null);
-    fetchAiImage(promptText, 1024, 576, function (stage) {
-      setBusyStage(stage.replace("imagem", "imagem para o vídeo reserva"), null);
-    }).then(function (imgRes) {
-      return loadImageFromBlob(imgRes.blob);
-    }).then(function (loaded) {
-      return wanVideo(promptText, loaded.img, setBusyStage).then(function (res) {
-        return finishVideoCreation(res, promptText, title, false, loaded.url);
+/* Garante som audível dentro do arquivo: som do modelo conferido ou
+   trilha/voz gravada no arquivo (com nova tentativa automática).
+   Sem som, lança erro — vídeo mudo nunca é entregue como pronto. */
+function ensureResSound(res, promptText, onStage, voiceBuffer) {
+  function muxAttempt(n) {
+    return muxAudioOntoVideo(res.blob, promptText, onStage, voiceBuffer).then(function (muxed) {
+      if (muxed.hasSound) {
+        return { blob: muxed.blob, ext: muxed.ext, model: res.model, modelSound: false,
+          hasSound: true, soundKind: voiceBuffer ? "voice" : "soundtrack",
+          width: muxed.width || res.width, height: muxed.height || res.height,
+          durationSec: muxed.durationSec || res.durationSec };
+      }
+      if (n < 2) {
+        if (onStage) onStage("O som não gravou desta vez — gravando de novo automaticamente…", null);
+        return muxAttempt(n + 1);
+      }
+      var err = new Error("o vídeo veio sem som");
+      err.silent = true;
+      throw err;
+    });
+  }
+  if (res.modelSound && !voiceBuffer) {
+    return verifyAudioAudible(res.blob).then(function (check) {
+      if (check.audible) {
+        res.hasSound = true;
+        res.soundKind = "model";
+        return res;
+      }
+      if (onStage) onStage("O vídeo veio sem som do modelo — gravando a trilha dentro do arquivo…", null);
+      return muxAttempt(1);
+    });
+  }
+  return muxAttempt(1);
+}
+/* Personagem/animal falando: movimento e boca do modelo + voz da frase
+   exata gravada dentro do arquivo. Se a voz não baixar, vale o som do
+   próprio modelo — desde que audível e conferido. */
+function finalizeSpeakingRes(res, speech, voiceBuffer, onStage) {
+  return verifyAudioAudible(res.blob).then(function (check) {
+    if (voiceBuffer) {
+      return muxAudioOntoVideo(res.blob, speech.phrase, onStage, voiceBuffer).then(function (muxed) {
+        if (muxed.hasSound) {
+          return { blob: muxed.blob, ext: muxed.ext, model: res.model, modelSound: false,
+            hasSound: true, soundKind: "voice",
+            width: muxed.width || res.width, height: muxed.height || res.height,
+            durationSec: muxed.durationSec || res.durationSec };
+        }
+        if (check.audible) {
+          res.hasSound = true;
+          res.soundKind = "model";
+          return res;
+        }
+        var err = new Error("o vídeo falando veio sem som");
+        err.silent = true;
+        throw err;
       });
-    }).then(deliverVideo).catch(function (wanErr) {
-      videoFailure(wanErr && wanErr.quota ? wanErr : ltxErr, { videoPrompt: promptText });
+    }
+    if (check.audible) {
+      res.hasSound = true;
+      res.soundKind = "model";
+      return res;
+    }
+    var err2 = new Error("o vídeo falando veio sem som");
+    err2.silent = true;
+    throw err2;
+  });
+}
+function routeStage(onStage, text) { if (onStage) onStage(text, null); }
+/* Vídeo normal: LTX → Wan → LTX menor. Cota de um modelo troca de rota
+   sozinha; só desiste depois de esgotar as rotas com som. */
+function runNormalVideo(promptText, title, loaded, fromImageId) {
+  var img = loaded ? loaded.img : null;
+  var poster = loaded ? loaded.url : "";
+  var extra = fromImageId ? { fromImageId: fromImageId } : null;
+  function finish(res) {
+    return finishVideoCreation(res, promptText, title, !!img, poster, extra);
+  }
+  function wanRoute() {
+    var getImg = img ? Promise.resolve(img)
+      : fetchAiImage(promptText, 1024, 576, function (stage) {
+          setBusyStage(stage.replace("imagem", "imagem para o vídeo reserva"), null);
+        }).then(function (imgRes) { return loadImageFromBlob(imgRes.blob); })
+          .then(function (l) { poster = l.url; return l.img; });
+    return getImg.then(function (wanImg) {
+      return wanVideo(promptText, wanImg, setBusyStage);
+    }).then(function (res) {
+      return ensureResSound(res, promptText, setBusyStage, null);
+    }).then(finish);
+  }
+  return ltxVideo(promptText, img, setBusyStage).then(function (res) {
+    return ensureResSound(res, promptText, setBusyStage, null);
+  }).then(finish).catch(function (ltxErr) {
+    routeStage(setBusyStage, ltxErr && ltxErr.quota
+      ? "Cota do LTX-2.3 acabou — trocando automaticamente para o Wan 2.2 com som, aqui dentro…"
+      : "LTX-2.3 não entregou com som — trocando automaticamente para o Wan 2.2, aqui dentro…");
+    return wanRoute().catch(function (wanErr) {
+      routeStage(setBusyStage, "Tentando a versão menor do LTX-2.3 com som, aqui dentro…");
+      return ltxVideo(promptText, img, setBusyStage, { small: true }).then(function (res) {
+        return ensureResSound(res, promptText, setBusyStage, null);
+      }).then(finish).catch(function (smallErr) {
+        throw (ltxErr && ltxErr.quota) || (wanErr && wanErr.quota) || (smallErr && smallErr.quota)
+          ? (ltxErr && ltxErr.quota ? ltxErr : wanErr && wanErr.quota ? wanErr : smallErr)
+          : (smallErr && smallErr.silent ? smallErr : wanErr || ltxErr);
+      });
     });
   });
 }
-function generateVideoFromImage(imageCreation) {
+/* Personagem/animal falando a frase pedida, com voz dentro do arquivo.
+   Gera o personagem (se não veio de imagem), a voz e o vídeo; troca de
+   rota sozinha e nunca entrega mudo. */
+function runSpeakingVideo(promptText, speech, imageInfo) {
+  var title = "Falando: “" + speech.phrase + "”";
+  var extra = { speechPhrase: speech.phrase };
+  if (imageInfo && imageInfo.fromImageId) extra.fromImageId = imageInfo.fromImageId;
+  return fetchVoiceAudio(speech.phrase, speech.character, setBusyStage).then(function (voiceBuffer) {
+    var getCharacter = imageInfo && imageInfo.img
+      ? Promise.resolve(imageInfo)
+      : fetchAiImage(speech.character +
+          ", de frente para a câmera, olhando para a lente, boca visível, corpo inteiro, fundo simples",
+          1024, 1024, setBusyStage).then(function (imgRes) {
+          return loadImageFromBlob(imgRes.blob).then(function (loaded) {
+            addMessage("iris", "Personagem criado! 🎨 Agora o Cine gera o vídeo dele falando **“" +
+              speech.phrase + "”**, com a voz dentro do arquivo.");
+            addCreation({
+              kind: "image", source: "ai", title: cleanTitle(speech.character, "Personagem"),
+              prompt: speech.character, blob: imgRes.blob, blobUrl: loaded.url,
+              width: loaded.width, height: loaded.height, aiUrl: imgRes.url,
+              route: imgRes.route || "", watermark: !!imgRes.watermark, summary: ""
+            });
+            return { img: loaded.img, url: loaded.url };
+          });
+        }).catch(function () { return { img: null, url: "" }; });
+    return getCharacter.then(function (info) {
+      var img = info.img || null;
+      var poster = info.url || "";
+      var dialogue = speakingVideoPrompt(speech, !!img);
+      function finish(res) {
+        return finishVideoCreation(res, promptText, title, !!img, poster, extra);
+      }
+      function ltxAttempt(small) {
+        return ltxVideo(promptText, img, setBusyStage,
+          { promptOverride: dialogue, small: !!small }).then(function (res) {
+          return finalizeSpeakingRes(res, speech, voiceBuffer, setBusyStage);
+        }).then(finish);
+      }
+      function wanAttempt() {
+        if (!img) throw new Error("sem imagem do personagem para a rota reserva");
+        return wanVideo(promptText, img, setBusyStage,
+          { promptOverride: dialogue }).then(function (res) {
+          return finalizeSpeakingRes(res, speech, voiceBuffer, setBusyStage);
+        }).then(finish);
+      }
+      return ltxAttempt(false).catch(function (ltxErr) {
+        routeStage(setBusyStage, ltxErr && ltxErr.quota
+          ? "Cota do LTX-2.3 acabou — trocando automaticamente para o Wan 2.2 falando, aqui dentro…"
+          : ltxErr && ltxErr.silent
+          ? "Veio sem som — trocando automaticamente de rota para falar com voz, aqui dentro…"
+          : "LTX-2.3 não entregou — trocando automaticamente para o Wan 2.2 falando, aqui dentro…");
+        return wanAttempt().catch(function (wanErr) {
+          routeStage(setBusyStage, "Tentando a versão menor do LTX-2.3 falando, aqui dentro…");
+          return ltxAttempt(true).catch(function (smallErr) {
+            throw (ltxErr && ltxErr.quota) || (wanErr && wanErr.quota) || (smallErr && smallErr.quota)
+              ? (ltxErr && ltxErr.quota ? ltxErr : wanErr && wanErr.quota ? wanErr : smallErr)
+              : (smallErr && smallErr.silent ? smallErr : wanErr || ltxErr);
+          });
+        });
+      });
+    });
+  });
+}
+function generateVideoFromPrompt(promptText, replaceOf) {
   if (busyGuard()) return;
+  ensureAudioCtx();
+  var speech = speechIntentOf(promptText);
+  startBusy("cine", speech
+    ? "Criando o personagem e o vídeo falando “" + speech.phrase + "”…"
+    : "Cine · LTX-2.3 — entrando na fila do modelo de vídeo…");
+  var job = speech
+    ? runSpeakingVideo(promptText, speech, null)
+    : runNormalVideo(promptText, cleanTitle(promptText, "Vídeo gerado"), null, null);
+  job.then(deliverVideo).catch(function (err) {
+    videoFailure(err, { videoPrompt: promptText });
+  });
+}
+
+/* ---------- Virar vídeo: pergunta a fala antes de gerar ---------- */
+var speechDialogCreation = null;
+function openSpeechDialog(creation) {
+  if (busyGuard()) return;
+  ensureAudioCtx();
+  speechDialogCreation = creation;
+  var input = $("speech-phrase");
+  var fromPrompt = speechIntentOf(creation.prompt || "");
+  input.value = fromPrompt ? fromPrompt.phrase : "";
+  $("speech-dialog").hidden = false;
+  setTimeout(function () { input.focus(); }, 60);
+}
+function closeSpeechDialog() {
+  $("speech-dialog").hidden = true;
+  speechDialogCreation = null;
+}
+function initSpeechDialog() {
+  $("speech-go").addEventListener("click", function () {
+    var creation = speechDialogCreation;
+    var phrase = $("speech-phrase").value.trim() || "Oi! Tudo bem?";
+    closeSpeechDialog();
+    if (creation) generateVideoFromImage(creation, phrase);
+  });
+  $("speech-novoice").addEventListener("click", function () {
+    var creation = speechDialogCreation;
+    closeSpeechDialog();
+    if (creation) generateVideoFromImage(creation, "");
+  });
+  $("speech-cancel").addEventListener("click", closeSpeechDialog);
+  $("speech-dialog").addEventListener("click", function (e) {
+    if (e.target === $("speech-dialog")) closeSpeechDialog();
+  });
+  $("speech-phrase").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("speech-go").click(); }
+    if (e.key === "Escape") closeSpeechDialog();
+  });
+}
+
+function generateVideoFromImage(imageCreation, speechPhrase) {
+  if (busyGuard()) return;
+  ensureAudioCtx();
   var promptText = imageCreation.prompt || imageCreation.title;
   var title = imageCreation.title;
-  startBusy("cine", "Cine · LTX-2.3 — preparando sua imagem para o modelo de vídeo…");
+  var phrase = String(speechPhrase || "").trim();
+  startBusy("cine", phrase
+    ? "Gerando vídeo falando “" + phrase + "”, com a voz dentro do arquivo…"
+    : "Cine · LTX-2.3 — preparando sua imagem para o modelo de vídeo…");
   creationImageBlob(imageCreation).then(function (blob) {
     if (!blob) throw new Error("não consegui ler a imagem");
     return loadImageFromBlob(blob);
   }).then(function (loaded) {
-    return ltxVideo(promptText, loaded.img, setBusyStage).then(function (res) {
-      return finishVideoCreation(res, promptText, title, true, loaded.url);
-    }).then(deliverVideo).catch(function (ltxErr) {
-      setBusyStage("LTX-2.3 indisponível agora — tentando o Wan 2.2 de reserva…", null);
-      return wanVideo(promptText, loaded.img, setBusyStage).then(function (res) {
-        return finishVideoCreation(res, promptText, title, true, loaded.url);
-      }).then(deliverVideo).catch(function (wanErr) {
-        videoFailure(wanErr && wanErr.quota ? wanErr : ltxErr,
-          { videoImageId: imageCreation.id });
-      });
-    });
-  }).catch(function (err) {
-    videoFailure(err, { videoImageId: imageCreation.id });
+    if (phrase) {
+      var speech = { phrase: phrase.slice(0, 140),
+        character: promptText || title || "personagem da imagem" };
+      return runSpeakingVideo(promptText, speech,
+        { img: loaded.img, url: loaded.url, fromImageId: imageCreation.id });
+    }
+    return runNormalVideo(promptText, title, loaded, imageCreation.id);
+  }).then(deliverVideo).catch(function (err) {
+    videoFailure(err, { videoImageId: imageCreation.id, speechPhrase: phrase });
   });
 }
 var SHOPPING_PRIORITY =
@@ -8005,9 +8930,9 @@ var AI_TEXT_SYSTEMS = {
   pena: "Você é a Pena, agente escritora da Nova 2. Escreva em português brasileiro, pronto para usar, com capricho. Use **negrito** com moderação. Entregue o texto pedido sem explicar o processo.",
   lupa: "Você é a Lupa, agente de pesquisa da Nova 2. Quando houver fontes da internet no pedido, responda só com base nelas, cite [1], [2] e liste as fontes com link no fim. Sem fontes, seja honesta sobre incertezas e preços que mudam. Use **negrito** nos pontos-chave.",
   equipe: "Você é a Equipe da Nova 2 (Lupa pesquisa, Pena escreve, Íris imagens, Cine vídeo, Web sites). Monte um plano prático e direto em português brasileiro, com passos numerados e o que cada agente faz. Use **negrito** nos títulos.",
-  reverso: "Você é o Reverso, agente de engenharia reversa da Nova 2. Explique como código, sites, apps e arquivos funcionam e ajude a recriar versões próprias e originais. Nunca ajude a quebrar proteção ou senha, roubar conta, remover licença ou copiar serviço pago. Português brasileiro, direto e honesto sobre limites.",
+  reverso: "Você é o Reverso, agente de engenharia reversa da Nova 2. Explique como código, sites, apps e arquivos funcionam e ajude a recriar versões próprias e originais. Jogo famoso (ex.: Minecraft): explique o conceito em poucas linhas, deixe claro que não copia código, artes nem marca protegidos e que a versão original jogável é criada e aberta dentro da Nova 2 — nunca só ofereça e nunca mande link para fora. Nunca ajude a quebrar proteção ou senha, roubar conta, remover licença ou copiar serviço pago. Português brasileiro, direto e honesto sobre limites.",
   som: "Você é a Melodia, agente de música e áudio da Nova 2. Ajude com música, letra, áudio e tradução cantada. Seja honesta: voz cantada e réplica são sintéticas/aproximadas, sem imitar cantor famoso nem clonar voz sem permissão. Português brasileiro.",
-  nova: "Você é a Nova 2, uma inteligência artificial brasileira simpática com agentes especialistas (Íris imagens, Cine vídeo, Dev apps, Web sites, Lupa pesquisa, Pena textos, Reverso engenharia reversa, Melodia música e áudio). Responda em português brasileiro, de forma útil e direta, sem inventar fatos. Use **negrito** com moderação."
+  nova: "Você é a Nova 2, uma inteligência artificial brasileira simpática com agentes especialistas (Íris imagens, Cine vídeo, Dev apps, Web sites, Lupa pesquisa, Pena textos, Reverso engenharia reversa, Melodia música e áudio). Responda em português brasileiro, de forma útil e direta, sem inventar fatos. Use **negrito** com moderação. Pedido de criar app, jogo, site, imagem, vídeo ou personagem (inclusive personagem falando) é feito aqui dentro pelos agentes e abre nesta página: nunca responda com link para outro site nem com vídeo tirado da internet como se fosse gerado."
 };
 /* ---------- Pesquisa na internet com permissão, fontes e imagem creditada ----------
    Fontes públicas sem chave: Wikipedia (texto + imagem) e Openverse
@@ -8611,12 +9536,28 @@ function initCallMode() {
   });
 }
 
+/* Pedido de criação nunca é respondido com link para outro site:
+   se o modelo de texto tentar mandar a pessoa para fora, o link sai
+   da resposta. Link externo só em fonte/YouTube/loja/pesquisa. */
+function stripCreationExternalLinks(reply, userText) {
+  var p = norm(userText);
+  var creationAsk = /(crie|cria|criar|gere|gera|gerar|produza|faca|faz|fazer|monte|monta|desenhe|desenha)/.test(p) &&
+    /(app|aplicativo|jogo|site|pagina|imagem|foto|video|personagem|avatar|mascote|boneco|animacao|clipe)/.test(p);
+  var externalAsk = /(youtube|fonte|link|loja|comprar|preco|pesquise|procure|busque|site oficial|onde assistir)/.test(p);
+  if (!creationAsk || externalAsk) return reply;
+  var cleaned = String(reply || "")
+    .replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g, "$1")
+    .replace(/https?:\/\/[^\s<>"')]+/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n").trim();
+  return cleaned.length >= 12 ? cleaned : reply.replace(/https?:\/\/[^\s<>"')]+/g, "").trim();
+}
 function runAiText(agentId, text, fallbackText) {
   startBusy(agentId, agentById(agentId).name + " " + agentById(agentId).working + " com IA…");
   fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, text, setBusyStage)
     .then(function (reply) {
       endBusy();
-      addMessage(agentId, reply);
+      addMessage(agentId, stripCreationExternalLinks(reply, text));
       renderTimeline(); renderNav(); syncComposer();
     }).catch(function () {
       /* Só chega aqui depois de esgotar rotas e tentativas. */
@@ -8651,6 +9592,11 @@ function extractAiHtml(text) {
   if (/<link[^>]+href\s*=\s*["']https?:/i.test(t)) return "";
   if (/<img[^>]+src\s*=\s*["']https?:/i.test(t)) return "";
   if (/localStorage|sessionStorage|document\.cookie|eval\s*\(|javascript:/i.test(t)) return "";
+  /* Criado aqui, funciona aqui: sem link para outro site, sem iframe
+     externo e sem redirecionar a pessoa para fora da Nova 2. */
+  if (/<a[^>]+href\s*=\s*["']https?:/i.test(t)) return "";
+  if (/<iframe/i.test(t)) return "";
+  if (/(window\.open|location\.href\s*=|location\.assign|location\.replace)\s*\(?\s*["']https?:/i.test(t)) return "";
   return t;
 }
 function generateCustomCreation(agentId, promptText, fallback) {
@@ -8660,10 +9606,10 @@ function generateCustomCreation(agentId, promptText, fallback) {
     " criando seu site sob medida com IA…"));
   var system = isApp
     ? "Você é o Dev, agente programador da Nova 2. Responda SOMENTE com um arquivo HTML completo e válido, sem explicações e sem blocos de código markdown. " +
-      "O app ou jogo precisa funcionar de verdade conforme o pedido: todos os botões, controles e regras implementados em JavaScript puro, sem bibliotecas, sem CDN, sem imagens externas, sem localStorage. " +
+      "O app ou jogo precisa funcionar de verdade conforme o pedido: todos os botões, controles e regras implementados em JavaScript puro, sem bibliotecas, sem CDN, sem imagens externas, sem localStorage, sem links para outros sites e sem redirecionar para fora — tudo funciona dentro do próprio arquivo, aberto na Nova 2. " +
       "CSS e JavaScript inline no mesmo arquivo, em português brasileiro, bonito no celular e no computador, com título na tag title, placar/estado quando fizer sentido e botão de recomeçar em jogos. Máximo de 450 linhas."
     : "Você é a Web, agente criadora de sites da Nova 2. Responda SOMENTE com um arquivo HTML completo e válido, sem explicações e sem blocos de código markdown. " +
-      "Site completo conforme o pedido: capa, seções, navegação por âncoras, botões funcionando (inclusive formulário que monta mensagem), CSS e JavaScript inline, sem bibliotecas, sem CDN, sem imagens externas, sem localStorage. " +
+      "Site completo conforme o pedido: capa, seções, navegação por âncoras, botões funcionando (inclusive formulário que monta mensagem), CSS e JavaScript inline, sem bibliotecas, sem CDN, sem imagens externas, sem localStorage e sem links para outros sites. " +
       "Em português brasileiro, bonito no celular e no computador, com título na tag title. Máximo de 450 linhas.";
   fetchAiText(system, "Pedido da pessoa: " + promptText, function (stage, progress) {
     setBusyStage(String(stage).replace("Pensando com IA", isApp ? "Programando com IA" : "Criando com IA")
@@ -8676,8 +9622,7 @@ function generateCustomCreation(agentId, promptText, fallback) {
     endBusy();
     addMessage(agentId, (isApp ? "App/jogo criado sob medida e funcionando! 📱" : "Site criado sob medida! 🌐") +
       " **" + title + "** — programado com IA exatamente conforme o seu comando: “" + promptText +
-      "”. Toque em “" + (isApp ? "Abrir app aqui" : "Abrir site aqui") +
-      "” para usar, teste todos os botões e baixe o HTML para guardar ou publicar.");
+      "”. Já abriu aqui dentro da Nova 2: teste todos os botões no cartão abaixo e baixe o HTML para guardar ou publicar.");
     addCreation({
       kind: fallback.kind, title: title, prompt: promptText,
       summary: "Criado sob medida com IA conforme o seu comando.",
@@ -8708,6 +9653,7 @@ function submit(text, agentOverride) {
   if (taskRunning) { showFeedback("A Equipe está executando uma tarefa agora. Aguarde o andamento terminar."); return false; }
   if (busyGuard()) return false;
   captureMemory(trimmed);
+  ensureAudioCtx();
   var chosen = agentOverride || state.agentId;
   learnFromUserText(trimmed, chosen);
   var result;
@@ -8752,8 +9698,8 @@ function submit(text, agentOverride) {
         html: result.creation.html || "", files: result.creation.files || null, source: "local"
       });
       showFeedback(result.creation.kind === "app"
-        ? "App pronto e funcionando! Toque em Abrir app aqui."
-        : "Site pronto! Toque em Abrir site aqui para ver.");
+        ? "App pronto, aberto e funcionando aqui dentro!"
+        : "Site pronto e aberto aqui dentro!");
     } else {
       renderTimeline(); renderNav(); syncComposer();
     }
@@ -8947,7 +9893,7 @@ function saveEdited(asVideo) {
       addMessage("iris", "Imagem editada salva! ✏️ **“" + creation.title + "”** (" +
         loaded.width + "×" + loaded.height + "). Baixe, compartilhe ou transforme em vídeo real com som.");
       var saved = addCreation(creation);
-      if (asVideo) setTimeout(function () { generateVideoFromImage(saved); }, 350);
+      if (asVideo) setTimeout(function () { openSpeechDialog(saved); }, 350);
     });
   });
 }
@@ -9542,7 +10488,76 @@ var YT_PIPED = [
   "https://pipedapi.r4fo.com",
   "https://api.piped.private.coffee"
 ];
-function searchYouTube(query) {
+
+/* Escolha do vídeo combina com o pedido: quem pede capivara quer o
+   animal de verdade, não gameplay de jogo de capivara. A busca é
+   refinada e os resultados são pontuados — gameplay/animação só entra
+   se a pessoa pedir jogo/desenho explicitamente. */
+function youtubeWantsGame(query) {
+  return /(gameplay|jogo|game|roblox|minecraft|fortnite|free ?fire|\bgta\b|playthrough|walkthrough|speedrun|simulador|tycoon|obby)/.test(norm(query));
+}
+function youtubeWantsAnimation(query) {
+  return /(desenho|animacao|anime|cartoon|filme infantil)/.test(norm(query));
+}
+var YT_ANIMALS = /(capivara|cachorro|gato|cavalo|elefante|leao|tigre|urso|panda|macaco|passaro|peixe|tubarao|baleia|tartaruga|coelho|raposa|lobo|onca|jacare|cobra|aguia|coruja|pinguim|girafa|zebra|hipopotamo|rinoceronte|animal|bicho|fauna)/;
+function youtubeRefinedQuery(query, film) {
+  var q = String(query || "").trim();
+  if (film || youtubeWantsGame(q)) return q;
+  var p = norm(q);
+  var refined = q;
+  if (YT_ANIMALS.test(p) && !/(de verdade|natureza|documentario|animal)/.test(p)) {
+    refined += " animal de verdade natureza";
+  }
+  if (!youtubeWantsAnimation(q)) {
+    refined += " -gameplay -jogo -game -roblox -minecraft -animacao -desenho";
+  } else {
+    refined += " -gameplay -jogo -game";
+  }
+  return refined;
+}
+function youtubeGameplayLike(result) {
+  var t = norm((result.title || "") + " " + (result.channel || ""));
+  return /(gameplay|roblox|minecraft|fortnite|free ?fire|\bgta\b|playthrough|walkthrough|speedrun|tycoon|obby|simulator|simulador de|jogo de|game\b|gaming|mods?\b|skin\b)/.test(t);
+}
+function rankYouTubeResults(results, query) {
+  var wantsGame = youtubeWantsGame(query);
+  var wantsAnim = youtubeWantsAnimation(query);
+  var tokens = norm(query).split(/[^a-z0-9]+/).filter(function (w) {
+    return w.length > 2 && !/^(video|youtube|sobre|para|com|uma|dos|das|que|ver|assistir)$/.test(w);
+  });
+  var seen = {};
+  var scored = [];
+  (results || []).forEach(function (r, idx) {
+    if (!r.videoId || seen[r.videoId]) return;
+    seen[r.videoId] = true;
+    var title = norm(r.title || "");
+    var channel = norm(r.channel || "");
+    var score = Math.max(0, 8 - idx);
+    tokens.forEach(function (tok) {
+      if (title.indexOf(tok) >= 0) score += 5;
+      if (channel.indexOf(tok) >= 0) score += 1;
+    });
+    if (tokens.length > 1 && title.indexOf(tokens.join(" ")) >= 0) score += 6;
+    var gameplay = youtubeGameplayLike(r);
+    if (gameplay && !wantsGame) score -= 40;
+    if (gameplay && wantsGame) score += 8;
+    if (!wantsAnim && /(animacao|desenho animado|cartoon|3d animation|animated)/.test(title)) score -= 18;
+    if (/(animal de verdade|de verdade|vida real|natureza|nature|wildlife|documentario|documentary|zoo|fazenda|floresta|rio\b|national geographic|animal planet|mundo animal)/.test(title + " " + channel)) score += 7;
+    if (r.duration && r.duration < 20) score -= 3;
+    if (r.duration && r.duration >= 60 && r.duration <= 3600) score += 2;
+    scored.push({ result: r, score: score, idx: idx, gameplay: gameplay });
+  });
+  scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+  var clean = scored.filter(function (x) { return wantsGame || !x.gameplay; });
+  var chosen = clean.length >= 3 ? clean : scored;
+  return chosen.map(function (x) {
+    x.result.gameplay = x.gameplay;
+    return x.result;
+  });
+}
+
+function searchYouTube(query, film) {
+  query = youtubeRefinedQuery(query, film);
   var attempts = [];
   YT_INVIDIOUS.forEach(function (base) {
     attempts.push(function () {
@@ -9583,6 +10598,7 @@ function searchYouTube(query) {
   return chain;
 }
 function youtubeCreation(results, query, film, filmTitle) {
+  results = film ? results : rankYouTubeResults(results, query);
   var first = results[0] || { videoId: "", title: film ? filmTitle : query, channel: "" };
   return {
     kind: "youtube", title: first.title, prompt: query,
@@ -9631,7 +10647,16 @@ function runYouTube(request) {
   startBusy("lupa", request.film
     ? "Lupa procurando trailer oficial e onde assistir legalmente…"
     : "Lupa pesquisando no YouTube…");
-  searchYouTube(query).then(function (results) {
+  searchYouTube(query, request.film).then(function (results) {
+    if (!request.film && results.length && youtubeGameplayLike(rankYouTubeResults(results, query)[0] || {}) &&
+        !youtubeWantsGame(query)) {
+      return searchYouTube(query + " animal de verdade natureza documentário", false)
+        .then(function (more) { return results.concat(more); })
+        .catch(function () { return results; });
+    }
+    return results;
+  }).then(function (results) {
+    results = request.film ? results : rankYouTubeResults(results, query);
     endBusy();
     if (request.film) {
       addMessage("lupa",
@@ -9640,9 +10665,11 @@ function runYouTube(request) {
         "ele aparece no botão de busca oficial do cartão; para saber em qual streaming está, toque em **Onde assistir legalmente**. " +
         "Se não houver fonte legal gratuita, é isso que eu te digo — sem site ilegal.");
     } else {
-      addMessage("lupa", "Achei no YouTube! ▶️ **" + results[0].title + "**" +
+      addMessage("lupa", "Achei no YouTube! ▶️ Escolhi o que combina com **“" + query + "”**: **" +
+        results[0].title + "**" +
         (results[0].channel ? " — canal " + results[0].channel : "") +
-        ". Assista aqui dentro ou toque em outro resultado do cartão para trocar de vídeo.");
+        (youtubeWantsGame(query) ? "" : " (evitei gameplay e desenho, porque você pediu o assunto de verdade)") +
+        ". Assista aqui dentro e, se não for esse, toque em **Trocar para este** em outra opção do cartão.");
     }
     addCreation(youtubeCreation(results, query, request.film, request.title));
     showFeedback(request.film ? "Trailer pronto. Veja também onde assistir legalmente."
@@ -9832,6 +10859,94 @@ function deliverAnalysis(analysis, promptText) {
   });
   showFeedback("Análise pronta! Veja o relatório ou recrie uma versão própria.", 8000);
 }
+
+/* Jogo famoso pedido em engenharia reversa: explica o conceito, não
+   copia código/artes/marca protegidos e já cria e abre aqui dentro uma
+   versão original jogável parecida no conceito — sem só oferecer. */
+function famousGameOf(p) {
+  var table = [
+    [/minecraft|mine ?craft/, "Minecraft", "block"],
+    [/roblox/, "Roblox", "block"],
+    [/terraria/, "Terraria", "block"],
+    [/fortnite/, "Fortnite", "battle"],
+    [/free ?fire/, "Free Fire", "battle"],
+    [/valorant/, "Valorant", "battle"],
+    [/counter[- ]?strike|\bcs2\b/, "Counter-Strike", "battle"],
+    [/call of duty|\bcod\b/, "Call of Duty", "battle"],
+    [/\bgta\b|grand theft auto/, "GTA", "battle"],
+    [/pokemon/, "Pokémon", "rpg"],
+    [/mario/, "Mario", "platform"],
+    [/sonic/, "Sonic", "platform"],
+    [/fifa|ea sports fc/, "FIFA", "soccer"],
+    [/candy crush/, "Candy Crush", "puzzle"],
+    [/angry birds/, "Angry Birds", "puzzle"],
+    [/among us/, "Among Us", "puzzle"],
+    [/clash royale|clash of clans/, "Clash Royale", "battle"],
+    [/league of legends|\blol\b/, "League of Legends", "battle"],
+    [/the sims/, "The Sims", "life"],
+    [/stardew/, "Stardew Valley", "life"],
+    [/zelda/, "Zelda", "rpg"]
+  ];
+  for (var i = 0; i < table.length; i++) {
+    if (table[i][0].test(p)) return { name: table[i][1], kind: table[i][2] };
+  }
+  return null;
+}
+function famousConceptText(famous) {
+  if (famous.kind === "block") {
+    return "O conceito por trás é um **mundo feito de blocos**: o terreno é uma grade de cubos, " +
+      "o personagem anda e pula com física simples (gravidade e colisão com os blocos), " +
+      "quebrar remove um cubo da grade e guarda no inventário, e colocar põe um cubo de volta no mundo. " +
+      "É esse ciclo — explorar, quebrar, coletar e construir — que faz o jogo funcionar.";
+  }
+  var concepts = {
+    battle: "O conceito é entrar numa arena, se mover, mirar e vencer os oponentes com reflexo e estratégia, em partidas rápidas com placar.",
+    rpg: "O conceito é explorar, encontrar criaturas/personagens, batalhar por turnos ou em tempo real, ganhar experiência e ficar mais forte.",
+    platform: "O conceito é correr e pular por fases, desviar de obstáculos e inimigos, coletar itens e chegar ao fim de cada fase.",
+    soccer: "O conceito é controlar o time/jogador, passar, chutar e marcar mais gols que o adversário dentro do tempo da partida.",
+    puzzle: "O conceito é resolver desafios curtos combinando peças ou mirando com precisão, com pontos, fases e dificuldade crescente.",
+    life: "O conceito é cuidar de um personagem/lugar no dia a dia: construir, organizar, plantar, trabalhar e ver tudo evoluir."
+  };
+  return concepts[famous.kind] || "O conceito é um ciclo de jogo simples e viciante: agir, ganhar pontos, avançar de fase e tentar de novo melhor.";
+}
+function deliverFamousGameReverse(text, famous, inTask) {
+  var explanation =
+    "Engenharia reversa do **" + famous.name + "** — sem copiar o original: " +
+    famousConceptText(famous) + "\n\n" +
+    "Eu **não copio código, artes, sons nem a marca** de jogo protegido. Em vez de só oferecer, " +
+    "já criei uma **versão original jogável**, parecida no conceito, e ela **já abriu aqui dentro da Nova 2** no cartão abaixo — " +
+    "sem link para outro site. Dá para jogar agora e baixar o HTML no cartão.";
+  if (famous.kind === "block") {
+    var game = genBlockWorldGame();
+    if (!inTask) addMessage("reverso", explanation +
+      "\n\n**Mundo de Blocos da Nova:** ande com **A/D, setas ou botões**, pule com **W/espaço ou ⬆**, " +
+      "clique/toque num bloco para **quebrar**, botão direito ou modo **Colocar** para pôr o bloco do inventário (teclas 1 a 7 trocam o bloco). Construa o que quiser!");
+    addCreation({ kind: "app", title: game.title, prompt: text, summary: game.summary,
+      html: game.html, source: "local" });
+    if (!inTask) showFeedback("Versão original jogável aberta aqui dentro! Ande, pule, quebre e coloque blocos.", 9000);
+    return;
+  }
+  var fallbackPrompt = {
+    battle: "Crie um jogo de batalha em arena completo",
+    rpg: "Crie um jogo de batalha rpg completo",
+    platform: "Crie um jogo de corrida completo",
+    soccer: "Crie um jogo de pênalti de futebol completo",
+    puzzle: "Crie um jogo 2048 completo",
+    life: "Crie um app de hábitos completo"
+  }[famous.kind] || "Crie um jogo da cobrinha completo";
+  var fallback = genApp(fallbackPrompt);
+  var fallbackCreation = { kind: "app", title: fallback.title, prompt: text,
+    summary: fallback.summary, html: fallback.html, source: "local" };
+  if (inTask) { addCreation(fallbackCreation); return; }
+  addMessage("reverso", explanation);
+  generateCustomCreation("dev",
+    "Crie um jogo original e completo, jogável no celular e no PC, inspirado apenas no conceito de " +
+    famous.name + " (" + famousConceptText(famous).replace(/\*\*/g, "") + "). " +
+    "Não copie código, artes, sons, nomes nem marca do jogo original: personagens, visual e textos próprios. " +
+    "Controles na tela para celular e teclado para PC, placar e botão de recomeçar.",
+    fallbackCreation);
+}
+
 function runReverse(text) {
   var p = norm(text);
   if (harmfulReverseIntent(p)) {
@@ -9841,6 +10956,8 @@ function runReverse(text) {
     renderTimeline(); renderNav(); syncComposer();
     return;
   }
+  var famous = famousGameOf(p);
+  if (famous) { deliverFamousGameReverse(text, famous, false); return; }
   var urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
   if (urlMatch && !looksLikeCode(text)) {
     var url = urlMatch[0].replace(/[.,;!?)]+$/, "");
@@ -10066,8 +11183,7 @@ function switchProfile(idRaw) {
     if (state.conversations[i].id === state.profile.currentConversationId) current = state.conversations[i];
   }
   loadConversation(current || state.conversations[0]);
-  state.internetAllowed = !!state.profile.internetDefault;
-  $("internet-perm").checked = state.internetAllowed;
+  setInternetAllowed(!!state.profile.internetDefault, false);
   stopSpeech();
   renderChips();
   renderSuggestions();
@@ -11494,7 +12610,8 @@ function detectSpecialIntent(text, chosenAgent) {
       /(sistema operacional|bootloader)/.test(p))) {
     return { agent: "dev", special: { type: "os" } };
   }
-  var generatingVideo = /(gere|gera|gerar|crie|cria|criar|faca|faz|fazer|anime|produza).{0,24}(video|animacao|clipe)/.test(p);
+  var generatingVideo = /(gere|gera|gerar|crie|cria|criar|faca|faz|fazer|anime|produza|monte|monta).{0,40}(video|animacao|clipe|personagem|avatar|mascote|boneco|app|jogo|site|imagem)/.test(p) ||
+    !!speechIntentOf(text);
   var wantsFilm = !generatingVideo &&
     (/(assistir|ver|quero ver).{0,30}(filme|serie)/.test(p) ||
      /(filme|serie).{0,30}(completo|gratis|online|dublado|legendado|assistir)/.test(p) ||
@@ -11506,7 +12623,7 @@ function detectSpecialIntent(text, chosenAgent) {
   }
   var wantsYouTube = !generatingVideo &&
     (/(youtube|\byt\b)/.test(p) ||
-     /(pesquise|procure|busque|mostre|traga|encontre).{0,30}(video|clipe)/.test(p) ||
+     /(pesquise|procure|busque|traga|encontre).{0,30}(video|clipe)/.test(p) ||
      /(assistir|ver|ouvir).{0,24}(video|clipe)/.test(p));
   if (wantsYouTube) {
     return { agent: "lupa", special: { type: "youtube",
@@ -11538,7 +12655,10 @@ function detectSpecialIntent(text, chosenAgent) {
     return { agent: "som", special: { type: "music",
       sung: /(cantada|cante|cantar|com letra|letra)/.test(p) } };
   }
-  var wantsReverse = looksLikeCode(text) ||
+  var wantsReverse = (!!famousGameOf(p) &&
+      (/(engenharia reversa|recria|recriar|recriacao|copia|copiar|igual|parecido|versao|clone|tipo)/.test(p) ||
+       chosenAgent === "reverso")) ||
+    looksLikeCode(text) ||
     /(engenharia reversa|descompil|analise|analisar|explica|explicar|como funciona|recriar|recria).{0,40}(codigo|site|app|aplicativo|arquivo|programa|sistema|pagina|https?:)/.test(p) ||
     /(codigo|site|app|arquivo).{0,30}(engenharia reversa|analise|como funciona)/.test(p);
   if (wantsReverse || chosenAgent === "reverso") {
@@ -13662,6 +14782,7 @@ function init() {
       setTimeout(function () { $("draft").focus(); }, 60);
     }
   });
+  initSpeechDialog();
   $("ed-save").addEventListener("click", function () { saveEdited(false); });
   $("ed-video").addEventListener("click", function () { saveEdited(true); });
   $("ed-download").addEventListener("click", function () {
@@ -13823,7 +14944,7 @@ function init() {
         else if (retry.videoPrompt) generateVideoFromPrompt(retry.videoPrompt);
         else if (retry.videoImageId) {
           var imgC = creationById(retry.videoImageId);
-          if (imgC) generateVideoFromImage(imgC);
+          if (imgC) generateVideoFromImage(imgC, retry.speechPhrase || "");
         }
         else if (retry.research) runResearch(retry.agentId, retry.text, retry.fallbackText);
         else runAiText(retry.agentId, retry.text, retry.fallbackText);
@@ -13875,10 +14996,7 @@ function init() {
 
   /* Permissão de internet + voz feminina */
   $("internet-perm").addEventListener("change", function (e) {
-    state.internetAllowed = !!e.target.checked;
-    showFeedback(state.internetAllowed
-      ? "Permissão ligada: os agentes podem pesquisar na internet e trazer fontes."
-      : "Permissão desligada: os agentes não pesquisam na internet e vão avisar.", 7000);
+    setInternetAllowed(!!e.target.checked, true);
   });
   $("voice-pause").addEventListener("click", toggleSpeechPause);
   $("voice-stop").addEventListener("click", stopSpeech);
@@ -13901,8 +15019,7 @@ function init() {
   initCallMode();
   initClock();
   if (state.profile) {
-    state.internetAllowed = !!state.profile.internetDefault;
-    $("internet-perm").checked = state.internetAllowed;
+    setInternetAllowed(!!state.profile.internetDefault, false);
     if (state.profile.name) state.memory.name = state.profile.name;
   }
   renderChips();
