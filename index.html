@@ -608,6 +608,7 @@
   .limits summary{cursor:pointer;font-weight:700;color:var(--text);font-size:14px}
   .limits ul{margin:8px 0 4px;padding-left:18px}
   .limits li{margin:4px 0}
+  body.map-open .feedback{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px))}
   .feedback{pointer-events:none;position:fixed;left:16px;right:16px;bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:90;max-width:560px;margin:0 auto;border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
   .agent-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
   .agent-actions .agent-cta{margin-top:0}
@@ -755,7 +756,7 @@
   #map-canvas{height:430px;width:100%;background:var(--surface-alt)}
   @media (max-width:560px){#map-canvas{height:360px}}
   .map-fallback{padding:58px 20px 20px;line-height:1.6}
-  .map-rain{position:absolute;inset:0;pointer-events:none;z-index:5;background-image:repeating-linear-gradient(105deg,transparent 0 14px,rgba(147,197,253,.55) 14px 15px,transparent 15px 30px);animation:rainFall .45s linear infinite}
+  .map-rain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.30;background-image:repeating-linear-gradient(105deg,transparent 0 26px,rgba(147,197,253,.5) 26px 27px,transparent 27px 54px);animation:rainFall .8s linear infinite}
   @keyframes rainFall{from{background-position:0 -60px}to{background-position:-18px 60px}}
   @media (prefers-reduced-motion:reduce){.map-rain{animation:none}}
   .map-rain-badge{position:absolute;left:12px;top:12px;z-index:6;background:rgba(20,26,51,.88);color:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;max-width:calc(100% - 24px)}
@@ -768,9 +769,9 @@
   .map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:560px){.map-grid{grid-template-columns:1fr}}
   .map-field{position:relative}
-  .map-suggest{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:6px;
+  .map-suggest{position:relative;z-index:2;margin-top:6px;
     background:var(--surface);border:1px solid var(--border);border-radius:16px;
-    box-shadow:0 18px 44px rgba(10,14,35,.28);overflow:hidden;max-height:320px;overflow-y:auto}
+    box-shadow:0 10px 28px rgba(10,14,35,.16);overflow:hidden;max-height:264px;overflow-y:auto}
   .map-suggest[hidden]{display:none}
   .map-suggest-item{display:block;width:100%;text-align:left;background:none;border:0;
     border-top:1px solid var(--border);padding:12px 14px;font:inherit;color:var(--text);
@@ -892,6 +893,78 @@
     color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 11px;
     font-weight:800;font-size:12.5px;min-height:40px;backdrop-filter:blur(4px);opacity:.94}
   .map-rain-badge{top:62px}
+
+  /* Ícones tocáveis de estabelecimentos + cartão do lugar */
+  .map-poi-icon{display:flex;flex-direction:column;align-items:center;gap:1px;
+    transform:translateY(2px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .map-poi-icon .poi-bubble{width:38px;height:38px;border-radius:999px;background:#fff;
+    border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    font-size:19px;line-height:1;box-shadow:0 4px 14px rgba(10,14,35,.35)}
+  .map-poi-icon .poi-name{max-width:96px;background:rgba(255,255,255,.94);color:#141a33;
+    border-radius:7px;padding:1px 5px;font-size:10.5px;font-weight:700;line-height:1.25;
+    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    box-shadow:0 2px 8px rgba(10,14,35,.22)}
+  .map-poi-icon.selected .poi-bubble{width:46px;height:46px;font-size:23px;
+    border-color:#f59e0b;background:#fff7e0}
+  .map-poi-icon.selected .poi-name{white-space:normal;max-width:130px}
+  .map-main-pin{display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+  .map-main-pin .poi-name{max-width:150px;background:rgba(20,26,51,.92);color:#fff;
+    border-radius:8px;padding:2px 7px;font-size:11.5px;font-weight:800;line-height:1.3;
+    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map-poi-card{position:absolute;left:10px;bottom:10px;z-index:9;width:min(430px,calc(100% - 20px));
+    max-height:min(76%,640px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    background:var(--surface);color:var(--text);border:1px solid var(--border);
+    border-radius:20px;box-shadow:0 18px 48px rgba(10,14,35,.38)}
+  .map-poi-card[hidden]{display:none}
+  .poi-photo{position:relative;background:#0b1026}
+  .poi-photo img{display:block;width:100%;height:190px;object-fit:cover}
+  .poi-photo .poi-photo-tag{position:absolute;left:10px;bottom:10px;background:rgba(10,14,35,.88);
+    color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;max-width:calc(100% - 20px)}
+  .poi-photo-empty{height:104px;display:flex;align-items:center;justify-content:center;
+    font-size:44px;background:var(--surface-alt)}
+  .poi-card-body{padding:14px 16px 16px}
+  .poi-card-head{display:flex;gap:10px;align-items:flex-start}
+  .poi-card-head h4{margin:0;font-size:20px;line-height:1.2;flex:1;min-width:0}
+  .poi-close{flex-shrink:0;width:42px;height:42px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface-alt);font-weight:900;font-size:16px}
+  .poi-cat{margin:4px 0 0;color:var(--dim);font-weight:700;font-size:14px}
+  .poi-desc{margin:10px 0 0;line-height:1.6;font-size:15px}
+  .poi-rows{margin:12px 0 0;display:grid;gap:7px;font-size:14.5px;line-height:1.5}
+  .poi-rows div{display:flex;gap:8px}
+  .poi-rows dt{flex:0 0 108px;font-weight:800;color:var(--dim)}
+  .poi-rows dd{margin:0;min-width:0;overflow-wrap:anywhere}
+  .poi-rows a{color:var(--accent);font-weight:700}
+  .poi-open{font-weight:800}
+  .poi-open.on{color:#047857}.poi-open.off{color:#b91c1c}
+  .poi-source{margin:12px 0 0;font-size:12.5px;color:var(--dim);line-height:1.55}
+  .poi-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .poi-actions .chip-btn{min-height:46px;padding:10px 15px;font-weight:700;text-decoration:none}
+  @media (max-width:560px){
+    .map-poi-card{left:6px;right:6px;bottom:6px;width:auto;max-height:68%}
+    .poi-photo img{height:168px}
+    .poi-rows dt{flex-basis:92px}
+  }
+  /* Filtros + lista de lugares perto */
+  .map-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .map-filters select{border:1px solid var(--border);background:var(--surface);color:var(--text);
+    border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;min-height:46px}
+  .map-filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .map-near-list{display:grid;gap:9px;margin-top:12px}
+  @media (min-width:760px){.map-near-list{grid-template-columns:1fr 1fr}}
+  .map-near-item{display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    border-radius:16px;padding:9px 12px 9px 9px;min-height:72px}
+  .map-near-item img,.map-near-item .near-ico{width:58px;height:58px;border-radius:12px;
+    object-fit:cover;flex-shrink:0;background:var(--surface-alt)}
+  .map-near-item .near-ico{display:flex;align-items:center;justify-content:center;font-size:27px}
+  .map-near-item .near-meta{min-width:0;flex:1}
+  .map-near-item strong{display:block;font-size:15.5px;line-height:1.3}
+  .map-near-item span{display:block;color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
+  .map-mode-times{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .map-mode-times .mode-time{border:1px solid var(--border);background:var(--surface-alt);
+    border-radius:14px;padding:9px 13px;font-size:14px;line-height:1.4}
+  .map-mode-times .mode-time strong{display:block;font-size:16px}
+  .map-mode-times .mode-time.current{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent)}
   .street-view{border-radius:20px}
   /* Foto no tamanho máximo sem corte e sem faixa borrada em cima/baixo:
      o palco acompanha a proporção da foto (16/9 típico) e usa a largura
@@ -952,10 +1025,14 @@
     border-color:rgba(255,255,255,.4)}
   .street-deadend-infull .chip-btn.solid{background:var(--accent);
     color:var(--on-accent);border-color:transparent}
-  .street-brightness{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  .street-brightness{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;
     padding:12px 14px 0;font-size:14px;font-weight:700}
-  .street-brightness input[type=range]{flex:1 1 150px;min-width:130px;
+  .street-brightness label{white-space:nowrap}
+  .street-brightness input[type=range]{width:100%;min-width:0;margin:0;
     accent-color:var(--accent);min-height:40px}
+  .street-brightness .bright-note{grid-column:1/-1}
+  @media (max-width:560px){.street-brightness{grid-template-columns:minmax(0,1fr) auto}
+    .street-brightness label{grid-column:1/-1}}
   .street-brightness .bright-note{color:var(--dim);font-weight:600;font-size:13.5px}
   @media (prefers-reduced-motion:reduce){
     .street-photo,.street-photo-wrap{transition:none}
@@ -2123,13 +2200,32 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶ Tela cheia</button>
           <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
           <div class="map-rain-badge" id="map-rain-badge" hidden></div>
+          <article class="map-poi-card" id="map-poi-card" hidden aria-live="polite"></article>
         </div>
         <div class="map-modes" role="group" aria-label="Modo de ver o mapa">
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-full-mode">⛶ Mapa em tela cheia</button>
         </div>
+        <div class="map-filters" role="group" aria-label="Filtrar lugares do mapa">
+          <button type="button" class="chip-btn map-filter-btn" id="map-filter-open" aria-pressed="false">Aberto agora</button>
+          <select id="map-filter-cat" aria-label="Categoria do lugar">
+            <option value="">Todas as categorias</option>
+            <option value="comida">🍽️ Comida e bebida</option>
+            <option value="compras">🛒 Compras</option>
+            <option value="saude">🏥 Saúde</option>
+            <option value="servicos">🏦 Serviços e bancos</option>
+            <option value="transporte">🚇 Transporte</option>
+            <option value="lazer">🎭 Lazer e cultura</option>
+            <option value="educacao">🎓 Educação</option>
+          </select>
+          <button type="button" class="chip-btn map-filter-btn" id="map-filter-rated" aria-pressed="false">Com nota/preço na fonte</button>
+          <button type="button" class="chip-btn" id="map-search-area">🔎 Pesquisar nesta área</button>
+        </div>
+        <p class="hint" id="map-poi-hint">Toque num <strong>ícone de estabelecimento</strong> no mapa (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo, sem sair do mapa.</p>
+        <div class="map-near-list" id="map-near-list" aria-label="Lugares perto do ponto do mapa"></div>
         <div class="panel-actions">
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
           <button type="button" class="chip-btn" id="map-rotate-right" hidden>Girar ⟳</button>
@@ -2147,7 +2243,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <p class="hint">Fontes gratuitas: ícones e dados dos estabelecimentos do OpenStreetMap, foto do lugar da Wikipédia/Wikimedia quando houver (senão, foto real da rua em frente, rotulada), busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
       </section>
 
 
@@ -13370,6 +13466,7 @@ function setTab(tab) {
   $("view-publicidade").hidden = tab !== "publicidade";
   $("view-criacoes").hidden = tab !== "criacoes";
   $("view-mapa").hidden = tab !== "mapa";
+  document.body.classList.toggle("map-open", tab === "mapa");
   $("view-perfil").hidden = tab !== "perfil";
   $("view-gemini").hidden = tab !== "gemini";
   FN_TABS.forEach(function (id) { $("view-" + id).hidden = tab !== id; });
@@ -22290,9 +22387,11 @@ function streetPhotoScore(p) {
   /* Nitidez da foto inicial pesa pouco aqui: quem decide é a nitidez
      medida da sequência inteira (streetEvaluateSequences). */
   if (p._sharp != null) {
-    if (p._sharp < 0.012) score += 95;
-    else if (p._sharp < 0.017) score += 45;
-    else if (p._sharp > 0.038) score -= 30;
+    if (p._sharp < 0.020) score += 190;
+    else if (p._sharp < 0.028) score += 110;
+    else if (p._sharp < 0.038) score += 45;
+    else if (p._sharp > 0.055) score -= 55;
+    else if (p._sharp > 0.045) score -= 25;
   }
   if (p._tilt != null && p._tiltConf > 0.16) {
     var tiltAbs = Math.abs(p._tilt);
@@ -22784,17 +22883,20 @@ function streetEvaluateSequences(candidates, place) {
           else if (q.firstStep > 16) score += 38;
         }
         if (q.medianSharp != null) {
-          if (q.medianSharp < 0.012) score += 130;
-          else if (q.medianSharp < 0.017) score += 65;
-          else if (q.medianSharp < 0.024) score += 22;
-          else if (q.medianSharp > 0.038) score -= 45;
-          else if (q.medianSharp > 0.032) score -= 25;
+          /* Sequência borrada perde feio: preferimos a realmente
+             nítida, mesmo um pouco mais longe da fachada. */
+          if (q.medianSharp < 0.020) score += 300;
+          else if (q.medianSharp < 0.028) score += 170;
+          else if (q.medianSharp < 0.038) score += 70;
+          else if (q.medianSharp > 0.055) score -= 80;
+          else if (q.medianSharp > 0.045) score -= 40;
         }
         if (q.darkShare > 0.4) score += 140;
         else if (q.darkShare > 0.2) score += 55;
         if (q.walkLength < 5) score += 45;
         /* Fachada primeiro: longe do ponto não vence perto dele. */
-        if (cand.dist > 85 && nearestDist <= 65) score += 90;
+        if (cand.dist > 75 && nearestDist <= 70) score += 230;
+        else if (cand.dist > 60 && nearestDist <= 45) score += 120;
         cand._seqQuality = q;
         return { candidate: cand, walk: walk, quality: q, score: score };
       });
@@ -22805,6 +22907,46 @@ function streetEvaluateSequences(candidates, place) {
     ok.sort(function (a, b) { return a.score - b.score; });
     return ok[0];
   });
+}
+/* Dentro do trajeto escolhido, abre na foto que realmente está em
+   frente ao lugar (não a 84 m sem fachada) e orienta o andar para
+   a frente ir em direção ao lugar, não se afastando dele. */
+function streetOrientWalk(walk, place) {
+  if (!walk || !walk.photos || !walk.photos.length || !place) return walk;
+  var photos = walk.photos;
+  function startScore(ph) {
+    var score = ph.dist != null ? ph.dist
+      : haversineKm(place, ph) * 1000;
+    if (ph.faceDiff != null && !ph.pano) {
+      if (ph.faceDiff > 120) score += 90;
+      else if (ph.faceDiff > 80) score += 40;
+      else if (ph.faceDiff < 45) score -= 25;
+    }
+    if (ph.tunnelRoad) score += 500;
+    if (ph._lum != null && ph._lum < 0.18) score += 160;
+    if (ph.sameRoadAsPlace) score -= 30;
+    return score;
+  }
+  var bestIdx = walk.index, bestScore = startScore(photos[walk.index]);
+  photos.forEach(function (ph, idx) {
+    var dist = ph.dist != null ? ph.dist : haversineKm(place, ph) * 1000;
+    if (dist > 110) return;
+    var score = startScore(ph);
+    if (score < bestScore - 12) { bestScore = score; bestIdx = idx; }
+  });
+  walk.index = bestIdx;
+  var cur = photos[walk.index];
+  var next = photos[walk.index + 1], prev = photos[walk.index - 1];
+  if (next && prev) {
+    var dNext = haversineKm(place, next) * 1000;
+    var dPrev = haversineKm(place, prev) * 1000;
+    var dCur = haversineKm(place, cur) * 1000;
+    if (dCur > 35 && dNext > dCur + 8 && dPrev < dCur - 8) {
+      walk.photos = photos.slice().reverse();
+      walk.index = walk.photos.length - 1 - walk.index;
+    }
+  }
+  return walk;
 }
 function streetTargets() {
   var targets = [];
@@ -22893,6 +23035,13 @@ function streetPhotoAddress(photo) {
     .then(function (j) {
       var a = (j && j.address) || {};
       var street = [a.road, a.house_number].filter(Boolean).join(", ");
+      /* Coerência: se o endereço reverso cai na transversal do
+         cruzamento, quem manda é a rua calculada da foto — a mesma
+         do aviso de mudança de rua e da legenda. */
+      if (photo.roadName && a.road &&
+          streetRoadNameKey(a.road) !== streetRoadNameKey(photo.roadName)) {
+        street = photo.roadName;
+      }
       var text = [street, a.suburb || a.neighbourhood,
         a.city || a.town || a.municipality].filter(Boolean).join(" · ");
       streetState.addressCache[key] = text;
@@ -23279,30 +23428,41 @@ function streetStepWarning(from, to, prev, after) {
 }
 
 
-function streetSharpLabel(sharp) {
+function streetSharpLabel(sharp, photo) {
   if (sharp == null) return "";
-  if (sharp >= 0.032) return "nítida";
-  if (sharp >= 0.024) return "boa";
-  if (sharp >= 0.017) return "um pouco borrada";
-  return "borrada na fonte";
+  /* Recalibrado pelo teste real: foto visivelmente borrada media
+     ~0,024–0,032 e ganhava selo "boa". Agora "boa" exige bem mais,
+     e resolução curta para a tela derruba o selo também. */
+  var effective = sharp;
+  var stageW = (typeof streetState !== "undefined" && streetState.stageCssWidth) || 0;
+  var dpr = window.devicePixelRatio || 1;
+  var sourceW = photo && (photo.displayWidth || photo.declaredWidth || photo.width);
+  if (sourceW && stageW) {
+    effective = sharp * Math.min(1, sourceW / (stageW * dpr));
+  }
+  if (effective >= 0.055) return "nítida";
+  if (effective >= 0.045) return "boa";
+  if (effective >= 0.034) return "regular (um pouco borrada)";
+  if (effective >= 0.026) return "borrada";
+  return "bem borrada na fonte";
 }
 function streetQualityText(photo) {
   var parts = [];
   if (photo && photo._sharp != null) {
     parts.push("Nitidez medida desta foto: " +
-      streetSharpLabel(photo._sharp) + ".");
+      streetSharpLabel(photo._sharp, photo) + ".");
   }
   var q = streetState.seqQuality;
   if (q && q.medianStep != null) {
     parts.push("Neste trajeto, o passo típico entre fotos é de cerca de " +
       fmtDistance(q.medianStep) +
       (q.medianSharp != null
-        ? " e a nitidez típica é " + streetSharpLabel(q.medianSharp)
+        ? " e a nitidez típica é " + streetSharpLabel(q.medianSharp, photo)
         : "") + ".");
   }
   var stageW = streetState.stageCssWidth || 0;
   var dpr = window.devicePixelRatio || 1;
-  var beyondSharp = photo && ((photo._sharp != null && photo._sharp < 0.017) ||
+  var beyondSharp = photo && ((photo._sharp != null && photo._sharp < 0.038) ||
     (photo.displayWidth && stageW && photo.displayWidth < stageW * dpr * 0.9));
   if (beyondSharp) {
     parts.push("Ampliar além do tamanho nítido só borra mais: esse é o " +
@@ -23334,18 +23494,18 @@ function streetMaxZoomFor(photo, displayedCssWidth) {
   var sourceW = photo.displayWidth || photo.declaredWidth || photo.width || 0;
   var pixelScale = sourceW ? sourceW / (w * dpr) : 1.8;
   var sharpFactor = photo._sharp == null ? 1
-    : photo._sharp < 0.014 ? 0.72
-    : photo._sharp < 0.017 ? 0.85
-    : photo._sharp < 0.024 ? 0.95 : 1.1;
+    : photo._sharp < 0.026 ? 0.66
+    : photo._sharp < 0.034 ? 0.78
+    : photo._sharp < 0.045 ? 0.90 : 1.1;
   return Math.max(1.6, Math.min(4, pixelScale * 1.25 * sharpFactor));
 }
 function streetStageCapPx(photo) {
   if (!photo || photo.pano || !photo.displayWidth) return 0;
   var dpr = window.devicePixelRatio || 1;
   var factor = photo._sharp == null ? 1.02
-    : photo._sharp < 0.014 ? 0.62
-    : photo._sharp < 0.017 ? 0.76
-    : photo._sharp < 0.024 ? 0.90 : 1.05;
+    : photo._sharp < 0.026 ? 0.58
+    : photo._sharp < 0.034 ? 0.72
+    : photo._sharp < 0.045 ? 0.88 : 1.05;
   return Math.max(520, Math.round(photo.displayWidth / dpr * factor));
 }
 
@@ -23553,6 +23713,9 @@ function renderStreetView(message) {
       "<br>Teclado: <strong>↑</strong> anda · <strong>↓</strong> volta · <strong>← →</strong> gira · " +
       "<strong>+ −</strong> zoom. No celular, toque no chão para andar e toque com dois dedos para voltar. " +
       "Os botões abaixo são só reserva." +
+      (photo.roadName
+        ? "<br><strong>Rua desta foto:</strong> " + esc(photo.roadName)
+        : "") +
       '<span id="street-photo-address"></span>' +
       (walked >= 15 ? "<br>Você andou " + fmtDistance(walked) +
         " desde a foto inicial, foto a foto, em ordem." : "") +
@@ -23583,6 +23746,10 @@ function renderStreetView(message) {
       '<button type="button" class="chip-btn" id="street-back-point">📍 Voltar ao ponto</button>' +
       '<button type="button" class="chip-btn" id="street-newest">🕐 Trajeto mais novo</button>' +
       '<button type="button" class="chip-btn" id="street-nearest">📍 Trajeto mais perto</button>' +
+      '<button type="button" class="chip-btn" id="street-zoom-lock" aria-pressed="' +
+      (streetState.zoomLocked ? "true" : "false") + '">' +
+      (streetState.zoomLocked ? "🔒 Zoom travado (anda com zoom)" : "🔓 Travar zoom ao andar") +
+      "</button>" +
       '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
       "</div>";
   } else {
@@ -23727,6 +23894,7 @@ function renderStreetView(message) {
   var backPoint = $("street-back-point");
   if (backPoint) backPoint.addEventListener("click", function () {
     streetState.index = streetState.startIndex;
+    streetState.brightness = null;
     streetState.keepView = false;
     streetState.enterZoom = 0;
     streetState.view = { scale: 1, x: 0, y: 0 };
@@ -23744,6 +23912,17 @@ function renderStreetView(message) {
       "aproximado do lugar e da foto.", 5000);
   });
   maybePrefetchStreetExtension();
+  var zoomLockBtn = $("street-zoom-lock");
+  if (zoomLockBtn) zoomLockBtn.addEventListener("click", function () {
+    streetState.zoomLocked = !streetState.zoomLocked;
+    zoomLockBtn.setAttribute("aria-pressed",
+      streetState.zoomLocked ? "true" : "false");
+    zoomLockBtn.textContent = streetState.zoomLocked
+      ? "🔒 Zoom travado (anda com zoom)" : "🔓 Travar zoom ao andar";
+    showFeedback(streetState.zoomLocked
+      ? "Zoom travado: ao andar, a foto continua com o zoom que você deu."
+      : "Zoom destravado: ao andar, volta à foto inteira, sem corte.", 6000);
+  });
   var newestBtn = $("street-newest"), nearestBtn = $("street-nearest");
   if (newestBtn) newestBtn.addEventListener("click", function () {
     switchStreetStart(streetState.candidates.slice().sort(function (a, b) {
@@ -24254,8 +24433,8 @@ function streetContinuationCandidates(dir) {
           if (streetIsDarkPhoto(cand) && !streetIsDarkPhoto(end)) {
             item.score += 260;
           }
-          if (cand._sharp != null && cand._sharp < 0.008) item.score += 90;
-          else if (cand._sharp != null && cand._sharp > 0.024) {
+          if (cand._sharp != null && cand._sharp < 0.026) item.score += 140;
+          else if (cand._sharp != null && cand._sharp > 0.045) {
             item.score -= 35;
           }
           var endRoad = streetRoadNameKey(end.roadName || "");
@@ -24615,7 +24794,16 @@ function goStreet(delta, opts) {
     streetState.index = target;
     streetState.deadEnd = 0;
     streetState.prefetchChain = 0;
-    streetState.view.scale = baseScale;
+    if (streetState.zoomLocked) {
+      streetState.view.scale = baseScale;
+    } else {
+      /* Andou: volta à foto inteira, zoom normal, sem corte —
+         zoom só continua se a pessoa travar no botão 🔒. */
+      var panoX = streetState.photos[target] &&
+        streetState.photos[target].pano ? streetState.view.x : 0;
+      streetState.view = { scale: 1, x: panoX, y: 0 };
+    }
+    streetState.brightness = null;
     if (gapNotice) {
       streetState.joinNotice = gapNotice;
       if (streetState.pendingJoin &&
@@ -24629,10 +24817,11 @@ function goStreet(delta, opts) {
     } else {
       streetState.joinNotice = "";
     }
-    streetState.keepView = true;
+    streetState.keepView = !!streetState.zoomLocked;
     streetState.aheadKey = "";
     streetResetBrightnessFor(streetState.photos[target]);
-    streetState.enterZoom = reduced ? 0 : (delta > 0 ? 1.10 : 0.95);
+    streetState.enterZoom = reduced || !streetState.zoomLocked
+      ? 0 : (delta > 0 ? 1.10 : 0.95);
     streetState.refocus = true;
     streetState.walkedOnce = true;
     renderStreetView();
@@ -24699,8 +24888,9 @@ function switchStreetStart(candidate, label) {
   streetState.view = { scale: 1, x: 0, y: 0 };
   streetState.viewFor = "";
   streetState.aheadKey = "";
-  loadStreetWalk(candidate, streetState.place).then(function (walk) {
+  loadStreetWalk(candidate, streetState.place).then(function (rawWalk) {
     if (requestId !== streetState.requestId || !streetState.open) return;
+    var walk = streetOrientWalk(rawWalk, streetState.place);
     streetState.photos = walk.photos;
     streetState.index = walk.index;
     streetState.startIndex = walk.index;
@@ -24743,6 +24933,8 @@ function openStreetView(place, label, scroll) {
   streetState.photoAspect = 0;
   streetState.view = { scale: 1, x: 0, y: 0 };
   streetState.viewFor = "";
+  streetState.brightness = null;
+  streetState.zoomLocked = false;
   streetState.seqQuality = null;
   streetState.aheadKey = "";
   streetState.checkingStep = false;
@@ -24781,7 +24973,7 @@ function openStreetView(place, label, scroll) {
     }).then(function (chosen) {
       if (!chosen || requestId !== streetState.requestId ||
           !streetState.open) return false;
-      var walk = chosen.walk;
+      var walk = streetOrientWalk(chosen.walk, place);
       streetState.photos = walk.photos;
       streetState.index = walk.index;
       streetState.startIndex = walk.index;
@@ -24839,7 +25031,13 @@ var PLACE_ALIASES = {
   "ibirapuera": "parque ibirapuera sao paulo",
   "catedral da se": "catedral metropolitana de sao paulo praca da se",
   "estacao da luz": "estacao da luz sao paulo",
-  "rodoviaria tiete": "terminal rodoviario tiete sao paulo"
+  "rodoviaria tiete": "terminal rodoviario tiete sao paulo",
+  "trianon masp": "estacao trianon-masp metro avenida paulista sao paulo",
+  "trianon-masp": "estacao trianon-masp metro avenida paulista sao paulo",
+  "estacao trianon": "estacao trianon-masp metro avenida paulista sao paulo",
+  "metro trianon": "estacao trianon-masp metro avenida paulista sao paulo",
+  "consolacao": "estacao consolacao metro avenida paulista sao paulo",
+  "brigadeiro": "estacao brigadeiro metro avenida paulista sao paulo"
 };
 var PLACE_ABBREV = {
   av: "avenida", ave: "avenida", r: "rua", pca: "praca", pc: "praca",
@@ -24942,6 +25140,19 @@ function placeScore(query, place, anchor) {
     score += 20;
   }
   if (place.kind && /^(highway|place|amenity|tourism|leisure|shop|building|POI|PointAddress|StreetAddress|StreetName|Locality)$/.test(place.kind)) score += 4;
+  /* "Trianon-Masp" é a estação do metrô, não uma banca/loja com nome
+     parecido: estação/terminal com o nome pedido vence comércio. */
+  var queryNorm = norm(query);
+  var kindText = norm((place.kind || "") + " " + (place.kindDetail || "") + " " +
+    (place.fullName || ""));
+  if (/(trianon|estacao|metro|terminal)/.test(queryNorm)) {
+    if (/(station|subway|metro|estacao|railway|public_transport)/.test(kindText) ||
+        /^estacao\b/.test(nameNorm)) score += 55;
+    if (/(shop|kiosk|newsagent|convenience|bank|banca)/.test(kindText) &&
+        !/estacao/.test(nameNorm)) score -= 45;
+  }
+  if (/\b(masp|museu)\b/.test(queryNorm) &&
+      /(museum|museu|tourism)/.test(kindText)) score += 40;
   if (place.country === "BR") score += 14;
   else if (place.country) score -= 45;
   if (anchor && isFinite(place.lat) && isFinite(place.lng)) {
@@ -25417,8 +25628,10 @@ function overpassNear(what, anchor, radius) {
         var street = [tags["addr:street"], tags["addr:housenumber"]]
           .filter(Boolean).join(", ");
         var area = tags["addr:suburb"] || tags["addr:neighbourhood"] || "";
+        var poi = poiFromTags(tags, Number(lat), Number(lng), anchor);
+        if (poi) return poi;
         return {
-          name: tags.name || tags.brand || tags.operator ||
+          name: tags.brand || tags.operator ||
             (what.charAt(0).toUpperCase() + what.slice(1) +
               (street ? " — " + street : " perto daqui")),
           address: [street, area].filter(Boolean).join(" · "),
@@ -26082,6 +26295,822 @@ function toggleMapFull() {
   }
   setMapFakeFull(true);
 }
+/* ---------- Ícones de estabelecimentos + cartão do lugar ----------
+   Tocar num ícone (ou num lugar da lista/sugestão) abre o cartão do
+   lugar dentro do mapa: foto real do estabelecimento/fachada quando
+   uma fonte aberta tem (OpenStreetMap/Wikipédia/Wikimedia); se não
+   tiver, foto real da RUA EM FRENTE, rotulada como rua em frente;
+   se nem isso houver, diz "sem foto" — nunca imagem gerada fingindo
+   foto. Descrição, categoria, horário/aberto agora, endereço,
+   telefone/site/redes, nota/preço/acessibilidade/estacionamento só
+   entram quando a fonte tem o dado; sem dado, o campo fica fora ou
+   diz "não informado". Nada é inventado. */
+var POI_CATEGORIES = {
+  restaurant: ["Restaurante", "🍽️", "comida"], cafe: ["Cafeteria", "☕", "comida"],
+  fast_food: ["Lanchonete", "🍔", "comida"], bar: ["Bar", "🍺", "comida"],
+  pub: ["Bar", "🍺", "comida"], bakery: ["Padaria", "🥖", "comida"],
+  ice_cream: ["Sorveteria", "🍦", "comida"], food_court: ["Praça de alimentação", "🍽️", "comida"],
+  marketplace: ["Mercado/feira", "🧺", "compras"], supermarket: ["Supermercado", "🛒", "compras"],
+  convenience: ["Mercadinho", "🛒", "compras"], mall: ["Shopping", "🏬", "compras"],
+  department_store: ["Loja de departamentos", "🏬", "compras"], clothes: ["Loja de roupas", "👕", "compras"],
+  shoes: ["Loja de calçados", "👟", "compras"], electronics: ["Loja de eletrônicos", "📱", "compras"],
+  mobile_phone: ["Loja de celulares", "📱", "compras"], books: ["Livraria", "📚", "compras"],
+  gift: ["Loja de presentes", "🎁", "compras"], jewelry: ["Joalheria", "💎", "compras"],
+  hairdresser: ["Salão de beleza/barbearia", "💈", "servicos"], beauty: ["Beleza e estética", "💅", "servicos"],
+  car_repair: ["Oficina mecânica", "🔧", "servicos"], car: ["Loja de carros", "🚗", "servicos"],
+  fuel: ["Posto de gasolina", "⛽", "transporte"], charging_station: ["Ponto de recarga elétrica", "🔌", "transporte"],
+  parking: ["Estacionamento", "🅿️", "transporte"], bus_station: ["Terminal de ônibus", "🚌", "transporte"],
+  station: ["Estação", "🚇", "transporte"], subway_entrance: ["Entrada do metrô", "🚇", "transporte"],
+  tram_stop: ["Ponto de bonde/VLT", "🚊", "transporte"], ferry_terminal: ["Terminal de balsa", "⛴️", "transporte"],
+  taxi: ["Ponto de táxi", "🚕", "transporte"], bicycle_rental: ["Aluguel de bicicleta", "🚲", "transporte"],
+  pharmacy: ["Farmácia", "💊", "saude"], hospital: ["Hospital", "🏥", "saude"],
+  clinic: ["Clínica", "🏥", "saude"], doctors: ["Consultório médico", "🩺", "saude"],
+  dentist: ["Dentista", "🦷", "saude"], veterinary: ["Veterinário", "🐾", "saude"],
+  bank: ["Banco", "🏦", "servicos"], atm: ["Caixa eletrônico", "🏧", "servicos"],
+  post_office: ["Correios", "✉️", "servicos"], police: ["Polícia", "👮", "servicos"],
+  fire_station: ["Bombeiros", "🚒", "servicos"], townhall: ["Prefeitura/repartição", "🏛️", "servicos"],
+  courthouse: ["Fórum/tribunal", "⚖️", "servicos"], embassy: ["Consulado/embaixada", "🏛️", "servicos"],
+  place_of_worship: ["Igreja/templo", "⛪", "lazer"], library: ["Biblioteca", "📚", "lazer"],
+  theatre: ["Teatro", "🎭", "lazer"], cinema: ["Cinema", "🎬", "lazer"],
+  museum: ["Museu", "🏛️", "lazer"], gallery: ["Galeria de arte", "🖼️", "lazer"],
+  attraction: ["Ponto turístico", "📸", "lazer"], viewpoint: ["Mirante", "🔭", "lazer"],
+  park: ["Parque", "🌳", "lazer"], garden: ["Jardim", "🌷", "lazer"],
+  zoo: ["Zoológico", "🦁", "lazer"], aquarium: ["Aquário", "🐠", "lazer"],
+  stadium: ["Estádio", "🏟️", "lazer"], sports_centre: ["Centro esportivo", "🏋️", "lazer"],
+  fitness_centre: ["Academia", "🏋️", "lazer"], pitch: ["Quadra/campo", "⚽", "lazer"],
+  hotel: ["Hotel", "🏨", "lazer"], hostel: ["Hostel", "🛏️", "lazer"],
+  guest_house: ["Pousada", "🛏️", "lazer"], apartment: ["Hospedagem", "🛏️", "lazer"],
+  school: ["Escola", "🏫", "educacao"], university: ["Universidade/faculdade", "🎓", "educacao"],
+  college: ["Faculdade", "🎓", "educacao"], kindergarten: ["Creche/escola infantil", "🧸", "educacao"],
+  language_school: ["Escola de idiomas", "🗣️", "educacao"], music_school: ["Escola de música", "🎵", "educacao"],
+  driving_school: ["Autoescola", "🚗", "educacao"], childcare: ["Creche", "🧸", "educacao"],
+  arts_centre: ["Centro cultural", "🎭", "lazer"], community_centre: ["Centro comunitário", "🏠", "servicos"],
+  nightclub: ["Balada/casa noturna", "🪩", "lazer"], casino: ["Cassino", "🎰", "lazer"],
+  bowling_alley: ["Boliche", "🎳", "lazer"], playground: ["Parquinho", "🛝", "lazer"],
+  swimming_pool: ["Piscina", "🏊", "lazer"], sauna: ["Sauna/spa", "🧖", "lazer"],
+  kiosk: ["Banca/quiosque", "🗞️", "compras"], newsagent: ["Banca de jornal", "🗞️", "compras"],
+  chemist: ["Perfumaria/drogaria", "🧴", "compras"], optician: ["Ótica", "👓", "compras"],
+  travel_agency: ["Agência de viagens", "✈️", "servicos"], lawyer: ["Advocacia", "⚖️", "servicos"],
+  estate_agent: ["Imobiliária", "🏠", "servicos"], insurance: ["Seguradora", "🛡️", "servicos"],
+  company: ["Empresa", "🏢", "servicos"], government: ["Órgão público", "🏛️", "servicos"],
+  research_institute: ["Instituto de pesquisa", "🔬", "educacao"],
+  social_facility: ["Serviço social", "🤝", "servicos"], nursing_home: ["Casa de repouso", "🏠", "saude"],
+  alcohol: ["Loja de bebidas", "🍷", "compras"], tobacco: ["Tabacaria", "🚬", "compras"],
+  copyshop: ["Copiadora/papelaria", "🖨️", "servicos"], laundry: ["Lavanderia", "🧺", "servicos"],
+  pet: ["Pet shop", "🐾", "compras"], florist: ["Floricultura", "💐", "compras"],
+  furniture: ["Loja de móveis", "🛋️", "compras"], hardware: ["Loja de ferragens", "🛠️", "compras"],
+  doityourself: ["Material de construção", "🧱", "compras"], sports: ["Loja de esportes", "⚽", "compras"],
+  toys: ["Loja de brinquedos", "🧸", "compras"], stationery: ["Papelaria", "✏️", "compras"]
+};
+var POI_SKIP = { bench: 1, waste_basket: 1, bicycle_parking: 1, vending_machine: 1,
+  recycling: 1, drinking_water: 1, fountain: 1, clock: 1, telephone: 1,
+  post_box: 1, shelter: 1, toilets: 1, shower: 1, luggage_locker: 1 };
+function poiCategoryOf(tags) {
+  var key = tags.amenity || tags.shop || tags.tourism || tags.leisure ||
+    tags.office || tags.healthcare || tags.railway || tags.public_transport || "";
+  if (tags.railway === "station" || tags.public_transport === "station") key = "station";
+  var known = POI_CATEGORIES[key];
+  if (known) return { key: key, label: known[0], icon: known[1], group: known[2] };
+  var group = tags.shop ? "compras" : tags.tourism || tags.leisure ? "lazer"
+    : tags.office ? "servicos" : tags.healthcare ? "saude" : "servicos";
+  var label = tags.shop ? "Loja" : tags.tourism ? "Lugar para visitar"
+    : tags.leisure ? "Lazer" : tags.office ? "Escritório/serviço"
+    : tags.healthcare ? "Saúde" : "Estabelecimento";
+  return { key: key, label: label, icon: tags.shop ? "🛍️" : "📍", group: group };
+}
+function poiFromTags(tags, lat, lng, anchor) {
+  tags = tags || {};
+  var name = tags.name || tags.brand || tags.operator || "";
+  if (!name || !isFinite(lat) || !isFinite(lng)) return null;
+  var cat = poiCategoryOf(tags);
+  if (POI_SKIP[cat.key]) return null;
+  var street = [tags["addr:street"], tags["addr:housenumber"]].filter(Boolean).join(", ");
+  var area = tags["addr:suburb"] || tags["addr:neighbourhood"] || tags["addr:district"] || "";
+  var city = tags["addr:city"] || "";
+  var postcode = tags["addr:postcode"] || "";
+  var poi = {
+    isPoi: true, name: name, lat: lat, lng: lng, tags: tags,
+    category: cat.label, categoryKey: cat.key, categoryGroup: cat.group, icon: cat.icon,
+    address: [street, area, city, postcode].filter(Boolean).join(" · "),
+    hours: tags.opening_hours || "",
+    phone: tags.phone || tags["contact:phone"] || tags["contact:mobile"] || "",
+    website: tags.website || tags["contact:website"] || tags.url || "",
+    email: tags.email || tags["contact:email"] || "",
+    facebook: tags["contact:facebook"] || "", instagram: tags["contact:instagram"] || "",
+    whatsapp: tags["contact:whatsapp"] || "",
+    cuisine: tags.cuisine || "", brand: tags.brand || "", operator: tags.operator || "",
+    description: tags["description:pt"] || tags.description || "",
+    wheelchair: tags.wheelchair || "", parking: tags.parking || "",
+    fee: tags.fee || "", charge: tags.charge || "", stars: tags.stars || "",
+    rating: tags.rating || tags["rating:stars"] || "",
+    price: tags.price || tags["price:range"] || "",
+    internet: tags.internet_access || "", outdoor: tags.outdoor_seating || "",
+    takeaway: tags.takeaway || "", delivery: tags.delivery || "",
+    imageTag: tags.image || "", commonsTag: tags.wikimedia_commons || "",
+    wikipediaTag: tags.wikipedia || "", wikidataTag: tags.wikidata || ""
+  };
+  if (anchor) poi.distanceMeters = haversineKm(anchor, poi) * 1000;
+  return poi;
+}
+/* Horário de funcionamento (formato do OpenStreetMap) em português
+   simples + "aberto agora?" calculado no horário do aparelho.
+   Formato não entendido = não afirmo nada. */
+function poiHoursInfo(raw) {
+  var text = String(raw || "").trim();
+  if (!text) return null;
+  var daysPt = { Mo: "seg", Tu: "ter", We: "qua", Th: "qui", Fr: "sex", Sa: "sáb", Su: "dom", PH: "feriado" };
+  var pretty = text.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, function (d) { return daysPt[d]; })
+    .replace(/;/g, " · ").replace(/\boff\b/g, "fechado").replace(/\bclosed\b/g, "fechado");
+  if (/^24\/7$/.test(text)) return { pretty: "Aberto 24 horas, todos os dias", openNow: true };
+  var now = new Date();
+  var dayCodes = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+  var order = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+  var today = dayCodes[now.getDay()];
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var openNow = null, understood = false;
+  text.split(";").forEach(function (ruleRaw) {
+    var rule = ruleRaw.trim();
+    if (!rule) return;
+    var m = rule.match(/^([A-Za-z,\-]+)?\s*(.*)$/);
+    var daysPart = m && /^[A-Z][a-z]/.test(m[1] || "") ? m[1] : "";
+    var rest = (daysPart ? m[2] : rule).trim();
+    var days = null;
+    if (daysPart) {
+      days = [];
+      daysPart.split(",").forEach(function (part) {
+        var range = part.split("-");
+        if (range.length === 2 && order.indexOf(range[0]) >= 0 && order.indexOf(range[1]) >= 0) {
+          for (var i = order.indexOf(range[0]); ; i = (i + 1) % 7) {
+            days.push(order[i]);
+            if (order[i] === range[1]) break;
+          }
+        } else if (order.indexOf(part) >= 0) days.push(part);
+      });
+      if (!days.length) return;
+    }
+    if (/^(off|closed)$/i.test(rest)) {
+      understood = true;
+      if (!days || days.indexOf(today) >= 0) openNow = false;
+      return;
+    }
+    var ranges = rest.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g);
+    if (!ranges) return;
+    understood = true;
+    if (days && days.indexOf(today) < 0) return;
+    ranges.forEach(function (r) {
+      var p = r.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+      var start = Number(p[1]) * 60 + Number(p[2]);
+      var end = Number(p[3]) * 60 + Number(p[4]);
+      if (end <= start) end += 1440;
+      var cur = mins < start && end > 1440 ? mins + 1440 : mins;
+      if (cur >= start && cur < end) openNow = true;
+      else if (openNow == null) openNow = false;
+    });
+  });
+  return { pretty: pretty, openNow: understood ? openNow : null };
+}
+function poiYesNo(value) {
+  var v = norm(String(value || ""));
+  if (/^(yes|sim|true|1)$/.test(v)) return "sim";
+  if (/^(no|nao|false|0)$/.test(v)) return "não";
+  if (v === "limited") return "parcial";
+  if (v === "designated") return "reservado";
+  return String(value || "");
+}
+function poiSocialUrl(kind, value) {
+  var v = String(value || "").trim();
+  if (!v) return "";
+  if (/^https?:\/\//i.test(v)) return v;
+  if (kind === "instagram") return "https://www.instagram.com/" + v.replace(/^@/, "") + "/";
+  if (kind === "facebook") return "https://www.facebook.com/" + v.replace(/^@/, "");
+  if (kind === "whatsapp") return "https://wa.me/" + v.replace(/\D/g, "");
+  return "";
+}
+function poiAnchor() {
+  if (mapState.dest) return mapState.dest;
+  if (mapState.livePos) return { name: "sua posição", lat: mapState.livePos.lat, lng: mapState.livePos.lng };
+  if (mapState.origin) return mapState.origin;
+  return { name: "Av. Paulista, São Paulo", lat: -23.5614, lng: -46.6559 };
+}
+var poiCache = {};
+function fetchMapPois(anchor) {
+  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
+  var cached = poiCache[key];
+  if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
+    return Promise.resolve(cached.pois);
+  }
+  if (cached && cached.promise) return cached.promise;
+  var radius = 650;
+  var query = "[out:json][timeout:20];(" +
+    "nwr[amenity][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[shop][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[tourism][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[leisure][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[office][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[healthcare][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[railway=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[public_transport=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    ");out center 600;";
+  var endpoints = ["https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"];
+  function tryEndpoint(idx) {
+    if (idx >= endpoints.length) return Promise.resolve([]);
+    return fetchWithTimeout(endpoints[idx], 17000, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "data=" + encodeURIComponent(query)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("lugares " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var seen = {}, pois = [];
+      ((j && j.elements) || []).forEach(function (el) {
+        var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+        var poi = poiFromTags(el.tags || {}, Number(lat), Number(lng), anchor);
+        if (!poi) return;
+        var k = norm(poi.name) + "|" + poi.lat.toFixed(4) + "|" + poi.lng.toFixed(4);
+        if (seen[k]) return;
+        seen[k] = 1;
+        pois.push(poi);
+      });
+      if (!pois.length && idx + 1 < endpoints.length) return tryEndpoint(idx + 1);
+      return pois;
+    }).catch(function () { return tryEndpoint(idx + 1); });
+  }
+  var promise = tryEndpoint(0).then(function (pois) {
+    /* Ícones legíveis, sem amontoar: lugares importantes e perto
+       primeiro, um respiro mínimo entre ícones vizinhos. */
+    var priority = { museum: 0, station: 0, hospital: 1, pharmacy: 1, bank: 2,
+      supermarket: 2, theatre: 2, cinema: 2, park: 2, school: 3, university: 3,
+      restaurant: 3, cafe: 3, hotel: 3, mall: 3, library: 3, place_of_worship: 3 };
+    pois.sort(function (a, b) {
+      var pa = priority[a.categoryKey] != null ? priority[a.categoryKey] : 5;
+      var pb = priority[b.categoryKey] != null ? priority[b.categoryKey] : 5;
+      return pa - pb || (a.distanceMeters || 0) - (b.distanceMeters || 0);
+    });
+    var kept = [];
+    pois.forEach(function (poi) {
+      if (kept.length >= 36) return;
+      var crowded = kept.some(function (k) {
+        return haversineKm(k, poi) * 1000 < 30 &&
+          (priority[poi.categoryKey] == null || priority[poi.categoryKey] > 2);
+      });
+      if (!crowded) kept.push(poi);
+    });
+    kept.sort(function (a, b) {
+      return (a.distanceMeters || 0) - (b.distanceMeters || 0);
+    });
+    poiCache[key] = { at: Date.now(), pois: kept };
+    return kept;
+  });
+  poiCache[key] = { at: 0, pois: [], promise: promise };
+  return promise;
+}
+function poiFiltered(pois) {
+  var f = mapState.poiFilter || {};
+  return (pois || []).filter(function (poi) {
+    if (f.open) {
+      var info = poiHoursInfo(poi.hours);
+      if (!info || info.openNow !== true) return false;
+    }
+    if (f.cat && poi.categoryGroup !== f.cat) return false;
+    if (f.rated && !(poi.rating || poi.stars || poi.price || poi.charge)) return false;
+    return true;
+  });
+}
+function renderPoiNearList() {
+  var box = $("map-near-list");
+  if (!box) return;
+  var pois = poiFiltered(mapState.pois || []);
+  if (!pois.length) {
+    box.innerHTML = mapState.poisLoading
+      ? '<p class="hint" style="margin:0">Procurando estabelecimentos ao redor do ponto do mapa…</p>'
+      : (mapState.pois && mapState.pois.length
+        ? '<p class="hint" style="margin:0">Nenhum lugar passou no filtro escolhido. Tire o filtro ou toque em <strong>Pesquisar nesta área</strong>.</p>'
+        : '<p class="hint" style="margin:0">Ainda não achei estabelecimentos ao redor deste ponto nas fontes abertas. Busque um lugar ou toque em <strong>Pesquisar nesta área</strong>.</p>');
+    return;
+  }
+  box.innerHTML = pois.slice(0, 24).map(function (poi, idx) {
+    var info = poiHoursInfo(poi.hours);
+    var openText = info && info.openNow === true ? " · 🟢 aberto agora"
+      : info && info.openNow === false ? " · 🔴 fechado agora" : "";
+    var ratingText = poi.rating ? " · ⭐ " + esc(poi.rating)
+      : poi.stars ? " · ⭐ " + esc(poi.stars) + " estrela(s) na fonte" : "";
+    var thumb = poi.photoUrl
+      ? '<img src="' + esc(poi.photoUrl) + '" alt="Foto de ' + esc(poi.name) + '" loading="lazy">'
+      : '<span class="near-ico" aria-hidden="true">' + poi.icon + "</span>";
+    return '<button type="button" class="map-near-item" data-poi-list="' + idx + '">' +
+      thumb + '<span class="near-meta"><strong>' + esc(poi.name) + "</strong>" +
+      "<span>" + esc(poi.category) +
+      (poi.distanceMeters != null ? " · a " + fmtDistance(poi.distanceMeters) + " do ponto do mapa" : "") +
+      openText + ratingText + "</span>" +
+      (poi.address ? "<span>" + esc(poi.address) + "</span>" : "") +
+      "</span></button>";
+  }).join("");
+  box.querySelectorAll("[data-poi-list]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var poi = pois[Number(btn.getAttribute("data-poi-list"))];
+      if (poi) openPoiCard(poi);
+    });
+  });
+}
+/* Foto do lugar nas fontes abertas: imagem indicada no mapa,
+   Wikimedia/Wikipédia do próprio lugar, ou artigo perto com o mesmo
+   nome. Sem combinar o nome, não uso — foto de outro lugar, não. */
+function poiNameTokens(name) {
+  return placeTokens(name).filter(function (t) { return t.length >= 3; });
+}
+function poiTitleMatches(name, title) {
+  var a = poiNameTokens(name), b = poiNameTokens(title);
+  if (!a.length || !b.length) return false;
+  var hits = a.filter(function (t) { return b.indexOf(t) >= 0; }).length;
+  return hits >= Math.min(2, a.length) && hits / a.length >= 0.5;
+}
+function poiWikiByTitle(title) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&prop=pageimages|extracts" +
+    "&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=960" +
+    "&redirects=1&format=json&origin=*&titles=" + encodeURIComponent(title);
+  return fetchWithTimeout(url, 12000).then(function (r) { return r.json(); })
+    .then(function (j) {
+      var pages = (j && j.query && j.query.pages) || {};
+      var page = Object.keys(pages).map(function (k) { return pages[k]; })[0];
+      if (!page || page.missing != null) return null;
+      return {
+        photoUrl: page.thumbnail && page.thumbnail.source || "",
+        description: (page.extract || "").trim(),
+        source: "Wikipédia", sourceUrl: "https://pt.wikipedia.org/wiki/" +
+          encodeURIComponent(String(page.title || title).replace(/ /g, "_"))
+      };
+    }).catch(function () { return null; });
+}
+function poiWikiNearby(poi) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&generator=geosearch" +
+    "&ggscoord=" + encodeURIComponent(poi.lat + "|" + poi.lng) +
+    "&ggsradius=350&ggslimit=12&prop=pageimages|extracts|coordinates" +
+    "&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=960" +
+    "&format=json&origin=*";
+  return fetchWithTimeout(url, 12000).then(function (r) { return r.json(); })
+    .then(function (j) {
+      var pages = (j && j.query && j.query.pages) || {};
+      var list = Object.keys(pages).map(function (k) { return pages[k]; })
+        .filter(function (page) { return poiTitleMatches(poi.name, page.title || ""); });
+      list.sort(function (a, b) {
+        var da = a.coordinates && a.coordinates[0]
+          ? haversineKm(poi, { lat: a.coordinates[0].lat, lng: a.coordinates[0].lon }) : 9;
+        var db = b.coordinates && b.coordinates[0]
+          ? haversineKm(poi, { lat: b.coordinates[0].lat, lng: b.coordinates[0].lon }) : 9;
+        return da - db;
+      });
+      var page = list[0];
+      if (!page) return null;
+      return {
+        photoUrl: page.thumbnail && page.thumbnail.source || "",
+        description: (page.extract || "").trim(),
+        source: "Wikipédia", sourceUrl: "https://pt.wikipedia.org/wiki/" +
+          encodeURIComponent(String(page.title || "").replace(/ /g, "_"))
+      };
+    }).catch(function () { return null; });
+}
+function poiCommonsPhoto(fileTitle) {
+  var title = String(fileTitle || "").trim();
+  if (!title || /^Category:/i.test(title)) return Promise.resolve(null);
+  if (!/^File:/i.test(title)) title = "File:" + title;
+  var url = "https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo" +
+    "&iiprop=url|extmetadata&iiurlwidth=960&format=json&origin=*&titles=" +
+    encodeURIComponent(title);
+  return fetchWithTimeout(url, 12000).then(function (r) { return r.json(); })
+    .then(function (j) {
+      var pages = (j && j.query && j.query.pages) || {};
+      var page = Object.keys(pages).map(function (k) { return pages[k]; })[0];
+      var info = page && page.imageinfo && page.imageinfo[0];
+      if (!info) return null;
+      var meta = info.extmetadata || {};
+      var date = meta.DateTimeOriginal && meta.DateTimeOriginal.value || "";
+      return {
+        photoUrl: info.thumburl || info.url || "",
+        photoDate: String(date).slice(0, 10),
+        source: "Wikimedia Commons",
+        sourceUrl: info.descriptionurl || "https://commons.wikimedia.org/"
+      };
+    }).catch(function () { return null; });
+}
+function poiWikidataPhoto(qid) {
+  if (!/^Q\d+$/.test(String(qid || ""))) return Promise.resolve(null);
+  var url = "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=" +
+    encodeURIComponent(qid) + "&props=claims|descriptions|sitelinks" +
+    "&languages=pt&sitefilter=ptwiki&format=json&origin=*";
+  return fetchWithTimeout(url, 12000).then(function (r) { return r.json(); })
+    .then(function (j) {
+      var entity = j && j.entities && j.entities[qid];
+      if (!entity) return null;
+      var desc = entity.descriptions && entity.descriptions.pt &&
+        entity.descriptions.pt.value || "";
+      var claim = entity.claims && entity.claims.P18 && entity.claims.P18[0];
+      var file = claim && claim.mainsnak && claim.mainsnak.datavalue &&
+        claim.mainsnak.datavalue.value;
+      var wikiTitle = entity.sitelinks && entity.sitelinks.ptwiki &&
+        entity.sitelinks.ptwiki.title;
+      var jobs = [];
+      if (file) jobs.push(poiCommonsPhoto(file));
+      if (wikiTitle) jobs.push(poiWikiByTitle(wikiTitle));
+      if (!jobs.length) {
+        return desc ? { photoUrl: "", description: desc, source: "Wikidata",
+          sourceUrl: "https://www.wikidata.org/wiki/" + qid } : null;
+      }
+      return Promise.all(jobs).then(function (results) {
+        var withPhoto = results.filter(function (r) { return r && r.photoUrl; })[0];
+        var withDesc = results.filter(function (r) { return r && r.description; })[0];
+        var base = withPhoto || withDesc || {};
+        return {
+          photoUrl: base.photoUrl || "",
+          photoDate: base.photoDate || "",
+          description: (withDesc && withDesc.description) || desc || "",
+          source: base.source || "Wikidata",
+          sourceUrl: base.sourceUrl || "https://www.wikidata.org/wiki/" + qid
+        };
+      });
+    }).catch(function () { return null; });
+}
+function poiPlacePhoto(poi) {
+  var jobs = [];
+  if (poi.imageTag && /^https:\/\//i.test(poi.imageTag)) {
+    jobs.push(Promise.resolve({ photoUrl: poi.imageTag, source: "foto indicada no OpenStreetMap",
+      sourceUrl: "https://www.openstreetmap.org/" }));
+  }
+  if (poi.commonsTag) jobs.push(poiCommonsPhoto(poi.commonsTag));
+  if (poi.wikipediaTag) {
+    var title = poi.wikipediaTag.replace(/^[a-z]{2,3}:/i, "");
+    jobs.push(poiWikiByTitle(title));
+  }
+  if (poi.wikidataTag) jobs.push(poiWikidataPhoto(poi.wikidataTag));
+  jobs.push(poiWikiNearby(poi));
+  return Promise.all(jobs.map(function (job) {
+    return Promise.resolve(job).catch(function () { return null; });
+  })).then(function (results) {
+    var withPhoto = results.filter(function (r) { return r && r.photoUrl; })[0];
+    var withDesc = results.filter(function (r) { return r && r.description; })[0];
+    if (!withPhoto && !withDesc) return null;
+    var base = withPhoto || withDesc;
+    return {
+      photoUrl: base.photoUrl || "", photoDate: base.photoDate || "",
+      description: (withDesc && withDesc.description) || base.description || "",
+      source: base.source || "", sourceUrl: base.sourceUrl || ""
+    };
+  });
+}
+function poiStreetPhoto(poi) {
+  return fetchStreetCandidates({ name: poi.name, lat: poi.lat, lng: poi.lng,
+    address: poi.address || "" }).then(function (candidates) {
+    var usable = (candidates || []).filter(function (c) {
+      return !c.tunnelRoad && c.dist <= 280 &&
+        !(c._lum != null && c._lum < 0.16);
+    });
+    usable.sort(function (a, b) { return streetPhotoScore(a) - streetPhotoScore(b); });
+    var photo = usable[0];
+    if (!photo) return null;
+    return {
+      photoUrl: photo.thumb || photo.url, fullUrl: photo.url,
+      photoDate: photo.date || "", dist: photo.dist,
+      source: photo.source, sourceUrl: photo.sourceUrl, license: photo.license || ""
+    };
+  }).catch(function () { return null; });
+}
+function poiDescriptionText(poi, enriched) {
+  if (enriched && enriched.description) {
+    return { text: enriched.description, source: enriched.source || "" };
+  }
+  if (poi.description) return { text: poi.description, source: "OpenStreetMap" };
+  var bits = ["É " + (/^[aeiou]/i.test(poi.category) ? "um lugar de " : "um(a) ") +
+    poi.category.toLowerCase() + " neste ponto do mapa."];
+  if (poi.cuisine) {
+    bits.push("Cozinha: " + poi.cuisine.split(";").join(", ") + ".");
+  }
+  if (poi.brand && norm(poi.brand) !== norm(poi.name)) {
+    bits.push("Rede/marca: " + poi.brand + ".");
+  }
+  if (poi.operator && norm(poi.operator) !== norm(poi.name)) {
+    bits.push("Quem opera: " + poi.operator + ".");
+  }
+  return { text: bits.join(" "), source: "categoria do OpenStreetMap" };
+}
+function poiShareText(poi) {
+  return poi.name + " — " + poi.category +
+    (poi.address ? " · " + poi.address : "") +
+    " · https://www.openstreetmap.org/?mlat=" + poi.lat + "&mlon=" + poi.lng +
+    "#map=18/" + poi.lat + "/" + poi.lng;
+}
+function closePoiCard() {
+  var card = $("map-poi-card");
+  if (card) { card.hidden = true; card.innerHTML = ""; }
+  mapState.poiOpen = null;
+}
+function openPoiCard(poi) {
+  var card = $("map-poi-card");
+  if (!card || !poi) return;
+  var requestId = (mapState.poiRequestId = (mapState.poiRequestId || 0) + 1);
+  mapState.poiOpen = poi;
+  var anchor = poiAnchor();
+  var fromPoint = mapState.livePos
+    ? { name: "sua posição ao vivo", lat: mapState.livePos.lat, lng: mapState.livePos.lng }
+    : mapState.origin && haversineKm(mapState.origin, poi) > 0.03
+      ? mapState.origin
+      : anchor && haversineKm(anchor, poi) > 0.03 ? anchor : null;
+  var straightM = fromPoint ? haversineKm(fromPoint, poi) * 1000 : null;
+  var info = poiHoursInfo(poi.hours);
+  var desc = poiDescriptionText(poi, null);
+  function row(label, valueHtml) {
+    return valueHtml ? "<div><dt>" + label + "</dt><dd>" + valueHtml + "</dd></div>" : "";
+  }
+  var rows = "";
+  rows += row("Endereço", esc(poi.address || "não informado na fonte") +
+    " <span>(" + poi.lat.toFixed(5) + ", " + poi.lng.toFixed(5) + ")</span>");
+  rows += row("Horário", info
+    ? (info.openNow === true ? '<span class="poi-open on">🟢 Aberto agora</span> · '
+      : info.openNow === false ? '<span class="poi-open off">🔴 Fechado agora</span> · ' : "") +
+      esc(info.pretty)
+    : "não informado na fonte");
+  rows += row("Distância", straightM != null
+    ? '<span id="poi-route-info">a ' + fmtDistance(straightM) + " em linha reta de " +
+      esc(fromPoint.name) + " — calculando o caminho pelas ruas…</span>"
+    : "você já está neste ponto do mapa");
+  if (poi.rating || poi.stars) {
+    rows += row("Nota", "⭐ " + esc(poi.rating || poi.stars) +
+      (poi.stars && !poi.rating ? " estrela(s) registrada(s) na fonte" : " na fonte"));
+  }
+  if (poi.price || poi.charge || poi.fee) {
+    rows += row("Preço", esc(poi.price || poi.charge ||
+      ("entrada " + poiYesNo(poi.fee))));
+  }
+  if (poi.phone) {
+    rows += row("Telefone", '<a href="tel:' + esc(poi.phone.replace(/[^\d+]/g, "")) +
+      '">' + esc(poi.phone) + "</a>");
+  }
+  if (poi.website) {
+    var site = /^https?:\/\//i.test(poi.website) ? poi.website : "https://" + poi.website;
+    rows += row("Site", '<a href="' + esc(site) + '" target="_blank" rel="noopener">' +
+      esc(poi.website.replace(/^https?:\/\//, "")) + "</a>");
+  }
+  var socials = [];
+  [["Instagram", poiSocialUrl("instagram", poi.instagram)],
+   ["Facebook", poiSocialUrl("facebook", poi.facebook)],
+   ["WhatsApp", poiSocialUrl("whatsapp", poi.whatsapp)]].forEach(function (pair) {
+    if (pair[1]) socials.push('<a href="' + esc(pair[1]) +
+      '" target="_blank" rel="noopener">' + pair[0] + "</a>");
+  });
+  if (poi.email) socials.push('<a href="mailto:' + esc(poi.email) + '">' + esc(poi.email) + "</a>");
+  rows += row("Contato", socials.join(" · "));
+  if (poi.wheelchair) rows += row("Acessibilidade", "cadeira de rodas: " + esc(poiYesNo(poi.wheelchair)));
+  if (poi.parking) rows += row("Estacionamento", esc(poiYesNo(poi.parking)));
+  var extras = [];
+  if (poi.internet && poiYesNo(poi.internet) !== "não") extras.push("Wi-Fi/internet: " + poiYesNo(poi.internet));
+  if (poi.outdoor && poiYesNo(poi.outdoor) !== "não") extras.push("mesas fora");
+  if (poi.takeaway && poiYesNo(poi.takeaway) !== "não") extras.push("para levar");
+  if (poi.delivery && poiYesNo(poi.delivery) !== "não") extras.push("entrega");
+  rows += row("Também tem", esc(extras.join(" · ")));
+  card.innerHTML =
+    '<div class="poi-photo" id="poi-photo-box"><div class="poi-photo-empty" aria-hidden="true">' +
+    poi.icon + '</div><span class="poi-photo-tag">Procurando foto real do lugar…</span></div>' +
+    '<div class="poi-card-body"><div class="poi-card-head"><div style="flex:1;min-width:0">' +
+    "<h4>" + poi.icon + " " + esc(poi.name) + "</h4>" +
+    '<p class="poi-cat">' + esc(poi.category) +
+    (poi.cuisine ? " · " + esc(poi.cuisine.split(";").join(", ")) : "") + "</p></div>" +
+    '<button type="button" class="poi-close" id="poi-close" aria-label="Fechar cartão do lugar">✕</button></div>' +
+    '<p class="poi-desc" id="poi-desc">' + esc(desc.text) + "</p>" +
+    '<dl class="poi-rows">' + rows + "</dl>" +
+    '<p class="poi-source" id="poi-source">Dados do lugar: OpenStreetMap (podem estar desatualizados; ' +
+    "horário e telefone confira antes de ir). Nota/preço só aparecem quando a fonte tem — " +
+    "sem fonte gratuita confiável, eu não invento.</p>" +
+    '<div class="poi-actions">' +
+    '<button type="button" class="chip-btn solid" id="poi-route">🧭 Rota até aqui</button>' +
+    '<button type="button" class="chip-btn" id="poi-street">📷 Vista da rua</button>' +
+    '<button type="button" class="chip-btn" id="poi-save">⭐ Salvar</button>' +
+    '<button type="button" class="chip-btn" id="poi-share">↗ Compartilhar</button>' +
+    (poi.phone ? '<a class="chip-btn" href="tel:' + esc(poi.phone.replace(/[^\d+]/g, "")) + '">☎ Ligar</a>' : "") +
+    "</div></div>";
+  card.hidden = false;
+  card.scrollTop = 0;
+  $("poi-close").addEventListener("click", closePoiCard);
+  $("poi-street").addEventListener("click", function () {
+    if (mapState.view3d) {
+      mapState.view3d = false;
+      updateMap3DControls();
+      mountNovaMap();
+    }
+    openStreetView({ name: poi.name, lat: poi.lat, lng: poi.lng,
+      address: poi.address || "" }, poi.name);
+  });
+  $("poi-save").addEventListener("click", function () {
+    var existing = savedPlaces().filter(function (x) {
+      return norm(x.name) === norm(poi.name) &&
+        haversineKm(x, poi) < 0.2;
+    })[0];
+    if (!existing) {
+      savedPlaces().unshift({ name: poi.name,
+        fullName: poi.address || poi.category, lat: poi.lat, lng: poi.lng });
+    }
+    renderSavedMapItems();
+    showFeedback("“" + poi.name + "” salvo nos seus lugares.", 7000);
+  });
+  $("poi-share").addEventListener("click", function () {
+    var text = poiShareText(poi);
+    if (navigator.share) {
+      navigator.share({ title: poi.name, text: text }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showFeedback("Link do lugar copiado: " + text, 9000);
+      }).catch(function () { showFeedback(text, 12000); });
+    } else {
+      showFeedback(text, 12000);
+    }
+  });
+  $("poi-route").addEventListener("click", function () {
+    var mode = ($("map-mode") && $("map-mode").value) || mapState.mode || "foot";
+    var dest = { name: poi.name, lat: poi.lat, lng: poi.lng,
+      address: poi.address || "", hours: poi.hours || "", phone: poi.phone || "" };
+    var originPromise = mapState.livePos
+      ? Promise.resolve({ name: "Minha localização",
+          lat: mapState.livePos.lat, lng: mapState.livePos.lng })
+      : mapState.origin && haversineKm(mapState.origin, poi) > 0.03
+        ? Promise.resolve(mapState.origin)
+        : currentLocation().catch(function () { return anchor; });
+    originPromise.then(function (origin) {
+      syncMapFields(origin, dest, mode);
+      closePoiCard();
+      return calculateRoute(origin, dest, mode, false);
+    }).then(function () {
+      var canvas = $("map-canvas");
+      if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function () {});
+  });
+  /* Distância e tempo pelo caminho de verdade, no modo escolhido. */
+  if (fromPoint && straightM != null) {
+    var modeNow = ($("map-mode") && $("map-mode").value) || mapState.mode || "foot";
+    fetchRoute(fromPoint, poi, modeNow === "transit" ? "foot" : modeNow)
+      .then(function (route) {
+        if (requestId !== mapState.poiRequestId) return;
+        var el = $("poi-route-info");
+        if (!el || !route) return;
+        var duration = route.duration;
+        if (modeNow === "driving" && !route.estimated) {
+          duration = trafficEstimate("driving", duration).adjusted;
+        }
+        el.innerHTML = "<strong>" + fmtDistance(route.distance) + "</strong> · cerca de <strong>" +
+          fmtDuration(duration) + "</strong> " + modeLabel(modeNow) + " de " +
+          esc(fromPoint.name) +
+          (route.estimated ? " (estimativa em linha reta, rotulada)" : " pelo caminho das ruas") +
+          (modeNow === "driving" && !route.estimated
+            ? " — tempo já com trânsito típico estimado, não medição ao vivo" : "");
+      }).catch(function () {});
+  }
+  /* Foto: primeiro a do lugar; sem ela, a rua em frente rotulada. */
+  poiPlacePhoto(poi).then(function (enriched) {
+    if (requestId !== mapState.poiRequestId) return null;
+    if (enriched && enriched.description) {
+      var descEl = $("poi-desc");
+      if (descEl) descEl.textContent = enriched.description;
+    }
+    if (enriched && enriched.photoUrl) {
+      poi.photoUrl = enriched.photoUrl;
+      showPoiPhoto(enriched.photoUrl,
+        "📸 Foto do lugar" + (enriched.photoDate
+          ? " · " + (fmtPhotoDate(enriched.photoDate) || enriched.photoDate) : ""),
+        "Foto do lugar: " + (enriched.source || "fonte aberta") +
+          (enriched.sourceUrl ? ' — <a href="' + esc(enriched.sourceUrl) +
+            '" target="_blank" rel="noopener">ver a fonte</a>' : "") +
+          ". A foto pode ser antiga; confira a data quando houver.");
+      renderPoiNearList();
+      return null;
+    }
+    return poiStreetPhoto(poi).then(function (street) {
+      if (requestId !== mapState.poiRequestId) return;
+      if (street && street.photoUrl) {
+        showPoiPhoto(street.photoUrl,
+          "📷 Rua em frente ao lugar" + (street.dist != null
+            ? " · foto a " + fmtDistance(street.dist) : "") +
+          (street.photoDate ? " · " + (fmtPhotoDate(street.photoDate) || street.photoDate) : ""),
+          "Não achei foto do estabelecimento nas fontes abertas, então esta é a " +
+          "<strong>foto real da rua em frente</strong> (" + esc(street.source) +
+          (street.license ? ", " + esc(street.license) : "") +
+          ") — não é foto de dentro nem garantia da fachada. Toque em " +
+          "<strong>Vista da rua</strong> para andar por ela.");
+      } else {
+        var box = $("poi-photo-box");
+        if (box) {
+          box.innerHTML = '<div class="poi-photo-empty" aria-hidden="true">' + poi.icon +
+            '</div><span class="poi-photo-tag">Sem foto deste lugar nas fontes abertas</span>';
+        }
+        var src = $("poi-source");
+        if (src) {
+          src.innerHTML += " <strong>Sem foto:</strong> nem do lugar nem da rua em frente " +
+            "nas fontes gratuitas agora — não vou fingir uma imagem.";
+        }
+      }
+    });
+  }).catch(function () {});
+  function showPoiPhoto(url, tag, sourceHtml) {
+    var box = $("poi-photo-box");
+    if (!box) return;
+    box.innerHTML = '<img src="' + esc(url) + '" alt="Foto real de ' + esc(poi.name) +
+      ' ou da rua em frente" loading="eager">' +
+      '<span class="poi-photo-tag">' + esc(tag) + "</span>";
+    var img = box.querySelector("img");
+    if (img) img.addEventListener("error", function () {
+      box.innerHTML = '<div class="poi-photo-empty" aria-hidden="true">' + poi.icon +
+        '</div><span class="poi-photo-tag">A foto da fonte não carregou agora</span>';
+    });
+    var src = $("poi-source");
+    if (src && sourceHtml) src.innerHTML = sourceHtml + " " + src.innerHTML;
+  }
+}
+function poiFromPlace(place) {
+  if (!place) return null;
+  if (place.isPoi) return place;
+  var tags = place.tags || {};
+  var poi = poiFromTags(Object.assign({}, tags, {
+    name: place.name,
+    "addr:street": tags["addr:street"] || "",
+    opening_hours: place.hours || tags.opening_hours || "",
+    phone: place.phone || tags.phone || "",
+    website: place.website || tags.website || ""
+  }), place.lat, place.lng, poiAnchor());
+  if (!poi) return null;
+  if (!poi.address && (place.address || place.fullName)) {
+    poi.address = place.address || place.fullName;
+  }
+  if (place.kindDetail && POI_CATEGORIES[place.kindDetail]) {
+    var cat = poiCategoryOf({ amenity: place.kindDetail });
+    poi.category = cat.label; poi.icon = cat.icon; poi.categoryGroup = cat.group;
+  }
+  return poi;
+}
+function ensureMapPois(anchor, force) {
+  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
+  if (!force && mapState.poiAnchorKey === key && mapState.pois) {
+    renderPoiNearList();
+    return;
+  }
+  mapState.poiAnchorKey = key;
+  mapState.poisLoading = true;
+  renderPoiNearList();
+  fetchMapPois(anchor).then(function (pois) {
+    if (mapState.poiAnchorKey !== key) return;
+    mapState.pois = pois;
+    mapState.poisLoading = false;
+    renderPoiNearList();
+    /* Ícones entram no mapa sem trocar o enquadramento calculado. */
+    if (!mapState.poiOpen) mountNovaMap();
+    /* Fotos da lista: artigos perto com nome igual ao do lugar. */
+    poiWikiNearbyList(anchor, pois);
+  }).catch(function () {
+    mapState.poisLoading = false;
+    renderPoiNearList();
+  });
+}
+function poiWikiNearbyList(anchor, pois) {
+  var url = "https://pt.wikipedia.org/w/api.php?action=query&generator=geosearch" +
+    "&ggscoord=" + encodeURIComponent(anchor.lat + "|" + anchor.lng) +
+    "&ggsradius=800&ggslimit=30&prop=pageimages&piprop=thumbnail&pithumbsize=240" +
+    "&format=json&origin=*";
+  fetchWithTimeout(url, 12000).then(function (r) { return r.json(); })
+    .then(function (j) {
+      var pages = (j && j.query && j.query.pages) || {};
+      var list = Object.keys(pages).map(function (k) { return pages[k]; })
+        .filter(function (page) { return page.thumbnail && page.thumbnail.source; });
+      var changed = false;
+      (pois || []).forEach(function (poi) {
+        if (poi.photoUrl) return;
+        var page = list.filter(function (p) {
+          return poiTitleMatches(poi.name, p.title || "");
+        })[0];
+        if (page) { poi.photoUrl = page.thumbnail.source; changed = true; }
+      });
+      if (changed) renderPoiNearList();
+    }).catch(function () {});
+}
+function placesFitView(places, host) {
+  if (!places.length) return null;
+  if (places.length === 1) {
+    return { center: { lat: places[0].lat, lng: places[0].lng }, zoom: 15.6 };
+  }
+  var minLng = 180, maxLng = -180, minLat = 90, maxLat = -90;
+  places.forEach(function (p) {
+    minLng = Math.min(minLng, p.lng); maxLng = Math.max(maxLng, p.lng);
+    minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat);
+  });
+  var centerLat = (minLat + maxLat) / 2, centerLng = (minLng + maxLng) / 2;
+  var latRad = centerLat * Math.PI / 180;
+  var spanX = Math.max(260, (maxLng - minLng) * 111320 * Math.cos(latRad));
+  var spanY = Math.max(260, (maxLat - minLat) * 110540);
+  var w = Math.max(320, (host && host.clientWidth) || 860);
+  var h = Math.max(320, (host && host.clientHeight) || 640);
+  var mpp0 = 156543.03392 * Math.cos(latRad);
+  var zoom = Math.min(Math.log2(mpp0 * (w - 96) / spanX),
+    Math.log2(mpp0 * (h - 96) / spanY));
+  return { center: { lat: centerLat, lng: centerLng },
+    zoom: Math.max(3, Math.min(16, zoom)) };
+}
+
 function mountNovaMap() {
   var host = $("map-canvas");
   if (!host) return;
@@ -26092,21 +27121,27 @@ function mountNovaMap() {
   host.innerHTML = "";
   var places = [];
   if (mapState.livePos) {
-    places.push({ label: "Você está aqui (ao vivo)",
+    places.push({ label: "Você está aqui (ao vivo)", main: true,
+      place: { name: "Você está aqui", lat: mapState.livePos.lat, lng: mapState.livePos.lng },
       lat: mapState.livePos.lat, lng: mapState.livePos.lng });
   }
   if (mapState.origin && !(mapState.livePos &&
       Math.abs(mapState.origin.lat - mapState.livePos.lat) < 0.0002 &&
       Math.abs(mapState.origin.lng - mapState.livePos.lng) < 0.0002)) {
-    places.push({ label: mapState.origin.name, lat: mapState.origin.lat, lng: mapState.origin.lng });
+    places.push({ label: mapState.origin.name, main: true, place: mapState.origin,
+      lat: mapState.origin.lat, lng: mapState.origin.lng });
   }
-  if (mapState.dest) places.push({ label: mapState.dest.name, lat: mapState.dest.lat, lng: mapState.dest.lng });
+  if (mapState.dest) places.push({ label: mapState.dest.name, main: true,
+    place: mapState.dest, lat: mapState.dest.lat, lng: mapState.dest.lng });
   savedPlaces().forEach(function (p) {
-    places.push({ label: p.name, lat: p.lat, lng: p.lng });
+    places.push({ label: p.name, main: true, place: p, lat: p.lat, lng: p.lng });
   });
   var myCar = typeof carPlace === "function" ? carPlace() : null;
-  if (myCar) places.push({ label: myCar.name, lat: myCar.lat, lng: myCar.lng });
-  var defaultPlace = { label: "Av. Paulista, São Paulo", lat: -23.5614, lng: -46.6559 };
+  if (myCar) places.push({ label: myCar.name, main: true, place: myCar,
+    lat: myCar.lat, lng: myCar.lng });
+  var defaultPlace = { label: "Av. Paulista, São Paulo", main: true,
+    place: { name: "Av. Paulista, São Paulo", lat: -23.5614, lng: -46.6559 },
+    lat: -23.5614, lng: -46.6559 };
   if (!places.length) places = [defaultPlace];
   /* Vista decidida ANTES das camadas: a altura dos prédios é ampliada
      conforme o zoom, para o volume continuar bem visível mesmo com a
@@ -26132,12 +27167,15 @@ function mountNovaMap() {
           : focusDist <= 120 ? 17.4 : focusDist <= 220 ? 16.9 : 16.4
       };
       places = [
-        { label: "Foto da rua aqui", lat: focusPhoto.lat, lng: focusPhoto.lng },
-        { label: focusPlace.name || "Lugar buscado",
+        { label: "Foto da rua aqui", main: true,
+          place: { name: "Foto da rua aqui", lat: focusPhoto.lat, lng: focusPhoto.lng },
+          lat: focusPhoto.lat, lng: focusPhoto.lng },
+        { label: focusPlace.name || "Lugar buscado", main: true, place: focusPlace,
           lat: focusPlace.lat, lng: focusPlace.lng }
       ];
       if (mapState.livePos) {
-        places.push({ label: "Você está aqui (ao vivo)",
+        places.push({ label: "Você está aqui (ao vivo)", main: true,
+          place: { name: "Você está aqui", lat: mapState.livePos.lat, lng: mapState.livePos.lng },
           lat: mapState.livePos.lat, lng: mapState.livePos.lng });
       }
       view = streetFocus;
@@ -26263,13 +27301,51 @@ function mountNovaMap() {
       places.map(function (p) { return "<li>" + esc(p.label) + "</li>"; }).join("") + "</ul></div>";
   }
   if (!window.MapHelpers || !window.HatchMaps) { unavailable(); return; }
-  var options = { places: places, baseStyle: "light", overlays: overlays };
-  if (view) {
-    /* 3D com rota: rota inteira enquadrada. Acompanhando ao vivo (sem
-       o pedido de enquadrar): segue a pessoa. 3D sem rota: zoom de rua. */
-    options.center = view.center;
-    options.zoom = view.zoom;
+  /* Enquadramento calculado por nós: assim os ícones dos
+     estabelecimentos entram sem empurrar o zoom e sem perder o
+     destino de vista. */
+  if (!view) view = placesFitView(places, host);
+  var poiAnchorPoint = poiAnchor();
+  if (!streetFocus) {
+    ensureMapPois(poiAnchorPoint, false);
+    poiFiltered(mapState.pois || []).forEach(function (poi) {
+      var duplicate = places.some(function (pl) {
+        return haversineKm(pl, poi) * 1000 < 25 &&
+          norm(pl.label) === norm(poi.name);
+      });
+      if (!duplicate) {
+        places.push({ label: poi.name, lat: poi.lat, lng: poi.lng, poi: poi });
+      }
+    });
   }
+  mapState.mapPlaces = places;
+  var options = {
+    places: places,
+    baseStyle: mapState.satellite ? "esri-clarity" : "light",
+    overlays: overlays,
+    center: view.center,
+    zoom: view.zoom,
+    marker: function (place, index, selected) {
+      if (place.poi) {
+        return '<span class="map-poi-icon' + (selected ? " selected" : "") +
+          '" title="' + esc(place.poi.name) + ' — toque para ver foto e informações">' +
+          '<span class="poi-bubble">' + place.poi.icon + "</span>" +
+          '<span class="poi-name">' + esc(place.poi.name) + "</span></span>";
+      }
+      return '<span class="map-main-pin"><span class="pin' +
+        (selected ? " pin--on" : "") + '"></span>' +
+        '<span class="poi-name">' + esc(place.label) + "</span></span>";
+    },
+    onSelectPlace: function (index) {
+      if (index == null) { closePoiCard(); return; }
+      var chosen = (mapState.mapPlaces || [])[index];
+      if (!chosen) return;
+      if (chosen.poi) { openPoiCard(chosen.poi); return; }
+      var asPoi = poiFromPlace(chosen.place ||
+        { name: chosen.label, lat: chosen.lat, lng: chosen.lng });
+      if (asPoi) openPoiCard(asPoi);
+    }
+  };
   try {
     mapState.handle = MapHelpers.mountMap(host, options, unavailable);
   } catch (err) { unavailable(); return; }
@@ -26414,6 +27490,10 @@ function renderRouteResult() {
       (weather.temp != null ? ", " + Math.round(weather.temp) + "°C" : "") +
       (weather.rainChance != null ? " · chance de chuva nas próximas horas: " + weather.rainChance + "%" : "") + "</p>" : "") +
     "<p>🚦 <strong>Trânsito:</strong> " + esc(traffic.label) + "<br>" + esc(traffic.note) + "</p>" +
+    '<div class="map-mode-times" id="map-mode-times" aria-label="Tempo por meio de transporte">' +
+    '<span class="mode-time current"><strong>' + fmtDuration(mapState.route.duration) +
+    "</strong>" + modeLabel(mapState.mode) + " · " + fmtDistance(mapState.route.distance) +
+    "</span><span class=\"mode-time\">Comparando os outros meios…</span></div>" +
     '<div class="panel-actions">' +
     '<button type="button" class="chip-btn solid" id="map-speak-steps">🔊 Ouvir passo a passo</button>' +
     '<button type="button" class="chip-btn" id="map-speak-steps-fallback">Ouvir com voz reserva</button>' +
@@ -26434,6 +27514,7 @@ function renderRouteResult() {
         { label: mapState.dest.name, lat: mapState.dest.lat, lng: mapState.dest.lng }) || "#") +
       '">📍 Ver destino no mapa</a>' +
     '<button type="button" class="chip-btn" id="map-swap-route">⇄ Inverter origem e destino</button>' +
+    '<button type="button" class="chip-btn" id="map-share-route">↗ Compartilhar rota</button>' +
     "</div>";
   $("map-speak-steps").addEventListener("click", function () { speakRouteSteps(false); });
   var speakFallbackBtn = $("map-speak-steps-fallback");
@@ -26463,6 +27544,69 @@ function renderRouteResult() {
         });
       }
     });
+  });
+  /* Tempos por modo, lado a lado: cada meio calculado de verdade;
+     trânsito de carro é estimativa rotulada, nunca "ao vivo" sem fonte. */
+  (function modeTimes() {
+    var box2 = $("map-mode-times");
+    if (!box2 || !mapState.origin || !mapState.dest) return;
+    var origin = mapState.origin, dest = mapState.dest, currentMode = mapState.mode;
+    var modes = [["foot", "🚶 A pé"], ["driving", "🚗 De carro"],
+      ["bike", "🚲 De bicicleta"], ["transit", "🚌 Transporte"]];
+    Promise.all(modes.map(function (pair) {
+      var mode = pair[0];
+      if (mode === currentMode) {
+        return Promise.resolve({ mode: mode, label: pair[1],
+          distance: mapState.route.distance, duration: mapState.route.duration });
+      }
+      return fetchRoute(origin, dest, mode === "transit" ? "foot" : mode)
+        .then(function (route) {
+          var duration = route.duration;
+          if (mode === "driving" && !route.estimated) {
+            duration = trafficEstimate("driving", duration).adjusted;
+          }
+          return { mode: mode, label: pair[1], distance: route.distance,
+            duration: duration, estimated: route.estimated };
+        }).catch(function () { return null; });
+    })).then(function (results) {
+      var el = $("map-mode-times");
+      if (!el || mapState.origin !== origin || mapState.dest !== dest) return;
+      el.innerHTML = results.filter(Boolean).map(function (r) {
+        return '<button type="button" class="mode-time' +
+          (r.mode === currentMode ? " current" : "") +
+          '" data-mode-time="' + r.mode + '"><strong>' + fmtDuration(r.duration) +
+          "</strong>" + r.label + " · " + fmtDistance(r.distance) +
+          (r.mode === "transit" ? " (caminho a pé; linhas no mapa do aparelho)" : "") +
+          (r.mode === "driving" ? " (trânsito típico estimado)" : "") +
+          (r.estimated ? " (estimativa)" : "") + "</button>";
+      }).join("");
+      el.querySelectorAll("[data-mode-time]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mode = btn.getAttribute("data-mode-time");
+          if (mode === mapState.mode) return;
+          syncMapFields(mapState.origin, mapState.dest, mode);
+          calculateRoute(mapState.origin, mapState.dest, mode, false)
+            .catch(function () {});
+        });
+      });
+    });
+  })();
+  var shareRouteBtn = $("map-share-route");
+  if (shareRouteBtn) shareRouteBtn.addEventListener("click", function () {
+    var text = "Rota " + modeLabel(mapState.mode) + ": " + mapState.origin.name +
+      " → " + mapState.dest.name + " · " + fmtDistance(mapState.route.distance) +
+      " · cerca de " + fmtDuration(mapState.route.duration) +
+      " · https://www.openstreetmap.org/directions?engine=fossgis_osrm_" +
+      (mapState.mode === "driving" ? "car" : mapState.mode === "bike" ? "bike" : "foot") +
+      "&route=" + mapState.origin.lat + "%2C" + mapState.origin.lng +
+      "%3B" + mapState.dest.lat + "%2C" + mapState.dest.lng;
+    if (navigator.share) {
+      navigator.share({ title: "Rota da Nova 2", text: text }).catch(function () {});
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showFeedback("Link da rota copiado.", 8000);
+      }).catch(function () { showFeedback(text, 12000); });
+    } else showFeedback(text, 12000);
   });
   var swapBtn = $("map-swap-route");
   if (swapBtn) swapBtn.addEventListener("click", function () {
@@ -27097,12 +28241,21 @@ function stopTracking() {
    na hora. Se a busca não achar exato, mostro opções parecidas/perto
    e atalhos — nunca só "não achei". */
 function mapResultItemHtml(r, idx) {
-  var detail = [r.address || r.fullName || "", placeDistanceText(r)]
-    .filter(Boolean).join(" · ");
-  return '<button type="button" class="chip-btn yt-result map-result-item" ' +
-    'data-map-result="' + idx + '"><span><strong>📍 ' + esc(r.name) +
-    "</strong>" + (detail ? "<span>" + esc(detail) + "</span>" : "") +
-    "</span></button>";
+  var info = typeof poiHoursInfo === "function" ? poiHoursInfo(r.hours) : null;
+  var openText = info && info.openNow === true ? "🟢 aberto agora"
+    : info && info.openNow === false ? "🔴 fechado agora" : "";
+  var ratingText = r.rating ? "⭐ " + esc(r.rating)
+    : r.stars ? "⭐ " + esc(r.stars) + " estrela(s) na fonte" : "";
+  var detail = [r.category || "", r.address || r.fullName || "",
+    placeDistanceText(r), openText, ratingText].filter(Boolean).join(" · ");
+  var thumb = r.photoUrl
+    ? '<img src="' + esc(r.photoUrl) + '" alt="Foto de ' + esc(r.name) + '" loading="lazy">'
+    : '<span class="near-ico" aria-hidden="true">' + (r.icon || "📍") + "</span>";
+  return '<button type="button" class="map-near-item map-result-item" ' +
+    'data-map-result="' + idx + '">' + thumb +
+    '<span class="near-meta"><strong>' + esc(r.name) + "</strong>" +
+    (detail ? "<span>" + esc(detail) + "</span>" : "") +
+    "<span>Toque para ver foto, descrição e informações</span></span></button>";
 }
 function renderMapSearchResults(results, heading) {
   mapState.searchResults = results || [];
@@ -27192,10 +28345,13 @@ function attachPlaceSuggest(inputId, role) {
           : "") + list.map(function (r, idx) {
           var detail = [r.address || r.fullName || "", placeDistanceText(r)]
             .filter(Boolean).join(" · ");
+          var catLabel = r.kindDetail && typeof POI_CATEGORIES !== "undefined" &&
+              POI_CATEGORIES[r.kindDetail] ? POI_CATEGORIES[r.kindDetail][0] : "";
+          var fullDetail = [catLabel, detail].filter(Boolean).join(" · ");
           return '<button type="button" class="map-suggest-item" role="option" ' +
             'aria-selected="false" data-suggest-idx="' + idx + '"><strong>📍 ' +
             esc(r.name) + "</strong>" +
-            (detail ? "<span>" + esc(detail) + "</span>" : "") + "</button>";
+            (fullDetail ? "<span>" + esc(fullDetail) + "</span>" : "") + "</button>";
         }).join("");
     }
     box.hidden = false;
@@ -27206,6 +28362,12 @@ function attachPlaceSuggest(inputId, role) {
     if (!place) return;
     hide();
     markMapPlace(place, role);
+    /* Sugestão tocada também abre o cartão do lugar com foto e
+       informações (origem não: ali a pessoa só quer marcar o ponto). */
+    if (role !== "origin" && typeof openPoiCard === "function") {
+      var asPoi = poiFromPlace(place);
+      if (asPoi) setTimeout(function () { openPoiCard(asPoi); }, 60);
+    }
   }
   box.addEventListener("mousedown", function (e) { e.preventDefault(); });
   box.addEventListener("click", function (e) {
@@ -27291,7 +28453,7 @@ function initMapa() {
         mapState.searchResults = results || [];
         if (mapState.searchResults.length) {
           renderMapSearchResults(mapState.searchResults,
-            "Perto de " + anchor.name + ", do mais perto para o mais longe — toque num para marcar o destino:");
+            "Perto de " + anchor.name + ", do mais perto para o mais longe — toque num para ver foto, informações e marcar o destino:");
         } else {
           renderMapNotFound(what + " perto de " + anchor.name, []);
         }
@@ -27300,6 +28462,14 @@ function initMapa() {
             " perto de " + anchor.name + ", do mais perto para o mais longe. " +
             "Toque numa para marcar o destino e calcular a rota daqui."
           : "Não achei " + what + " perto de " + anchor.name + " agora.";
+        if (mapState.searchResults.length) {
+          mapState.pois = mapState.searchResults.map(function (r) {
+            return r.isPoi ? r : poiFromPlace(r);
+          }).filter(Boolean);
+          mapState.poiAnchorKey = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
+          renderPoiNearList();
+          poiWikiNearbyList(anchor, mapState.pois);
+        }
         mountNovaMap();
       }).catch(function () {
         $("map-status").textContent = "A busca de lugares perto de " + anchor.name +
@@ -27351,7 +28521,13 @@ function initMapa() {
     var btn = e.target.closest("[data-map-result]");
     if (!btn) return;
     var place = mapState.searchResults[Number(btn.getAttribute("data-map-result"))];
-    if (place) markMapPlace(place, "dest");
+    if (place) {
+      markMapPlace(place, "dest");
+      var asPoi = place.isPoi ? place : poiFromPlace(place);
+      if (asPoi) setTimeout(function () { openPoiCard(asPoi); }, 60);
+      var canvas = $("map-canvas");
+      if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
   });
   $("map-locate").addEventListener("click", function () {
     $("map-status").textContent = "Pedindo sua localização ao aparelho…";
@@ -27424,6 +28600,12 @@ function initMapa() {
   /* Trocar 2D ao vivo / 3D ao vivo / vista da rua sem perder
      rota, posição, linha restante nem o acompanhamento. */
   function setMapView3d(on) {
+    if (on && streetState.open) {
+      streetState.open = false;
+      streetState.fakeFull = false;
+      document.body.style.overflow = "";
+      renderStreetView();
+    }
     if (mapState.view3d === on) { updateMap3DControls(); return; }
     mapState.view3d = on;
     /* Ao ligar o 3D, enquadra a rota inteira uma vez — depois, se
@@ -27458,6 +28640,11 @@ function initMapa() {
       renderStreetView();
       renderLiveBar();
       return;
+    }
+    if (mapState.view3d) {
+      mapState.view3d = false;
+      updateMap3DControls();
+      mountNovaMap();
     }
     var typed = $("map-search").value.trim() || $("map-dest").value.trim();
     var current = mapState.dest || mapState.origin ||
@@ -27494,6 +28681,47 @@ function initMapa() {
        ou usar a caixinha de endereço dentro da vista da rua. */
     openStreetView({ name: "Av. Paulista, São Paulo (ponto mostrado no mapa)",
       lat: -23.561414, lng: -46.655881 }, "Ponto do mapa");
+  });
+  var satelliteBtn = $("map-satellite");
+  if (satelliteBtn) satelliteBtn.addEventListener("click", function () {
+    mapState.satellite = !mapState.satellite;
+    satelliteBtn.setAttribute("aria-pressed", mapState.satellite ? "true" : "false");
+    mountNovaMap();
+    showFeedback(mapState.satellite
+      ? "Satélite ligado: foto aérea do lugar, com os ícones e nomes dos estabelecimentos por cima. Toque num ícone para ver a foto e as informações dele."
+      : "Satélite desligado: mapa de ruas de volta, com os mesmos ícones tocáveis.", 8000);
+  });
+  function applyPoiFilters() {
+    renderPoiNearList();
+    mountNovaMap();
+  }
+  var filterOpen = $("map-filter-open"), filterRated = $("map-filter-rated"),
+    filterCat = $("map-filter-cat"), searchArea = $("map-search-area");
+  mapState.poiFilter = mapState.poiFilter || {};
+  if (filterOpen) filterOpen.addEventListener("click", function () {
+    mapState.poiFilter.open = !mapState.poiFilter.open;
+    filterOpen.setAttribute("aria-pressed", mapState.poiFilter.open ? "true" : "false");
+    applyPoiFilters();
+  });
+  if (filterRated) filterRated.addEventListener("click", function () {
+    mapState.poiFilter.rated = !mapState.poiFilter.rated;
+    filterRated.setAttribute("aria-pressed", mapState.poiFilter.rated ? "true" : "false");
+    applyPoiFilters();
+    if (mapState.poiFilter.rated) {
+      showFeedback("Filtro de nota/preço: só lugares cuja fonte aberta registra nota ou preço. A maioria não registra — por isso a lista pode ficar vazia, sem nota inventada.", 9000);
+    }
+  });
+  if (filterCat) filterCat.addEventListener("change", function () {
+    mapState.poiFilter.cat = filterCat.value;
+    applyPoiFilters();
+  });
+  if (searchArea) searchArea.addEventListener("click", function () {
+    var anchor = poiAnchor();
+    mapState.poiAnchorKey = "";
+    poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3)] = null;
+    delete poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3)];
+    ensureMapPois(anchor, true);
+    showFeedback("Pesquisando estabelecimentos nesta área, ao redor de " + anchor.name + "…", 6000);
   });
   $("map-rotate-left").addEventListener("click", function () {
     mapCameraKey("ArrowLeft", 37, 2);
