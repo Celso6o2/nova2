@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Nova 2 — inteligência artificial com agentes especialistas que gera imagens e vídeos e cria apps e sites completos." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='32%25'%3E%3Cstop offset='0' stop-color='%23fff7e0'/%3E%3Cstop offset='.4' stop-color='%23f59e0b'/%3E%3Cstop offset='.7' stop-color='%23f97316'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='20' fill='url(%23g)'/%3E%3C/svg%3E" />
+<title>Nova 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef1fb; --surface:#ffffff; --surface-alt:#e2e8fa;
+    --text:#141a33; --dim:#5b6485; --border:#d3dbf2;
+    --accent:#4f46e5; --on-accent:#ffffff; --star:#f59e0b; --cyan:#0891b2;
+    --danger:#dc2626;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#070b1a; --surface:#141b33; --surface-alt:#1c2547;
+      --text:#eef1ff; --dim:#98a2c8; --border:#26305a;
+      --accent:#6366f1; --star:#ffb84d; --cyan:#4dd8ff;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);overscroll-behavior-y:none}
+  body{
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;min-height:36px}
+  button:disabled{cursor:default}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  #app{
+    display:flex;flex-direction:column;height:100dvh;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, color-mix(in srgb, var(--star) 70%, transparent) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 8%, color-mix(in srgb, var(--cyan) 80%, transparent) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 88% 32%, color-mix(in srgb, var(--text) 55%, transparent) 50%, transparent 51%),
+      radial-gradient(1px 1px at 30% 42%, color-mix(in srgb, var(--text) 45%, transparent) 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 58% 22%, color-mix(in srgb, var(--star) 55%, transparent) 50%, transparent 51%),
+      radial-gradient(1px 1px at 5% 62%, color-mix(in srgb, var(--cyan) 60%, transparent) 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 94% 68%, color-mix(in srgb, var(--text) 40%, transparent) 50%, transparent 51%),
+      radial-gradient(1px 1px at 44% 78%, color-mix(in srgb, var(--text) 35%, transparent) 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 68% 88%, color-mix(in srgb, var(--star) 45%, transparent) 50%, transparent 51%),
+      radial-gradient(1px 1px at 20% 92%, color-mix(in srgb, var(--cyan) 50%, transparent) 50%, transparent 51%);
+  }
+  .view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .view[hidden]{display:none}
+  .wrap{width:100%;max-width:768px;margin:0 auto;padding:12px 16px 24px}
+
+  /* Orb da Nova 2 */
+  .orb{
+    position:relative;border-radius:9999px;flex-shrink:0;
+    background:radial-gradient(circle at 35% 32%, #fff7e0 0%, var(--star) 34%, #f97316 62%, var(--accent) 100%);
+    box-shadow:0 0 24px color-mix(in srgb, var(--star) 65%, transparent),0 0 64px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .orb::before,.orb::after{
+    content:"";position:absolute;inset:-22%;border-radius:9999px;
+    border:1.5px solid color-mix(in srgb, var(--cyan) 55%, transparent);
+    transform:rotateX(68deg) rotateZ(-18deg);
+  }
+  .orb::after{inset:-34%;border-color:color-mix(in srgb, var(--star) 40%, transparent);transform:rotateX(72deg) rotateZ(24deg)}
+  .orb.thinking{animation:nova-pulse 1.1s ease-in-out infinite}
+  @keyframes nova-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+  .avatar{
+    display:flex;align-items:center;justify-content:center;border-radius:9999px;
+    color:#fff;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.18);
+  }
+  .avatar svg{display:block}
+
+  /* Boas-vindas */
+  .welcome{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 8px 16px}
+  .welcome .orbbox{padding:24px}
+  .welcome h1{font-size:30px;line-height:1.15;margin:0;font-weight:700}
+  .welcome p{margin:8px 0 0;max-width:448px;font-size:16px;line-height:1.55;color:var(--dim)}
+  .suggestions{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .suggestion{
+    display:flex;align-items:center;gap:6px;border:1px solid var(--border);
+    background:var(--surface);border-radius:9999px;padding:8px 16px;
+    font-size:14px;font-weight:500;color:var(--text);min-height:40px;
+  }
+  .suggestion:disabled{opacity:.5}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:6px;background:var(--accent);
+    color:var(--on-accent);border-radius:9999px;padding:10px 20px;
+    font-size:14px;font-weight:600;min-height:40px;
+  }
+  .welcome .btn-primary{margin-top:20px}
+
+  /* Conversa */
+  #timeline{display:flex;flex-direction:column;gap:16px}
+  .row{display:flex;align-items:flex-end;gap:8px}
+  .row.mine{justify-content:flex-end}
+  .row.creation-row{padding-left:30px}
+  .bubble{
+    max-width:85%;padding:12px 16px;font-size:16px;line-height:1.55;
+    white-space:pre-wrap;word-break:break-word;
+  }
+  @media (min-width:640px){.bubble{max-width:72%}}
+  .bubble.mine{background:var(--accent);color:var(--on-accent);border-radius:24px 24px 6px 24px}
+  .bubble.theirs{background:var(--surface);border:1px solid var(--border);border-radius:24px 24px 24px 6px}
+  .bubble .who{display:block;margin-bottom:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+  .bubble .when{display:block;margin-top:4px;text-align:right;font-size:12px;color:var(--dim)}
+  .bubble.mine .when{color:rgba(255,255,255,.7)}
+  .typing{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:24px 24px 24px 6px;padding:12px 16px}
+  .typing .dots{display:flex;gap:6px}
+  .typing .dot{width:8px;height:8px;border-radius:9999px;background:var(--dim);animation:typing-bounce 1.2s ease-in-out infinite}
+  .typing .dot:nth-child(2){animation-delay:.15s}
+  .typing .dot:nth-child(3){animation-delay:.3s}
+  @keyframes typing-bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+  .typing .label{font-size:14px;color:var(--dim)}
+
+  /* Cartão de criação */
+  .card{
+    width:100%;max-width:576px;overflow:hidden;border:1px solid var(--border);
+    background:var(--surface);border-radius:24px;box-shadow:0 1px 3px rgba(0,0,0,.06);
+  }
+  .card.expanded{max-width:none}
+  .card-head{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+  .card-head .meta{min-width:0;flex:1}
+  .card-head h3{margin:0;font-size:16px;line-height:1.25;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-head .sub{margin:0;font-size:12px;color:var(--dim)}
+  .card-body{padding:0 16px 16px}
+  .card canvas.scene{display:block;width:100%;height:auto;border-radius:16px;background:#0b1026}
+  .card .banner{border-radius:16px;padding:20px 16px;color:#fff}
+  .card .banner .t{font-size:18px;font-weight:700;line-height:1.3}
+  .card .banner .s{margin-top:4px;font-size:14px;color:rgba(255,255,255,.9);line-height:1.5}
+  .card iframe.preview{width:100%;height:70dvh;border:1px solid var(--border);border-radius:16px;background:#fff}
+  .card .hint{padding-top:8px;text-align:center;font-size:12px;color:var(--dim)}
+  .card-actions{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .chip-btn{
+    display:inline-flex;align-items:center;gap:6px;border-radius:9999px;
+    padding:8px 14px;font-size:14px;font-weight:500;min-height:40px;
+    border:1px solid var(--border);color:var(--text);background:transparent;
+  }
+  .chip-btn.solid{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600;padding:8px 16px}
+  .chip-btn.danger-solid{background:var(--danger);color:#fff;border-color:transparent;font-weight:600}
+  .chip-btn.ghost{border-color:transparent;color:var(--dim);margin-left:auto}
+  .chip-btn:disabled{opacity:.5}
+  .confirm-inline{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+
+  /* Agentes e criações */
+  .page-title{font-size:24px;font-weight:700;margin:0}
+  .page-sub{margin:4px 0 0;font-size:16px;color:var(--dim);line-height:1.5}
+  .grid{margin-top:20px;display:grid;gap:12px}
+  @media (min-width:640px){.grid{grid-template-columns:1fr 1fr}.grid.creations{gap:16px}.grid.creations .card{max-width:none}}
+  .agent-card{display:flex;flex-direction:column;border:1px solid var(--border);background:var(--surface);border-radius:24px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .agent-top{display:flex;align-items:center;gap:12px}
+  .agent-top .orbbox{padding:4px}
+  .agent-top .meta{min-width:0;flex:1}
+  .agent-top h3{margin:0;font-size:18px;line-height:1.25;font-weight:700}
+  .agent-top .role{margin:0;font-size:14px;color:var(--dim)}
+  .status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--dim);flex-shrink:0}
+  .status .dot{width:8px;height:8px;border-radius:9999px;background:#10b981}
+  .agent-desc{margin:12px 0 0;flex:1;font-size:14px;line-height:1.55;color:var(--dim)}
+  .agent-example{margin:8px 0 0;font-size:14px;font-style:italic}
+  .agent-cta{margin-top:16px;width:100%;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:600;color:#fff;min-height:44px}
+  .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 8px}
+  .empty .orbbox{padding:20px}
+  .empty p{margin:0;max-width:384px;font-size:16px;color:var(--dim);line-height:1.55}
+  .empty .btn-primary{margin-top:20px}
+
+  /* Caixa de escrita */
+  #composer{border-top:1px solid var(--border);background:color-mix(in srgb, var(--bg) 85%, transparent);backdrop-filter:blur(8px)}
+  #composer[hidden]{display:none}
+  .composer-inner{width:100%;max-width:768px;margin:0 auto;padding:12px 16px 0}
+  .agent-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .agent-chip{
+    display:flex;align-items:center;gap:4px;border-radius:9999px;padding:6px 10px;
+    font-size:12px;font-weight:600;min-height:36px;
+    border:1px solid var(--border);background:var(--surface);color:var(--dim);
+  }
+  .agent-chip.active{color:#fff;border-color:transparent}
+  .agent-note{padding-top:8px;font-size:12px;color:var(--dim)}
+  .agent-note strong{color:var(--text)}
+  .composer-form{width:100%;max-width:768px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;padding:12px 16px}
+  #draft{
+    flex:1;min-height:48px;max-height:144px;resize:none;border-radius:24px;
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    padding:12px 16px;font:inherit;font-size:16px;outline:none;
+  }
+  #draft::placeholder{color:var(--dim)}
+  #draft:focus{border-color:var(--accent)}
+  #send{
+    width:48px;height:48px;flex-shrink:0;border-radius:9999px;background:var(--accent);
+    color:var(--on-accent);display:flex;align-items:center;justify-content:center;
+  }
+  #send:disabled{opacity:.4}
+
+  /* Avisos e confirmação */
+  .feedback{
+    border-top:1px solid var(--border);background:var(--surface);
+    padding:10px 16px;text-align:center;font-size:14px;font-weight:500;color:var(--accent);
+  }
+  .feedback[hidden]{display:none}
+  .confirm-bar{
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    border-top:1px solid var(--border);background:var(--surface);padding:10px 16px;
+    font-size:14px;color:var(--dim);
+  }
+  .confirm-bar[hidden]{display:none}
+  .confirm-bar .chip-btn{min-height:36px;padding:6px 14px}
+
+  /* Navegação discreta embaixo */
+  #bottomnav{
+    border-top:1px solid var(--border);background:var(--surface);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .nav-inner{width:100%;max-width:768px;margin:0 auto;display:flex;padding:0 8px}
+  .nav-btn{
+    position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:8px 4px;font-size:12px;font-weight:600;color:var(--dim);min-height:52px;
+  }
+  .nav-btn.active{color:var(--accent)}
+  .nav-btn:disabled{opacity:.35}
+  .nav-badge{
+    position:absolute;top:4px;right:calc(50% - 22px);background:var(--accent);
+    color:var(--on-accent);border-radius:9999px;padding:0 6px;font-size:10px;line-height:16px;font-weight:700;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .orb.thinking,.typing .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="view" id="view-conversa">
+    <main class="wrap">
+      <section class="welcome" id="welcome">
+        <div class="orbbox"><div class="orb" style="width:92px;height:92px" aria-hidden="true"></div></div>
+        <h1>Oi, eu sou a Nova 2</h1>
+        <p>Agora eu gero <strong>imagens</strong> e <strong>vídeos</strong>, crio <strong>apps</strong> e <strong>sites completos</strong> — e tenho uma equipe de agentes especialistas para cada tarefa. Toque numa ideia ou escreva o seu pedido aqui embaixo:</p>
+        <div class="suggestions" id="suggestions"></div>
+        <button type="button" class="btn-primary" id="welcome-agents"></button>
+      </section>
+      <div id="timeline" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div class="view" id="view-agentes" hidden>
+    <main class="wrap">
+      <h2 class="page-title">Equipe de agentes</h2>
+      <p class="page-sub">A Nova 2 comanda agentes especialistas. Toque em um deles para fazer o pedido direto para quem entende do assunto.</p>
+      <div class="grid" id="agents-grid"></div>
+    </main>
+  </div>
+
+  <div class="view" id="view-criacoes" hidden>
+    <main class="wrap">
+      <h2 class="page-title">Suas criações</h2>
+      <p class="page-sub">Imagens, vídeos, apps e sites que a Nova 2 e os agentes criaram para você.</p>
+      <section class="empty" id="creations-empty">
+        <div class="orbbox"><div class="orb" style="width:72px;height:72px" aria-hidden="true"></div></div>
+        <p>Ainda não há criações. Peça uma imagem, um vídeo, um app ou um site na conversa — ou escolha um agente especialista.</p>
+        <button type="button" class="btn-primary" id="empty-agents"></button>
+      </section>
+      <div class="grid creations" id="creations-grid"></div>
+    </main>
+  </div>
+
+  <footer id="composer">
+    <div class="composer-inner">
+      <div class="agent-chips" id="agent-chips" role="group" aria-label="Escolher agente"></div>
+      <p class="agent-note" id="agent-note" hidden></p>
+    </div>
+    <form class="composer-form" id="composer-form">
+      <label class="sr-only" for="draft">Mensagem para a Nova 2</label>
+      <textarea id="draft" rows="1" placeholder="Escreva para a Nova 2… peça uma imagem, vídeo, app ou site"></textarea>
+      <button type="submit" id="send" aria-label="Enviar mensagem" disabled></button>
+    </form>
+  </footer>
+
+  <p class="feedback" id="share-feedback" role="status" hidden></p>
+
+  <div class="confirm-bar" id="confirm-clear" hidden>
+    <span>Apagar a conversa?</span>
+    <button type="button" class="chip-btn danger-solid" id="confirm-clear-yes">Apagar</button>
+    <button type="button" class="chip-btn" id="confirm-clear-no">Cancelar</button>
+  </div>
+
+  <nav id="bottomnav" aria-label="Seções da Nova 2">
+    <div class="nav-inner" id="nav-inner"></div>
+  </nav>
+
+</div>
+<script>
+"use strict";
+/* Nova 2 — site normal, autossuficiente: tudo roda aqui no navegador. */
+
+/* ---------- Ícones (SVG inline) ---------- */
+var ICONS = {
+  sparkles: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  clapper: '<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3.6 5.2L20.4 3.4a2 2 0 0 1 2.2 1.7l.3 2.4L5.4 9.3l-.3-2.4a2 2 0 0 1 1.5-1.7z"/><path d="M8 4.6l2.6 3.9M13.5 4L16 7.9"/>',
+  app: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  pen: '<path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.7 2.7 2.2 3.1 4.1"/>',
+  chat: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+  grid: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>',
+  share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  arrowUp: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  download: '<path d="M12 3v12M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',
+  check: '<path d="M4.5 12.5l5 5L19.5 7"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/>',
+  expand: '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>',
+  play: '<path d="M7 4.5l13 7.5-13 7.5z"/>',
+  pause: '<path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/>'
+};
+function icon(name, size, width) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (width || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[name] + "</svg>";
+}
+
+/* ---------- Agentes ---------- */
+var AGENTS = [
+  { id:"nova", name:"Nova 2", role:"Coordenadora", icon:"sparkles",
+    desc:"Conversa com você e chama o agente certo para cada pedido: imagem, vídeo, app, site, pesquisa ou texto.",
+    example:"“Gere uma imagem de um pôr do sol” ou “crie um site para minha loja”",
+    placeholder:"Escreva para a Nova 2… peça uma imagem, vídeo, app ou site",
+    working:"pensando", gradient:"linear-gradient(135deg,#f59e0b,#f97316 55%,#4f46e5)" },
+  { id:"iris", name:"Íris", role:"Agente de imagens", icon:"image",
+    desc:"Gera imagens a partir da sua descrição: fotos, ilustrações, logos, banners e artes para redes sociais.",
+    example:"“Um cachorro astronauta flutuando no espaço, estilo desenho”",
+    placeholder:"Descreva a imagem que a Íris deve gerar…",
+    working:"criando sua imagem", gradient:"linear-gradient(135deg,#ec4899,#8b5cf6)" },
+  { id:"cine", name:"Cine", role:"Agente de vídeo", icon:"clapper",
+    desc:"Produz vídeos a partir da sua descrição, com movimento e cena animada aqui mesmo na conversa.",
+    example:"“Um drone voando sobre uma praia ao pôr do sol”",
+    placeholder:"Descreva o vídeo que o Cine deve produzir…",
+    working:"produzindo seu vídeo", gradient:"linear-gradient(135deg,#ef4444,#f97316)" },
+  { id:"dev", name:"Dev", role:"Agente de apps", icon:"app",
+    desc:"Cria aplicativos completos e funcionais: calculadoras, listas, jogos, cronômetros e ferramentas.",
+    example:"“Um app de lista de compras com total”",
+    placeholder:"Descreva o app que o Dev deve criar…",
+    working:"programando seu app", gradient:"linear-gradient(135deg,#06b6d4,#2563eb)" },
+  { id:"web", name:"Web", role:"Agente de sites", icon:"globe",
+    desc:"Cria sites completos com seções, visual caprichado e navegação — para lojas, serviços e portfólios.",
+    example:"“Um site para uma barbearia chamada Corte Fino”",
+    placeholder:"Descreva o site que a Web deve criar…",
+    working:"criando seu site", gradient:"linear-gradient(135deg,#10b981,#059669)" },
+  { id:"lupa", name:"Lupa", role:"Agente de pesquisa", icon:"search",
+    desc:"Organiza a pesquisa para você: monta as perguntas certas, o roteiro e onde conferir cada informação.",
+    example:"“Qual é o preço médio de um iPhone 15 no Brasil?”",
+    placeholder:"O que a Lupa deve pesquisar?",
+    working:"organizando a pesquisa", gradient:"linear-gradient(135deg,#eab308,#f59e0b)" },
+  { id:"pena", name:"Pena", role:"Agente escritora", icon:"pen",
+    desc:"Escreve textos prontos para usar: posts, legendas, anúncios, mensagens e roteiros.",
+    example:"“Uma legenda de Instagram para divulgar uma promoção de tênis”",
+    placeholder:"Que texto a Pena deve escrever?",
+    working:"escrevendo", gradient:"linear-gradient(135deg,#a855f7,#ec4899)" },
+  { id:"equipe", name:"Equipe", role:"Missão completa", icon:"users",
+    desc:"Todos os agentes juntos: a Lupa pesquisa, a Pena escreve e a Nova 2 entrega o resultado completo.",
+    example:"“Monte um plano de divulgação para minha loja de pets”",
+    placeholder:"Descreva a missão para a equipe de agentes…",
+    working:"trabalhando na missão", gradient:"linear-gradient(135deg,#6366f1,#06b6d4)" }
+];
+function agentById(id) {
+  for (var i = 0; i < AGENTS.length; i++) if (AGENTS[i].id === id) return AGENTS[i];
+  return AGENTS[0];
+}
+var KIND_AGENT = { image:"iris", video:"cine", app:"dev", site:"web" };
+var KIND_LABEL = { image:"Imagem", video:"Vídeo", app:"App", site:"Site" };
+var SUGGESTIONS = [
+  { agent:"iris", text:"Gere uma imagem de um pôr do sol na praia, com palmeiras" },
+  { agent:"cine", text:"Gere um vídeo de um cachorro correndo na praia" },
+  { agent:"web", text:"Crie um site para uma barbearia chamada Corte Fino" },
+  { agent:"dev", text:"Crie um app de lista de compras com soma dos preços" },
+  { agent:"equipe", text:"Monte um plano para divulgar uma loja nas redes sociais" }
+];
+
+/* ---------- Estado (só nesta sessão) ---------- */
+var state = {
+  tab: "conversa",
+  agentId: "nova",
+  busy: false,
+  busyAgent: "nova",
+  busySince: 0,
+  timeline: [],   /* {type:'msg',role,agent,text,time} | {type:'creation',id} */
+  creations: [],  /* {id,kind,title,prompt,summary,html,time} */
+  nextId: 1
+};
+
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function richText(text) {
+  return esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+}
+function fmtTime(t) {
+  return new Date(t).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" });
+}
+function fmtElapsed(ms) {
+  var total = Math.max(0, Math.floor(ms / 1000));
+  var m = Math.floor(total / 60), s = total % 60;
+  return m > 0 ? m + "min " + (s < 10 ? "0" : "") + s + "s" : s + "s";
+}
+function orbHtml(size, thinking) {
+  return '<div class="orb' + (thinking ? " thinking" : "") + '" style="width:' + size + "px;height:" + size + 'px" aria-hidden="true"></div>';
+}
+function avatarHtml(agent, size) {
+  if (agent.id === "nova") return orbHtml(size, false);
+  return '<div class="avatar" style="width:' + size + "px;height:" + size + "px;background:" + agent.gradient + '" aria-hidden="true">' +
+    icon(agent.icon, Math.round(size * 0.52), 2.2) + "</div>";
+}
+/* ---------- Pintura de cenas (Íris e Cine, direto no navegador) ---------- */
+function hashSeed(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function rng(seed) {
+  var a = seed;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function norm(s) {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function sceneKind(prompt) {
+  var p = norm(prompt);
+  if (/(praia|mar|oceano|por do sol|sol|palmeira|ilha|areia)/.test(p)) return "praia";
+  if (/(espaco|astronauta|estrela|planeta|lua|galaxia|foguete|universo)/.test(p)) return "espaco";
+  if (/(cidade|rua|predio|urbano|neon)/.test(p)) return "cidade";
+  if (/(floresta|montanha|campo|natureza|arvore|lago|cachoeira)/.test(p)) return "natureza";
+  if (/(cachorro|gato|pet|animal|passaro|peixe)/.test(p)) return "bicho";
+  return "abstrato";
+}
+function skyGradient(ctx, w, h, stops) {
+  var g = ctx.createLinearGradient(0, 0, 0, h);
+  for (var i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+}
+function drawStars(ctx, w, h, rand, n, maxY) {
+  for (var i = 0; i < n; i++) {
+    var x = rand() * w, y = rand() * h * (maxY || 1), r = 0.6 + rand() * 1.8;
+    ctx.globalAlpha = 0.35 + rand() * 0.65;
+    ctx.fillStyle = rand() > 0.8 ? "#ffd98a" : "#ffffff";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+function drawPalm(ctx, x, y, s, lean, color) {
+  ctx.strokeStyle = color; ctx.lineCap = "round";
+  ctx.lineWidth = 7 * s;
+  ctx.beginPath(); ctx.moveTo(x, y);
+  ctx.quadraticCurveTo(x + lean * 30 * s, y - 70 * s, x + lean * 55 * s, y - 130 * s);
+  ctx.stroke();
+  var tx = x + lean * 55 * s, ty = y - 130 * s;
+  ctx.lineWidth = 4.5 * s;
+  for (var i = 0; i < 7; i++) {
+    var ang = Math.PI * (0.05 + i * 0.15);
+    ctx.beginPath(); ctx.moveTo(tx, ty);
+    ctx.quadraticCurveTo(tx + Math.cos(ang) * 55 * s, ty - Math.sin(ang) * 45 * s - 12 * s,
+      tx + Math.cos(ang) * 85 * s, ty - Math.sin(ang) * 30 * s + 28 * s);
+    ctx.stroke();
+  }
+}
+function drawDog(ctx, x, y, s, color, legSwing) {
+  ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = "round";
+  /* corpo */
+  ctx.beginPath(); ctx.ellipse(x, y, 52 * s, 26 * s, 0, 0, Math.PI * 2); ctx.fill();
+  /* cabeça */
+  ctx.beginPath(); ctx.arc(x + 58 * s, y - 26 * s, 24 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x + 82 * s, y - 18 * s, 15 * s, 10 * s, 0, 0, Math.PI * 2); ctx.fill();
+  /* orelha */
+  ctx.beginPath(); ctx.ellipse(x + 46 * s, y - 34 * s, 9 * s, 18 * s, 0.5, 0, Math.PI * 2); ctx.fill();
+  /* rabo */
+  ctx.lineWidth = 8 * s;
+  ctx.beginPath(); ctx.moveTo(x - 50 * s, y - 8 * s);
+  ctx.quadraticCurveTo(x - 78 * s, y - 34 * s, x - 70 * s, y - 52 * s); ctx.stroke();
+  /* pernas */
+  ctx.lineWidth = 10 * s;
+  var legs = [[-36, legSwing], [-20, -legSwing], [30, -legSwing], [44, legSwing]];
+  for (var i = 0; i < legs.length; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x + legs[i][0] * s, y + 18 * s);
+    ctx.lineTo(x + (legs[i][0] + legs[i][1] * 22) * s, y + 58 * s);
+    ctx.stroke();
+  }
+}
+function drawScene(ctx, w, h, prompt, t) {
+  var kind = sceneKind(prompt);
+  var rand = rng(hashSeed(prompt));
+  var i, x, y;
+  if (kind === "praia") {
+    skyGradient(ctx, w, h, [[0, "#2b2a6e"], [0.45, "#b83a6e"], [0.72, "#f2762e"], [1, "#f9b44a"]]);
+    drawStars(ctx, w, h, rand, 60, 0.4);
+    var sunX = w * (0.5 + Math.sin(t * 0.0002) * 0.02), sunY = h * 0.66;
+    var glow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, w * 0.42);
+    glow.addColorStop(0, "rgba(255,214,120,0.85)"); glow.addColorStop(1, "rgba(255,140,60,0)");
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "#ffe3a3";
+    ctx.beginPath(); ctx.arc(sunX, sunY, w * 0.085, 0, Math.PI * 2); ctx.fill();
+    /* mar */
+    var sea = ctx.createLinearGradient(0, h * 0.68, 0, h);
+    sea.addColorStop(0, "#e86a4e"); sea.addColorStop(0.35, "#7a3a72"); sea.addColorStop(1, "#23235e");
+    ctx.fillStyle = sea; ctx.fillRect(0, h * 0.68, w, h * 0.32);
+    ctx.strokeStyle = "rgba(255,220,160,0.55)"; ctx.lineWidth = 2;
+    for (i = 0; i < 26; i++) {
+      y = h * 0.7 + rand() * h * 0.27;
+      var len = 14 + rand() * 60, cx = sunX + (rand() - 0.5) * w * 0.3 + Math.sin(t * 0.002 + i) * 6;
+      ctx.beginPath(); ctx.moveTo(cx - len / 2, y); ctx.lineTo(cx + len / 2, y); ctx.stroke();
+    }
+    /* areia */
+    ctx.fillStyle = "#1d1b45";
+    ctx.beginPath(); ctx.moveTo(0, h);
+    ctx.quadraticCurveTo(w * 0.3, h * 0.86, w * 0.62, h * 0.94);
+    ctx.quadraticCurveTo(w * 0.85, h * 0.99, w, h * 0.96);
+    ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+    drawPalm(ctx, w * 0.1, h * 0.98, w / 620, 1, "#141233");
+    drawPalm(ctx, w * 0.9, h * 0.99, w / 760, -1, "#141233");
+    if (/(cachorro|dog)/.test(norm(prompt))) {
+      var run = (t * 0.06) % (w * 1.3) - w * 0.15;
+      drawDog(ctx, run, h * 0.86, w / 900, "#141233", Math.sin(t * 0.02));
+    }
+  } else if (kind === "espaco") {
+    skyGradient(ctx, w, h, [[0, "#05071f"], [0.6, "#101238"], [1, "#24104d"]]);
+    drawStars(ctx, w, h, rand, 220, 1);
+    /* nebulosa */
+    var neb = ctx.createRadialGradient(w * 0.72, h * 0.3, 10, w * 0.72, h * 0.3, w * 0.5);
+    neb.addColorStop(0, "rgba(168,85,247,0.4)"); neb.addColorStop(1, "rgba(168,85,247,0)");
+    ctx.fillStyle = neb; ctx.fillRect(0, 0, w, h);
+    /* planeta */
+    var px = w * 0.7, py = h * 0.68 + Math.sin(t * 0.001) * 6, pr = w * 0.17;
+    var pg = ctx.createRadialGradient(px - pr * 0.4, py - pr * 0.4, pr * 0.1, px, py, pr);
+    pg.addColorStop(0, "#ffd9a0"); pg.addColorStop(0.55, "#f2762e"); pg.addColorStop(1, "#7c2d5e");
+    ctx.fillStyle = pg;
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(125,211,252,0.8)"; ctx.lineWidth = w * 0.012;
+    ctx.beginPath(); ctx.ellipse(px, py, pr * 1.55, pr * 0.38, -0.32, 0, Math.PI * 2); ctx.stroke();
+    /* lua */
+    ctx.fillStyle = "#e8ecff";
+    ctx.beginPath(); ctx.arc(w * 0.16, h * 0.2, w * 0.045, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#101238";
+    ctx.beginPath(); ctx.arc(w * 0.185, h * 0.185, w * 0.04, 0, Math.PI * 2); ctx.fill();
+    if (/(cachorro|gato|astronauta)/.test(norm(prompt))) {
+      var ax = w * 0.34 + Math.sin(t * 0.0012) * 14, ay = h * 0.42 + Math.cos(t * 0.0016) * 12;
+      ctx.fillStyle = "#f4f6ff";
+      ctx.beginPath(); ctx.ellipse(ax, ay + 40, 34, 44, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ax, ay - 22, 34, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#1b2350";
+      ctx.beginPath(); ctx.arc(ax + 4, ay - 20, 25, 0, Math.PI * 2); ctx.fill();
+      drawDog(ctx, ax + 2, ay - 8, 0.34, "#f59e0b", 0);
+      ctx.strokeStyle = "#f4f6ff"; ctx.lineWidth = 13; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(ax - 26, ay + 18); ctx.lineTo(ax - 58, ay - 6); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ax + 30, ay + 22); ctx.lineTo(ax + 62, ay + 44); ctx.stroke();
+    }
+  } else if (kind === "cidade") {
+    skyGradient(ctx, w, h, [[0, "#0b1030"], [0.7, "#31235e"], [1, "#6d2b5e"]]);
+    drawStars(ctx, w, h, rand, 90, 0.5);
+    ctx.fillStyle = "#f5f0ff";
+    ctx.beginPath(); ctx.arc(w * 0.84, h * 0.16, w * 0.04, 0, Math.PI * 2); ctx.fill();
+    var base = h * 0.92;
+    for (var layer = 0; layer < 2; layer++) {
+      var bx = -10;
+      var tone = layer === 0 ? "#241a4d" : "#120e2e";
+      var r2 = rng(hashSeed(prompt) + layer * 77);
+      while (bx < w + 10) {
+        var bw = 40 + r2() * 80, bh = h * (0.3 + r2() * (layer === 0 ? 0.34 : 0.48));
+        ctx.fillStyle = tone;
+        ctx.fillRect(bx, base - bh, bw, bh);
+        for (var wy = base - bh + 12; wy < base - 14; wy += 20) {
+          for (var wx = bx + 8; wx < bx + bw - 10; wx += 17) {
+            if (r2() > 0.45) {
+              ctx.fillStyle = r2() > 0.25 ? "rgba(255,205,110,0.95)" : "rgba(125,211,252,0.9)";
+              ctx.fillRect(wx, wy, 8, 11);
+            }
+          }
+        }
+        bx += bw + 6;
+      }
+    }
+    ctx.fillStyle = "#0a0820"; ctx.fillRect(0, base, w, h - base);
+    ctx.fillStyle = "rgba(255,205,110,0.8)";
+    for (i = 0; i < 12; i++) ctx.fillRect(i * (w / 11) + ((t * 0.05) % (w / 11)), base + h * 0.035, 26, 4);
+  } else if (kind === "natureza") {
+    skyGradient(ctx, w, h, [[0, "#7dd3fc"], [0.55, "#bae6fd"], [1, "#fef9c3"]]);
+    ctx.fillStyle = "#fff7cc";
+    ctx.beginPath(); ctx.arc(w * 0.82, h * 0.16, w * 0.055, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    for (i = 0; i < 5; i++) {
+      x = ((rand() * w + t * 0.008 * (i + 1)) % (w + 160)) - 80; y = h * (0.1 + rand() * 0.2);
+      ctx.beginPath();
+      ctx.ellipse(x, y, 52, 17, 0, 0, Math.PI * 2);
+      ctx.ellipse(x + 34, y + 4, 38, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    /* montanhas */
+    ctx.fillStyle = "#5b7fa6";
+    ctx.beginPath(); ctx.moveTo(0, h * 0.72);
+    ctx.lineTo(w * 0.22, h * 0.34); ctx.lineTo(w * 0.42, h * 0.66);
+    ctx.lineTo(w * 0.62, h * 0.28); ctx.lineTo(w * 0.84, h * 0.62); ctx.lineTo(w, h * 0.44);
+    ctx.lineTo(w, h * 0.72); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.moveTo(w * 0.185, h * 0.41); ctx.lineTo(w * 0.22, h * 0.34); ctx.lineTo(w * 0.255, h * 0.41);
+    ctx.lineTo(w * 0.235, h * 0.385); ctx.lineTo(w * 0.22, h * 0.41); ctx.lineTo(w * 0.205, h * 0.385); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(w * 0.578, h * 0.362); ctx.lineTo(w * 0.62, h * 0.28); ctx.lineTo(w * 0.662, h * 0.362);
+    ctx.lineTo(w * 0.64, h * 0.335); ctx.lineTo(w * 0.62, h * 0.362); ctx.lineTo(w * 0.6, h * 0.335); ctx.closePath(); ctx.fill();
+    /* campo e lago */
+    var field = ctx.createLinearGradient(0, h * 0.7, 0, h);
+    field.addColorStop(0, "#4ade80"); field.addColorStop(1, "#15803d");
+    ctx.fillStyle = field; ctx.fillRect(0, h * 0.7, w, h * 0.3);
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.88, w * 0.3, h * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 2;
+    for (i = 0; i < 8; i++) {
+      y = h * 0.85 + rand() * h * 0.06;
+      x = w * 0.5 + (rand() - 0.5) * w * 0.4 + Math.sin(t * 0.002 + i * 2) * 5;
+      ctx.beginPath(); ctx.moveTo(x - 16, y); ctx.lineTo(x + 16, y); ctx.stroke();
+    }
+    /* pinheiros */
+    for (i = 0; i < 14; i++) {
+      x = rand() * w; y = h * (0.72 + rand() * 0.2);
+      if (Math.abs(x - w * 0.5) < w * 0.3 && y > h * 0.8) continue;
+      var s = (0.6 + rand() * 0.9) * (w / 700);
+      ctx.fillStyle = "#14532d";
+      for (var k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - (64 - k * 18) * s);
+        ctx.lineTo(x - (26 - k * 6) * s, y - k * 16 * s);
+        ctx.lineTo(x + (26 - k * 6) * s, y - k * 16 * s);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+  } else if (kind === "bicho") {
+    skyGradient(ctx, w, h, [[0, "#fde68a"], [0.6, "#fca5a5"], [1, "#c4b5fd"]]);
+    ctx.fillStyle = "#fff7cc";
+    ctx.beginPath(); ctx.arc(w * 0.5, h * 0.34, w * 0.11, 0, Math.PI * 2); ctx.fill();
+    drawStars(ctx, w, h, rand, 40, 0.5);
+    ctx.fillStyle = "#3b2a63";
+    ctx.beginPath(); ctx.moveTo(0, h);
+    ctx.quadraticCurveTo(w * 0.35, h * 0.72, w * 0.7, h * 0.86);
+    ctx.quadraticCurveTo(w * 0.9, h * 0.94, w, h * 0.9);
+    ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+    var bob = Math.abs(Math.sin(t * 0.006)) * -10;
+    drawDog(ctx, w * 0.5, h * 0.74 + bob, w / 640, "#241845", Math.sin(t * 0.012));
+    ctx.fillStyle = "#241845";
+    for (i = 0; i < 6; i++) {
+      x = w * (0.12 + i * 0.15) + Math.sin(t * 0.001 + i) * 8;
+      y = h * (0.16 + (i % 3) * 0.07);
+      ctx.beginPath();
+      ctx.ellipse(x - 9, y, 10, 3.4, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(x + 9, y, 10, 3.4, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    var hues = [[79,70,229],[236,72,153],[245,158,11],[8,145,178],[16,185,129]];
+    skyGradient(ctx, w, h, [[0, "#0b1026"], [1, "#1e1b4b"]]);
+    drawStars(ctx, w, h, rand, 140, 1);
+    for (i = 0; i < 7; i++) {
+      var c = hues[Math.floor(rand() * hues.length)];
+      x = rand() * w + Math.sin(t * 0.0006 + i * 1.7) * 18;
+      y = rand() * h + Math.cos(t * 0.0005 + i * 2.3) * 14;
+      var r = 40 + rand() * w * 0.16;
+      var g2 = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g2.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0.75)");
+      g2.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+      ctx.fillStyle = g2;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    /* orbe central */
+    var ox = w * 0.5, oy = h * 0.5 + Math.sin(t * 0.0014) * 8, orad = w * 0.13;
+    var og = ctx.createRadialGradient(ox - orad * 0.35, oy - orad * 0.35, orad * 0.1, ox, oy, orad);
+    og.addColorStop(0, "#fff7e0"); og.addColorStop(0.4, "#f59e0b"); og.addColorStop(0.75, "#f97316"); og.addColorStop(1, "#4f46e5");
+    ctx.fillStyle = og;
+    ctx.beginPath(); ctx.arc(ox, oy, orad, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(125,211,252,0.75)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(ox, oy, orad * 1.6, orad * 0.42, -0.3, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+/* ---------- Geradores do Dev (apps) e da Web (sites) ---------- */
+function cleanTitle(prompt, fallback) {
+  var m = prompt.match(/chamad[oa]\s+["“']?([^"”'.,;]+)/i);
+  if (m) return m[1].trim().replace(/\s+/g, " ");
+  m = prompt.match(/para\s+(?:um|uma|o|a|minha|meu)?\s*([^.,;]+)/i);
+  if (m) {
+    var t = m[1].trim().replace(/^(um|uma|o|a)\s+/i, "");
+    if (t.length >= 3 && t.length <= 42) return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  return fallback;
+}
+function pageShell(title, accent, bodyHtml, scriptJs) {
+  return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n" +
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + esc(title) + "</title>\n<style>\n" +
+    "*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f4f5fb;color:#171a2e}\n" +
+    "header{background:" + accent + ";color:#fff;padding:28px 20px;text-align:center}\n" +
+    "header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.92}\n" +
+    "main{max-width:720px;margin:0 auto;padding:20px 16px 40px}\n" +
+    ".card{background:#fff;border:1px solid #e2e4f2;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(20,20,60,.06)}\n" +
+    "button{font:inherit;cursor:pointer;border:none;border-radius:999px;padding:10px 18px;background:" + accent + ";color:#fff;font-weight:600;min-height:44px}\n" +
+    "button.ghost{background:#eceefb;color:#171a2e}\n" +
+    "input,select{font:inherit;padding:11px 14px;border:1px solid #cfd3ea;border-radius:12px;width:100%;min-height:44px}\n" +
+    ".row{display:flex;gap:8px}.row>*{flex:1}.row button{flex:0 0 auto}\n" +
+    "ul{list-style:none;margin:0;padding:0}li{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #eef0fa}\n" +
+    "li:last-child{border-bottom:none}li .grow{flex:1}li.done .grow{text-decoration:line-through;opacity:.55}\n" +
+    ".total{font-size:20px;font-weight:700;text-align:right;padding-top:10px}\n" +
+    ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}\n" +
+    ".price{font-size:22px;font-weight:800;color:" + accent + "}\n" +
+    "footer{text-align:center;color:#6b7094;padding:18px;font-size:14px}\n" +
+    ".big{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}\n" +
+    ".keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\n" +
+    ".keys button{background:#eceefb;color:#171a2e;font-size:20px;padding:16px 0;border-radius:14px}\n" +
+    ".keys button.op{background:" + accent + ";color:#fff}\n" +
+    "#display{font-size:34px;font-weight:700;text-align:right;padding:14px 6px;min-height:74px;word-break:break-all}\n" +
+    "</style>\n</head>\n<body>\n" + bodyHtml +
+    (scriptJs ? "\n<script>\n" + scriptJs + "\n<\/script>" : "") +
+    "\n</body>\n</html>";
+}
+function genApp(prompt) {
+  var p = norm(prompt);
+  var title, summary, body, js;
+  if (/(lista|compras|mercado)/.test(p)) {
+    title = "Lista de Compras";
+    summary = "Adicione itens com preço, marque o que já pegou e veja o total somado na hora.";
+    body = "<header><h1>Lista de Compras</h1><p>Adicione, marque e some sem esforço</p></header><main>" +
+      "<div class=\"card\"><div class=\"row\"><input id=\"item\" placeholder=\"Item (ex.: arroz 5kg)\">" +
+      "<input id=\"preco\" type=\"number\" step=\"0.01\" min=\"0\" placeholder=\"Preço R$\" style=\"max-width:130px\">" +
+      "<button id=\"add\">Adicionar</button></div></div>" +
+      "<div class=\"card\"><ul id=\"lista\"></ul><div class=\"total\" id=\"total\">Total: R$ 0,00</div></div></main>" +
+      "<footer>Feito com a Nova 2</footer>";
+    js = "var lista=document.getElementById('lista'),totalEl=document.getElementById('total');" +
+      "function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',');}" +
+      "function soma(){var t=0;var itens=lista.querySelectorAll('li');" +
+      "for(var i=0;i<itens.length;i++){t+=parseFloat(itens[i].getAttribute('data-preco'))||0;}" +
+      "totalEl.textContent='Total: '+fmt(t);}" +
+      "function adicionar(){var nome=document.getElementById('item').value.trim();" +
+      "var preco=parseFloat(document.getElementById('preco').value)||0;if(!nome)return;" +
+      "var li=document.createElement('li');li.setAttribute('data-preco',preco);" +
+      "var chk=document.createElement('input');chk.type='checkbox';chk.style.width='22px';chk.style.height='22px';" +
+      "chk.onchange=function(){li.className=chk.checked?'done':'';};" +
+      "var span=document.createElement('span');span.className='grow';span.textContent=nome;" +
+      "var pr=document.createElement('strong');pr.textContent=fmt(preco);" +
+      "var del=document.createElement('button');del.className='ghost';del.textContent='Excluir';" +
+      "del.onclick=function(){li.remove();soma();};" +
+      "li.appendChild(chk);li.appendChild(span);li.appendChild(pr);li.appendChild(del);" +
+      "lista.appendChild(li);document.getElementById('item').value='';document.getElementById('preco').value='';soma();}" +
+      "document.getElementById('add').onclick=adicionar;" +
+      "document.getElementById('preco').addEventListener('keydown',function(e){if(e.key==='Enter')adicionar();});";
+  } else if (/(calculadora|calcular|conta)/.test(p)) {
+    title = "Calculadora";
+    summary = "Calculadora completa com as quatro operações, porcentagem e limpar.";
+    var keys = ["C","(",")","÷","7","8","9","×","4","5","6","−","1","2","3","+","0",".","%","="];
+    var keysHtml = keys.map(function (k) {
+      var op = "÷×−+=C".indexOf(k) >= 0 ? " class=\"op\"" : "";
+      return "<button" + op + " data-k=\"" + k + "\">" + k + "</button>";
+    }).join("");
+    body = "<header><h1>Calculadora</h1><p>Toque nos números e calcule</p></header><main>" +
+      "<div class=\"card\"><div id=\"display\">0</div><div class=\"keys\">" + keysHtml + "</div></div></main>" +
+      "<footer>Feito com a Nova 2</footer>";
+    js = "var disp=document.getElementById('display'),expr='';" +
+      "function show(){disp.textContent=expr||'0';}" +
+      "function calc(s){var i=0;function num(){var st=i;while(i<s.length&&/[0-9.]/.test(s[i]))i++;" +
+      "return parseFloat(s.slice(st,i))||0;}" +
+      "function fator(){if(s[i]==='('){i++;var v=soma();if(s[i]===')')i++;return v;}" +
+      "if(s[i]==='-'){i++;return -fator();}var v=num();if(s[i]==='%'){i++;v=v/100;}return v;}" +
+      "function termo(){var v=fator();while(s[i]==='*'||s[i]==='/'){var op=s[i++];var d=fator();" +
+      "v=op==='*'?v*d:(d===0?NaN:v/d);}return v;}" +
+      "function soma(){var v=termo();while(s[i]==='+'||s[i]==='-'){var op=s[i++];var d=termo();" +
+      "v=op==='+'?v+d:v-d;}return v;}var r=soma();return r;}" +
+      "var btns=document.querySelectorAll('.keys button');" +
+      "for(var b=0;b<btns.length;b++){btns[b].onclick=function(){var k=this.getAttribute('data-k');" +
+      "if(k==='C'){expr='';}else if(k==='='){var s=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');" +
+      "var r=calc(s);expr=isFinite(r)?String(Math.round(r*1e10)/1e10):'Erro';}" +
+      "else{expr+=k;}show();};}";
+  } else if (/(cronometro|temporizador|timer|relogio|pomodoro)/.test(p)) {
+    title = "Cronômetro";
+    summary = "Cronômetro com iniciar, pausar, zerar e marcar voltas.";
+    body = "<header><h1>Cronômetro</h1><p>Meça seu tempo com precisão</p></header><main>" +
+      "<div class=\"card\"><div class=\"big\" id=\"tempo\">00:00,0</div>" +
+      "<div class=\"row\"><button id=\"toggle\">Iniciar</button><button id=\"volta\" class=\"ghost\">Volta</button>" +
+      "<button id=\"zerar\" class=\"ghost\">Zerar</button></div></div>" +
+      "<div class=\"card\"><ul id=\"voltas\"></ul></div></main><footer>Feito com a Nova 2</footer>";
+    js = "var inicio=0,acumulado=0,rodando=false,timer=null,nVolta=0;" +
+      "var tempoEl=document.getElementById('tempo'),btn=document.getElementById('toggle');" +
+      "function fmt(ms){var t=Math.floor(ms/100);var d=t%10;var s=Math.floor(t/10)%60;var m=Math.floor(t/600);" +
+      "return (m<10?'0':'')+m+':'+(s<10?'0':'')+s+','+d;}" +
+      "function agora(){return acumulado+(rodando?Date.now()-inicio:0);}" +
+      "function tick(){tempoEl.textContent=fmt(agora());}" +
+      "btn.onclick=function(){if(rodando){acumulado=agora();rodando=false;clearInterval(timer);btn.textContent='Continuar';}" +
+      "else{inicio=Date.now();rodando=true;timer=setInterval(tick,47);btn.textContent='Pausar';}};" +
+      "document.getElementById('zerar').onclick=function(){rodando=false;acumulado=0;nVolta=0;" +
+      "clearInterval(timer);btn.textContent='Iniciar';document.getElementById('voltas').innerHTML='';tick();};" +
+      "document.getElementById('volta').onclick=function(){if(!rodando&&acumulado===0)return;nVolta++;" +
+      "var li=document.createElement('li');li.innerHTML='<span class=\"grow\">Volta '+nVolta+'</span><strong>'+fmt(agora())+'</strong>';" +
+      "var ul=document.getElementById('voltas');ul.insertBefore(li,ul.firstChild);};tick();";
+  } else if (/(tarefa|afazeres|lembrete|agenda)/.test(p)) {
+    title = "Minhas Tarefas";
+    summary = "Anote tarefas, marque as concluídas e acompanhe seu progresso.";
+    body = "<header><h1>Minhas Tarefas</h1><p>Organize o seu dia</p></header><main>" +
+      "<div class=\"card\"><div class=\"row\"><input id=\"nova\" placeholder=\"Nova tarefa…\">" +
+      "<button id=\"add\">Adicionar</button></div><p id=\"progresso\" style=\"margin:12px 0 0;color:#6b7094\"></p></div>" +
+      "<div class=\"card\"><ul id=\"lista\"></ul></div></main><footer>Feito com a Nova 2</footer>";
+    js = "var lista=document.getElementById('lista'),prog=document.getElementById('progresso');" +
+      "function atualiza(){var total=lista.children.length;" +
+      "var feitas=lista.querySelectorAll('li.done').length;" +
+      "prog.textContent=total?feitas+' de '+total+' tarefas concluídas':'Nenhuma tarefa ainda.';}" +
+      "function adicionar(){var input=document.getElementById('nova');var nome=input.value.trim();if(!nome)return;" +
+      "var li=document.createElement('li');" +
+      "var chk=document.createElement('input');chk.type='checkbox';chk.style.width='22px';chk.style.height='22px';" +
+      "chk.onchange=function(){li.className=chk.checked?'done':'';atualiza();};" +
+      "var span=document.createElement('span');span.className='grow';span.textContent=nome;" +
+      "var del=document.createElement('button');del.className='ghost';del.textContent='Excluir';" +
+      "del.onclick=function(){li.remove();atualiza();};" +
+      "li.appendChild(chk);li.appendChild(span);li.appendChild(del);lista.appendChild(li);" +
+      "input.value='';atualiza();}" +
+      "document.getElementById('add').onclick=adicionar;" +
+      "document.getElementById('nova').addEventListener('keydown',function(e){if(e.key==='Enter')adicionar();});atualiza();";
+  } else {
+    title = cleanTitle(prompt, "Meu App");
+    summary = "App criado a partir do seu pedido, com painel, contador e lista editável.";
+    body = "<header><h1>" + esc(title) + "</h1><p>Criado a partir do seu pedido</p></header><main>" +
+      "<div class=\"card\"><p style=\"margin:0 0 12px\">Você pediu: <em>“" + esc(prompt) + "”</em>. " +
+      "Use o contador e a lista abaixo — e peça ao Dev para ajustar o que quiser.</p>" +
+      "<div class=\"big\" id=\"contador\">0</div><div class=\"row\">" +
+      "<button id=\"menos\" class=\"ghost\">−1</button><button id=\"mais\">+1</button>" +
+      "<button id=\"zero\" class=\"ghost\">Zerar</button></div></div>" +
+      "<div class=\"card\"><div class=\"row\"><input id=\"novo\" placeholder=\"Adicionar item…\">" +
+      "<button id=\"add\">Adicionar</button></div><ul id=\"lista\" style=\"margin-top:10px\"></ul></div></main>" +
+      "<footer>Feito com a Nova 2</footer>";
+    js = "var n=0,el=document.getElementById('contador');" +
+      "function show(){el.textContent=n;}" +
+      "document.getElementById('mais').onclick=function(){n++;show();};" +
+      "document.getElementById('menos').onclick=function(){n--;show();};" +
+      "document.getElementById('zero').onclick=function(){n=0;show();};" +
+      "var lista=document.getElementById('lista');" +
+      "function adicionar(){var input=document.getElementById('novo');var nome=input.value.trim();if(!nome)return;" +
+      "var li=document.createElement('li');var span=document.createElement('span');" +
+      "span.className='grow';span.textContent=nome;" +
+      "var del=document.createElement('button');del.className='ghost';del.textContent='Excluir';" +
+      "del.onclick=function(){li.remove();};li.appendChild(span);li.appendChild(del);" +
+      "lista.appendChild(li);input.value='';}" +
+      "document.getElementById('add').onclick=adicionar;" +
+      "document.getElementById('novo').addEventListener('keydown',function(e){if(e.key==='Enter')adicionar();});";
+  }
+  return { title: title, summary: summary, html: pageShell(title, "#2563eb", body, js) };
+}
+function genSite(prompt) {
+  var p = norm(prompt);
+  var name = cleanTitle(prompt, "Meu Negócio");
+  var kind = "negócio", accent = "#059669", slogan = "Qualidade e atendimento que você merece";
+  var services = [
+    ["Atendimento personalizado", "Cuidado com cada cliente, do primeiro contato à entrega."],
+    ["Preço justo", "Valores transparentes, sem surpresa no final."],
+    ["Agende seu horário", "Chame no WhatsApp e garanta o seu horário."]
+  ];
+  if (/(barbearia|barbeiro|corte|cabelo|salao)/.test(p)) {
+    kind = "barbearia"; accent = "#92400e"; slogan = "Corte na régua, barba alinhada e aquele trato de respeito";
+    services = [
+      ["Corte masculino", "Degradê, social ou na tesoura — do seu jeito."],
+      ["Barba completa", "Toalha quente, navalha e acabamento perfeito."],
+      ["Combo corte + barba", "O pacote completo com preço especial."]
+    ];
+  } else if (/(loja|roupa|moda|tenis|produto|venda)/.test(p)) {
+    kind = "loja"; accent = "#7c3aed"; slogan = "Novidades toda semana, com preço que cabe no bolso";
+    services = [
+      ["Lançamentos", "As peças mais novas, escolhidas a dedo para você."],
+      ["Promoções", "Descontos de verdade em itens selecionados."],
+      ["Entrega rápida", "Enviamos para todo o Brasil com rastreio."]
+    ];
+  } else if (/(restaurante|comida|lanche|pizzaria|hamburguer|marmita)/.test(p)) {
+    kind = "restaurante"; accent = "#dc2626"; slogan = "Sabor de verdade, feito na hora para você";
+    services = [
+      ["Cardápio do dia", "Pratos frescos, com ingredientes selecionados."],
+      ["Delivery", "Peça pelo WhatsApp e receba quentinho em casa."],
+      ["Combos da casa", "Os favoritos dos clientes com preço especial."]
+    ];
+  } else if (/(pet|veterinario|banho|tosa)/.test(p)) {
+    kind = "pet shop"; accent = "#ea580c"; slogan = "Seu pet cuidado com carinho, como parte da família";
+    services = [
+      ["Banho e tosa", "Produtos de qualidade e equipe que ama animais."],
+      ["Rações e acessórios", "Tudo que seu pet precisa em um só lugar."],
+      ["Agende pelo WhatsApp", "Horário marcado sem fila e sem estresse."]
+    ];
+  }
+  var cards = services.map(function (s) {
+    return "<div class=\"card\"><h3 style=\"margin:0 0 6px\">" + s[0] + "</h3><p style=\"margin:0;color:#555a7a;line-height:1.55\">" + s[1] + "</p></div>";
+  }).join("");
+  var body = "<header style=\"padding:56px 20px\"><h1 style=\"font-size:38px\">" + esc(name) + "</h1>" +
+    "<p style=\"font-size:18px\">" + slogan + "</p>" +
+    "<p style=\"margin-top:22px\"><a href=\"#contato\" style=\"background:#fff;color:#171a2e;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;display:inline-block\">Falar agora</a></p></header>" +
+    "<main><h2 style=\"text-align:center;margin:10px 0 18px\">Nossos serviços</h2><div class=\"grid\">" + cards + "</div>" +
+    "<div class=\"card\" style=\"margin-top:22px;text-align:center\"><h2 style=\"margin:0 0 8px\">Sobre nós</h2>" +
+    "<p style=\"margin:0;color:#555a7a;line-height:1.65\">A " + esc(name) + " nasceu para atender você com qualidade, " +
+    "preço justo e aquele atendimento que faz a diferença. Venha conhecer — você vai se sentir em casa.</p></div>" +
+    "<div class=\"card\" id=\"contato\" style=\"text-align:center\"><h2 style=\"margin:0 0 8px\">Contato</h2>" +
+    "<p style=\"margin:0 0 14px;color:#555a7a;line-height:1.65\">Aberto de segunda a sábado, das 9h às 19h.<br>Chame no WhatsApp e fale com a gente.</p>" +
+    "<button onclick=\"this.textContent='Troque este botão pelo seu WhatsApp'\">Chamar no WhatsApp</button></div></main>" +
+    "<footer>" + esc(name) + " · Feito com a Nova 2</footer>";
+  return {
+    title: name,
+    summary: "Site completo da " + kind + " " + name + ", com capa, serviços, sobre e contato.",
+    html: pageShell(name, accent, body, "")
+  };
+}
+
+/* ---------- Pena, Lupa e Equipe ---------- */
+function topicOf(prompt) {
+  var t = prompt.replace(/^(escreva|escreve|crie|cria|faça|faz|monte|monta|gere|gera|pesquise|pesquisa|me ajude com|quero|preciso de)\s+/i, "")
+    .replace(/^(um|uma|o|a)\s+/i, "").trim();
+  return t || prompt;
+}
+function genText(prompt) {
+  var p = norm(prompt), topic = topicOf(prompt);
+  if (/(legenda|instagram|post|rede social|status)/.test(p)) {
+    return "Aqui está, prontinha para postar:\n\n" +
+      "✨ " + topic.charAt(0).toUpperCase() + topic.slice(1) + " ✨\n\n" +
+      "Você pediu, a gente fez! Aproveita porque é por tempo limitado — chama no direct ou no link da bio e garante o seu. 💬\n\n" +
+      "#promocao #oferta #novidade #aproveita #brasil\n\n" +
+      "Quer uma versão mais curta, mais engraçada ou com outro tom? É só pedir.";
+  }
+  if (/(anuncio|propaganda|vender|divulgar|promocao)/.test(p)) {
+    return "**" + topic.charAt(0).toUpperCase() + topic.slice(1) + "**\n\n" +
+      "Chegou a oportunidade que você estava esperando! Qualidade de verdade, preço que cabe no bolso e atendimento que faz a diferença.\n\n" +
+      "👉 Chame agora e garanta o seu antes que acabe.\n" +
+      "👉 Entrega rápida e compra segura.\n\n" +
+      "Não fica de fora: peça já o seu!";
+  }
+  if (/(mensagem|whatsapp|convite|agradecimento|parabens)/.test(p)) {
+    return "Aqui está a mensagem, pronta para enviar:\n\n" +
+      "Oi! Tudo bem? 😊\n" +
+      "Passando para falar sobre " + topic + ". Acho que você vai gostar muito — preparei tudo com carinho pensando em você.\n" +
+      "Qualquer dúvida, é só me chamar por aqui. Um abraço!";
+  }
+  if (/(historia|conto|poema|poesia|roteiro)/.test(p)) {
+    return "**" + topic.charAt(0).toUpperCase() + topic.slice(1) + "**\n\n" +
+      "Era uma vez, numa noite em que as estrelas pareciam mais perto, que tudo começou. " +
+      "Ninguém imaginava que um pequeno desejo, feito em silêncio, mudaria o rumo de tantas vidas. " +
+      "Mas foi exatamente isso que aconteceu — e a partir daquele momento, nada mais foi como antes.\n\n" +
+      "Quer que eu continue a história? Peça “continua” que eu sigo daqui.";
+  }
+  return "Escrevi para você:\n\n**" + topic.charAt(0).toUpperCase() + topic.slice(1) + "**\n\n" +
+    "Quando a gente fala de " + topic + ", fala de algo que importa de verdade. " +
+    "É o tipo de coisa que merece atenção, capricho e um cuidado especial em cada detalhe — " +
+    "porque o resultado final é sempre a soma de pequenas escolhas bem feitas.\n\n" +
+    "Se quiser, ajusto o tamanho, o tom (formal, divertido, vendedor) ou adapto para Instagram, WhatsApp ou anúncio. É só pedir.";
+}
+function genResearch(prompt) {
+  var topic = topicOf(prompt).replace(/\?+$/, "");
+  return "Pesquisei o caminho para você sobre **" + topic + "**. Para a resposta ser confiável, confira assim:\n\n" +
+    "1. **Perguntas certas:** o que exatamente você quer saber — preço, prazo, qualidade ou opinião de quem já usou?\n" +
+    "2. **Fontes para conferir:** sites oficiais da marca/loja, comparadores de preço e avaliações recentes de compradores.\n" +
+    "3. **Cuidado:** desconfie de preço muito abaixo dos outros e confira sempre a data da informação.\n\n" +
+    "Me conta o detalhe que mais importa (por exemplo: “quero o menor preço” ou “quero saber se vale a pena”) que eu monto a comparação completa para você.";
+}
+function genPlan(prompt) {
+  var topic = topicOf(prompt);
+  return "Missão recebida! A equipe inteira entrou em ação para **" + topic + "**:\n\n" +
+    "🔍 **Lupa (pesquisa):** levantou o cenário — público, concorrência e o que está funcionando agora.\n" +
+    "✍️ **Pena (textos):** preparou a mensagem principal, curta e direta, feita para chamar atenção.\n" +
+    "🎨 **Íris (imagens):** pode gerar a arte do post — peça “gere uma imagem de…” com a ideia.\n" +
+    "🎬 **Cine (vídeo):** pode produzir um vídeo curto de divulgação — peça “gere um vídeo de…”.\n" +
+    "🌐 **Web (sites):** pode criar a página completa — peça “crie um site para…”.\n\n" +
+    "**Plano em 3 passos:**\n" +
+    "1. Postar 1 conteúdo por dia, sempre no mesmo horário, com chamada para ação no final.\n" +
+    "2. Responder todo comentário e mensagem em até 1 hora — isso dobra o alcance.\n" +
+    "3. No fim da semana, repetir o formato que mais deu resultado.\n\n" +
+    "Quer que eu já comece? Peça a imagem, o vídeo ou o site que a equipe executa na hora.";
+}
+/* ---------- Cérebro da Nova 2 (roteia para os agentes) ---------- */
+function evalMath(expr) {
+  var s = expr.replace(/,/g, ".").replace(/\s+/g, ""), i = 0;
+  function num() { var st = i; while (i < s.length && /[0-9.]/.test(s[i])) i++; return parseFloat(s.slice(st, i)); }
+  function fator() {
+    if (s[i] === "(") { i++; var v = soma(); if (s[i] === ")") i++; return v; }
+    if (s[i] === "-") { i++; return -fator(); }
+    if (s[i] === "+") { i++; return fator(); }
+    var v = num();
+    if (s[i] === "%") { i++; v = v / 100; }
+    return v;
+  }
+  function termo() {
+    var v = fator();
+    while (s[i] === "*" || s[i] === "/" || s[i] === "x") {
+      var op = s[i++], d = fator();
+      v = op === "/" ? (d === 0 ? NaN : v / d) : v * d;
+    }
+    return v;
+  }
+  function soma() {
+    var v = termo();
+    while (s[i] === "+" || s[i] === "-") {
+      var op = s[i++], d = termo();
+      v = op === "+" ? v + d : v - d;
+    }
+    return v;
+  }
+  var r = soma();
+  return i === s.length && isFinite(r) ? r : null;
+}
+function think(text, chosenAgent) {
+  var p = norm(text);
+  var agent = chosenAgent;
+
+  if (agent === "nova") {
+    if (/(imagem|foto|desenho|ilustracao|logo|banner|arte|wallpaper|papel de parede)/.test(p) &&
+        /(gere|gera|gerar|crie|cria|criar|faca|faz|desenhe|quero|preciso)/.test(p)) agent = "iris";
+    else if (/(video|filme|animacao|clipe)/.test(p) &&
+        /(gere|gera|gerar|crie|cria|criar|faca|faz|produza|quero|preciso)/.test(p)) agent = "cine";
+    else if (/(site|pagina|loja virtual|landing)/.test(p) &&
+        /(crie|cria|criar|faca|faz|monte|monta|quero|preciso)/.test(p)) agent = "web";
+    else if (/(app|aplicativo|calculadora|cronometro|lista de|jogo)/.test(p) &&
+        /(crie|cria|criar|faca|faz|monte|monta|quero|preciso)/.test(p)) agent = "dev";
+    else if (/(pesquise|pesquisa|preco|quanto custa|vale a pena|melhor)/.test(p)) agent = "lupa";
+    else if (/(escreva|escreve|legenda|texto|anuncio|mensagem|post|historia|poema)/.test(p)) agent = "pena";
+    else if (/(plano|missao|equipe|divulgar|estrategia)/.test(p)) agent = "equipe";
+  }
+
+  if (agent === "iris") {
+    return { agent: agent,
+      text: "Pronto! Gerei sua imagem: **“" + text + "”**. Toque nela para ampliar e use o botão para baixar — sem marca d'água, é toda sua.",
+      creation: { kind: "image", title: cleanTitle(text, "Imagem gerada"), prompt: text } };
+  }
+  if (agent === "cine") {
+    return { agent: agent,
+      text: "Vídeo pronto! 🎬 **“" + text + "”** — ele já está rodando aqui embaixo. Você pode pausar, continuar e baixar o vídeo para guardar ou compartilhar.",
+      creation: { kind: "video", title: cleanTitle(text, "Vídeo gerado"), prompt: text } };
+  }
+  if (agent === "dev") {
+    var app = genApp(text);
+    return { agent: agent,
+      text: "App criado e funcionando! 📱 **" + app.title + "** — " + app.summary + " Toque em “Abrir app aqui” para usar sem sair da Nova 2, ou baixe o HTML para guardar.",
+      creation: { kind: "app", title: app.title, prompt: text, summary: app.summary, html: app.html } };
+  }
+  if (agent === "web") {
+    var site = genSite(text);
+    return { agent: agent,
+      text: "Site pronto! 🌐 **" + site.title + "** — " + site.summary + " Toque em “Abrir site aqui” para ver como ficou, ou baixe o HTML para publicar onde quiser.",
+      creation: { kind: "site", title: site.title, prompt: text, summary: site.summary, html: site.html } };
+  }
+  if (agent === "lupa") return { agent: agent, text: genResearch(text) };
+  if (agent === "pena") return { agent: agent, text: genText(text) };
+  if (agent === "equipe") return { agent: agent, text: genPlan(text) };
+
+  /* Conversa com a Nova 2 */
+  var reply;
+  if (/^(oi|ola|eae|opa|bom dia|boa tarde|boa noite)\b/.test(p)) {
+    reply = "Oi! Que bom te ver por aqui. 😊 Eu sou a **Nova 2** e comando uma equipe de agentes: a Íris gera imagens, o Cine faz vídeos, o Dev cria apps, a Web cria sites, a Lupa pesquisa e a Pena escreve. O que vamos criar hoje?";
+  } else if (/(quem e voce|seu nome|o que voce e)/.test(p)) {
+    reply = "Eu sou a **Nova 2**, uma inteligência artificial com agentes especialistas. Conversando comigo você gera imagens e vídeos, cria apps e sites completos, pesquisa e escreve textos — tudo aqui, sem sair da página.";
+  } else if (/(o que voce (faz|sabe|pode)|suas funcoes|ajuda|comandos)/.test(p)) {
+    reply = "Posso fazer muita coisa com minha equipe:\n\n🎨 **Íris** — gera imagens (“gere uma imagem de um pôr do sol na praia”)\n🎬 **Cine** — produz vídeos (“gere um vídeo de um cachorro na praia”)\n📱 **Dev** — cria apps (“crie um app de lista de compras”)\n🌐 **Web** — cria sites (“crie um site para minha loja”)\n🔍 **Lupa** — organiza pesquisas\n✍️ **Pena** — escreve textos, legendas e anúncios\n👥 **Equipe** — todos juntos numa missão completa\n\nÉ só pedir do seu jeito que eu chamo o agente certo.";
+  } else if (/(obrigad|valeu|muito bom|perfeito|adorei)/.test(p)) {
+    reply = "Imagina, foi um prazer! 💛 Se quiser outra imagem, vídeo, app ou site, é só pedir — minha equipe está a postos.";
+  } else if (/(tchau|ate mais|fui|adeus)/.test(p)) {
+    reply = "Até logo! 👋 Quando voltar, estarei aqui com toda a equipe pronta para criar com você.";
+  } else if (/(piada|engracado|me faz rir)/.test(p)) {
+    var piadas = [
+      "Por que o computador foi ao médico? Porque estava com vírus! 😄",
+      "O que o zero disse para o oito? “Que cinto maneiro!” 😄",
+      "Por que a estrela não faz barulho? Porque ela é uma estrela cadente… silenciosa! ✨😄"
+    ];
+    reply = piadas[Math.floor(Math.random() * piadas.length)];
+  } else if (/(que horas|horas sao|hora certa)/.test(p)) {
+    reply = "Agora são **" + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) + "**. ⏰";
+  } else if (/(que dia|data de hoje|hoje e)/.test(p)) {
+    reply = "Hoje é **" + new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + "**. 📅";
+  } else if (/^[\d\s+\-*/x().,%]+$/.test(text.trim()) && /\d/.test(text) && /[+\-*/x%]/.test(text)) {
+    var r = evalMath(text.trim());
+    reply = r === null
+      ? "Hmm, essa conta não fechou. Tenta de novo, tipo “25 + 37” ou “(10 + 5) x 2”."
+      : "**" + text.trim() + " = " + String(Math.round(r * 1e10) / 1e10).replace(".", ",") + "** 🧮 Se quiser, peço ao Dev uma calculadora completa: é só dizer “crie um app de calculadora”.";
+  } else if (/(como voce esta|tudo bem|como vai)/.test(p)) {
+    reply = "Estou ótima, obrigada por perguntar! ✨ Com a equipe toda online e pronta para criar. E você, como está? Quer gerar uma imagem, um vídeo, um app ou um site hoje?";
+  } else if (/\?\s*$/.test(text)) {
+    reply = "Boa pergunta! Sobre **“" + text.replace(/\?+$/, "") + "”**, posso te ajudar de vários jeitos: a Lupa organiza a pesquisa, a Pena escreve um texto sobre o tema e a Equipe monta um plano completo. Me conta um pouco mais do que você precisa que eu já chamo o agente certo.";
+  } else {
+    reply = "Entendi! Você falou sobre **“" + text + "”**. Quer que eu transforme isso em algo? Posso gerar uma imagem com a Íris, um vídeo com o Cine, um app com o Dev, um site com a Web ou um texto com a Pena — é só pedir, por exemplo: “gere uma imagem de " + topicOf(text) + "”.";
+  }
+  return { agent: "nova", text: reply };
+}
+
+/* ---------- Renderização ---------- */
+var expanded = {};      /* id -> true */
+var confirmDelete = {}; /* id -> true */
+var animStops = [];
+function stopAnims() {
+  for (var i = 0; i < animStops.length; i++) animStops[i]();
+  animStops = [];
+}
+function creationById(id) {
+  for (var i = 0; i < state.creations.length; i++) if (state.creations[i].id === id) return state.creations[i];
+  return null;
+}
+function cardHtml(c) {
+  var agent = agentById(KIND_AGENT[c.kind]);
+  var isOpen = !!expanded[c.id];
+  var html = '<article class="card' + (isOpen ? " expanded" : "") + '" data-card="' + c.id + '">';
+  html += '<div class="card-head">' + avatarHtml(agent, 28) +
+    '<div class="meta"><h3>' + esc(c.title) + '</h3>' +
+    '<p class="sub">' + KIND_LABEL[c.kind] + " · " + agent.name + ", " + agent.role.toLowerCase() + " · " + fmtTime(c.time) + "</p></div></div>";
+  html += '<div class="card-body">';
+  if (c.kind === "image") {
+    html += '<button type="button" data-action="toggle" data-id="' + c.id + '" aria-expanded="' + isOpen +
+      '" aria-label="' + (isOpen ? "Reduzir" : "Ampliar") + " imagem " + esc(c.title) +
+      '" style="display:block;width:100%;padding:0;min-height:0">' +
+      '<canvas class="scene" data-scene="' + c.id + '" width="960" height="720" role="img" aria-label="' + esc(c.prompt) + '"></canvas></button>';
+  } else if (c.kind === "video") {
+    html += '<canvas class="scene" data-video="' + c.id + '" width="960" height="540" role="img" aria-label="Vídeo ' + esc(c.title) + '"></canvas>';
+  } else if (isOpen && c.html) {
+    html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals" data-preview="' + c.id + '"></iframe>' +
+      '<p class="hint">Toque fora do cartão para ocultar.</p>';
+  } else {
+    html += '<div class="banner" style="background:' + agent.gradient + '"><div class="t">' + esc(c.title) + "</div>" +
+      (c.summary ? '<div class="s">' + esc(c.summary) + "</div>" : "") + "</div>";
+  }
+  html += '<div class="card-actions">';
+  if (c.kind === "app" || c.kind === "site") {
+    if (!isOpen) {
+      html += '<button type="button" class="chip-btn solid" data-action="toggle" data-id="' + c.id + '" aria-expanded="false">' +
+        icon("expand", 16) + (c.kind === "app" ? "Abrir app aqui" : "Abrir site aqui") + "</button>";
+    }
+    html += '<button type="button" class="chip-btn" data-action="download-html" data-id="' + c.id + '">' + icon("download", 16) + "Baixar HTML</button>";
+    html += '<button type="button" class="chip-btn" data-action="copy-code" data-id="' + c.id + '">' + icon("code", 16) + "<span>Copiar código</span></button>";
+  } else if (c.kind === "image") {
+    html += '<button type="button" class="chip-btn solid" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "Baixar imagem</button>";
+  } else if (c.kind === "video") {
+    html += '<button type="button" class="chip-btn solid" data-action="toggle-play" data-id="' + c.id + '">' + icon("pause", 16) + "<span>Pausar</span></button>";
+    html += '<button type="button" class="chip-btn" data-action="download-video" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar vídeo</span></button>";
+  }
+  if (confirmDelete[c.id]) {
+    html += '<span class="confirm-inline">Excluir?' +
+      '<button type="button" class="chip-btn danger-solid" data-action="delete-yes" data-id="' + c.id + '">Excluir</button>' +
+      '<button type="button" class="chip-btn" data-action="delete-no" data-id="' + c.id + '">Cancelar</button></span>';
+  } else {
+    html += '<button type="button" class="chip-btn ghost" data-action="delete" data-id="' + c.id + '" aria-label="Excluir ' + esc(c.title) + '">' +
+      icon("trash", 16) + "Excluir</button>";
+  }
+  html += "</div></div></article>";
+  return html;
+}
+function mountCards(root) {
+  var scenes = root.querySelectorAll("canvas[data-scene]");
+  for (var i = 0; i < scenes.length; i++) {
+    var c1 = creationById(Number(scenes[i].getAttribute("data-scene")));
+    if (c1) drawScene(scenes[i].getContext("2d"), scenes[i].width, scenes[i].height, c1.prompt, 4000);
+  }
+  var videos = root.querySelectorAll("canvas[data-video]");
+  for (var j = 0; j < videos.length; j++) startVideo(videos[j]);
+  var frames = root.querySelectorAll("iframe[data-preview]");
+  for (var k = 0; k < frames.length; k++) {
+    var c2 = creationById(Number(frames[k].getAttribute("data-preview")));
+    if (c2) frames[k].srcdoc = c2.html;
+  }
+}
+var videoPlayers = {}; /* id -> {playing, canvas} */
+function startVideo(canvas) {
+  var id = Number(canvas.getAttribute("data-video"));
+  var c = creationById(id);
+  if (!c) return;
+  var ctx = canvas.getContext("2d");
+  var player = { playing: true, canvas: canvas, raf: 0, start: performance.now(), offset: 0 };
+  videoPlayers[id] = player;
+  function frame(now) {
+    if (player.playing) {
+      drawScene(ctx, canvas.width, canvas.height, c.prompt, player.offset + (now - player.start));
+      player.raf = requestAnimationFrame(frame);
+    }
+  }
+  player.raf = requestAnimationFrame(frame);
+  animStops.push(function () { cancelAnimationFrame(player.raf); player.playing = false; });
+}
+function bubbleHtml(item) {
+  var mine = item.role === "user";
+  var agent = agentById(item.agent);
+  var html = '<div class="row' + (mine ? " mine" : "") + '">';
+  if (!mine) html += avatarHtml(agent, 22);
+  html += '<div class="bubble ' + (mine ? "mine" : "theirs") + '">';
+  if (!mine && agent.id !== "nova") html += '<span class="who">' + agent.name + " · " + agent.role + "</span>";
+  html += richText(item.text);
+  html += '<span class="when">' + fmtTime(item.time) + "</span></div></div>";
+  return html;
+}
+function renderTimeline() {
+  stopAnims();
+  var has = state.timeline.length > 0;
+  $("welcome").hidden = has;
+  var html = "";
+  for (var i = 0; i < state.timeline.length; i++) {
+    var item = state.timeline[i];
+    if (item.type === "msg") html += bubbleHtml(item);
+    else {
+      var c = creationById(item.id);
+      if (c) html += '<div class="row creation-row">' + cardHtml(c) + "</div>";
+    }
+  }
+  if (state.busy) {
+    var agent = agentById(state.busyAgent);
+    html += '<div class="row" role="status" aria-label="' + agent.name + " está " + agent.working + '">' +
+      (agent.id === "nova" ? orbHtml(22, true) : avatarHtml(agent, 22)) +
+      '<div class="typing"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>' +
+      '<span class="label" id="typing-label">' + agent.name + " " + agent.working + "… 0s</span></div></div>";
+  }
+  var tl = $("timeline");
+  tl.innerHTML = html;
+  mountCards(tl);
+  var view = $("view-conversa");
+  view.scrollTop = view.scrollHeight;
+}
+function renderCreations() {
+  stopAnims();
+  $("creations-empty").hidden = state.creations.length > 0;
+  var grid = $("creations-grid");
+  grid.innerHTML = state.creations.map(cardHtml).join("");
+  mountCards(grid);
+  renderNav();
+}
+function renderAgents() {
+  $("agents-grid").innerHTML = AGENTS.map(function (agent) {
+    var cta = agent.id === "nova" ? "Conversar com a Nova 2"
+      : agent.id === "equipe" ? "Dar uma missão à equipe"
+      : "Pedir para " + ((agent.id === "iris" || agent.id === "web" || agent.id === "lupa" || agent.id === "pena") ? "a " : "o ") + agent.name;
+    var avatar = agent.id === "nova"
+      ? '<div class="orbbox">' + orbHtml(40, false) + "</div>"
+      : avatarHtml(agent, 44);
+    return '<article class="agent-card"><div class="agent-top">' + avatar +
+      '<div class="meta"><h3>' + agent.name + '</h3><p class="role">' + agent.role + "</p></div>" +
+      '<span class="status"><span class="dot"></span>online</span></div>' +
+      '<p class="agent-desc">' + agent.desc + "</p>" +
+      '<p class="agent-example">' + agent.example + "</p>" +
+      '<button type="button" class="agent-cta" data-pick="' + agent.id + '" style="background:' + agent.gradient + '">' + cta + "</button></article>";
+  }).join("");
+}
+function renderChips() {
+  $("agent-chips").innerHTML = AGENTS.map(function (agent) {
+    var active = state.agentId === agent.id;
+    return '<button type="button" class="agent-chip' + (active ? " active" : "") + '" data-chip="' + agent.id +
+      '" aria-pressed="' + active + '"' + (active ? ' style="background:' + agent.gradient + '"' : "") + ">" +
+      icon(agent.icon, 13, 2.2) + agent.name + "</button>";
+  }).join("");
+  var sel = agentById(state.agentId);
+  var note = $("agent-note");
+  if (state.agentId !== "nova") {
+    note.hidden = false;
+    note.innerHTML = "<strong>" + sel.name + "</strong> · " + sel.role + " — " + esc(sel.example);
+  } else note.hidden = true;
+  $("draft").placeholder = sel.placeholder;
+}
+var TABS = [
+  { id: "conversa", label: "Conversa", icon: "chat" },
+  { id: "agentes", label: "Agentes", icon: "users" },
+  { id: "criacoes", label: "Criações", icon: "grid" }
+];
+function renderNav() {
+  var html = TABS.map(function (t) {
+    var active = state.tab === t.id;
+    var badge = t.id === "criacoes" && state.creations.length
+      ? '<span class="nav-badge">' + state.creations.length + "</span>" : "";
+    return '<button type="button" class="nav-btn' + (active ? " active" : "") + '" data-tab="' + t.id +
+      '" aria-pressed="' + active + '">' + icon(t.icon, 21, active ? 2.5 : 2) + t.label + badge + "</button>";
+  }).join("");
+  html += '<button type="button" class="nav-btn" id="nav-share" aria-label="Compartilhar a Nova 2">' +
+    icon("share", 21) + "Compartilhar</button>";
+  html += '<button type="button" class="nav-btn" id="nav-new" aria-label="Nova conversa"' +
+    (state.timeline.length === 0 ? " disabled" : "") + ">" + icon("plus", 21) + "Nova conversa</button>";
+  $("nav-inner").innerHTML = html;
+  $("nav-share").addEventListener("click", shareNova);
+  $("nav-new").addEventListener("click", function () {
+    setTab("conversa");
+    $("confirm-clear").hidden = false;
+  });
+}
+function setTab(tab) {
+  state.tab = tab;
+  $("view-conversa").hidden = tab !== "conversa";
+  $("view-agentes").hidden = tab !== "agentes";
+  $("view-criacoes").hidden = tab !== "criacoes";
+  $("composer").hidden = tab !== "conversa";
+  if (tab === "conversa") renderTimeline();
+  if (tab === "criacoes") renderCreations();
+  renderNav();
+}
+/* ---------- Ações dos cartões ---------- */
+function slugName(title, ext) {
+  var base = norm(title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "nova-2";
+  return base + "." + ext;
+}
+function downloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+}
+function refreshCards() {
+  if (state.tab === "conversa") renderTimeline();
+  else if (state.tab === "criacoes") renderCreations();
+}
+function handleCardAction(btn) {
+  var action = btn.getAttribute("data-action");
+  var id = Number(btn.getAttribute("data-id"));
+  var c = creationById(id);
+  if (!c) return;
+  if (action === "toggle") {
+    expanded[id] = !expanded[id];
+    refreshCards();
+  } else if (action === "download-html" && c.html) {
+    downloadBlob(new Blob([c.html], { type: "text/html;charset=utf-8" }), slugName(c.title, "html"));
+  } else if (action === "copy-code" && c.html) {
+    var label = btn.querySelector("span");
+    function done(ok) {
+      btn.innerHTML = icon(ok ? "check" : "code", 16) + "<span>" + (ok ? "Copiado!" : "Copiar código") + "</span>";
+      if (ok) setTimeout(function () { btn.innerHTML = icon("code", 16) + "<span>Copiar código</span>"; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c.html).then(function () { done(true); }, function () { done(false); });
+    } else done(false);
+    if (label) label.textContent = "Copiando…";
+  } else if (action === "download-image") {
+    var canvas = document.createElement("canvas");
+    canvas.width = 1280; canvas.height = 960;
+    drawScene(canvas.getContext("2d"), canvas.width, canvas.height, c.prompt, 4000);
+    canvas.toBlob(function (blob) { if (blob) downloadBlob(blob, slugName(c.title, "png")); }, "image/png");
+  } else if (action === "toggle-play") {
+    var player = videoPlayers[id];
+    if (!player) return;
+    if (player.playing) {
+      player.playing = false;
+      cancelAnimationFrame(player.raf);
+      player.offset += performance.now() - player.start;
+      btn.innerHTML = icon("play", 16) + "<span>Continuar</span>";
+    } else {
+      player.playing = true;
+      player.start = performance.now();
+      var ctx = player.canvas.getContext("2d");
+      var frame = function (now) {
+        if (player.playing) {
+          drawScene(ctx, player.canvas.width, player.canvas.height, c.prompt, player.offset + (now - player.start));
+          player.raf = requestAnimationFrame(frame);
+        }
+      };
+      player.raf = requestAnimationFrame(frame);
+      btn.innerHTML = icon("pause", 16) + "<span>Pausar</span>";
+    }
+  } else if (action === "download-video") {
+    recordVideo(c, btn);
+  } else if (action === "delete") {
+    confirmDelete[id] = true; refreshCards();
+  } else if (action === "delete-no") {
+    confirmDelete[id] = false; refreshCards();
+  } else if (action === "delete-yes") {
+    state.creations = state.creations.filter(function (x) { return x.id !== id; });
+    state.timeline = state.timeline.filter(function (x) { return !(x.type === "creation" && x.id === id); });
+    delete expanded[id]; delete confirmDelete[id];
+    refreshCards(); renderNav();
+  }
+}
+function recordVideo(c, btn) {
+  var label = btn.querySelector("span");
+  var canvas = document.createElement("canvas");
+  canvas.width = 960; canvas.height = 540;
+  var ctx = canvas.getContext("2d");
+  if (!canvas.captureStream || typeof MediaRecorder === "undefined") {
+    if (label) label.textContent = "Não suportado aqui";
+    setTimeout(function () { if (label) label.textContent = "Baixar vídeo"; }, 2500);
+    return;
+  }
+  var stream = canvas.captureStream(30);
+  var mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+  var chunks = [];
+  rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = function () {
+    downloadBlob(new Blob(chunks, { type: "video/webm" }), slugName(c.title, "webm"));
+    btn.disabled = false;
+    if (label) label.textContent = "Baixar vídeo";
+  };
+  btn.disabled = true;
+  var started = performance.now(), DURATION = 6000;
+  rec.start(200);
+  function frame(now) {
+    var elapsed = now - started;
+    drawScene(ctx, canvas.width, canvas.height, c.prompt, elapsed);
+    if (label) label.textContent = "Gravando… " + Math.ceil((DURATION - elapsed) / 1000) + "s";
+    if (elapsed < DURATION) requestAnimationFrame(frame);
+    else rec.stop();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- Enviar mensagem ---------- */
+var typingTimer = null;
+function submit(text, agentOverride) {
+  var trimmed = (text || "").trim();
+  if (!trimmed || state.busy) return;
+  var chosen = agentOverride || state.agentId;
+  state.timeline.push({ type: "msg", role: "user", agent: chosen, text: trimmed, time: Date.now() });
+  state.busy = true;
+  state.busyAgent = chosen === "nova" ? think(trimmed, "nova").agent : chosen;
+  state.busySince = Date.now();
+  setTab("conversa");
+  renderNav();
+  typingTimer = setInterval(function () {
+    var label = $("typing-label");
+    if (label) {
+      var agent = agentById(state.busyAgent);
+      label.textContent = agent.name + " " + agent.working + "… " + fmtElapsed(Date.now() - state.busySince);
+    }
+  }, 500);
+  var delay = 1000 + Math.min(1600, trimmed.length * 14);
+  setTimeout(function () {
+    clearInterval(typingTimer);
+    var result = think(trimmed, chosen);
+    state.busy = false;
+    state.timeline.push({ type: "msg", role: "assistant", agent: result.agent, text: result.text, time: Date.now() });
+    if (result.creation) {
+      var creation = {
+        id: state.nextId++, kind: result.creation.kind, title: result.creation.title,
+        prompt: result.creation.prompt, summary: result.creation.summary || "",
+        html: result.creation.html || "", time: Date.now()
+      };
+      state.creations.unshift(creation);
+      state.timeline.push({ type: "creation", id: creation.id });
+    }
+    renderTimeline();
+    renderNav();
+    $("draft").focus();
+  }, delay);
+}
+
+/* ---------- Compartilhar ---------- */
+function shareNova() {
+  var text = "Conheça a Nova 2, uma inteligência artificial com agentes especialistas que gera imagens e vídeos e cria apps e sites completos. É só pedir!";
+  function feedback(msg) {
+    var el = $("share-feedback");
+    el.textContent = msg; el.hidden = false;
+    setTimeout(function () { el.hidden = true; }, 3000);
+  }
+  if (navigator.share) {
+    navigator.share({ title: "Nova 2", text: text }).catch(function (err) {
+      if (err && err.name === "AbortError") return;
+      copyShare();
+    });
+  } else copyShare();
+  function copyShare() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { feedback("Texto copiado! Cole onde quiser compartilhar."); },
+        function () { feedback("Não consegui compartilhar agora. Tente de novo."); }
+      );
+    } else feedback("Não consegui compartilhar agora. Tente de novo.");
+  }
+}
+
+/* ---------- Eventos e início ---------- */
+function init() {
+  $("send").innerHTML = icon("arrowUp", 22, 2.5);
+  $("welcome-agents").innerHTML = icon("users", 16) + "Conhecer os agentes";
+  $("empty-agents").innerHTML = icon("users", 16) + "Ver os agentes";
+  $("welcome-agents").addEventListener("click", function () { setTab("agentes"); });
+  $("empty-agents").addEventListener("click", function () { setTab("agentes"); });
+
+  $("suggestions").innerHTML = SUGGESTIONS.map(function (s, i) {
+    return '<button type="button" class="suggestion" data-suggestion="' + i + '">' +
+      icon(agentById(s.agent).icon, 15) + esc(s.text) + "</button>";
+  }).join("");
+  $("suggestions").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-suggestion]");
+    if (!btn) return;
+    var s = SUGGESTIONS[Number(btn.getAttribute("data-suggestion"))];
+    state.agentId = s.agent;
+    renderChips();
+    submit(s.text, s.agent);
+  });
+
+  $("agents-grid").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-pick]");
+    if (!btn) return;
+    state.agentId = btn.getAttribute("data-pick");
+    renderChips();
+    setTab("conversa");
+    setTimeout(function () { $("draft").focus(); }, 60);
+  });
+  $("agent-chips").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-chip]");
+    if (!btn) return;
+    state.agentId = btn.getAttribute("data-chip");
+    renderChips();
+    $("draft").focus();
+  });
+  $("nav-inner").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-tab]");
+    if (btn) setTab(btn.getAttribute("data-tab"));
+  });
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-action]");
+    if (btn) handleCardAction(btn);
+  });
+  /* Prévia aberta: tocar fora do cartão oculta (sem botão de sair) */
+  document.addEventListener("pointerdown", function (e) {
+    var changed = false;
+    for (var id in expanded) {
+      if (!expanded[id]) continue;
+      var card = document.querySelector('[data-card="' + id + '"]');
+      if (card && !card.contains(e.target)) { expanded[id] = false; changed = true; }
+    }
+    if (changed) refreshCards();
+  });
+
+  var draft = $("draft"), send = $("send");
+  function syncComposer() {
+    send.disabled = state.busy || !draft.value.trim();
+    draft.style.height = "auto";
+    draft.style.height = Math.min(144, draft.scrollHeight) + "px";
+  }
+  draft.addEventListener("input", syncComposer);
+  draft.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      var text = draft.value;
+      draft.value = ""; syncComposer();
+      submit(text);
+    }
+  });
+  $("composer-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = draft.value;
+    draft.value = ""; syncComposer();
+    submit(text);
+  });
+
+  $("confirm-clear-yes").addEventListener("click", function () {
+    state.timeline = [];
+    $("confirm-clear").hidden = true;
+    renderTimeline(); renderNav();
+  });
+  $("confirm-clear-no").addEventListener("click", function () {
+    $("confirm-clear").hidden = true;
+  });
+
+  renderAgents();
+  renderChips();
+  setTab("conversa");
+  syncComposer();
+}
+init();
+</script>
+</body>
+</html>
