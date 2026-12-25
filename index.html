@@ -788,13 +788,31 @@
   .street-targets .chip-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:700}
   .street-route-strip{margin:10px 14px 0;border:1px solid var(--border);border-radius:14px;
     padding:10px 12px;background:var(--surface-alt);font-size:14px;line-height:1.55}
-  .street-stage{position:relative;margin-top:12px;overflow:hidden;background:#0b1026;aspect-ratio:16/9;touch-action:none;cursor:grab}
+  .street-stage{position:relative;margin-top:12px;overflow:hidden;background:#0b1026;aspect-ratio:16/9;touch-action:none;overscroll-behavior:contain;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .street-stage.street-fake-full{position:fixed;inset:0;z-index:9999;margin:0;width:100%;height:100dvh;aspect-ratio:auto}
+  .street-join-notice{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:3;pointer-events:none;background:rgba(10,14,35,.92);color:#fff;border:1.5px solid #f59e0b;border-radius:14px;padding:8px 13px;font-size:13px;font-weight:700;line-height:1.4;max-width:calc(100% - 24px);text-align:center}
+  .street-deadend{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;background:rgba(10,14,35,.94);color:#fff;border-radius:18px;padding:16px;max-width:min(420px,calc(100% - 28px));text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+  .street-deadend p{margin:0 0 12px;line-height:1.5;font-size:14.5px}
+  .street-deadend .street-deadend-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .street-deadend .chip-btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);min-height:48px;padding:10px 16px;font-weight:700}
+  .street-deadend .chip-btn.solid{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .street-actions .chip-btn{min-height:48px;padding:10px 16px}
   .street-stage:active{cursor:grabbing}
   .street-stage:fullscreen{aspect-ratio:auto;width:100%;height:100%}
-  .street-photo{display:block;width:100%;height:100%;object-fit:cover;background:#0b1026;user-select:none;-webkit-user-drag:none;will-change:transform}
+  .street-photo{display:block;width:100%;height:100%;object-fit:contain;background:#0b1026;user-select:none;-webkit-user-drag:none;will-change:transform}
   .street-loading{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,14,35,.88);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;max-width:calc(100% - 24px);text-align:center;z-index:3}
-  .street-minimap{position:absolute;left:10px;bottom:10px;width:132px;height:92px;border-radius:12px;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:2}
-  @media (max-width:560px){.street-minimap{width:104px;height:73px}}
+  .street-minimap{position:absolute;left:10px;bottom:10px;width:132px;height:92px;pointer-events:none;border-radius:12px;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:2}
+  @media (max-width:560px){
+    .street-stage{aspect-ratio:1/1}
+    .street-stage.street-fake-full{aspect-ratio:auto}
+    .street-minimap{width:88px;height:62px;left:8px;bottom:8px;opacity:.92}
+    .street-stage-tools{top:8px;right:8px;bottom:auto}
+    .street-stage-tools .chip-btn{min-width:48px;min-height:48px}
+    .street-full-label{display:none}
+    .street-hint-bar{left:8px;top:8px;max-width:calc(100% - 176px)}
+    .street-join-notice{top:64px}
+    .street-walk-hint{bottom:12%}
+  }
   .street-stage-tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;z-index:2}
   .street-stage-tools .chip-btn{background:rgba(10,14,35,.85);color:#fff;border-color:transparent;min-width:44px;min-height:44px;justify-content:center;font-weight:800}
   .street-stage:focus{outline:none}
@@ -20078,7 +20096,7 @@ var mapState = {
   simulating: false, simTimer: null, simMeters: 0, nearAnchor: null,
   routeAlternatives: []
 };
-var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {}, keepView: false, enterZoom: 0, refocus: false, walkedOnce: false, applyView: null };
+var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {}, keepView: false, enterZoom: 0, refocus: false, walkedOnce: false, applyView: null, joining: false, joinNotice: "", deadEnd: 0, triedEnds: {}, photoAspect: 0 };
 function savedPlaces() {
   if (!state.profile) return [];
   if (!state.profile.savedPlaces) state.profile.savedPlaces = [];
@@ -20228,8 +20246,11 @@ function streetRouteStripHtml() {
 /* ---------- Vista da rua: foto real ----------
    Fontes abertas e gratuitas, sem chave: KartaView e Panoramax.
    Regra simples: andar segue o MESMO trajeto (mesma sequência, mesma
-   data, na ordem da rua) — nunca pula de ano nem de cena. Foto mais
-   nova / mais perto troca o trajeto inteiro, não mistura fotos.
+   data, na ordem da rua), uma foto de cada vez — nunca imagem
+   aleatória nem salto. Só no fim de verdade da sequência a Nova
+   emenda sozinha na continuação mais perto, na mesma rua e direção,
+   avisando na tela se a data ou a fonte mudarem. Foto mais nova /
+   mais perto troca o trajeto inteiro.
    Se não houver foto perto do ponto, avisamos com honestidade. */
 function streetFetchJson(url, ms) {
   function once() {
@@ -20398,8 +20419,8 @@ function loadStreetWalk(start, place) {
   }
   var page = Math.floor(start.seqIndex / 100) + 1;
   var pages = [page];
-  if (start.seqIndex % 100 < 20 && page > 1) pages.unshift(page - 1);
-  if (start.seqIndex % 100 > 80) pages.push(page + 1);
+  if (page > 1) pages.unshift(page - 1);
+  pages.push(page + 1);
   return Promise.all(pages.map(function (pg) {
     return streetFetchJson("https://api.kartaview.org/2.0/photo/?sequenceId=" +
       encodeURIComponent(start.sequenceId) + "&page=" + pg, 18000)
@@ -20537,7 +20558,7 @@ function renderStreetView(message) {
     "Sem apertar botão: <strong>arraste</strong> com o mouse ou o dedo para girar a câmera, " +
     "<strong>clique ou toque no chão da rua</strong> para andar para frente, " +
     "roda do mouse ou pinça para zoom e setas do teclado para andar e girar. " +
-    "Você anda pelo mesmo trajeto, na mesma data, sem pular de cena." +
+    "Você anda foto a foto, em ordem, pelo mesmo trajeto; no fim dele eu emendo sozinha na continuação da rua e aviso se a data mudar. A foto abre inteira, sem corte: dê zoom para olhar de perto e toque em “Ver inteira” para voltar." +
     (placeInfo ? "<br><strong>Ponto pedido:</strong> " + esc(placeInfo) : "") +
     "</p></div>";
   if (targets.length > 1) {
@@ -20563,9 +20584,8 @@ function renderStreetView(message) {
     var startPhoto = streetState.photos[streetState.startIndex] || photo;
     var dateText = fmtPhotoDate(photo.date);
     var walked = haversineKm(startPhoto, photo) * 1000;
-    var atStart = streetState.index === 0;
-    var atEnd = streetState.index >= streetState.photos.length - 1;
     html += '<div class="street-stage' + (streetState.walkedOnce ? " walked" : "") +
+      (streetState.fakeFull ? " street-fake-full" : "") +
       '" id="street-stage" tabindex="0" role="group" ' +
       'aria-label="Foto real da rua. Arraste para girar a câmera, clique no chão para andar para frente, ' +
       'seta para cima anda, seta para baixo volta, setas laterais giram.">' +
@@ -20574,47 +20594,57 @@ function renderStreetView(message) {
       esc(place ? place.name : "lugar escolhido") + '" draggable="false">' +
       '<div class="street-hint-bar" id="street-hint-bar">Arraste para girar · clique no chão para andar</div>' +
       '<div class="street-ground-marker" id="street-ground-marker" aria-hidden="true"></div>' +
-      (atEnd ? "" :
+      (streetState.deadEnd ? "" :
         '<div class="street-walk-hint" aria-hidden="true"><span class="chev">' +
         '<svg width="26" height="14" viewBox="0 0 26 14" fill="none">' +
         '<path d="M3 11 L13 3 L23 11" stroke="#fff" stroke-width="3.4" ' +
         'stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
         "<span>clique no chão</span></div>") +
+      (streetState.joinNotice
+        ? '<div class="street-join-notice" role="status">' +
+          esc(streetState.joinNotice) + "</div>" : "") +
+      (streetState.deadEnd
+        ? '<div class="street-deadend" role="group" aria-label="Fim das fotos desta rua aqui">' +
+          "<p><strong>Aqui acabam as fotos de rua que achei</strong> " +
+          (streetState.deadEnd > 0 ? "para frente" : "para trás") +
+          ", mesmo procurando a continuação perto daqui. Não vou inventar uma foto.</p>" +
+          '<div class="street-deadend-actions">' +
+          '<button type="button" class="chip-btn solid" id="street-dead-back">' +
+          (streetState.deadEnd > 0 ? "← Voltar andando" : "Andar para frente →") + "</button>" +
+          '<button type="button" class="chip-btn" id="street-dead-nearby">📷 Procurar rua perto</button>' +
+          '<button type="button" class="chip-btn" id="street-dead-map">🗺️ Abrir no mapa</button>' +
+          "</div></div>" : "") +
       '<div class="street-loading" id="street-loading" hidden>Carregando a próxima foto…</div>' +
       streetMinimapHtml(place, photo) +
       '<div class="street-stage-tools">' +
       '<button type="button" class="chip-btn" id="street-zoom-out" aria-label="Diminuir zoom da foto">−</button>' +
       '<button type="button" class="chip-btn" id="street-zoom-in" aria-label="Aumentar zoom da foto">+</button>' +
-      '<button type="button" class="chip-btn" id="street-full">⛶ Tela cheia</button>' +
+      '<button type="button" class="chip-btn" id="street-fit" aria-label="Ver a foto inteira, sem corte">⌂<span class="street-full-label"> Ver inteira</span></button>' +
+      '<button type="button" class="chip-btn" id="street-full" aria-label="Tela cheia">⛶<span class="street-full-label"> Tela cheia</span></button>' +
       "</div></div>" +
       '<p class="street-caption"><strong>Foto ' + (streetState.index + 1) + " de " +
-      streetState.photos.length + " no mesmo trajeto</strong>" +
+      streetState.photos.length + " neste caminho</strong>" +
       (dateText ? " · tirada em <strong>" + dateText + "</strong>" : "") +
       " · a " + fmtDistance(photo.dist) + " do ponto marcado (✕ no minimapa)" +
       (compassText(photo.heading) ? " · " + compassText(photo.heading) : "") +
-      (photo.pano ? " · <strong>foto 360°</strong>: arraste para girar ao redor e clique no chão para andar" : " · arraste para olhar ao redor e clique no chão para andar") +
+      (photo.pano ? " · <strong>foto 360°</strong>: arraste para girar ao redor e clique no chão para andar" : " · foto inteira, sem corte: pinça ou roda do mouse dá zoom, arrastando você olha de perto, “Ver inteira” volta, e clique no chão anda") +
       "<br>Teclado: <strong>↑</strong> anda · <strong>↓</strong> volta · <strong>← →</strong> gira · " +
       "<strong>+ −</strong> zoom. No celular, toque no chão para andar e toque com dois dedos para voltar. " +
       "Os botões abaixo são só reserva." +
       '<span id="street-photo-address"></span>' +
       (walked >= 15 ? "<br>Você andou " + fmtDistance(walked) +
-        " desde a foto inicial, no mesmo trajeto e na mesma data." : "") +
+        " desde a foto inicial, foto a foto, em ordem." : "") +
       "<br>Fonte: foto real de rua do <a href=\"" + esc(photo.sourceUrl) +
       "\" target=\"_blank\" rel=\"noopener\">" + esc(photo.source) + "</a> (" +
       esc(photo.license) + "). Confira a data: a rua pode ter mudado desde a foto.</p>" +
       '<div class="street-actions">' +
-      '<button type="button" class="chip-btn" id="street-prev"' +
-      (atStart ? " disabled" : "") + ">← Voltar andando</button>" +
-      '<button type="button" class="chip-btn solid" id="street-next"' +
-      (atEnd ? " disabled" : "") + ">Andar pela rua →</button>" +
+      '<button type="button" class="chip-btn" id="street-prev">← Voltar andando</button>' +
+      '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua →</button>' +
       '<button type="button" class="chip-btn" id="street-back-point">📍 Voltar ao ponto</button>' +
       '<button type="button" class="chip-btn" id="street-newest">🕐 Trajeto mais novo</button>' +
       '<button type="button" class="chip-btn" id="street-nearest">📍 Trajeto mais perto</button>' +
       '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
-      "</div>" +
-      (atEnd && streetState.photos.length > 1
-        ? '<p class="street-caption">Fim deste trajeto. Use “Trajeto mais novo” ' +
-          "ou busque outro endereço para continuar vendo a rua.</p>" : "");
+      "</div>";
   } else {
     html += '<div class="street-empty"><p><strong>Não achei foto real de rua perto deste ponto</strong> ' +
       "nas fontes abertas de fotos (KartaView e Panoramax), mesmo buscando num raio maior. " +
@@ -20654,6 +20684,8 @@ function renderStreetView(message) {
   var close = $("street-close");
   if (close) close.addEventListener("click", function () {
     streetState.open = false;
+    streetState.fakeFull = false;
+    document.body.style.overflow = "";
     streetState.requestId++;
     renderStreetView();
     renderLiveBar();
@@ -20670,14 +20702,39 @@ function renderStreetView(message) {
   var prev = $("street-prev"), next = $("street-next");
   if (prev) prev.addEventListener("click", function () { goStreet(-1); });
   if (next) next.addEventListener("click", function () { goStreet(1); });
+  var deadBack = $("street-dead-back");
+  if (deadBack) deadBack.addEventListener("click", function () {
+    goStreet(streetState.deadEnd > 0 ? -1 : 1);
+  });
+  var deadNearby = $("street-dead-nearby");
+  if (deadNearby) deadNearby.addEventListener("click", function () {
+    var cur = streetState.photos[streetState.index];
+    var ahead = streetProjectPoint(cur, streetTravelBearing(streetState.deadEnd || 1), 220);
+    openStreetView({ name: "Rua perto daqui", lat: ahead.lat, lng: ahead.lng },
+      "Rua perto", false);
+  });
+  var deadMap = $("street-dead-map");
+  if (deadMap) deadMap.addEventListener("click", function () {
+    var cur = streetState.photos[streetState.index];
+    if (cur) {
+      mapState.dest = { name: "Ponto da vista da rua", lat: cur.lat, lng: cur.lng };
+      mountNovaMap();
+    }
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+    showFeedback("Mapa aberto no ponto da foto da rua.", 6000);
+  });
   var backPoint = $("street-back-point");
   if (backPoint) backPoint.addEventListener("click", function () {
     streetState.index = streetState.startIndex;
     streetState.keepView = false;
     streetState.enterZoom = 0;
-    streetState.view = { scale: current.pano ? 1.7 : 1.3, x: 0, y: 0 };
+    streetState.view = { scale: 1, x: 0, y: 0 };
+    streetState.joinNotice = "";
+    streetState.deadEnd = 0;
     renderStreetView();
   });
+  maybePrefetchStreetExtension();
   var newestBtn = $("street-newest"), nearestBtn = $("street-nearest");
   if (newestBtn) newestBtn.addEventListener("click", function () {
     switchStreetStart(streetState.candidates.slice().sort(function (a, b) {
@@ -20710,9 +20767,9 @@ function initStreetStage(photo) {
       /* Andando: mantém para onde a câmera olhava (x/y) e o zoom. */
       streetState.keepView = false;
     } else {
-      /* Foto plana já abre um pouco ampliada: arrastar mexe de verdade
-         desde o primeiro toque, sem precisar dar zoom antes. */
-      streetState.view = { scale: photo.pano ? 1.7 : 1.3, x: 0, y: 0 };
+      /* Abre com a foto INTEIRA (rua toda que a foto permite, sem
+         corte nas laterais/cima/baixo). Zoom é gesto do usuário. */
+      streetState.view = { scale: 1, x: 0, y: 0 };
     }
     streetState.viewFor = photo.url;
   }
@@ -20723,15 +20780,24 @@ function initStreetStage(photo) {
     stage.style.backgroundRepeat = "repeat-x";
     img.style.opacity = "0";
   }
+  function contentSize() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (photo.pano) return { w: W * 2, h: H, left: 0, top: 0 };
+    var a = streetState.photoAspect || (16 / 9);
+    var w = Math.min(W, H * a), h = w / a;
+    return { w: w, h: h, left: (W - w) / 2, top: (H - h) / 2 };
+  }
+  streetState.contentSize = contentSize;
   function apply() {
     var v = streetState.view;
-    v.scale = Math.max(1, Math.min(4, v.scale));
-    var maxX = stage.clientWidth * (v.scale - 1) / 2 + (photo.pano ? stage.clientWidth * 0.35 : 0);
-    var maxY = stage.clientHeight * (v.scale - 1) / 2;
+    v.scale = Math.max(1, Math.min(photo.pano ? 3 : 4, v.scale));
+    var cs = contentSize();
+    var maxX = Math.max(0, (cs.w * v.scale - stage.clientWidth) / 2);
+    var maxY = Math.max(0, (cs.h * v.scale - stage.clientHeight) / 2);
     if (!photo.pano) v.x = Math.max(-maxX, Math.min(maxX, v.x));
     v.y = Math.max(-maxY, Math.min(maxY, v.y));
     if (photo.pano) {
-      stage.style.backgroundSize = "auto " + Math.round(120 * v.scale / 1.7) + "%";
+      stage.style.backgroundSize = "auto " + Math.round(100 * v.scale) + "%";
       stage.style.backgroundPosition = v.x + "px calc(50% + " + v.y + "px)";
     } else {
       img.style.transform = "translate(" + v.x + "px," + v.y + "px) scale(" + v.scale + ")";
@@ -20760,6 +20826,14 @@ function initStreetStage(photo) {
     streetState.refocus = false;
     try { stage.focus({ preventScroll: true }); } catch (e) { stage.focus(); }
   }
+  function noteAspect() {
+    if (img.naturalWidth && img.naturalHeight) {
+      streetState.photoAspect = img.naturalWidth / img.naturalHeight;
+      apply();
+    }
+  }
+  img.addEventListener("load", noteAspect);
+  if (img.complete) noteAspect();
   img.addEventListener("error", function () {
     if (photo.thumb && img.src !== photo.thumb) { img.src = photo.thumb; return; }
     var loading = $("street-loading");
@@ -20771,8 +20845,10 @@ function initStreetStage(photo) {
   var marker = $("street-ground-marker");
   function relPos(e) {
     var r = stage.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height,
-      px: e.clientX - r.left, py: e.clientY - r.top };
+    var px = e.clientX - r.left, py = e.clientY - r.top;
+    var cs = contentSize();
+    return { x: cs.w ? (px - cs.left) / cs.w : 0,
+      y: cs.h ? (py - cs.top) / cs.h : 0, px: px, py: py };
   }
   var pointers = {}, pinchDist = 0, gesture = null, inertiaId = 0;
   function stopInertia() {
@@ -20780,13 +20856,14 @@ function initStreetStage(photo) {
     inertiaId = 0;
   }
   stage.addEventListener("pointerdown", function (e) {
-    if (e.target.closest("button") || e.target.closest(".street-minimap")) return;
+    if (e.target.closest("button") || e.target.closest(".street-deadend")) return;
     stopInertia();
     stage.classList.remove("moving");
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     if (Object.keys(pointers).length === 1) {
       gesture = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false,
+        dragPx: e.pointerType === "touch" ? 16 : 10,
         twoFinger: false, pinched: false, pinchRatio: 1, vx: 0, vy: 0, lastT: Date.now(),
         shift: !!e.shiftKey };
     } else if (gesture) {
@@ -20805,7 +20882,7 @@ function initStreetStage(photo) {
       /* Mouse passeando: marcador no chão mostra onde o clique anda. */
       if (e.pointerType === "mouse" && marker) {
         var rel = relPos(e);
-        var onGround = rel.y >= 0.52;
+        var onGround = rel.y >= 0.52 && rel.y <= 1.05 && rel.x >= -0.05 && rel.x <= 1.05;
         marker.style.left = rel.px + "px";
         marker.style.top = rel.py + "px";
         marker.classList.toggle("show", onGround);
@@ -20832,7 +20909,7 @@ function initStreetStage(photo) {
       streetState.view.y += dy;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (gesture) {
-        if (Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > 8) {
+        if (Math.hypot(e.clientX - gesture.x, e.clientY - gesture.y) > gesture.dragPx) {
           gesture.moved = true;
         }
         var now = Date.now(), dt = Math.max(1, now - gesture.lastT);
@@ -20865,9 +20942,9 @@ function initStreetStage(photo) {
       /* Clique/toque curto: no chão anda; em cima, só chama a atenção
          para a dica (arrastar é que gira). */
       var rel = relPos(e);
-      if (rel.y >= 0.52) {
+      if (rel.y >= 0.52 && rel.y <= 1.08) {
         if (g.shift) { goStreet(-1); return; }
-        goStreet(rel.y < 0.66 ? 2 : 1);
+        goStreet(1);
       } else {
         var hint = $("street-hint-bar");
         if (hint) {
@@ -20911,8 +20988,8 @@ function initStreetStage(photo) {
     /* No chão, clique duplo já andou duas vezes; zoom é na parte de cima. */
     if (relPos(e).y >= 0.52) return;
     stage.classList.add("moving");
-    streetState.view = streetState.view.scale > 1.6 && !photo.pano
-      ? { scale: 1.3, x: 0, y: 0 } : { scale: 2.4, x: 0, y: 0 };
+    streetState.view = streetState.view.scale > 1.15
+      ? { scale: 1, x: 0, y: 0 } : { scale: 2.2, x: 0, y: 0 };
     apply();
     setTimeout(function () { stage.classList.remove("moving"); }, 420);
   });
@@ -20945,8 +21022,10 @@ function initStreetStage(photo) {
     } else if (key === "0") {
       e.preventDefault();
       smooth(function () {
-        streetState.view = { scale: photo.pano ? 1.7 : 1.3, x: 0, y: 0 };
+        streetState.view = { scale: 1, x: 0, y: 0 };
       });
+    } else if (key === "Escape" && streetState.fakeFull) {
+      e.preventDefault(); setStreetFakeFull(false);
     }
   });
   var zoomIn = $("street-zoom-in"), zoomOut = $("street-zoom-out");
@@ -20956,27 +21035,309 @@ function initStreetStage(photo) {
   if (zoomOut) zoomOut.addEventListener("click", function () {
     streetState.view.scale /= 1.3; apply();
   });
+  var fit = $("street-fit");
+  if (fit) fit.addEventListener("click", function () {
+    stage.classList.add("moving");
+    streetState.view = { scale: 1, x: 0, y: 0 };
+    apply();
+    setTimeout(function () { stage.classList.remove("moving"); }, 420);
+  });
+  function setStreetFakeFull(on) {
+    streetState.fakeFull = !!on;
+    stage.classList.toggle("street-fake-full", !!on);
+    document.body.style.overflow = on ? "hidden" : "";
+    var label = full && full.querySelector(".street-full-label");
+    if (label) label.textContent = on ? " Sair" : " Tela cheia";
+    requestAnimationFrame(apply);
+    try { stage.focus({ preventScroll: true }); } catch (err) {}
+  }
+  streetState.setFakeFull = setStreetFakeFull;
   var full = $("street-full");
-  if (full) full.addEventListener("click", function () {
-    if (stage.requestFullscreen) {
-      stage.requestFullscreen().then(apply).catch(function () {
-        showFeedback("Este navegador não liberou a tela cheia aqui; a foto continua na página.", 7000);
+  if (full) {
+    var fl = full.querySelector(".street-full-label");
+    if (fl && streetState.fakeFull) fl.textContent = " Sair";
+    full.addEventListener("click", function () {
+      setStreetFakeFull(!streetState.fakeFull);
+    });
+  }
+  if (streetState.fakeFull) document.body.style.overflow = "hidden";
+  stage.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+}
+
+/* ---------- Emenda automática no fim do trajeto ----------
+   Chegou na última foto e clicou no chão: em vez de parar no "fim
+   desta trajetória", a Nova procura a continuação mais perto na
+   mesma rua e na mesma direção (primeiro a mesma sequência, depois
+   outra sequência/fonte), emenda as fotos em ordem e continua
+   andando com o mesmo clique. Se a data/fonte mudar, avisa na tela
+   com data e distância — nunca finge que é a mesma foto. O mesmo
+   vale voltando ao início. Só declara fim de verdade quando não há
+   nenhuma foto de continuação perto. */
+function streetBearing(a, b) {
+  var dLng = (b.lng - a.lng) * Math.PI / 180;
+  var la = a.lat * Math.PI / 180, lb = b.lat * Math.PI / 180;
+  var y = Math.sin(dLng) * Math.cos(lb);
+  var x = Math.cos(la) * Math.sin(lb) -
+    Math.sin(la) * Math.cos(lb) * Math.cos(dLng);
+  return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+}
+function streetAngleDiff(a, b) {
+  var d = Math.abs(((a - b) % 360 + 360) % 360);
+  return d > 180 ? 360 - d : d;
+}
+function streetTravelBearing(dir) {
+  var photos = streetState.photos;
+  if (!photos.length) return 0;
+  if (photos.length === 1) {
+    var h = photos[0].heading;
+    if (h == null || !isFinite(h)) return 0;
+    return dir > 0 ? h : (h + 180) % 360;
+  }
+  return dir > 0
+    ? streetBearing(photos[photos.length - 2], photos[photos.length - 1])
+    : streetBearing(photos[1], photos[0]);
+}
+function streetProjectPoint(point, bearingDeg, meters) {
+  var rad = bearingDeg * Math.PI / 180;
+  var dLat = meters * Math.cos(rad) / 111320;
+  var dLng = meters * Math.sin(rad) /
+    (111320 * Math.max(0.2, Math.cos(point.lat * Math.PI / 180)));
+  return { lat: point.lat + dLat, lng: point.lng + dLng };
+}
+function streetEndPhoto(dir) {
+  var photos = streetState.photos;
+  return dir > 0 ? photos[photos.length - 1] : photos[0];
+}
+function streetContinuationCandidates(dir) {
+  var end = streetEndPhoto(dir);
+  var bearing = streetTravelBearing(dir);
+  var center = streetProjectPoint(end, bearing, 80);
+  center.name = "continuação da rua";
+  var existingUrls = {}, existingSeqs = {};
+  streetState.photos.forEach(function (ph) {
+    existingUrls[ph.url] = 1;
+    if (ph.sequenceId) existingSeqs[ph.source + "|" + ph.sequenceId] = 1;
+  });
+  var endSeq = end.sequenceId ? end.source + "|" + end.sequenceId : "";
+  return Promise.all([fetchKartaCandidates(center),
+    fetchPanoramaxCandidates(center)]).then(function (lists) {
+    var seenFound = {}, found = [];
+    lists[0].concat(lists[1]).forEach(function (c) {
+      if (!seenFound[c.url]) { seenFound[c.url] = 1; found.push(c); }
+    });
+    /* Junta no bolo de candidatos: o Panoramax monta o andar a
+       partir dele, e os botões mais novo/mais perto continuam valendo. */
+    var known = {};
+    streetState.candidates.forEach(function (c) { known[c.url] = 1; });
+    found.forEach(function (c) {
+      if (!known[c.url]) { known[c.url] = 1; streetState.candidates.push(c); }
+    });
+    var scored = [];
+    found.forEach(function (cand) {
+      if (existingUrls[cand.url]) return;
+      var gap = haversineKm(end, cand) * 1000;
+      if (gap < 10 || gap > 450) return;
+      var toCand = streetBearing(end, cand);
+      var diff = streetAngleDiff(toCand, bearing);
+      var ahead = gap * Math.cos(diff * Math.PI / 180);
+      var lateral = Math.abs(gap * Math.sin(diff * Math.PI / 180));
+      if (ahead < 5 || lateral > 110) return; /* outra rua / para trás */
+      var seqKey = cand.sequenceId ? cand.source + "|" + cand.sequenceId : "";
+      var dateDays = (cand.date && end.date)
+        ? Math.abs(Date.parse(cand.date) - Date.parse(end.date)) / 86400000 : 900;
+      var score = gap + lateral * 2.2 + Math.min(180, dateDays * 0.25);
+      if (seqKey && seqKey === endSeq) score -= 160;      /* mesma sequência: perfeito */
+      else if (seqKey && existingSeqs[seqKey]) score += 220; /* já passamos por ela */
+      if (cand.source !== end.source) score += 35;
+      if (!cand.pano && cand.heading != null &&
+          streetAngleDiff(cand.heading, bearing) > 120) score += 150;
+      scored.push({ cand: cand, gap: gap, score: score });
+    });
+    scored.sort(function (a, b) { return a.score - b.score; });
+    return scored.slice(0, 4);
+  });
+}
+function streetSpliceContinuation(dir, cand, gap) {
+  var end = streetEndPhoto(dir);
+  var bearing = streetTravelBearing(dir);
+  return loadStreetWalk(cand, streetState.place).then(function (walk) {
+    var ordered = walk.photos.slice();
+    if (ordered.length > 1 &&
+        streetAngleDiff(streetBearing(ordered[0], ordered[ordered.length - 1]),
+          bearing) > 90) {
+      ordered.reverse(); /* sequência gravada no sentido contrário: anda nela ao contrário */
+    }
+    var at = -1;
+    ordered.forEach(function (ph, i) { if (at < 0 && ph.url === cand.url) at = i; });
+    if (at < 0) { ordered = [cand]; at = 0; }
+    var existingUrls = {};
+    streetState.photos.forEach(function (ph) { existingUrls[ph.url] = 1; });
+    var segment = [], maxAhead = 0, lastKept = end;
+    ordered.slice(at).forEach(function (ph) {
+      if (existingUrls[ph.url] || segment.length >= 80) return;
+      var d = haversineKm(end, ph) * 1000;
+      var diff = streetAngleDiff(streetBearing(end, ph), bearing);
+      var ahead = d * Math.cos(diff * Math.PI / 180);
+      if (ahead < -40 || ahead < maxAhead - 35) return; /* fora de ordem/voltando */
+      if (haversineKm(lastKept, ph) * 1000 < 8) return;
+      if (streetState.place) {
+        ph.dist = haversineKm(streetState.place, ph) * 1000;
+      }
+      segment.push(ph);
+      lastKept = ph;
+      if (ahead > maxAhead) maxAhead = ahead;
+    });
+    if (!segment.length) return 0;
+    if (dir > 0) {
+      streetState.photos = streetState.photos.concat(segment);
+    } else {
+      streetState.photos = segment.slice().reverse().concat(streetState.photos);
+      streetState.index += segment.length;
+      streetState.startIndex += segment.length;
+    }
+    var same = cand.source === end.source && cand.date === end.date;
+    streetState.pendingJoin = {
+      atUrl: segment[0].url,
+      text: same
+        ? "Continuou na mesma rua: foto de " + fmtPhotoDate(cand.date) +
+          " (" + cand.source + "), a " + fmtDistance(gap) + " da foto anterior."
+        : "Emendou em outro trajeto da mesma rua: foto de " +
+          fmtPhotoDate(cand.date) + " (" + cand.source + "), a " +
+          fmtDistance(gap) + " daqui — antes era " + fmtPhotoDate(end.date) +
+          " (" + end.source + "). A data mudou; a rua continua."
+    };
+    return segment.length;
+  }).catch(function () { return 0; });
+}
+/* Continuação perfeita: a MESMA sequência além da janela carregada.
+   A busca por raio do KartaView devolve no máximo 100 fotos e nem
+   sempre as mais perto, então peço direto as páginas vizinhas da
+   sequência (é onde a foto seguinte realmente está). */
+function streetSameSequenceNext(dir) {
+  var end = streetEndPhoto(dir);
+  if (!end || end.source !== "KartaView" || !end.sequenceId ||
+      end.seqIndex == null) return Promise.resolve(null);
+  var page = Math.floor(end.seqIndex / 100) + 1;
+  var pages = dir > 0 ? [page, page + 1] : [page, page - 1];
+  pages = pages.filter(function (pg) { return pg >= 1; });
+  return Promise.all(pages.map(function (pg) {
+    return streetFetchJson("https://api.kartaview.org/2.0/photo/?sequenceId=" +
+      encodeURIComponent(end.sequenceId) + "&page=" + pg, 18000)
+      .then(function (j) {
+        return ((j && j.result && j.result.data) || [])
+          .map(function (row) { return kartaPhoto(row, streetState.place); })
+          .filter(Boolean);
+      }).catch(function () { return []; });
+  })).then(function (lists) {
+    var seen = {}, ordered = [];
+    lists.forEach(function (list) {
+      list.forEach(function (ph) {
+        if (!seen[ph.url]) { seen[ph.url] = 1; ordered.push(ph); }
       });
+    });
+    ordered.sort(function (a, b) { return a.seqIndex - b.seqIndex; });
+    if (dir < 0) ordered.reverse();
+    var existing = {};
+    streetState.photos.forEach(function (ph) { existing[ph.url] = 1; });
+    for (var i = 0; i < ordered.length; i++) {
+      var ph = ordered[i];
+      if (dir > 0 ? ph.seqIndex <= end.seqIndex : ph.seqIndex >= end.seqIndex) continue;
+      if (existing[ph.url]) continue;
+      var gap = haversineKm(end, ph) * 1000;
+      if (gap >= 10 && gap <= 450) return { cand: ph, gap: gap };
+      if (gap > 450) return null;
+    }
+    return null;
+  }).catch(function () { return null; });
+}
+function extendStreetWalk(dir, force) {
+  if (!streetState.photos.length || !streetState.open) return Promise.resolve(false);
+  if (streetState.joinPromise && streetState.joinPromise.dir === dir) {
+    return streetState.joinPromise.promise;
+  }
+  var end = streetEndPhoto(dir);
+  var triedKey = dir + "|" + end.url;
+  if (!force && streetState.triedEnds[triedKey]) return Promise.resolve(false);
+  streetState.triedEnds[triedKey] = Date.now();
+  var requestId = streetState.requestId;
+  var promise = streetSameSequenceNext(dir).then(function (sameSeq) {
+    if (sameSeq && requestId === streetState.requestId && streetState.open) {
+      return streetSpliceContinuation(dir, sameSeq.cand, sameSeq.gap)
+        .then(function (added) { return added > 0; });
+    }
+    return false;
+  }).then(function (done) {
+    if (done) return true;
+    return streetContinuationCandidates(dir).then(function (options) {
+    function attempt(i) {
+      if (i >= options.length) return Promise.resolve(false);
+      if (requestId !== streetState.requestId || !streetState.open) {
+        return Promise.resolve(false);
+      }
+      return streetSpliceContinuation(dir, options[i].cand, options[i].gap)
+        .then(function (added) {
+          return added > 0 ? true : attempt(i + 1);
+        });
+    }
+      return attempt(0);
+    });
+  }).catch(function () { return false; }).then(function (ok) {
+    if (streetState.joinPromise && streetState.joinPromise.promise === promise) {
+      streetState.joinPromise = null;
+    }
+    return ok;
+  });
+  streetState.joinPromise = { dir: dir, promise: promise };
+  return promise;
+}
+/* Perto do fim/início, já procura a emenda em segundo plano para o
+   clique no chão continuar sem espera. */
+function maybePrefetchStreetExtension() {
+  if (!streetState.open || streetState.joining || streetState.deadEnd) return;
+  if ((streetState.prefetchChain || 0) >= 2) return;
+  var nearEnd = streetState.index >= streetState.photos.length - 3;
+  var nearStart = streetState.index <= 2;
+  var dir = 0;
+  if (nearEnd && (streetState.lastDir || 1) > 0) dir = 1;
+  else if (nearStart && streetState.lastDir < 0) dir = -1;
+  if (!dir) return;
+  streetState.prefetchChain = (streetState.prefetchChain || 0) + 1;
+  extendStreetWalk(dir, false).then(function (ok) {
+    if (ok && streetState.open) {
+      renderStreetView();
+      maybePrefetchStreetExtension();
     }
   });
 }
+
 /* Andar sem tela preta e sem apertar botão: a próxima foto já vem
    pré-carregada; se ainda estiver carregando, a foto atual fica na
    tela com o aviso por cima. O passo avança suave (zoom curto na
    direção do clique) e a câmera mantém para onde estava olhando. */
 function goStreet(delta) {
-  if (!streetState.photos.length || streetState.loading) return;
-  var target = Math.max(0, Math.min(streetState.photos.length - 1,
-    streetState.index + delta));
-  if (target === streetState.index) {
-    showFeedback(delta > 0
-      ? "Fim deste trajeto. Arraste para olhar ao redor, volte com a seta para baixo ou busque outro endereço."
-      : "Você já está no começo deste trajeto. Clique no chão ou aperte a seta para cima para andar.", 7000);
+  if (!streetState.photos.length || streetState.loading || streetState.joining) return;
+  delta = delta > 0 ? 1 : -1; /* um passo: só a próxima foto, em ordem */
+  streetState.lastDir = delta;
+  var target = streetState.index + delta;
+  if (target < 0 || target >= streetState.photos.length) {
+    /* Fim (ou começo) desta sequência: emenda sozinha na
+       continuação da rua e segue andando com este mesmo clique. */
+    streetState.joining = true;
+    var loadingEl = $("street-loading");
+    if (loadingEl) {
+      loadingEl.hidden = false;
+      loadingEl.textContent = "Procurando a continuação da rua…";
+    }
+    extendStreetWalk(delta, true).then(function (ok) {
+      streetState.joining = false;
+      if (!streetState.open) return;
+      if (ok) { goStreet(delta); return; }
+      streetState.deadEnd = delta;
+      renderStreetView();
+      showFeedback("Aqui acabam as fotos de rua que achei " +
+        (delta > 0 ? "para frente" : "para trás") +
+        ". Na foto tem opções: voltar, procurar rua perto ou abrir no mapa.", 9000);
+    });
     return;
   }
   var photo = streetState.photos[target];
@@ -20992,6 +21353,15 @@ function goStreet(delta) {
   function show() {
     streetState.loading = false;
     streetState.index = target;
+    streetState.deadEnd = 0;
+    streetState.prefetchChain = 0;
+    if (streetState.pendingJoin &&
+        streetState.photos[target].url === streetState.pendingJoin.atUrl) {
+      streetState.joinNotice = streetState.pendingJoin.text;
+      streetState.pendingJoin = null;
+    } else {
+      streetState.joinNotice = "";
+    }
     streetState.keepView = true;
     streetState.enterZoom = reduced ? 0 : (delta > 0 ? 1.14 : 0.94);
     streetState.refocus = true;
@@ -21043,6 +21413,13 @@ function switchStreetStart(candidate, label) {
   var requestId = ++streetState.requestId;
   streetState.keepView = false;
   streetState.enterZoom = 0;
+  streetState.joinNotice = "";
+  streetState.pendingJoin = null;
+  streetState.deadEnd = 0;
+  streetState.triedEnds = {};
+  streetState.prefetchChain = 0;
+  streetState.lastDir = 1;
+  streetState.photoAspect = 0;
   renderStreetView("Abrindo o " + label + " — foto de " +
     fmtPhotoDate(candidate.date) + ", a " + fmtDistance(candidate.dist) +
     " do ponto…");
@@ -21068,6 +21445,15 @@ function openStreetView(place, label, scroll) {
   streetState.startIndex = 0;
   streetState.keepView = false;
   streetState.enterZoom = 0;
+  streetState.joinNotice = "";
+  streetState.pendingJoin = null;
+  streetState.deadEnd = 0;
+  streetState.triedEnds = {};
+  streetState.prefetchChain = 0;
+  streetState.lastDir = 1;
+  streetState.joining = false;
+  streetState.joinPromise = null;
+  streetState.photoAspect = 0;
   streetState.open = true;
   renderStreetView("Procurando foto real da rua perto de " + place.name + "…");
   if (scroll !== false) {
