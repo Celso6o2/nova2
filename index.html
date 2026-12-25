@@ -897,7 +897,8 @@
   /* Ícones tocáveis de estabelecimentos + cartão do lugar */
   .map-poi-icon{display:flex;flex-direction:column;align-items:center;gap:1px;
     transform:translateY(2px);cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .map-poi-icon .poi-bubble{width:38px;height:38px;border-radius:999px;background:#fff;
+  .map-poi-icon{min-width:48px;min-height:48px;justify-content:flex-end}
+  .map-poi-icon .poi-bubble{width:42px;height:42px;border-radius:999px;background:#fff;
     border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
     font-size:19px;line-height:1;box-shadow:0 4px 14px rgba(10,14,35,.35)}
   .map-poi-icon .poi-name{max-width:96px;background:rgba(255,255,255,.94);color:#141a33;
@@ -949,6 +950,30 @@
   .map-filters select{border:1px solid var(--border);background:var(--surface);color:var(--text);
     border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;min-height:46px}
   .map-filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .map-cluster-icon{display:flex;flex-direction:column;align-items:center;gap:1px;
+    cursor:pointer;min-width:52px;min-height:52px;justify-content:flex-end;
+    -webkit-tap-highlight-color:transparent}
+  .map-cluster-icon .poi-bubble{min-width:46px;height:46px;padding:0 8px;border-radius:999px;
+    background:var(--accent);color:var(--on-accent);border:2.5px solid #fff;
+    display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
+    box-shadow:0 4px 14px rgba(10,14,35,.4)}
+  .map-cluster-icon .poi-name{max-width:104px;background:rgba(255,255,255,.95);color:#141a33;
+    border-radius:7px;padding:1px 5px;font-size:10.5px;font-weight:700;line-height:1.25;
+    text-align:center;box-shadow:0 2px 8px rgba(10,14,35,.22)}
+  .map-sat-loading{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;
+    gap:10px;align-items:center;justify-content:center;pointer-events:none;
+    background:linear-gradient(160deg,rgba(20,40,30,.88),rgba(10,14,35,.88));color:#fff;
+    font-weight:800;font-size:17px;text-align:center;padding:20px}
+  .map-sat-loading[hidden]{display:none}
+  .map-sat-loading .sat-spin{width:44px;height:44px;border-radius:999px;
+    border:5px solid rgba(255,255,255,.3);border-top-color:#fff;
+    animation:sat-spin .9s linear infinite}
+  @keyframes sat-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.map-sat-loading .sat-spin{animation:none}}
+  .map-base{margin:12px 0 0;border:1px solid var(--accent);border-radius:14px;
+    padding:10px 13px;background:var(--surface-alt);line-height:1.55;font-size:14.5px}
+  #map-search-area.attention{background:var(--accent);color:var(--on-accent);
+    border-color:transparent;font-weight:800}
   .map-near-list{display:grid;gap:9px;margin-top:12px}
   @media (min-width:760px){.map-near-list{grid-template-columns:1fr 1fr}}
   .map-near-item{display:flex;gap:12px;align-items:center;text-align:left;width:100%;
@@ -2146,7 +2171,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div class="fn-step"><strong><i>2</i>Calcule a rota</strong><p>A linha do caminho aparece no 2D e no 3D, com tempo, distância e passo a passo falado.</p></div>
         <div class="fn-step"><strong><i>3</i>Acompanhe ao vivo</strong><p>Com a localização permitida, a linha anda com você e recalcula se sair do caminho.</p></div>
       </div>
-      <div class="fn-examples"><span class="fn-ex-label">Lugares perto de mim</span>
+      <div class="fn-examples"><span class="fn-ex-label">Perto de mim, sem endereço</span>
         <button type="button" class="suggestion" data-map-near="farmácia">💊 Farmácia</button>
         <button type="button" class="suggestion" data-map-near="mercado">🛒 Mercado</button>
         <button type="button" class="suggestion" data-map-near="posto de gasolina">⛽ Posto</button>
@@ -2155,14 +2180,22 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="suggestion" data-map-near="restaurante">🍽️ Restaurante</button>
         <button type="button" class="suggestion" data-map-near="padaria">🥖 Padaria</button>
         <button type="button" class="suggestion" data-map-near="oficina mecânica">🔧 Oficina</button>
+        <button type="button" class="suggestion" data-map-near="café">☕ Café</button>
+        <button type="button" class="suggestion" data-map-near="shopping">🏬 Shopping</button>
+        <button type="button" class="suggestion" data-map-near="academia">🏋️ Academia</button>
+        <button type="button" class="suggestion" data-map-near="pet shop">🐾 Pet shop</button>
+        <button type="button" class="suggestion" data-map-near="escola">🏫 Escola</button>
+        <button type="button" class="suggestion" data-map-near="cinema">🎬 Cinema</button>
+        <button type="button" class="suggestion" data-map-near="correios">✉️ Correios</button>
+        <button type="button" class="suggestion" data-map-near="estação de metrô">🚇 Metrô</button>
       </div>
 
       <section class="panel" aria-labelledby="map-search-title">
         <h3 id="map-search-title">Buscar lugar</h3>
         <div class="map-grid">
           <div class="field">
-            <label for="map-search">Para onde você quer ir?</label>
-            <input id="map-search" type="text" autocomplete="off" placeholder="Ex.: MASP, Paulista, rua com número…">
+            <label for="map-search">O que você procura? (nome curto já basta)</label>
+            <input id="map-search" type="text" autocomplete="off" placeholder="Ex.: masp, farmácia, paulista, nome da loja…">
           </div>
           <div class="field">
             <label for="map-mode">Como você vai?</label>
@@ -2174,15 +2207,15 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
             </select>
           </div>
           <div class="field">
-            <label for="map-origin">Origem</label>
-            <input id="map-origin" type="text" autocomplete="off" placeholder="Minha localização ou um endereço">
+            <label for="map-origin">Origem (pode deixar vazio)</label>
+            <input id="map-origin" type="text" autocomplete="off" placeholder="Vazio = minha localização / centro do mapa">
           </div>
           <div class="field">
-            <label for="map-dest">Destino</label>
-            <input id="map-dest" type="text" autocomplete="off" placeholder="Ex.: Praça da Sé, shopping, bairro e cidade…">
+            <label for="map-dest">Destino (pode deixar vazio)</label>
+            <input id="map-dest" type="text" autocomplete="off" placeholder="Vazio = ver lugares perto; ou nome curto">
           </div>
         </div>
-        <p class="hint">Pode escrever do seu jeito: nome simples, sem acento, com erro de digitação, endereço com número, bairro e cidade ou CEP. Enquanto você digita, eu mostro <strong>sugestões</strong> para tocar — e se houver mais de um lugar parecido, mostro as opções para você escolher.</p>
+        <p class="hint"><strong>Nenhum campo é obrigatório.</strong> Ao abrir o mapa eu já procuro os <strong>estabelecimentos perto de você</strong> (com sua permissão de localização; sem ela, uso o centro visível do mapa ou o último lugar e digo qual foi). Nome curto, apelido, parte do nome, categoria ou rua curta já bastam — “masp”, “farmácia”, “paulista” — sem acento e com erro de digitação também. Eu pesquiso <strong>só o que você pedir</strong>, perto primeiro, e mostro as opções para você escolher.</p>
         <div class="panel-actions">
           <button type="button" class="chip-btn solid" id="map-search-btn">Buscar no mapa</button>
           <button type="button" class="chip-btn" id="map-locate">📍 Minha localização</button>
@@ -2190,7 +2223,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn" id="map-speak-command">🎙️ Falar comando</button>
         </div>
         <div class="yt-results" id="map-search-results"></div>
-        <p class="hint" id="map-status" role="status">Busque um lugar, use sua localização ou peça na conversa: “rota de casa ao trabalho”.</p>
+        <p class="hint" id="map-status" role="status">Ao abrir, já procuro estabelecimentos perto de você — sem precisar digitar endereço nenhum.</p>
       </section>
 
       <section class="panel map-panel" aria-labelledby="map-title">
@@ -2200,6 +2233,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶ Tela cheia</button>
           <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
           <div class="map-rain-badge" id="map-rain-badge" hidden></div>
+          <div class="map-sat-loading" id="map-sat-loading" hidden role="status"><span class="sat-spin" aria-hidden="true"></span><span>🛰️ Carregando a foto de satélite…<br>os ícones e a rota continuam aqui</span></div>
           <article class="map-poi-card" id="map-poi-card" hidden aria-live="polite"></article>
         </div>
         <div class="map-modes" role="group" aria-label="Modo de ver o mapa">
@@ -2224,7 +2258,8 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn map-filter-btn" id="map-filter-rated" aria-pressed="false">Com nota/preço na fonte</button>
           <button type="button" class="chip-btn" id="map-search-area">🔎 Pesquisar nesta área</button>
         </div>
-        <p class="hint" id="map-poi-hint">Toque num <strong>ícone de estabelecimento</strong> no mapa (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo, sem sair do mapa.</p>
+        <p class="map-base" id="map-base" role="status">📍 Procurando estabelecimentos perto de você, sem precisar endereço…</p>
+        <p class="hint" id="map-poi-hint">Estes são os estabelecimentos da área, do mais perto para o mais longe. Toque num <strong>ícone</strong> no mapa (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo. Moveu o mapa? Toque em <strong>Pesquisar nesta área</strong> para atualizar para a tela que você está vendo.</p>
         <div class="map-near-list" id="map-near-list" aria-label="Lugares perto do ponto do mapa"></div>
         <div class="panel-actions">
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
@@ -13486,7 +13521,8 @@ function setTab(tab) {
   else if (tab === "instalar") renderInstall();
   else if (tab === "loja") renderLoja();
   else if (tab === "publicidade") renderAdsPanel();
-  else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap(); }
+  else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap();
+    if (typeof autoLocateMap === "function") autoLocateMap(); }
   else if (tab === "perfil") { renderPerfil(); if (state.profile) applyTheme(state.profile.theme || null, false); }
   else if (tab === "gemini") { $("view-gemini").scrollTop = 0; renderGemini(); }
   else if (FN_TABS.indexOf(tab) >= 0) { $("view-" + tab).scrollTop = 0; renderAiTools(); }
@@ -22162,7 +22198,12 @@ var mapState = {
   offRouteCount: 0, rerouting: false, lastRerouteAt: 0,
   lastLiveMountAt: 0, lastLiveMountPos: null, arrived: false,
   simulating: false, simTimer: null, simMeters: 0, nearAnchor: null,
-  routeAlternatives: []
+  routeAlternatives: [],
+  /* Sem endereço: base automática dos estabelecimentos (localização,
+     centro visível ou último lugar), sempre dita na tela. */
+  poiBase: null, centerPlace: null, lastPlace: null, baseNote: "",
+  centerOnce: null, centerOnPois: false, viewCenter: null, viewZoom: null,
+  autoLocateTried: false
 };
 var streetState = { photos: [], candidates: [], index: 0, startIndex: 0, place: null, label: "", open: false, loading: false, requestId: 0, view: { scale: 1, x: 0, y: 0 }, viewFor: "", preloaded: {}, addressCache: {}, keepView: false, enterZoom: 0, refocus: false, walkedOnce: false, applyView: null, joining: false, joinNotice: "", deadEnd: 0, triedEnds: {}, photoAspect: 0, brightness: null, autoBrightness: 1, brightCache: {}, showMinimap: false, controlsCollapsed: true, pendingJump: null, jumpConfirmed: "", seqQuality: null, stageCssWidth: 0, maxZoom: 2.5, checkingStep: false, aheadKey: "", aheadSig: "", mapFocusTimer: 0, applyStageCap: null };
 function savedPlaces() {
@@ -23222,7 +23263,9 @@ function applyStreetBrightness() {
   else { img.style.filter = f; if (wrap) wrap.style.filter = "none"; }
   var slider = $("street-brightness-range");
   if (slider && document.activeElement !== slider) {
-    slider.value = String(Math.round((streetState.brightness || 0) * 100));
+    /* O slider mostra o brilho TOTAL desta foto (automático + manual),
+       alinhado ao valor aplicado — não um zero enganoso. */
+    slider.value = String(Math.round(b * 100));
   }
   var note = $("street-bright-note");
   if (note) {
@@ -23713,6 +23756,35 @@ function renderStreetView(message) {
       "<br>Teclado: <strong>↑</strong> anda · <strong>↓</strong> volta · <strong>← →</strong> gira · " +
       "<strong>+ −</strong> zoom. No celular, toque no chão para andar e toque com dois dedos para voltar. " +
       "Os botões abaixo são só reserva." +
+      (function () {
+        if (!place) return "";
+        var faceDiff = streetFaceDiff(photo.lat, photo.lng, photo.heading, place);
+        var distPlace = haversineKm(photo, place) * 1000;
+        if (photo.pano) {
+          return "<br>📍 <strong>" + esc(place.name) + "</strong> fica a " +
+            fmtDistance(distPlace) + " desta foto 360° — gire a foto para " +
+            "o lado dele; o minimapa mostra onde você está.";
+        }
+        if (faceDiff == null) {
+          return "<br>📍 <strong>" + esc(place.name) + "</strong> fica a " +
+            fmtDistance(distPlace) + " daqui; esta foto não traz a direção " +
+            "da câmera, então não afirmo se ele aparece no enquadramento.";
+        }
+        if (distPlace <= 160 && faceDiff <= 38) {
+          return "<br>✅ <strong>Esta foto mostra " + esc(place.name) +
+            "</strong> à frente, a " + fmtDistance(distPlace) +
+            " na direção da câmera.";
+        }
+        if (distPlace <= 220 && faceDiff <= 75) {
+          return "<br>📍 <strong>" + esc(place.name) + "</strong> está a " +
+            fmtDistance(distPlace) + ", na lateral desta foto — ande uma " +
+            "foto para o lado dele para enquadrar melhor.";
+        }
+        return "<br>📍 <strong>" + esc(place.name) + "</strong> fica a " +
+          fmtDistance(distPlace) + ", fora do enquadramento desta foto " +
+          "(atrás/lateral da câmera). Toque em Voltar ao ponto para " +
+          "voltar à foto dele.";
+      })() +
       (photo.roadName
         ? "<br><strong>Rua desta foto:</strong> " + esc(photo.roadName)
         : "") +
@@ -23733,8 +23805,8 @@ function renderStreetView(message) {
       esc(photo.license) + "). Confira a data: a rua pode ter mudado desde a foto.</p>" +
       '<div class="street-brightness">' +
       '<label for="street-brightness-range">☀ Ajuste de brilho</label>' +
-      '<input type="range" id="street-brightness-range" min="-20" max="45" step="5" value="' +
-      Math.round((streetState.brightness || 0) * 100) + '">' +
+      '<input type="range" id="street-brightness-range" min="80" max="175" step="5" value="' +
+      Math.round(streetBrightnessValue() * 100) + '" aria-label="Brilho total da foto, em por cento">' +
       '<button type="button" class="chip-btn" id="street-bright-auto">Automático</button>' +
       '<span class="bright-note" id="street-bright-note"></span></div>' +
       '<div class="street-actions">' +
@@ -23843,7 +23915,9 @@ function renderStreetView(message) {
   });
   var brightRange = $("street-brightness-range");
   if (brightRange) brightRange.addEventListener("input", function () {
-    streetState.brightness = Number(brightRange.value) / 100;
+    /* Slider é o brilho total; o manual é o desvio sobre o automático. */
+    streetState.brightness = (Number(brightRange.value) / 100) /
+      (streetState.autoBrightness || 1) - 1;
     applyStreetBrightness();
   });
   var brightAuto = $("street-bright-auto");
@@ -25554,8 +25628,93 @@ var NEAR_SELECTORS = {
   "banco": ['["amenity"="bank"]'],
   "restaurante": ['["amenity"="restaurant"]'],
   "padaria": ['["shop"="bakery"]'],
-  "oficina mecanica": ['["shop"="car_repair"]']
+  "oficina mecanica": ['["shop"="car_repair"]'],
+  "cafe": ['["amenity"="cafe"]'],
+  "lanchonete": ['["amenity"="fast_food"]'],
+  "pizzaria": ['["amenity"="restaurant"]["cuisine"~"pizza",i]'],
+  "bar": ['["amenity"~"^(bar|pub)$"]'],
+  "sorveteria": ['["amenity"="ice_cream"]'],
+  "shopping": ['["shop"="mall"]'],
+  "loja de roupas": ['["shop"="clothes"]'],
+  "loja de eletronicos": ['["shop"~"^(electronics|mobile_phone)$"]'],
+  "livraria": ['["shop"="books"]'],
+  "pet shop": ['["shop"="pet"]'],
+  "salao de beleza": ['["shop"~"^(hairdresser|beauty)$"]'],
+  "otica": ['["shop"="optician"]'],
+  "lavanderia": ['["shop"="laundry"]'],
+  "academia": ['["leisure"="fitness_centre"]'],
+  "escola": ['["amenity"~"^(school|kindergarten)$"]'],
+  "faculdade": ['["amenity"~"^(university|college)$"]'],
+  "igreja": ['["amenity"="place_of_worship"]'],
+  "cinema": ['["amenity"="cinema"]'],
+  "museu": ['["tourism"="museum"]'],
+  "parque": ['["leisure"="park"]'],
+  "hotel": ['["tourism"~"^(hotel|hostel|guest_house)$"]'],
+  "correios": ['["amenity"="post_office"]'],
+  "policia": ['["amenity"="police"]'],
+  "bombeiros": ['["amenity"="fire_station"]'],
+  "biblioteca": ['["amenity"="library"]'],
+  "dentista": ['["amenity"="dentist"]', '["healthcare"="dentist"]'],
+  "veterinario": ['["amenity"="veterinary"]'],
+  "clinica": ['["amenity"~"^(clinic|doctors)$"]', '["healthcare"~"^(clinic|doctor)$"]'],
+  "caixa eletronico": ['["amenity"="atm"]'],
+  "estacionamento": ['["amenity"="parking"]'],
+  "estacao de metro": ['["railway"="station"]', '["public_transport"="station"]',
+    '["amenity"="subway_entrance"]'],
+  "ponto de onibus": ['["highway"="bus_stop"]', '["amenity"="bus_station"]']
 };
+/* Apelidos e jeitos curtos de pedir a mesma categoria. */
+var NEAR_SYNONYMS = {
+  "drogaria": "farmacia", "remedio": "farmacia", "supermercado": "mercado",
+  "mercadinho": "mercado", "feira": "mercado", "posto": "posto de gasolina",
+  "combustivel": "posto de gasolina", "pronto socorro": "hospital",
+  "upa": "hospital", "comida": "restaurante", "almoco": "restaurante",
+  "janta": "restaurante", "pizza": "pizzaria", "lanche": "lanchonete",
+  "hamburguer": "lanchonete", "cafeteria": "cafe", "padoca": "padaria",
+  "oficina": "oficina mecanica", "mecanica": "oficina mecanica",
+  "borracharia": "oficina mecanica", "shopping center": "shopping",
+  "roupas": "loja de roupas", "eletronicos": "loja de eletronicos",
+  "celular": "loja de eletronicos", "petshop": "pet shop", "pet": "pet shop",
+  "salao": "salao de beleza", "barbearia": "salao de beleza",
+  "universidade": "faculdade", "creche": "escola", "templo": "igreja",
+  "metro": "estacao de metro", "estacao": "estacao de metro",
+  "onibus": "ponto de onibus", "terminal": "ponto de onibus",
+  "caixa": "caixa eletronico", "atm": "caixa eletronico",
+  "sorvete": "sorveteria", "hospedagem": "hotel", "pousada": "hotel"
+};
+/* Tira as palavras do pedido ("tem farmácia perto de mim?") e sobra
+   só o que a pessoa quer. Se sobrar uma categoria (mesmo com erro de
+   digitação/sem acento), devolve a categoria; senão, null — aí é
+   busca pelo nome, sem trocar o pedido por outra coisa. */
+function nearCategoryOf(raw) {
+  var q = norm(cleanPlaceQuery(String(raw || "")))
+    .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  q = q.replace(/^(tem|ha|existe|achar|ache|encontrar|encontre|procurar|procure|buscar|busque|quero|preciso de|preciso|me mostra|mostra|mostrar|ver|onde tem|onde fica|onde e|qual|quais)\s+/, "");
+  q = q.replace(/\s+(perto de mim|perto daqui|perto|aqui perto|aqui|proximo de mim|proximo|proxima|mais proximo|mais proxima|por aqui|na regiao|no bairro)$/, "");
+  q = q.replace(/^(um|uma|uns|umas|o|a|os|as)\s+/, "").trim();
+  if (!q) return null;
+  if (NEAR_SELECTORS[q]) return q;
+  if (NEAR_SYNONYMS[q]) return NEAR_SYNONYMS[q];
+  /* Erro de digitação numa palavra só: "farmacia" escrito "farmasia". */
+  if (q.indexOf(" ") < 0 && q.length >= 5) {
+    var keys = Object.keys(NEAR_SELECTORS).concat(Object.keys(NEAR_SYNONYMS));
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf(" ") < 0 && editDistance(q, keys[i]) === 1) {
+        return NEAR_SELECTORS[keys[i]] ? keys[i] : NEAR_SYNONYMS[keys[i]];
+      }
+    }
+  }
+  return null;
+}
+function nearCategoryLabel(key) {
+  var labels = { "farmacia": "farmácia", "cafe": "café",
+    "posto de gasolina": "posto de gasolina", "oficina mecanica": "oficina mecânica",
+    "loja de eletronicos": "loja de eletrônicos", "salao de beleza": "salão de beleza",
+    "otica": "ótica", "clinica": "clínica", "caixa eletronico": "caixa eletrônico",
+    "estacao de metro": "estação de metrô", "ponto de onibus": "ponto de ônibus",
+    "policia": "polícia", "biblioteca": "biblioteca" };
+  return labels[key] || key;
+}
 function mapAnchorPlace() {
   /* Com rota calculada, "perto" é perto do CENTRO da rota — assim os
      lugares servem para o caminho inteiro, não só para a origem. */
@@ -25575,7 +25734,10 @@ function mapAnchorPlace() {
     lat: mapState.origin.lat, lng: mapState.origin.lng, real: true };
   if (mapState.dest) return { name: mapState.dest.name,
     lat: mapState.dest.lat, lng: mapState.dest.lng, real: true };
-  return { name: "Av. Paulista, São Paulo (ponto mostrado no mapa)",
+  if (mapState.centerPlace) return mapState.centerPlace;
+  if (mapState.lastPlace) return { name: mapState.lastPlace.name + " (último lugar)",
+    lat: mapState.lastPlace.lat, lng: mapState.lastPlace.lng, real: true };
+  return { name: "Av. Paulista, São Paulo (centro visível do mapa)",
     lat: -23.5614, lng: -46.6559, real: false };
 }
 function nearResult(place, anchor, what) {
@@ -25602,7 +25764,7 @@ function sortNear(results, anchor, what, maxMeters) {
     .slice(0, 8);
 }
 function overpassNear(what, anchor, radius) {
-  var selectors = NEAR_SELECTORS[norm(what)] || [];
+  var selectors = NEAR_SELECTORS[nearCategoryOf(what) || norm(what)] || [];
   if (!selectors.length) return Promise.resolve([]);
   var parts = selectors.map(function (sel) {
     return "node" + sel + "(around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
@@ -26047,7 +26209,7 @@ function estimatedRoute(origin, dest, mode) {
         distance: straightKm * 1000, lat: origin.lat, lng: origin.lng },
       { text: "Pelas ruas, conte com cerca de " + fmtDistance(distance) + " e " +
           fmtDuration(distance / speed) + " " + modeLabel(mode) +
-          ". Toque em Tentar de novo para o caminho rua a rua, ou abra no mapa do aparelho.",
+          ". Toque em Tentar de novo para o caminho rua a rua, aqui dentro da Nova.",
         distance: distance, lat: dest.lat, lng: dest.lng }
     ],
     source: "estimativa em linha reta (serviços de rota fora do ar)"
@@ -26102,10 +26264,25 @@ function fetchRoute(origin, dest, mode, onAttempt) {
         r.geometry.coordinates.length > 1;
     });
     if (!all.length) return estimatedRoute(origin, dest, mode);
+    /* Coerência: caminho muito mais longo que a distância direta
+       (ex.: Trianon-Masp → MASP dando volta pela Nove de Julho) perde
+       para o caminho curto e direto, em qualquer modo. */
+    var straightM = haversineKm(origin, dest) * 1000;
+    function routeScore(r) {
+      var detour = r.distance - Math.max(straightM * 1.7, straightM + 500);
+      var penalty = detour > 0 ? detour * 2.2 : 0;
+      var snappedPenalty = 0;
+      if (r.snapped && r.snapped.length >= 2) {
+        r.snapped.forEach(function (w) {
+          if (w.distance > 180) snappedPenalty += (w.distance - 180) * 1.5;
+        });
+      }
+      return (mode === "driving" ? r.duration * 8 : r.distance) +
+        penalty + snappedPenalty;
+    }
     all.sort(function (a, b) {
-      return mode === "driving"
-        ? (a.duration - b.duration) || (a.distance - b.distance)
-        : (a.distance - b.distance) || (a.duration - b.duration);
+      return routeScore(a) - routeScore(b) ||
+        (a.distance - b.distance) || (a.duration - b.duration);
     });
     var picked = [];
     all.forEach(function (r) {
@@ -26407,6 +26584,7 @@ function poiFromTags(tags, lat, lng, anchor) {
     internet: tags.internet_access || "", outdoor: tags.outdoor_seating || "",
     takeaway: tags.takeaway || "", delivery: tags.delivery || "",
     imageTag: tags.image || "", commonsTag: tags.wikimedia_commons || "",
+    photoUrl: /^https:\/\//i.test(tags.image || "") ? tags.image : "",
     wikipediaTag: tags.wikipedia || "", wikidataTag: tags.wikidata || ""
   };
   if (anchor) poi.distanceMeters = haversineKm(anchor, poi) * 1000;
@@ -26415,26 +26593,74 @@ function poiFromTags(tags, lat, lng, anchor) {
 /* Horário de funcionamento (formato do OpenStreetMap) em português
    simples + "aberto agora?" calculado no horário do aparelho.
    Formato não entendido = não afirmo nada. */
+function brazilHoliday(date) {
+  var d = date || new Date();
+  var md = (d.getMonth() + 1) * 100 + d.getDate();
+  var fixed = { 101: "Confraternização Universal", 421: "Tiradentes",
+    501: "Dia do Trabalho", 907: "Independência", 1012: "Nossa Senhora Aparecida",
+    1102: "Finados", 1115: "Proclamação da República",
+    1120: "Consciência Negra", 1225: "Natal" };
+  if (fixed[md]) return fixed[md];
+  /* Páscoa (computus) -> Carnaval, Sexta-feira Santa, Corpus Christi */
+  var y = d.getFullYear(), a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  var dd = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  var g = Math.floor((b - f + 1) / 3), h = (19 * a + b - dd - g + 15) % 30;
+  var i = Math.floor(c / 4), k = c % 4;
+  var l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  var month = Math.floor((h + l - 7 * m + 114) / 31);
+  var day = ((h + l - 7 * m + 114) % 31) + 1;
+  var easter = new Date(y, month - 1, day);
+  var diff = Math.round((new Date(y, d.getMonth(), d.getDate()) - easter) / 86400000);
+  if (diff === -48 || diff === -47) return "Carnaval";
+  if (diff === -2) return "Sexta-feira Santa";
+  if (diff === 60) return "Corpus Christi";
+  return "";
+}
 function poiHoursInfo(raw) {
   var text = String(raw || "").trim();
   if (!text) return null;
   var daysPt = { Mo: "seg", Tu: "ter", We: "qua", Th: "qui", Fr: "sex", Sa: "sáb", Su: "dom", PH: "feriado" };
   var pretty = text.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g, function (d) { return daysPt[d]; })
     .replace(/;/g, " · ").replace(/\boff\b/g, "fechado").replace(/\bclosed\b/g, "fechado");
-  if (/^24\/7$/.test(text)) return { pretty: "Aberto 24 horas, todos os dias", openNow: true };
   var now = new Date();
+  var holiday = brazilHoliday(now);
+  if (/^24\/7$/.test(text)) return { pretty: "Aberto 24 horas, todos os dias",
+    openNow: true, holiday: holiday || "" };
   var dayCodes = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
   var order = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
   var today = dayCodes[now.getDay()];
   var mins = now.getHours() * 60 + now.getMinutes();
   var openNow = null, understood = false;
+  var holidayRule = /(^|[;\s,])PH([;\s,]|$)/.test(text);
   text.split(";").forEach(function (ruleRaw) {
     var rule = ruleRaw.trim();
     if (!rule) return;
     var m = rule.match(/^([A-Za-z,\-]+)?\s*(.*)$/);
-    var daysPart = m && /^[A-Z][a-z]/.test(m[1] || "") ? m[1] : "";
+    var daysPart = m && /^[A-Z][a-zA-Z]/.test(m[1] || "") ? m[1] : "";
     var rest = (daysPart ? m[2] : rule).trim();
     var days = null;
+    if (daysPart && /(^|,)PH(,|$)/.test(daysPart)) {
+      /* Regra de feriado da fonte: vale hoje se hoje for feriado. */
+      if (!holiday) return;
+      days = [today];
+      if (/^(off|closed)$/i.test(rest)) {
+        understood = true; openNow = false; return;
+      }
+      var phRanges = rest.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g);
+      if (!phRanges) return;
+      understood = true;
+      phRanges.forEach(function (r) {
+        var pp = r.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+        var st = Number(pp[1]) * 60 + Number(pp[2]);
+        var en = Number(pp[3]) * 60 + Number(pp[4]);
+        if (en <= st) en += 1440;
+        var cur2 = mins < st && en > 1440 ? mins + 1440 : mins;
+        if (cur2 >= st && cur2 < en) openNow = true;
+        else if (openNow == null) openNow = false;
+      });
+      return;
+    }
     if (daysPart) {
       days = [];
       daysPart.split(",").forEach(function (part) {
@@ -26448,6 +26674,7 @@ function poiHoursInfo(raw) {
       });
       if (!days.length) return;
     }
+    if (holiday && holidayRule) return;
     if (/^(off|closed)$/i.test(rest)) {
       understood = true;
       if (!days || days.indexOf(today) >= 0) openNow = false;
@@ -26467,7 +26694,15 @@ function poiHoursInfo(raw) {
       else if (openNow == null) openNow = false;
     });
   });
-  return { pretty: pretty, openNow: understood ? openNow : null };
+  if (holiday && !holidayRule) {
+    /* Hoje é feriado e a fonte não diz o horário de feriado:
+       mostro o horário regular sem afirmar aberto/fechado hoje. */
+    return { pretty: pretty + " (horário regular; hoje é feriado de " +
+        holiday + " e a fonte não confirma o horário de feriado)",
+      openNow: null, holiday: holiday, holidayUnknown: true };
+  }
+  return { pretty: pretty, openNow: understood ? openNow : null,
+    holiday: holiday || "" };
 }
 function poiYesNo(value) {
   var v = norm(String(value || ""));
@@ -26487,20 +26722,166 @@ function poiSocialUrl(kind, value) {
   return "";
 }
 function poiAnchor() {
+  /* A base escolhida automaticamente (localização/centro visível/
+     área pesquisada) manda até a pessoa buscar outro lugar. */
+  if (mapState.poiBase) return mapState.poiBase;
   if (mapState.dest) return mapState.dest;
   if (mapState.livePos) return { name: "sua posição", lat: mapState.livePos.lat, lng: mapState.livePos.lng };
   if (mapState.origin) return mapState.origin;
-  return { name: "Av. Paulista, São Paulo", lat: -23.5614, lng: -46.6559 };
+  if (mapState.centerPlace) return mapState.centerPlace;
+  if (mapState.lastPlace) return mapState.lastPlace;
+  return { name: "Av. Paulista, São Paulo (centro visível do mapa)",
+    lat: -23.5614, lng: -46.6559, real: false };
+}
+/* Diz na tela, sem rodeio, perto de onde os estabelecimentos estão
+   sendo procurados e o que foi usado automaticamente. */
+function renderMapBase() {
+  var el = $("map-base");
+  if (!el) return;
+  var base = poiAnchor();
+  el.innerHTML = "📍 Estabelecimentos perto de: <strong>" + esc(base.name) +
+    "</strong> — sem precisar digitar endereço." +
+    (mapState.baseNote ? " " + esc(mapState.baseNote) : "") +
+    " Quer outro lugar? Busque pelo nome curto ou categoria, toque numa " +
+    "categoria acima, ou mova o mapa e toque em <strong>Pesquisar nesta área</strong>.";
+}
+/* Centro que a pessoa está vendo agora, mesmo depois de arrastar ou
+   dar zoom: calculado da posição na tela dos ícones conhecidos
+   (o controle do mapa não entrega o centro). Sem ícones suficientes,
+   devolve o último enquadramento conhecido. */
+function visibleMapCenter() {
+  var host = $("map-canvas");
+  var fallback = mapState.viewCenter
+    ? { name: "centro visível do mapa", lat: mapState.viewCenter.lat,
+        lng: mapState.viewCenter.lng, zoom: mapState.viewZoom || 15.6, real: true }
+    : null;
+  if (!host) return fallback;
+  var markers = host.querySelectorAll(".maplibregl-marker");
+  var places = mapState.mapPlaces || [];
+  if (!markers.length || markers.length !== places.length) return fallback;
+  var hostRect = host.getBoundingClientRect();
+  if (!hostRect.width || !hostRect.height) return fallback;
+  var pts = [];
+  for (var i = 0; i < markers.length; i++) {
+    var r = markers[i].getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    pts.push({ x: r.left + r.width / 2 - hostRect.left,
+      y: r.bottom - hostRect.top, lat: places[i].lat, lng: places[i].lng });
+  }
+  if (pts.length < 2) return fallback;
+  var cx = 0, cy = 0, clat = 0, clng = 0;
+  pts.forEach(function (pt) { cx += pt.x; cy += pt.y; clat += pt.lat; clng += pt.lng; });
+  cx /= pts.length; cy /= pts.length; clat /= pts.length; clng /= pts.length;
+  var kx = 111320 * Math.cos(clat * Math.PI / 180), ky = 110540;
+  var px2 = 0, m2 = 0;
+  pts.forEach(function (pt) {
+    var dx = pt.x - cx, dy = pt.y - cy;
+    var mx = (pt.lng - clng) * kx, my = (pt.lat - clat) * ky;
+    px2 += dx * dx + dy * dy;
+    m2 += mx * mx + my * my;
+  });
+  if (px2 < 900 || !m2) return fallback;
+  var mpp = Math.sqrt(m2 / px2);
+  if (!isFinite(mpp) || mpp < 0.05 || mpp > 5000) return fallback;
+  mapState._screenFit = { cx: cx, cy: cy, clat: clat, clng: clng,
+    mpp: mpp, kx: kx, ky: ky };
+  var centerLat = clat + (cy - hostRect.height / 2) * mpp / ky;
+  var centerLng = clng - (cx - hostRect.width / 2) * mpp / kx;
+  if (!isFinite(centerLat) || !isFinite(centerLng) ||
+      haversineKm({ lat: centerLat, lng: centerLng },
+        { lat: clat, lng: clng }) > 60) return fallback;
+  return { name: "centro visível do mapa", lat: centerLat, lng: centerLng,
+    zoom: Math.max(3, Math.min(19,
+      Math.log2(156543.03392 * Math.cos(centerLat * Math.PI / 180) / mpp))),
+    radiusMeters: Math.round(Math.max(500, Math.min(4000,
+      mpp * Math.max(hostRect.width, hostRect.height) * 0.42))),
+    real: true, visibleCenter: true };
+}
+/* Ao abrir o Mapa: já procura estabelecimentos perto da pessoa,
+   pedindo a localização uma vez. Sem permissão, usa o último lugar
+   salvo ou o centro visível — e diz qual foi. Nunca trava esperando
+   endereço: a lista da área já carrega enquanto isso. */
+function autoLocateMap() {
+  renderMapBase();
+  if (mapState.autoLocateTried) return;
+  if (mapState.livePos || mapState.origin || mapState.dest || mapState.route) {
+    mapState.autoLocateTried = true;
+    return;
+  }
+  mapState.autoLocateTried = true;
+  mapState.baseNote = "Estou pedindo sua localização ao aparelho; " +
+    "enquanto isso, estes são os lugares do centro visível do mapa.";
+  renderMapBase();
+  function fallback() {
+    if (mapState.origin || mapState.dest || mapState.route) { renderMapBase(); return; }
+    var last = savedPlaces()[0] || mapState.lastPlace;
+    if (last) {
+      var anchor = { name: last.name + " (último lugar salvo)",
+        lat: last.lat, lng: last.lng, real: true };
+      mapState.centerPlace = anchor;
+      mapState.poiBase = anchor;
+      mapState.centerOnce = { lat: anchor.lat, lng: anchor.lng, zoom: 15.6 };
+      mapState.baseNote = "Sem sua localização, usei seu último lugar salvo. " +
+        "Para usar onde você está, toque em Minha localização e permita.";
+      $("map-status").textContent = "Sem localização liberada: mostrando " +
+        "estabelecimentos perto de " + anchor.name + ", sem precisar endereço. " +
+        "Toque em Minha localização para usar onde você está.";
+    } else {
+      var center = visibleMapCenter() || poiAnchor();
+      mapState.poiBase = center;
+      mapState.baseNote = "Sem sua localização, usei o centro visível do mapa. " +
+        "Mova o mapa para onde quiser e toque em Pesquisar nesta área, " +
+        "ou toque em Minha localização e permita.";
+      $("map-status").textContent = "Sem localização liberada: mostrando " +
+        "estabelecimentos do centro visível do mapa, sem precisar endereço.";
+    }
+    renderMapBase();
+    ensureMapPois(poiAnchor(), true);
+    mountNovaMap();
+  }
+  function ask() {
+    currentLocation().then(function (here) {
+      if (mapState.dest || mapState.route) {
+        if (!mapState.origin) {
+          mapState.origin = here;
+          if ($("map-origin")) $("map-origin").value = "Minha localização";
+        }
+        mapState.baseNote = "Sua localização foi marcada como origem automaticamente.";
+        renderMapBase();
+        return;
+      }
+      mapState.origin = here;
+      if ($("map-origin")) $("map-origin").value = "Minha localização";
+      var anchor = { name: "sua localização", lat: here.lat, lng: here.lng, real: true };
+      mapState.poiBase = anchor;
+      mapState.centerPlace = anchor;
+      mapState.centerOnce = { lat: here.lat, lng: here.lng, zoom: 15.8 };
+      mapState.baseNote = "Usei sua localização automaticamente — " +
+        "você não precisou digitar endereço nenhum.";
+      $("map-status").textContent = "Você está aqui 📍 Já estou mostrando os " +
+        "estabelecimentos perto de você, do mais perto para o mais longe. " +
+        "Toque num ícone para ver foto e informações.";
+      renderMapBase();
+      ensureMapPois(anchor, true);
+      mountNovaMap();
+    }).catch(fallback);
+  }
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: "geolocation" }).then(function (perm) {
+      if (perm && perm.state === "denied") fallback();
+      else ask();
+    }).catch(ask);
+  } else ask();
 }
 var poiCache = {};
 function fetchMapPois(anchor) {
-  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
+  var radius = Math.round(anchor.radiusMeters || 1200);
+  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) + "|" + radius;
   var cached = poiCache[key];
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
     return Promise.resolve(cached.pois);
   }
   if (cached && cached.promise) return cached.promise;
-  var radius = 650;
   var query = "[out:json][timeout:20];(" +
     "nwr[amenity][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[shop][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
@@ -26510,6 +26891,8 @@ function fetchMapPois(anchor) {
     "nwr[healthcare][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[railway=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[public_transport=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[craft][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
+    "nwr[historic][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     ");out center 600;";
   var endpoints = ["https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter"];
@@ -26529,9 +26912,21 @@ function fetchMapPois(anchor) {
         var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
         var poi = poiFromTags(el.tags || {}, Number(lat), Number(lng), anchor);
         if (!poi) return;
-        var k = norm(poi.name) + "|" + poi.lat.toFixed(4) + "|" + poi.lng.toFixed(4);
-        if (seen[k]) return;
-        seen[k] = 1;
+        /* Sem duplicados: mesmo nome no mesmo ponto (nó + prédio)
+           ou mesmo nome a poucos metros vira um só, o mais completo. */
+        var dupIdx = -1;
+        for (var di = 0; di < pois.length; di++) {
+          if (norm(pois[di].name) === norm(poi.name) &&
+              haversineKm(pois[di], poi) * 1000 < 80) { dupIdx = di; break; }
+        }
+        if (dupIdx >= 0) {
+          var scoreOf = function (x) {
+            return (x.hours ? 2 : 0) + (x.address ? 2 : 0) +
+              (x.phone ? 1 : 0) + (x.website ? 1 : 0) + (x.photoUrl ? 1 : 0);
+          };
+          if (scoreOf(poi) > scoreOf(pois[dupIdx])) pois[dupIdx] = poi;
+          return;
+        }
         pois.push(poi);
       });
       if (!pois.length && idx + 1 < endpoints.length) return tryEndpoint(idx + 1);
@@ -26549,20 +26944,16 @@ function fetchMapPois(anchor) {
       var pb = priority[b.categoryKey] != null ? priority[b.categoryKey] : 5;
       return pa - pb || (a.distanceMeters || 0) - (b.distanceMeters || 0);
     });
-    var kept = [];
-    pois.forEach(function (poi) {
-      if (kept.length >= 36) return;
-      var crowded = kept.some(function (k) {
-        return haversineKm(k, poi) * 1000 < 30 &&
-          (priority[poi.categoryKey] == null || priority[poi.categoryKey] > 2);
-      });
-      if (!crowded) kept.push(poi);
-    });
-    kept.sort(function (a, b) {
+    /* Todos os estabelecimentos ficam guardados: a lista mostra os
+       mais perto sem duplicar e tocar no nome desenhado pelo mapa-base
+       (ex.: um restaurante) acha o lugar aqui e abre o cartão. Os
+       ícones são agrupados/espalhados na hora de desenhar. */
+    var all = pois.slice().sort(function (a, b) {
       return (a.distanceMeters || 0) - (b.distanceMeters || 0);
-    });
-    poiCache[key] = { at: Date.now(), pois: kept };
-    return kept;
+    }).slice(0, 160);
+    mapState.allPois = all;
+    poiCache[key] = { at: Date.now(), pois: all };
+    return all;
   });
   poiCache[key] = { at: 0, pois: [], promise: promise };
   return promise;
@@ -26582,18 +26973,33 @@ function poiFiltered(pois) {
 function renderPoiNearList() {
   var box = $("map-near-list");
   if (!box) return;
-  var pois = poiFiltered(mapState.pois || []);
+  var pois = [];
+  poiFiltered(mapState.pois || []).forEach(function (poi) {
+    var dup = pois.some(function (x) {
+      return norm(x.name) === norm(poi.name) &&
+        haversineKm(x, poi) * 1000 < 80;
+    });
+    if (!dup) pois.push(poi);
+  });
+  pois.sort(function (a, b) {
+    return (a.distanceMeters || 0) - (b.distanceMeters || 0);
+  });
   if (!pois.length) {
     box.innerHTML = mapState.poisLoading
-      ? '<p class="hint" style="margin:0">Procurando estabelecimentos ao redor do ponto do mapa…</p>'
+      ? '<p class="hint" style="margin:0">Procurando estabelecimentos perto de ' +
+        esc(poiAnchor().name) + '…</p>'
       : (mapState.pois && mapState.pois.length
         ? '<p class="hint" style="margin:0">Nenhum lugar passou no filtro escolhido. Tire o filtro ou toque em <strong>Pesquisar nesta área</strong>.</p>'
-        : '<p class="hint" style="margin:0">Ainda não achei estabelecimentos ao redor deste ponto nas fontes abertas. Busque um lugar ou toque em <strong>Pesquisar nesta área</strong>.</p>');
+        : '<p class="hint" style="margin:0">Não achei estabelecimentos perto de ' +
+          esc(poiAnchor().name) + ' nas fontes abertas agora. Mova o mapa e toque em ' +
+          '<strong>Pesquisar nesta área</strong>, ou busque só pelo nome curto/categoria.</p>');
     return;
   }
   box.innerHTML = pois.slice(0, 24).map(function (poi, idx) {
     var info = poiHoursInfo(poi.hours);
-    var openText = info && info.openNow === true ? " · 🟢 aberto agora"
+    var openText = info && info.holidayUnknown
+      ? " · 🟡 feriado hoje (" + info.holiday + "): horário a confirmar"
+      : info && info.openNow === true ? " · 🟢 aberto agora"
       : info && info.openNow === false ? " · 🔴 fechado agora" : "";
     var ratingText = poi.rating ? " · ⭐ " + esc(poi.rating)
       : poi.stars ? " · ⭐ " + esc(poi.stars) + " estrela(s) na fonte" : "";
@@ -26603,7 +27009,8 @@ function renderPoiNearList() {
     return '<button type="button" class="map-near-item" data-poi-list="' + idx + '">' +
       thumb + '<span class="near-meta"><strong>' + esc(poi.name) + "</strong>" +
       "<span>" + esc(poi.category) +
-      (poi.distanceMeters != null ? " · a " + fmtDistance(poi.distanceMeters) + " do ponto do mapa" : "") +
+      (poi.distanceMeters != null ? " · a " + fmtDistance(poi.distanceMeters) +
+        " de " + esc(poiAnchor().name) : "") +
       openText + ratingText + "</span>" +
       (poi.address ? "<span>" + esc(poi.address) + "</span>" : "") +
       "</span></button>";
@@ -26805,17 +27212,109 @@ function closePoiCard() {
   if (card) { card.hidden = true; card.innerHTML = ""; }
   mapState.poiOpen = null;
 }
+/* Detalhe do lugar ao abrir o cartão — venha ele da sugestão de
+   busca, do ícone, do nome no mapa-base ou da lista, a qualidade é
+   a mesma: busco o estabelecimento no OpenStreetMap ao redor do
+   ponto e completo endereço/horário/telefone/site/foto. */
+function poiDetailFetch(poi) {
+  if (poi.hours && poi.address && (poi.phone || poi.website)) {
+    return Promise.resolve(null);
+  }
+  var query = "[out:json][timeout:15];nwr[name](around:190," +
+    poi.lat + "," + poi.lng + ");out center 40;";
+  var endpoints = ["https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter"];
+  function tryEndpoint(idx) {
+    if (idx >= endpoints.length) return Promise.resolve(null);
+    return fetchWithTimeout(endpoints[idx], 14000, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "data=" + encodeURIComponent(query)
+    }).then(function (r) {
+      if (!r.ok) throw new Error("detalhe " + r.status);
+      return r.json();
+    }).then(function (j) {
+      var best = null, bestScore = -1;
+      ((j && j.elements) || []).forEach(function (el) {
+        var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+        var lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+        var cand = poiFromTags(el.tags || {}, Number(lat), Number(lng), poiAnchor());
+        if (!cand) return;
+        var distM = haversineKm(poi, cand) * 1000;
+        var coverage = mapNameCoverage(poi.name, cand);
+        var score = coverage * 100 - distM / 10;
+        if ((coverage >= 0.5 && distM <= 260) || distM <= 35) {
+          if (score > bestScore) { bestScore = score; best = cand; }
+        }
+      });
+      return best;
+    }).catch(function () { return tryEndpoint(idx + 1); });
+  }
+  return tryEndpoint(0).then(function (detail) {
+    var merged = Object.assign({}, poi);
+    var changed = false;
+    if (detail) {
+      ["hours", "address", "phone", "website", "email", "facebook",
+       "instagram", "whatsapp", "cuisine", "brand", "operator",
+       "description", "wheelchair", "parking", "fee", "charge", "stars",
+       "rating", "price", "internet", "outdoor", "takeaway", "delivery",
+       "imageTag", "commonsTag", "wikipediaTag", "wikidataTag",
+       "photoUrl"].forEach(function (field) {
+        if (!merged[field] && detail[field]) {
+          merged[field] = detail[field]; changed = true;
+        }
+      });
+      if ((!merged.category || merged.category === "Estabelecimento" ||
+           merged.category === "Loja") && detail.category) {
+        merged.category = detail.category;
+        merged.icon = detail.icon;
+        merged.categoryKey = detail.categoryKey;
+        merged.categoryGroup = detail.categoryGroup;
+        changed = true;
+      }
+      merged.tags = Object.assign({}, detail.tags || {}, poi.tags || {});
+    }
+    if (merged.address) return changed ? merged : null;
+    /* Sem endereço na fonte do lugar: endereço do ponto, reverso. */
+    return fetchWithTimeout("https://nominatim.openstreetmap.org/reverse" +
+      "?format=jsonv2&zoom=18&accept-language=pt-BR&lat=" + poi.lat +
+      "&lon=" + poi.lng, 12000,
+      { referrerPolicy: "strict-origin-when-cross-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var addr = (j && j.address) || {};
+        var street = [addr.road, addr.house_number].filter(Boolean).join(", ");
+        var area = addr.suburb || addr.neighbourhood || "";
+        var city = addr.city || addr.town || addr.municipality || "";
+        var text = [street, area, city].filter(Boolean).join(" · ");
+        if (text) { merged.address = text; changed = true; }
+        return changed ? merged : null;
+      }).catch(function () { return changed ? merged : null; });
+  }).catch(function () { return null; });
+}
 function openPoiCard(poi) {
   var card = $("map-poi-card");
   if (!card || !poi) return;
   var requestId = (mapState.poiRequestId = (mapState.poiRequestId || 0) + 1);
   mapState.poiOpen = poi;
+  if (!poi._detailTried) {
+    poi._detailTried = true;
+    poiDetailFetch(poi).then(function (merged) {
+      if (!merged || mapState.poiOpen !== poi) return;
+      merged._detailTried = true;
+      [mapState.pois, mapState.allPois].forEach(function (list) {
+        (list || []).forEach(function (x, xi) {
+          if (norm(x.name) === norm(merged.name) &&
+              haversineKm(x, merged) * 1000 < 120) list[xi] = merged;
+        });
+      });
+      renderPoiNearList();
+      openPoiCard(merged);
+    }).catch(function () {});
+  }
   var anchor = poiAnchor();
-  var fromPoint = mapState.livePos
-    ? { name: "sua posição ao vivo", lat: mapState.livePos.lat, lng: mapState.livePos.lng }
-    : mapState.origin && haversineKm(mapState.origin, poi) > 0.03
-      ? mapState.origin
-      : anchor && haversineKm(anchor, poi) > 0.03 ? anchor : null;
+  /* Mesma referência de distância da lista perto: a base do mapa. */
+  var fromPoint = anchor && haversineKm(anchor, poi) > 0.03 ? anchor : null;
   var straightM = fromPoint ? haversineKm(fromPoint, poi) * 1000 : null;
   var info = poiHoursInfo(poi.hours);
   var desc = poiDescriptionText(poi, null);
@@ -26826,10 +27325,15 @@ function openPoiCard(poi) {
   rows += row("Endereço", esc(poi.address || "não informado na fonte") +
     " <span>(" + poi.lat.toFixed(5) + ", " + poi.lng.toFixed(5) + ")</span>");
   rows += row("Horário", info
-    ? (info.openNow === true ? '<span class="poi-open on">🟢 Aberto agora</span> · '
-      : info.openNow === false ? '<span class="poi-open off">🔴 Fechado agora</span> · ' : "") +
+    ? (info.holidayUnknown
+        ? '<span class="poi-open">🟡 Hoje é feriado (' + esc(info.holiday) +
+          '): horário de feriado não confirmado na fonte</span> · '
+        : info.openNow === true ? '<span class="poi-open on">🟢 Aberto agora</span> · '
+        : info.openNow === false ? '<span class="poi-open off">🔴 Fechado agora</span> · ' : "") +
       esc(info.pretty)
-    : "não informado na fonte");
+    : "não informado na fonte" + (brazilHoliday()
+        ? " (hoje é feriado de " + esc(brazilHoliday()) +
+          "; sem fonte, não afirmo se abre)" : ""));
   rows += row("Distância", straightM != null
     ? '<span id="poi-route-info">a ' + fmtDistance(straightM) + " em linha reta de " +
       esc(fromPoint.name) + " — calculando o caminho pelas ruas…</span>"
@@ -27045,7 +27549,10 @@ function poiFromPlace(place) {
   return poi;
 }
 function ensureMapPois(anchor, force) {
-  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
+  mapState.poiBase = anchor;
+  renderMapBase();
+  var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) + "|" +
+    Math.round(anchor.radiusMeters || 1200);
   if (!force && mapState.poiAnchorKey === key && mapState.pois) {
     renderPoiNearList();
     return;
@@ -27058,7 +27565,14 @@ function ensureMapPois(anchor, force) {
     mapState.pois = pois;
     mapState.poisLoading = false;
     renderPoiNearList();
-    /* Ícones entram no mapa sem trocar o enquadramento calculado. */
+    renderMapBase();
+    /* Ícones entram no mapa; quando a base foi automática (abertura,
+       área visível, categoria), o mapa centra nela uma vez. */
+    if (mapState.centerOnPois && !mapState.route) {
+      mapState.centerOnce = mapState.centerOnce ||
+        { lat: anchor.lat, lng: anchor.lng, zoom: mapState.viewZoom || 15.6 };
+      mapState.centerOnPois = false;
+    }
     if (!mapState.poiOpen) mountNovaMap();
     /* Fotos da lista: artigos perto com nome igual ao do lugar. */
     poiWikiNearbyList(anchor, pois);
@@ -27139,9 +27653,10 @@ function mountNovaMap() {
   var myCar = typeof carPlace === "function" ? carPlace() : null;
   if (myCar) places.push({ label: myCar.name, main: true, place: myCar,
     lat: myCar.lat, lng: myCar.lng });
-  var defaultPlace = { label: "Av. Paulista, São Paulo", main: true,
-    place: { name: "Av. Paulista, São Paulo", lat: -23.5614, lng: -46.6559 },
-    lat: -23.5614, lng: -46.6559 };
+  var basePlace = mapState.centerPlace || poiAnchor();
+  var defaultPlace = { label: basePlace.name, main: true,
+    place: { name: basePlace.name, lat: basePlace.lat, lng: basePlace.lng },
+    lat: basePlace.lat, lng: basePlace.lng };
   if (!places.length) places = [defaultPlace];
   /* Vista decidida ANTES das camadas: a altura dos prédios é ampliada
      conforme o zoom, para o volume continuar bem visível mesmo com a
@@ -27191,6 +27706,12 @@ function mountNovaMap() {
   } else if (mapState.livePos && mapState.tracking) {
     view = { center: { lat: mapState.livePos.lat, lng: mapState.livePos.lng },
       zoom: mapState.mode === "driving" ? 15.4 : 16.3 };
+  } else if (mapState.centerOnce) {
+    /* Base automática (sua localização/centro visível/categoria):
+       centra nela uma vez, sem apagar rota nem acompanhamento. */
+    view = { center: { lat: mapState.centerOnce.lat, lng: mapState.centerOnce.lng },
+      zoom: mapState.centerOnce.zoom || 15.6 };
+    mapState.centerOnce = null;
   } else if (mapState.view3d) {
     var focus = mapState.dest || mapState.origin || defaultPlace;
     view = { center: { lat: focus.lat, lng: focus.lng }, zoom: 16.3 };
@@ -27263,11 +27784,13 @@ function mountNovaMap() {
         geometry: { type: "LineString", coordinates: shownCoords } },
       layers: [
         { id: "nova-route-casing", type: "line", source: "nova-route",
-          paint: { "line-color": "#ffffff", "line-width": 12, "line-opacity": 0.92 },
+          paint: { "line-color": mapState.satellite ? "#111827" : "#ffffff",
+            "line-width": mapState.satellite ? 15 : 12, "line-opacity": 0.95 },
           layout: { "line-cap": "round", "line-join": "round" } },
         { id: "nova-route-line", type: "line", source: "nova-route",
-          paint: { "line-color": estimated ? "#d97706" : "#4f46e5",
-            "line-width": 7.5, "line-opacity": 0.97,
+          paint: { "line-color": estimated ? "#d97706"
+              : mapState.satellite ? "#ff2fb3" : "#4f46e5",
+            "line-width": mapState.satellite ? 9 : 7.5, "line-opacity": 0.98,
             "line-dasharray": estimated ? [1.6, 1.6] : [1, 0] },
           layout: { "line-cap": "round", "line-join": "round" } }
       ]
@@ -27297,7 +27820,7 @@ function mountNovaMap() {
   }
   function unavailable() {
     host.innerHTML = '<div class="map-fallback"><p><strong>Mapa visual indisponível neste navegador agora.</strong></p>' +
-      "<p>Os lugares e a rota continuam aqui em texto, com passo a passo e botões para abrir no mapa do aparelho:</p><ul>" +
+      "<p>Os lugares e a rota continuam aqui dentro da Nova, em texto, com passo a passo:</p><ul>" +
       places.map(function (p) { return "<li>" + esc(p.label) + "</li>"; }).join("") + "</ul></div>";
   }
   if (!window.MapHelpers || !window.HatchMaps) { unavailable(); return; }
@@ -27305,16 +27828,46 @@ function mountNovaMap() {
      estabelecimentos entram sem empurrar o zoom e sem perder o
      destino de vista. */
   if (!view) view = placesFitView(places, host);
+  if (view && view.center) {
+    mapState.viewCenter = view.center;
+    mapState.viewZoom = view.zoom;
+  }
   var poiAnchorPoint = poiAnchor();
   if (!streetFocus) {
     ensureMapPois(poiAnchorPoint, false);
-    poiFiltered(mapState.pois || []).forEach(function (poi) {
-      var duplicate = places.some(function (pl) {
+    /* Ícones sem sobrepor: lugares a menos de ~54px na tela viram um
+       agrupamento tocável (+N lugares); o centro continua no lugar.
+       Todos continuam na lista abaixo, sem duplicar. */
+    var mpp = 156543.03392 * Math.cos(view.center.lat * Math.PI / 180) /
+      Math.pow(2, view.zoom || 15.6);
+    var minSepM = Math.max(35, 54 * mpp);
+    var iconPois = poiFiltered(mapState.pois || []).filter(function (poi) {
+      return !places.some(function (pl) {
         return haversineKm(pl, poi) * 1000 < 25 &&
           norm(pl.label) === norm(poi.name);
       });
-      if (!duplicate) {
-        places.push({ label: poi.name, lat: poi.lat, lng: poi.lng, poi: poi });
+    }).slice(0, 90);
+    var groups = [];
+    iconPois.forEach(function (poi) {
+      var group = null;
+      for (var gi = 0; gi < groups.length; gi++) {
+        if (haversineKm(groups[gi][0], poi) * 1000 < minSepM) {
+          group = groups[gi]; break;
+        }
+      }
+      if (group) group.push(poi);
+      else groups.push([poi]);
+    });
+    groups.slice(0, 42).forEach(function (group) {
+      if (group.length === 1) {
+        places.push({ label: group[0].name, lat: group[0].lat,
+          lng: group[0].lng, poi: group[0] });
+      } else {
+        var clat = 0, clng = 0;
+        group.forEach(function (poi) { clat += poi.lat; clng += poi.lng; });
+        places.push({ label: group.length + " lugares aqui",
+          lat: clat / group.length, lng: clng / group.length,
+          cluster: group });
       }
     });
   }
@@ -27326,6 +27879,13 @@ function mountNovaMap() {
     center: view.center,
     zoom: view.zoom,
     marker: function (place, index, selected) {
+      if (place.cluster) {
+        return '<span class="map-cluster-icon" title="' +
+          esc(place.cluster.map(function (x) { return x.name; }).join(" · ")) +
+          ' — toque para ver"><span class="poi-bubble">+' +
+          place.cluster.length + '</span><span class="poi-name">' +
+          place.cluster.length + " lugares aqui</span></span>";
+      }
       if (place.poi) {
         return '<span class="map-poi-icon' + (selected ? " selected" : "") +
           '" title="' + esc(place.poi.name) + ' — toque para ver foto e informações">' +
@@ -27340,6 +27900,21 @@ function mountNovaMap() {
       if (index == null) { closePoiCard(); return; }
       var chosen = (mapState.mapPlaces || [])[index];
       if (!chosen) return;
+      if (chosen.cluster) {
+        /* Agrupamento: abre o mais perto e lista todos aqui embaixo. */
+        var sortedCluster = chosen.cluster.slice().sort(function (a, b) {
+          return (a.distanceMeters || 0) - (b.distanceMeters || 0);
+        });
+        mapState.pois = sortedCluster;
+        renderPoiNearList();
+        $("map-status").textContent = sortedCluster.length +
+          " lugares juntinhos aqui: " + sortedCluster.map(function (x) {
+            return x.name;
+          }).join(" · ") + ". Abri o mais perto; os outros estão na " +
+          "lista abaixo do mapa, toque no que quiser.";
+        openPoiCard(sortedCluster[0]);
+        return;
+      }
       if (chosen.poi) { openPoiCard(chosen.poi); return; }
       var asPoi = poiFromPlace(chosen.place ||
         { name: chosen.label, lat: chosen.lat, lng: chosen.lng });
@@ -27502,21 +28077,30 @@ function renderRouteResult() {
     (mapState.route.estimated
       ? '<button type="button" class="chip-btn solid" id="map-retry-route">Tentar de novo</button>'
       : "") +
-    '<a class="chip-btn" target="_blank" rel="noopener" style="text-decoration:none" href="' +
-      esc(MapHelpers.mapsDirectionsUrl(
-        { label: mapState.dest.name, lat: mapState.dest.lat, lng: mapState.dest.lng },
-        { origin: { lat: mapState.origin.lat, lng: mapState.origin.lng },
-          travelmode: mapState.mode === "foot" ? "walking" : mapState.mode === "bike" ? "bicycling" :
-            mapState.mode === "transit" ? "transit" : "driving" }) || "#") +
-      '">🗺️ Abrir rota direto no mapa</a>' +
-    '<a class="chip-btn" target="_blank" rel="noopener" style="text-decoration:none" href="' +
-      esc(MapHelpers.mapsSearchUrl(
-        { label: mapState.dest.name, lat: mapState.dest.lat, lng: mapState.dest.lng }) || "#") +
-      '">📍 Ver destino no mapa</a>' +
+    '<button type="button" class="chip-btn" id="map-see-route">🗺️ Ver a rota no mapa da Nova</button>' +
+    '<button type="button" class="chip-btn" id="map-see-dest">📍 Ver destino no mapa</button>' +
     '<button type="button" class="chip-btn" id="map-swap-route">⇄ Inverter origem e destino</button>' +
     '<button type="button" class="chip-btn" id="map-share-route">↗ Compartilhar rota</button>' +
     "</div>";
   $("map-speak-steps").addEventListener("click", function () { speakRouteSteps(false); });
+  var seeRouteBtn = $("map-see-route"), seeDestBtn = $("map-see-dest");
+  if (seeRouteBtn) seeRouteBtn.addEventListener("click", function () {
+    mapState.frameRouteOnce = mapState.view3d;
+    mountNovaMap();
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+    showFeedback("Rota aqui dentro da Nova: linha roxa do começo ao fim" +
+      (mapState.satellite ? ", bem visível sobre o satélite" : "") + ".", 7000);
+  });
+  if (seeDestBtn) seeDestBtn.addEventListener("click", function () {
+    if (!mapState.dest) return;
+    mapState.centerOnce = { lat: mapState.dest.lat, lng: mapState.dest.lng, zoom: 16.6 };
+    mountNovaMap();
+    var asPoi = poiFromPlace(mapState.dest);
+    if (asPoi) setTimeout(function () { openPoiCard(asPoi); }, 80);
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
   var speakFallbackBtn = $("map-speak-steps-fallback");
   if (speakFallbackBtn) speakFallbackBtn.addEventListener("click", function () {
     speakRouteSteps(true);
@@ -27576,7 +28160,7 @@ function renderRouteResult() {
           (r.mode === currentMode ? " current" : "") +
           '" data-mode-time="' + r.mode + '"><strong>' + fmtDuration(r.duration) +
           "</strong>" + r.label + " · " + fmtDistance(r.distance) +
-          (r.mode === "transit" ? " (caminho a pé; linhas no mapa do aparelho)" : "") +
+          (r.mode === "transit" ? " (caminho a pé desenhado; linhas/horários não vêm na fonte gratuita)" : "") +
           (r.mode === "driving" ? " (trânsito típico estimado)" : "") +
           (r.estimated ? " (estimativa)" : "") + "</button>";
       }).join("");
@@ -27692,6 +28276,7 @@ function speakRouteSteps(forceFallback) {
       }
       /* Não soou: explica na tela (não só num aviso passageiro) e
          oferece a reserva com um toque — o toque libera o som. */
+      showFeedback("A voz da rota não soou — deixei o aviso e o botão da voz reserva na tela, logo abaixo do mapa.", 10000);
       setMapVoiceStatus("🔇 <strong>A voz não soou neste navegador agora.</strong> " +
         "Isso acontece quando o navegador barra som sem toque ou não tem voz instalada. " +
         "O passo a passo continua escrito abaixo. Toque aqui para ouvir com a voz reserva:" +
@@ -27699,6 +28284,8 @@ function speakRouteSteps(forceFallback) {
         '<button type="button" class="chip-btn solid" id="map-voice-fallback">▶ Ouvir com voz reserva</button>' +
         '<button type="button" class="chip-btn" id="map-voice-retry">Tentar voz do aparelho de novo</button>' +
         "</div>");
+      var voiceBox = $("map-voice-status");
+      if (voiceBox) voiceBox.scrollIntoView({ behavior: "smooth", block: "center" });
       var fb = $("map-voice-fallback"), rt = $("map-voice-retry");
       if (fb) fb.addEventListener("click", function () { speakRouteSteps(true); });
       if (rt) rt.addEventListener("click", function () { speakRouteSteps(false); });
@@ -27708,19 +28295,21 @@ function speakRouteSteps(forceFallback) {
 function renderRouteError(origin, dest, mode, message) {
   var box = $("map-result");
   if (!box) return;
-  var deviceUrl = window.MapHelpers ? MapHelpers.mapsDirectionsUrl(
-    { label: dest.name, lat: dest.lat, lng: dest.lng },
-    { origin: { lat: origin.lat, lng: origin.lng },
-      travelmode: mode === "foot" ? "walking" : mode === "bike" ? "bicycling" :
-        mode === "transit" ? "transit" : "driving" }) : null;
   box.innerHTML =
     '<div class="map-error" role="alert"><p><strong>Não consegui calcular a rota agora.</strong></p>' +
     "<p>" + esc(message) + "</p>" +
     '<div class="panel-actions">' +
     '<button type="button" class="chip-btn solid" id="map-retry-route">Tentar de novo</button>' +
-    (deviceUrl ? '<a class="chip-btn" target="_blank" rel="noopener" style="text-decoration:none" href="' +
-      esc(deviceUrl) + '">Abrir no mapa do aparelho</a>' : "") +
+    '<button type="button" class="chip-btn" id="map-error-dest">📍 Ver destino no mapa da Nova</button>' +
     "</div></div>";
+  var errorDestBtn = $("map-error-dest");
+  if (errorDestBtn) errorDestBtn.addEventListener("click", function () {
+    mapState.dest = dest;
+    mapState.centerOnce = { lat: dest.lat, lng: dest.lng, zoom: 16.6 };
+    mountNovaMap();
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
   var retry = $("map-retry-route");
   if (retry) retry.addEventListener("click", function () {
     calculateRoute(origin, dest, mode, false)
@@ -27729,6 +28318,10 @@ function renderRouteError(origin, dest, mode, message) {
 }
 function calculateRoute(origin, dest, mode, announce) {
   mapState.origin = origin; mapState.dest = dest; mapState.mode = mode;
+  mapState.lastPlace = dest;
+  mapState.poiBase = dest;
+  mapState.centerOnPois = false;
+  mapState.baseNote = "Destino da rota; os estabelecimentos perto são dele.";
   mapState.lastStepSpoken = -1;
   mapState.lastRoute = { origin: origin, dest: dest, mode: mode };
   var routeBtn = $("map-route-btn");
@@ -27790,7 +28383,7 @@ function calculateRoute(origin, dest, mode, announce) {
       ", cerca de " + fmtDuration(res[0].duration) + " " + modeLabel(mode) +
       " · fonte: " + (res[0].source || "OpenStreetMap") + "." +
       (mode === "transit"
-        ? " Transporte público detalhado (linhas e horários) abre no mapa do aparelho pelo botão — a rota desenhada é o caminho a pé até lá."
+        ? " Transporte público detalhado (linhas e horários) não vem na fonte gratuita — a rota desenhada aqui dentro é o caminho a pé até lá."
         : "");
     if (announce) {
       addMessage("mapa",
@@ -27813,7 +28406,7 @@ function calculateRoute(origin, dest, mode, announce) {
     doneBtn();
     var message = "Tentei todos os serviços gratuitos de rota (OSRM, Valhalla e BRouter) " +
       "e nenhum respondeu agora. Confira sua internet e toque em Tentar de novo — " +
-      "ou abra a rota no mapa do aparelho.";
+      "ou veja o destino no mapa da Nova pelo botão abaixo.";
     if (status) status.textContent = message;
     renderRouteError(origin, dest, mode, message);
     mountNovaMap();
@@ -27912,10 +28505,8 @@ function runMapCommand(text) {
     } else if (typeof carPlace === "function" && carPlace()) {
       openFor(carPlace(), "Meu carro");
     } else {
-      addMessage("mapa",
-        "Me diga de onde você quer ver a rua de verdade — por exemplo: “vista da rua da Avenida Paulista, São Paulo”. " +
-        "Também funciona depois de buscar um lugar, calcular uma rota (origem e destino) ou cadastrar seu carro com posição, na aba **Mapa**.");
-      renderTimeline(); renderNav(); syncComposer();
+      /* Sem endereço nenhum: a rua do centro visível do mapa. */
+      openFor(visibleMapCenter() || poiAnchor(), "Centro visível do mapa");
     }
     return;
   }
@@ -27925,6 +28516,32 @@ function runMapCommand(text) {
   if (namedRoute) {
     syncMapFields(namedRoute.origin, namedRoute.dest, namedRoute.mode);
     calculateRoute(namedRoute.origin, namedRoute.dest, namedRoute.mode, true).catch(function () {});
+    return;
+  }
+  var nearCategory = !/(rota|caminho|me leva|como chegar|como chego)/.test(p)
+    ? nearCategoryOf(text) : null;
+  if (nearCategory) {
+    var nearLabel = nearCategoryLabel(nearCategory);
+    addMessage("mapa", "Procurando só **" + nearLabel + "** perto de **" +
+      poiAnchor().name + "**, do mais perto para o mais longe — sem " +
+      "precisar endereço. As opções estão na aba Mapa; toque numa para " +
+      "ver foto, descrição e informações.");
+    renderTimeline(); renderNav(); syncComposer();
+    setTab("mapa");
+    runNearSearch(nearLabel).then(function (results) {
+      if (results && results.length) {
+        addMessage("mapa", "Achei **" + results.length + "** opção(ões) de **" +
+          nearLabel + "**: " + results.slice(0, 4).map(function (r) {
+            return "**" + r.name + "**" + (r.distanceMeters != null
+              ? " (a " + fmtDistance(r.distanceMeters) + ")" : "");
+          }).join(" · ") + ". Toque numa na aba Mapa para foto e rota.");
+      } else {
+        addMessage("mapa", "Não achei **" + nearLabel + "** perto de **" +
+          poiAnchor().name + "** nas fontes abertas agora. Mova o mapa e " +
+          "toque em **Pesquisar nesta área** — não mostrei outra coisa no lugar.");
+      }
+      renderTimeline(); renderNav(); syncComposer();
+    });
     return;
   }
   var mode = /(carro|dirigindo|de carro)/.test(p) ? "driving"
@@ -27948,17 +28565,29 @@ function runMapCommand(text) {
   }
   if (destOnly && cleanPlace(destOnly[1]).length > 1) {
     var destText = cleanPlace(destOnly[1]);
+    if (nearCategoryOf(destText)) {
+      runNearSearch(destText);
+      addMessage("mapa", "Você pediu **" + destText + "** sem endereço: " +
+        "mostrei as opções perto de **" + poiAnchor().name + "** na aba " +
+        "Mapa, do mais perto para o mais longe. Toque numa para a rota até ela.");
+      renderTimeline(); renderNav(); syncComposer();
+      setTab("mapa");
+      return;
+    }
     Promise.all([
-      mapState.origin ? Promise.resolve(mapState.origin) : currentLocation().catch(function () { return null; }),
+      mapState.origin ? Promise.resolve(mapState.origin)
+        : currentLocation().catch(function () {
+            var anchor = visibleMapCenter() || poiAnchor();
+            return { name: anchor.name, lat: anchor.lat, lng: anchor.lng,
+              autoOrigin: true };
+          }),
       resolvePlaceText(destText)
     ]).then(function (places) {
-      if (!places[0]) {
-        mapState.dest = places[1];
-        mountNovaMap();
-        addMessage("mapa", "Achei **" + places[1].name + "** e marquei no mapa. Para calcular a rota, libere sua localização no botão **Minha localização** da aba Mapa ou me diga de onde você sai: “rota de [origem] para " + destText + "”.");
+      if (places[0] && places[0].autoOrigin) {
+        addMessage("mapa", "Sem sua localização liberada, usei **" +
+          places[0].name + "** como origem automática. Para trocar, " +
+          "permita a localização ou me diga de onde você sai.");
         renderTimeline(); renderNav(); syncComposer();
-        setTab("mapa");
-        return;
       }
       syncMapFields(places[0], places[1], mode);
       return calculateRoute(places[0], places[1], mode, true);
@@ -28292,6 +28921,11 @@ function renderMapNotFound(query, alternatives) {
       : "");
 }
 function markMapPlace(place, role) {
+  mapState.lastPlace = place;
+  mapState.poiBase = place;
+  mapState.baseNote = role === "origin"
+    ? "Origem que você marcou; os lugares perto são dela."
+    : "Lugar que você buscou/escolheu; os estabelecimentos perto são dele.";
   if (role === "origin") {
     mapState.origin = place;
     $("map-origin").value = place.name;
@@ -28415,6 +29049,188 @@ function attachPlaceSuggest(inputId, role) {
     setTimeout(hide, 180);
   });
 }
+
+/* ---------- Sem endereço: categoria, nome curto e área visível ----------
+   Pesquiso SÓ o que a pessoa pediu: categoria vira lugares daquela
+   categoria perto da base; nome curto/apelido/parte do nome vira
+   opções com aquele nome, perto primeiro e por distância. Nada de
+   trocar o pedido por outra coisa nem encher de resultado alheio. */
+function mapNameCoverage(query, place) {
+  var qTokens = placeTokens(query);
+  if (!qTokens.length) return 0;
+  var tokens = placeTokens((place.name || "") + " " + (place.address || "") +
+    " " + (place.category || "") + " " + (place.fullName || ""));
+  var matched = qTokens.filter(function (qt) {
+    return tokenMatch(qt, tokens) >= 4;
+  }).length;
+  return matched / qTokens.length;
+}
+function showAreaEstablishments(note) {
+  var anchor = visibleMapCenter() || poiAnchor();
+  mapState.poiBase = anchor;
+  mapState.centerPlace = anchor;
+  mapState.centerOnPois = true;
+  mapState.baseNote = note || "Você não digitou endereço nenhum, então " +
+    "mostro os estabelecimentos da área visível do mapa.";
+  renderMapSearchResults([], "");
+  $("map-status").textContent = "Sem endereço nenhum: mostrando os " +
+    "estabelecimentos perto de " + anchor.name + ", do mais perto para o " +
+    "mais longe. Toque num ícone para ver foto e informações.";
+  renderMapBase();
+  ensureMapPois(anchor, true);
+  mountNovaMap();
+  var canvas = $("map-canvas");
+  if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+  return Promise.resolve([]);
+}
+function runNearSearch(what) {
+  var category = nearCategoryOf(what) || norm(what);
+  var label = nearCategoryLabel(category);
+  if ($("map-search")) $("map-search").value = label;
+  var base = mapState.route ? mapAnchorPlace() : poiAnchor();
+  var anchorPromise = base.real
+    ? Promise.resolve(base)
+    : currentLocation().then(function (here) {
+        if (!mapState.origin) {
+          mapState.origin = here;
+          if ($("map-origin")) $("map-origin").value = "Minha localização";
+        }
+        return { name: "sua localização", lat: here.lat, lng: here.lng, real: true };
+      }).catch(function () { return base; });
+  $("map-status").textContent = "Procurando " + label + " perto de " +
+    base.name + " (sem precisar endereço)…";
+  return anchorPromise.then(function (anchor) {
+    mapState.nearAnchor = anchor;
+    mapState.poiBase = anchor;
+    mapState.baseNote = "Categoria pedida: " + label + ", perto da base acima.";
+    if (!mapState.origin && !anchor.routeCenter) {
+      mapState.origin = { name: /localiza/.test(anchor.name)
+          ? "Minha localização" : anchor.name,
+        lat: anchor.lat, lng: anchor.lng };
+      if ($("map-origin")) $("map-origin").value = mapState.origin.name;
+    }
+    renderMapBase();
+    return searchNearbyPlaces(label, anchor).then(function (results) {
+      return { anchor: anchor, results: results || [] };
+    });
+  }).then(function (found) {
+    var anchor = found.anchor, results = found.results;
+    mapState.searchResults = results;
+    if (results.length) {
+      renderMapSearchResults(results,
+        "Só " + label + ", perto de " + anchor.name +
+        ", do mais perto para o mais longe — toque num para ver foto, " +
+        "descrição e informações:");
+      mapState.pois = results.map(function (r) {
+        return r.isPoi ? r : poiFromPlace(r);
+      }).filter(Boolean);
+      mapState.poiAnchorKey = anchor.lat.toFixed(3) + "," +
+        anchor.lng.toFixed(3) + "|" + Math.round(anchor.radiusMeters || 1200);
+      renderPoiNearList();
+      poiWikiNearbyList(anchor, mapState.pois);
+      if (!mapState.route) {
+        mapState.centerOnce = { lat: anchor.lat, lng: anchor.lng, zoom: 15.6 };
+      }
+      $("map-status").textContent = "Achei " + results.length + " opção(ões) de " +
+        label + " perto de " + anchor.name + ", do mais perto para o mais " +
+        "longe. Toque numa para ver foto/informações ou calcular a rota até ela.";
+    } else {
+      renderMapSearchResults([], "Não achei " + label + " perto de " +
+        anchor.name + " nas fontes abertas agora. Mova o mapa para outra " +
+        "área e toque em Pesquisar nesta área, ou tente outra categoria — " +
+        "não vou mostrar outra coisa no lugar do que você pediu.");
+      $("map-status").textContent = "Não achei " + label + " perto de " +
+        anchor.name + " agora.";
+    }
+    mountNovaMap();
+    return results;
+  }).catch(function () {
+    $("map-status").textContent = "A busca de " + label +
+      " não respondeu agora. Tente de novo em instantes.";
+    return [];
+  });
+}
+function searchMapQuery(rawQuery) {
+  var query = cleanPlaceQuery(String(rawQuery || ""));
+  if (!query) return showAreaEstablishments();
+  var category = nearCategoryOf(query);
+  if (category) return runNearSearch(nearCategoryLabel(category));
+  var anchor = mapState.route ? mapAnchorPlace() : poiAnchor();
+  $("map-status").textContent = "Procurando só “" + query + "”, perto de " +
+    anchor.name + " primeiro (nome curto já basta)…";
+  return Promise.all([
+    settleList(searchNearbyPlaces(query, anchor)),
+    settleList(geocodePlace(query, { anchor: anchor }))
+  ]).then(function (both) {
+    var aliasKnown = !!PLACE_ALIASES[norm(query)];
+    var seen = {}, matched = [];
+    both[0].concat(both[1]).forEach(function (place) {
+      if (!place || !isFinite(place.lat) || !isFinite(place.lng)) return;
+      var key = norm(place.name) + "|" + place.lat.toFixed(4) + "|" +
+        place.lng.toFixed(4);
+      if (seen[key]) return;
+      seen[key] = 1;
+      place.distanceMeters = haversineKm(anchor, place) * 1000;
+      var coverage = mapNameCoverage(query, place);
+      if (coverage >= 0.5 || (aliasKnown && both[1].indexOf(place) >= 0)) {
+        matched.push(place);
+      }
+    });
+    /* Perto primeiro, ordenado por distância — só o que foi pedido. */
+    matched.sort(function (a, b) {
+      return a.distanceMeters - b.distanceMeters;
+    });
+    matched = matched.slice(0, 8);
+    if (!matched.length) {
+      var approx = (both[1] || []).slice(0, 6);
+      renderMapNotFound(query, approx);
+      $("map-status").textContent = approx.length
+        ? "Não achei exato “" + query + "” perto de " + anchor.name +
+          ", mas deixei opções parecidas/perto para você tocar na certa."
+        : "Não achei “" + query + "” perto de " + anchor.name +
+          " nem parecido. Confira o nome curto ou toque numa categoria — " +
+          "endereço completo não precisa.";
+      return [];
+    }
+    renderMapSearchResults(matched,
+      "Só “" + query + "”, perto de " + anchor.name +
+      " primeiro, do mais perto para o mais longe — toque numa opção " +
+      "para ver foto, descrição e informações:");
+    var first = matched[0];
+    var exact = norm(first.name) === norm(query) || aliasKnown ||
+      (matched.length === 1 && mapNameCoverage(query, first) >= 0.99);
+    if (exact) {
+      markMapPlace(first, "dest");
+      $("map-status").textContent = "Achei “" + first.name + "” a " +
+        fmtDistance(first.distanceMeters) + " de " + anchor.name +
+        " e marquei no mapa." + (matched.length > 1
+          ? " Se não for esse, toque em outra opção acima." : "") +
+        " Toque no ícone dele para foto e informações, ou calcule a rota.";
+    } else {
+      mapState.poiBase = anchor;
+      mapState.pois = matched.map(function (r) {
+        return r.isPoi ? r : poiFromPlace(r);
+      }).filter(Boolean);
+      mapState.poiAnchorKey = anchor.lat.toFixed(3) + "," +
+        anchor.lng.toFixed(3) + "|" + Math.round(anchor.radiusMeters || 1200);
+      renderPoiNearList();
+      poiWikiNearbyList(anchor, mapState.pois);
+      if (!mapState.route) {
+        mapState.centerOnce = { lat: anchor.lat, lng: anchor.lng, zoom: 15.6 };
+      }
+      mountNovaMap();
+      $("map-status").textContent = "Achei " + matched.length +
+        " opção(ões) de “" + query + "” perto de " + anchor.name +
+        ", do mais perto para o mais longe. Toque na certa.";
+    }
+    return matched;
+  }).catch(function () {
+    renderMapNotFound(query, []);
+    $("map-status").textContent = "A busca não respondeu agora. Confira a " +
+      "internet e toque em Buscar no mapa de novo — ou use uma categoria perto.";
+    return [];
+  });
+}
 function initMapa() {
   renderSavedMapItems();
   attachPlaceSuggest("map-search", "search");
@@ -28422,89 +29238,14 @@ function initMapa() {
   attachPlaceSuggest("map-dest", "dest");
   document.querySelectorAll("[data-map-near]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var what = btn.getAttribute("data-map-near");
-      $("map-search").value = what;
-      /* Âncora = posição do mapa/rota. Só pede GPS se o mapa ainda
-         não tem nenhum ponto real; sem permissão, usa o ponto
-         mostrado no mapa e diz isso — nunca busca solta longe. */
-      var anchor = mapAnchorPlace();
-      var anchorPromise = anchor.real
-        ? Promise.resolve(anchor)
-        : currentLocation().then(function (here) {
-            return { name: "sua localização", lat: here.lat, lng: here.lng, real: true };
-          }).catch(function () { return anchor; });
-      $("map-status").textContent = "Procurando " + what + " perto de " +
-        anchor.name + "…";
-      anchorPromise.then(function (resolvedAnchor) {
-        anchor = resolvedAnchor;
-        mapState.nearAnchor = anchor;
-        /* Não troca a origem da rota pelo centro dela: a origem só é
-           preenchida se ainda não houver uma. */
-        if (!mapState.origin && !anchor.routeCenter) {
-          mapState.origin = { name: anchor.real && /localiza|posição/.test(anchor.name)
-              ? "Minha localização" : anchor.name,
-            lat: anchor.lat, lng: anchor.lng };
-          $("map-origin").value = mapState.origin.name;
-        }
-        $("map-status").textContent = "Procurando " + what + " perto de " +
-          anchor.name + " (do mais perto para o mais longe)…";
-        return searchNearbyPlaces(what, anchor);
-      }).then(function (results) {
-        mapState.searchResults = results || [];
-        if (mapState.searchResults.length) {
-          renderMapSearchResults(mapState.searchResults,
-            "Perto de " + anchor.name + ", do mais perto para o mais longe — toque num para ver foto, informações e marcar o destino:");
-        } else {
-          renderMapNotFound(what + " perto de " + anchor.name, []);
-        }
-        $("map-status").textContent = mapState.searchResults.length
-          ? "Achei " + mapState.searchResults.length + " opção(ões) de " + what +
-            " perto de " + anchor.name + ", do mais perto para o mais longe. " +
-            "Toque numa para marcar o destino e calcular a rota daqui."
-          : "Não achei " + what + " perto de " + anchor.name + " agora.";
-        if (mapState.searchResults.length) {
-          mapState.pois = mapState.searchResults.map(function (r) {
-            return r.isPoi ? r : poiFromPlace(r);
-          }).filter(Boolean);
-          mapState.poiAnchorKey = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3);
-          renderPoiNearList();
-          poiWikiNearbyList(anchor, mapState.pois);
-        }
-        mountNovaMap();
-      }).catch(function () {
-        $("map-status").textContent = "A busca de lugares perto de " + anchor.name +
-          " não respondeu agora. Tente de novo em instantes.";
-      });
+      /* Categoria rápida: sem endereço, perto da base automática. */
+      runNearSearch(btn.getAttribute("data-map-near"));
     });
   });
   $("map-search-btn").addEventListener("click", function () {
-    var query = $("map-search").value.trim();
-    if (!query) { showFeedback("Escreva o lugar para buscar.", 6000); $("map-search").focus(); return; }
-    $("map-status").textContent = "Buscando “" + query + "” no mapa (tentando de vários jeitos)…";
-    geocodePlace(query).then(function (results) {
-      if (results.length && !results.approximate) {
-        renderMapSearchResults(results,
-          results.length > 1
-            ? "Achei " + results.length + " opções. Marquei a mais provável no mapa — se não for essa, toque em outra:"
-            : "Achei:");
-        markMapPlace(results[0], "dest");
-        $("map-status").textContent = "Achei “" + results[0].name + "” e marquei no mapa." +
-          (results.length > 1 ? " Se não for esse, toque em outra opção acima." : "") +
-          " Agora calcule a rota ou salve este lugar.";
-      } else if (results.length) {
-        renderMapNotFound(query, results);
-        $("map-status").textContent = "Não achei exato “" + query +
-          "”, mas deixei opções parecidas/perto para você tocar na certa.";
-      } else {
-        renderMapNotFound(query, []);
-        $("map-status").textContent = "Não achei “" + query +
-          "” nem parecido. Tente o bairro e a cidade, ou use um dos atalhos abaixo da busca.";
-      }
-    }).catch(function () {
-      renderMapNotFound(query, []);
-      $("map-status").textContent = "A busca de lugares não respondeu agora. " +
-        "Confira a internet e toque em Buscar no mapa de novo — ou use um atalho abaixo.";
-    });
+    /* Campo vazio também funciona: mostra a área visível. Nome curto,
+       apelido ou categoria bastam; só o pedido é pesquisado. */
+    searchMapQuery($("map-search").value.trim());
   });
   $("map-search-results").addEventListener("click", function (e) {
     var alt = e.target.closest("[data-map-alt]");
@@ -28513,9 +29254,7 @@ function initMapa() {
       if (action === "locate") { $("map-locate").click(); return; }
       var nearWhat = { "near-farmacia": "farmácia", "near-mercado": "mercado",
         "near-hospital": "hospital" }[action];
-      var nearBtn = nearWhat && document.querySelector(
-        '[data-map-near="' + nearWhat + '"]');
-      if (nearBtn) nearBtn.click();
+      if (nearWhat) runNearSearch(nearWhat);
       return;
     }
     var btn = e.target.closest("[data-map-result]");
@@ -28534,43 +29273,127 @@ function initMapa() {
     currentLocation().then(function (here) {
       mapState.origin = here;
       $("map-origin").value = "Minha localização";
+      var anchor = { name: "sua localização", lat: here.lat, lng: here.lng, real: true };
+      mapState.poiBase = anchor;
+      mapState.centerPlace = anchor;
+      mapState.centerOnce = { lat: here.lat, lng: here.lng, zoom: 15.8 };
+      mapState.baseNote = "Usei sua localização — endereço nenhum foi preciso.";
+      renderMapBase();
+      ensureMapPois(anchor, true);
       mountNovaMap();
-      $("map-status").textContent = "Você está aqui (marcado no mapa). Salve este lugar ou calcule uma rota daqui.";
-      showFeedback("Localização marcada no mapa.", 6000);
+      $("map-status").textContent = "Você está aqui 📍 Mostrando os " +
+        "estabelecimentos perto de você. Salve este lugar ou calcule uma rota daqui.";
+      showFeedback("Localização marcada e lugares perto carregando.", 6000);
     }).catch(function () {
-      $("map-status").textContent = "Localização não liberada. Permita o acesso ou escreva a origem manualmente.";
-      showFeedback("Permita a localização ou escreva a origem.", 8000);
+      /* Sem permissão não trava: área visível continua valendo. */
+      var anchor = visibleMapCenter() || poiAnchor();
+      mapState.poiBase = anchor;
+      mapState.baseNote = "Localização não liberada; usei o centro visível " +
+        "do mapa. Mova o mapa e toque em Pesquisar nesta área para trocar.";
+      renderMapBase();
+      ensureMapPois(anchor, true);
+      mountNovaMap();
+      $("map-status").textContent = "Localização não liberada — sem problema: " +
+        "mostrando estabelecimentos do centro visível do mapa. Para usar " +
+        "onde você está, permita a localização e toque de novo.";
+      showFeedback("Sem localização: usando o centro visível do mapa.", 8000);
     });
   });
+  /* Nenhum campo obrigatório:
+     - sem origem e sem destino: estabelecimentos da área visível;
+     - só origem: lugares perto dela para escolher o destino;
+     - só destino: origem automática (minha localização ou centro
+       visível/último lugar), dita na tela e fácil de trocar;
+     - destino sendo categoria ("farmácia"): opções perto, sem
+       inventar um destino qualquer. */
   function routeFromMapFields() {
     var originText = $("map-origin").value.trim();
     var destText = $("map-dest").value.trim() || $("map-search").value.trim();
     var mode = $("map-mode").value;
-    if (!destText && !mapState.dest) {
-      showFeedback("Escreva ou busque o destino primeiro.", 7000); $("map-dest").focus(); return;
+    var originIsMine = /^(minha localizacao|localizacao|onde estou|aqui|gps)$/
+      .test(norm(originText));
+    var hasOrigin = !!(originText || mapState.origin || mapState.livePos);
+    var hasDest = !!(destText || mapState.dest);
+    if (!hasOrigin && !hasDest) {
+      showAreaEstablishments("Nenhum endereço foi preenchido, então mostro " +
+        "os estabelecimentos da área visível. Toque num ícone e depois em " +
+        "Rota até aqui, ou escreva só o nome curto do destino.");
+      return;
     }
-    $("map-status").textContent = "Preparando a rota…";
-    var originPromise = originText &&
-        !/^(minha localizacao|localizacao|onde estou|aqui|gps)$/.test(norm(originText))
-      ? resolvePlaceText(originText)
-      : mapState.origin && norm(mapState.origin.name) === "minha localizacao"
-        ? currentLocation().catch(function () { return mapState.origin; })
-      : mapState.origin ? Promise.resolve(mapState.origin)
-      : currentLocation();
-    var destPromise = destText && (!mapState.dest || norm(destText) !== norm(mapState.dest.name))
+    if (destText && nearCategoryOf(destText) &&
+        !(mapState.dest && norm(destText) === norm(mapState.dest.name))) {
+      runNearSearch(destText).then(function () {
+        $("map-status").textContent += " Toque numa opção para ela virar o destino.";
+      });
+      return;
+    }
+    $("map-status").textContent = "Preparando…";
+    var autoNote = "";
+    var originPromise;
+    if (originText && !originIsMine &&
+        !(mapState.origin && norm(originText) === norm(mapState.origin.name))) {
+      originPromise = resolvePlaceText(originText);
+    } else if (mapState.livePos) {
+      originPromise = Promise.resolve({ name: "Minha localização",
+        lat: mapState.livePos.lat, lng: mapState.livePos.lng });
+    } else if (mapState.origin && !originIsMine) {
+      originPromise = Promise.resolve(mapState.origin);
+    } else {
+      originPromise = currentLocation().then(function (here) {
+        if (!originText) {
+          autoNote = " Origem automática: sua localização (campo vazio). " +
+            "Para trocar, escreva outra origem.";
+        }
+        return here;
+      }).catch(function () {
+        var anchor = visibleMapCenter() || poiAnchor();
+        autoNote = " Origem automática: " + anchor.name +
+          " (sem localização liberada e campo vazio). Para trocar, " +
+          "escreva outra origem ou permita a localização.";
+        return { name: anchor.name, lat: anchor.lat, lng: anchor.lng };
+      });
+    }
+    if (!hasDest) {
+      originPromise.then(function (origin) {
+        mapState.origin = origin;
+        $("map-origin").value = origin.name;
+        var anchor = { name: origin.name, lat: origin.lat, lng: origin.lng, real: true };
+        mapState.poiBase = anchor;
+        mapState.centerOnce = { lat: origin.lat, lng: origin.lng, zoom: 15.6 };
+        mapState.baseNote = "Só a origem foi preenchida; estes são os " +
+          "lugares perto dela para você escolher o destino.";
+        renderMapBase();
+        ensureMapPois(anchor, true);
+        mountNovaMap();
+        $("map-status").textContent = "Lugares perto de " + origin.name +
+          ", do mais perto para o mais longe. Toque num ícone/lugar e " +
+          "depois em Rota até aqui — destino vazio não trava nada." + autoNote;
+        var canvas = $("map-canvas");
+        if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+      }).catch(function () {
+        showAreaEstablishments("Não achei essa origem, então mostro os " +
+          "estabelecimentos da área visível. Confira o nome curto da origem.");
+      });
+      return;
+    }
+    var destPromise = destText &&
+        (!mapState.dest || norm(destText) !== norm(mapState.dest.name))
       ? resolvePlaceText(destText)
       : Promise.resolve(mapState.dest);
     Promise.all([originPromise, destPromise]).then(function (places) {
       if (!places[0] || !places[1]) throw new Error("origem/destino vazio");
+      syncMapFields(places[0], places[1], mode);
       return calculateRoute(places[0], places[1], mode, false);
     }).then(function () {
+      if (autoNote) $("map-status").textContent += autoNote;
       speakRouteSteps();
     }).catch(function (err) {
-      if (err && err.code === "route-failed") return; /* já mostrou erro + tentar de novo */
+      if (err && err.code === "route-failed") return;
       if (err && err.code === "saved-missing") {
         $("map-status").textContent = "Você ainda não salvou “" + err.placeText +
-          "”. Escreva o endereço completo ou salve o lugar em “Salvar lugares e rotas” e tente de novo.";
-        showFeedback("Salve “" + err.placeText + "” ou escreva o endereço completo.", 9000);
+          "”. Escreva o nome do lugar/bairro ou salve o lugar em “Salvar " +
+          "lugares e rotas” e tente de novo — endereço completo não é obrigatório.";
+        showFeedback("Salve “" + err.placeText + "” ou escreva o nome do lugar.", 9000);
         return;
       }
       if (err && err.code === "place-not-found") {
@@ -28578,14 +29401,16 @@ function initMapa() {
         $("map-status").textContent = "Não achei exato “" + err.placeText +
           "”. " + ((err.alternatives || []).length
             ? "Toque numa opção parecida/perto abaixo da busca e calcule a rota de novo."
-            : "Confira o nome ou junte bairro e cidade e toque em Calcular rota de novo.");
+            : "Confira o nome curto ou toque numa categoria perto.");
         showFeedback("Não achei exato: " + err.placeText +
           ". Deixei opções para você escolher.", 9000);
         return;
       }
       $("map-status").textContent =
-        "Não consegui montar a rota: libere a localização ou escreva a origem, confira o destino e toque em Calcular rota de novo.";
-      showFeedback("Confira origem e destino e tente de novo.", 8000);
+        "Não consegui montar a rota agora, mas nada ficou travado: os " +
+        "estabelecimentos da área continuam no mapa. Toque em Calcular " +
+        "rota de novo ou escolha um lugar da lista.";
+      showFeedback("Tente calcular a rota de novo ou escolha um lugar da lista.", 8000);
     });
   }
   $("map-route-btn").addEventListener("click", routeFromMapFields);
@@ -28686,6 +29511,24 @@ function initMapa() {
   if (satelliteBtn) satelliteBtn.addEventListener("click", function () {
     mapState.satellite = !mapState.satellite;
     satelliteBtn.setAttribute("aria-pressed", mapState.satellite ? "true" : "false");
+    var satLoading = $("map-sat-loading");
+    if (mapState.satellite && satLoading) {
+      /* Aviso por cima enquanto a foto aérea carrega: nada de tela
+         branca fingindo que travou. Some quando o mapa redesenha. */
+      satLoading.hidden = false;
+      var satTries = 0;
+      (function waitSatellite() {
+        var host = $("map-canvas");
+        var canvas = host && host.querySelector("canvas");
+        var markers = host && host.querySelectorAll(".maplibregl-marker").length;
+        if ((canvas && markers && satTries > 4) || satTries > 28) {
+          satLoading.hidden = true;
+          return;
+        }
+        satTries++;
+        setTimeout(waitSatellite, 220);
+      })();
+    } else if (satLoading) satLoading.hidden = true;
     mountNovaMap();
     showFeedback(mapState.satellite
       ? "Satélite ligado: foto aérea do lugar, com os ícones e nomes dos estabelecimentos por cima. Toque num ícone para ver a foto e as informações dele."
@@ -28716,13 +29559,82 @@ function initMapa() {
     applyPoiFilters();
   });
   if (searchArea) searchArea.addEventListener("click", function () {
-    var anchor = poiAnchor();
+    /* A área é a tela que a pessoa deixou depois de arrastar/zoom. */
+    var anchor = visibleMapCenter() || poiAnchor();
+    mapState.poiBase = anchor;
+    mapState.centerPlace = anchor;
+    mapState.centerOnPois = true;
+    mapState.centerOnce = { lat: anchor.lat, lng: anchor.lng,
+      zoom: anchor.zoom || mapState.viewZoom || 15.6 };
+    mapState.baseNote = "Área visível que você deixou na tela.";
     mapState.poiAnchorKey = "";
-    poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3)] = null;
-    delete poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3)];
+    delete poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) +
+      "|" + Math.round(anchor.radiusMeters || 1200)];
+    searchArea.classList.remove("attention");
+    searchArea.textContent = "🔎 Pesquisar nesta área";
+    renderMapBase();
     ensureMapPois(anchor, true);
-    showFeedback("Pesquisando estabelecimentos nesta área, ao redor de " + anchor.name + "…", 6000);
+    $("map-status").textContent = "Pesquisando estabelecimentos nesta " +
+      "área, ao redor do centro visível do mapa…";
+    showFeedback("Atualizando os estabelecimentos para a área da tela…", 6000);
   });
+  /* Moveu o mapa para longe da base atual? O botão acende avisando
+     que dá para atualizar os estabelecimentos para a nova tela. */
+  var mapWrapEl = $("map-wrap"), moveCheckTimer = null;
+  if (mapWrapEl && searchArea) {
+    ["pointerup", "touchend", "wheel"].forEach(function (evName) {
+      mapWrapEl.addEventListener(evName, function () {
+        if (moveCheckTimer) clearTimeout(moveCheckTimer);
+        moveCheckTimer = setTimeout(function () {
+          var center = visibleMapCenter();
+          if (!center) return;
+          var movedM = haversineKm(center, poiAnchor()) * 1000;
+          if (movedM > 300) {
+            searchArea.classList.add("attention");
+            searchArea.textContent = "🔎 Pesquisar nesta área (você moveu o mapa)";
+          } else {
+            searchArea.classList.remove("attention");
+            searchArea.textContent = "🔎 Pesquisar nesta área";
+          }
+        }, 650);
+      }, { passive: true });
+    });
+  }
+  /* TODO estabelecimento tocável: tocar no nome desenhado pelo
+     mapa-base (ex.: Porto Caires, Capim Santo) acha o lugar entre os
+     estabelecimentos carregados e abre o mesmo cartão do ícone. */
+  var mapDownPos = null;
+  if (mapWrapEl) {
+    mapWrapEl.addEventListener("pointerdown", function (e) {
+      mapDownPos = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    mapWrapEl.addEventListener("click", function (e) {
+      if (e.target.closest(".maplibregl-marker, .maplibregl-ctrl, " +
+          ".map-poi-card, button, a")) return;
+      if (mapDownPos && Math.hypot(e.clientX - mapDownPos.x,
+          e.clientY - mapDownPos.y) > 10) return;
+      var host = $("map-canvas");
+      if (!host) return;
+      visibleMapCenter();
+      var fit = mapState._screenFit;
+      if (!fit) return;
+      var rect = host.getBoundingClientRect();
+      var x = e.clientX - rect.left, y = e.clientY - rect.top;
+      var point = { lat: fit.clat + (fit.cy - y) * fit.mpp / fit.ky,
+        lng: fit.clng - (fit.cx - x) * fit.mpp / fit.kx };
+      var pool = (mapState.allPois && mapState.allPois.length)
+        ? mapState.allPois : (mapState.pois || []);
+      var best = null, bestM = Infinity;
+      pool.forEach(function (poi) {
+        var d = haversineKm(point, poi) * 1000;
+        if (d < bestM) { bestM = d; best = poi; }
+      });
+      var tolerance = Math.max(60, fit.mpp * 46);
+      if (best && bestM <= tolerance) {
+        setTimeout(function () { openPoiCard(best); }, 90);
+      }
+    });
+  }
   $("map-rotate-left").addEventListener("click", function () {
     mapCameraKey("ArrowLeft", 37, 2);
   });
@@ -28749,9 +29661,10 @@ function initMapa() {
       : "Camada de chuva desligada.", 6000);
   });
   $("map-save-place").addEventListener("click", function () {
-    var place = mapState.dest || mapState.origin;
-    if (!place) {
-      showFeedback("Busque um lugar ou use sua localização antes de salvar.", 8000); return;
+    var place = mapState.dest || mapState.origin || visibleMapCenter() || poiAnchor();
+    if (!mapState.dest && !mapState.origin) {
+      showFeedback("Salvando o centro visível do mapa (" + place.name +
+        "), já que nenhum lugar estava marcado.", 8000);
     }
     var name = $("map-place-name").value.trim() || place.name;
     var existing = savedPlaces().filter(function (x) { return norm(x.name) === norm(name); })[0];
