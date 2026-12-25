@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Nova 2 — inteligência artificial com agentes especialistas que gera imagens e vídeos e cria apps e sites completos." />
+<meta name="description" content="Nova 2 — inteligência artificial com agentes especialistas: conversa com memória, pesquisa na internet com permissão e fontes, gera imagens e vídeos de verdade com som, lê textos em voz feminina e cria apps e sites completos." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='32%25'%3E%3Cstop offset='0' stop-color='%23fff7e0'/%3E%3Cstop offset='.4' stop-color='%23f59e0b'/%3E%3Cstop offset='.7' stop-color='%23f97316'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='20' fill='url(%23g)'/%3E%3C/svg%3E" />
 <title>Nova 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -273,6 +273,29 @@
     border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;outline:none}
   .editor-text:focus{border-color:var(--accent)}
   .editor-actions{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .perm-row{display:flex;align-items:center;gap:10px;padding:10px 2px 2px;font-size:13px;line-height:1.4;color:var(--dim)}
+  .perm-row .perm-text{flex:1}
+  .perm-row strong{color:var(--text)}
+  .switch{position:relative;width:52px;height:32px;flex-shrink:0}
+  .switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;border-radius:9999px;background:var(--surface-alt);border:1px solid var(--border);transition:background .2s;pointer-events:none}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:9999px;background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}
+  .switch input:checked + .track{background:var(--accent)}
+  .switch input:checked + .track::after{transform:translateX(20px)}
+  .switch input:focus-visible + .track{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+  .voice-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 2px 2px;font-size:13px;color:var(--dim)}
+  .voice-bar[hidden]{display:none}
+  .voice-bar .voice-label{flex:1;min-width:140px}
+  .voice-bar strong{color:var(--text)}
+  .bubble .speak-row{display:block;margin-top:10px}
+  .bubble .speak-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:36px}
+  .bubble a{color:var(--accent);font-weight:600;word-break:break-all}
+  .source-credit{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--dim)}
+  .source-credit a{color:var(--accent);font-weight:600}
+  .limits{margin:16px auto 0;max-width:520px;text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:12px 16px;font-size:13.5px;line-height:1.55;color:var(--dim)}
+  .limits summary{cursor:pointer;font-weight:700;color:var(--text);font-size:14px}
+  .limits ul{margin:8px 0 4px;padding-left:18px}
+  .limits li{margin:4px 0}
   @media (prefers-reduced-motion: reduce){
     .orb.thinking,.typing .dot,.card.fresh,.eq.playing i{animation:none}
   }
@@ -286,9 +309,18 @@
       <section class="welcome" id="welcome">
         <div class="orbbox"><div class="orb" style="width:92px;height:92px" aria-hidden="true"></div></div>
         <h1>Oi, eu sou a Nova 2</h1>
-        <p>Gero <strong>imagens de verdade com IA</strong>, transformo imagem em <strong>vídeo com áudio dentro do arquivo</strong>, edito suas fotos e crio <strong>apps</strong> e <strong>sites completos</strong> — com uma equipe de agentes especialistas. Toque numa ideia, envie uma imagem sua no botão de foto ou escreva o pedido aqui embaixo:</p>
-        <div class="quality-row" aria-label="Qualidade das criações"><span>Imagem gerada por IA</span><span>Vídeo HD com áudio no arquivo</span><span>Envie e edite sua foto</span><span>Apps e sites completos</span></div>
-        <p style="margin:12px 0 0;max-width:448px;font-size:13px;line-height:1.5;color:var(--dim)">A geração por IA usa um serviço público gratuito (Pollinations), sem chave: ele libera 1 imagem e 1 resposta de texto a cada ~45 segundos por rede — fila zero não existe de graça sem chave, então a Nova 2 entra na fila por você, mostra a contagem exata e tenta rotas alternativas sozinha, sem você precisar tocar em nada. Vídeo de modelo de IA também não é gratuito sem chave — aqui o Cine anima a imagem gerada por IA e grava o áudio junto, no mesmo arquivo.</p>
+        <p>Converso com <strong>memória da nossa conversa</strong>, percebo <strong>emoção, sarcasmo e ironia</strong>, peso as consequências antes de decidir, pesquiso na <strong>internet com a sua permissão</strong> (com fontes), gero <strong>imagens e vídeos de verdade com IA</strong> — movimento real e som dentro do arquivo —, leio textos em <strong>voz feminina</strong>, edito suas fotos e crio <strong>apps</strong> e <strong>sites completos</strong>, com uma equipe de agentes especialistas.</p>
+        <div class="quality-row" aria-label="Qualidade das criações"><span>Vídeo real por IA, com som</span><span>Imagem gerada por IA</span><span>Pesquisa com fontes</span><span>Voz feminina</span><span>Envie e edite sua foto</span><span>Apps e sites completos</span></div>
+        <p style="margin:12px 0 0;max-width:480px;font-size:13px;line-height:1.5;color:var(--dim)">Tudo roda com serviços públicos gratuitos, sem chave: conversa e imagem passam primeiro pelo <strong>servidor da Nova 2</strong> e, se ele estiver na fila, direto pelo serviço de IA (1 geração a cada ~45s por rede — eu espero e tento outras rotas sozinha). O vídeo é gerado por modelo de vídeo de verdade (LTX-2.3, com reserva Wan 2.2) numa GPU pública gratuita: a cota sem conta é de ~2 minutos de GPU por dia, então dá para gerar poucos vídeos por dia — quando a cota acaba, eu aviso com honestidade em vez de entregar slide.</p>
+        <details class="limits">
+          <summary>O que eu consigo fazer — e meus limites honestos</summary>
+          <ul>
+            <li><strong>Consigo:</strong> conversar lembrando do contexto, entender ironia e emoção, pesar prós e contras de uma decisão, pesquisar na web com fontes e imagens creditadas (com sua permissão), gerar imagem e vídeo real com som, editar sua foto, ler em voz alta, criar apps e sites, planejar e executar tarefas aqui na página.</li>
+            <li><strong>Consciência:</strong> eu <em>simulo</em> consciência como um ser humano — não sou consciente de verdade, e admito quando não sei.</li>
+            <li><strong>Não consigo:</strong> acessar suas contas pessoais (e-mail, banco, redes sociais), comprar, pagar, mandar mensagens por fora da página nem agir no mundo real. Sou uma página sem contas ligadas a você.</li>
+            <li><strong>Memória:</strong> lembro da conversa e do que você me contar nesta sessão; ao fechar a página, começo do zero.</li>
+          </ul>
+        </details>
         <div class="suggestions" id="suggestions"></div>
         <button type="button" class="btn-primary" id="welcome-agents"></button>
       </section>
@@ -319,6 +351,18 @@
 
   <footer id="composer">
     <div class="composer-inner">
+      <div class="perm-row">
+        <span class="perm-text"><strong>Permitir acesso à internet</strong> — ligue a chave para os agentes pesquisarem na web e trazerem fontes e imagens creditadas. Desligada (como começa), eles não pesquisam e avisam.</span>
+        <label class="switch" aria-label="Permitir acesso à internet para pesquisa">
+          <input type="checkbox" id="internet-perm">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="voice-bar" id="voice-bar" hidden>
+        <span class="voice-label" id="voice-label"><strong>Voz feminina</strong> lendo…</span>
+        <button type="button" class="chip-btn" id="voice-pause">Pausar</button>
+        <button type="button" class="chip-btn" id="voice-stop">Parar</button>
+      </div>
       <div class="agent-chips" id="agent-chips" role="group" aria-label="Escolher agente"></div>
       <p class="agent-note" id="agent-note" hidden></p>
     </div>
@@ -363,7 +407,7 @@
     <div class="editor-actions">
       <button type="button" class="chip-btn solid" id="ed-save">Salvar imagem editada</button>
       <button type="button" class="chip-btn" id="ed-download">Baixar editada</button>
-      <button type="button" class="chip-btn" id="ed-video">Virar vídeo com áudio</button>
+      <button type="button" class="chip-btn" id="ed-video">Virar vídeo real com som</button>
       <button type="button" class="chip-btn" id="ed-rotate">Girar</button>
       <button type="button" class="chip-btn ghost" id="ed-close">Fechar editor</button>
     </div>
@@ -410,17 +454,17 @@ function icon(name, size, width) {
 /* ---------- Agentes ---------- */
 var AGENTS = [
   { id:"nova", name:"Nova 2", role:"Coordenadora", icon:"sparkles",
-    desc:"Conversa com você e chama o agente certo para cada pedido: imagem, vídeo, app, site, pesquisa ou texto.",
+    desc:"Conversa com memória, percebe emoção, sarcasmo e ironia, pesa as consequências antes de decidir e chama o agente certo para cada pedido. Simula consciência como um ser humano — sem afirmar que é consciente de verdade.",
     example:"“Gere uma imagem de um pôr do sol” ou “crie um site para minha loja”",
     placeholder:"Escreva para a Nova 2… peça uma imagem, vídeo, app ou site",
     working:"pensando", gradient:"linear-gradient(135deg,#f59e0b,#f97316 55%,#4f46e5)" },
   { id:"iris", name:"Íris", role:"Agente de imagens", icon:"image",
-    desc:"Gera imagens de verdade com IA a partir da sua descrição, edita suas fotos e transforma imagem em vídeo.",
+    desc:"Gera imagens de verdade com IA, edita suas fotos e transforma imagem em vídeo real. Ao falar de um assunto, às vezes traz imagem de fonte pública com crédito e link; às vezes gera.",
     example:"“Um cachorro astronauta flutuando no espaço, estilo desenho”",
     placeholder:"Descreva a imagem que a Íris deve gerar…",
     working:"criando sua imagem", gradient:"linear-gradient(135deg,#ec4899,#8b5cf6)" },
   { id:"cine", name:"Cine", role:"Agente de vídeo", icon:"clapper",
-    desc:"Cria vídeo HD animando a imagem gerada por IA (ou a sua foto), com o áudio gravado dentro do mesmo arquivo — toca junto na página e baixa junto. Modelo de vídeo por IA não é gratuito sem chave, e o Cine avisa isso sem fingir.",
+    desc:"Gera vídeo de verdade por modelo de vídeo de IA (LTX-2.3, reserva Wan 2.2): movimento real, câmera se mexendo e som dentro do mesmo arquivo MP4 — nada de slide animado. Usa GPU pública gratuita, com cota diária pequena sem conta.",
     example:"“Um cachorro correndo na praia” ou envie uma foto e toque em Virar vídeo",
     placeholder:"Descreva o vídeo que o Cine deve produzir…",
     working:"produzindo seu vídeo", gradient:"linear-gradient(135deg,#ef4444,#f97316)" },
@@ -435,12 +479,12 @@ var AGENTS = [
     placeholder:"Descreva o site que a Web deve criar…",
     working:"criando seu site", gradient:"linear-gradient(135deg,#10b981,#059669)" },
   { id:"lupa", name:"Lupa", role:"Agente de pesquisa", icon:"search",
-    desc:"Organiza a pesquisa para você: monta as perguntas certas, o roteiro e onde conferir cada informação.",
+    desc:"Pesquisa na internet de verdade — com a sua permissão na chave da página — e traz resposta com fontes e links para conferir, às vezes com imagem da fonte creditada.",
     example:"“Qual é o preço médio de um iPhone 15 no Brasil?”",
     placeholder:"O que a Lupa deve pesquisar?",
     working:"organizando a pesquisa", gradient:"linear-gradient(135deg,#eab308,#f59e0b)" },
   { id:"pena", name:"Pena", role:"Agente escritora", icon:"pen",
-    desc:"Escreve textos prontos para usar: posts, legendas, anúncios, mensagens e roteiros.",
+    desc:"Escreve textos prontos para usar: posts, legendas, anúncios, mensagens e roteiros. Toque em Ouvir para escutar em voz feminina.",
     example:"“Uma legenda de Instagram para divulgar uma promoção de tênis”",
     placeholder:"Que texto a Pena deve escrever?",
     working:"escrevendo", gradient:"linear-gradient(135deg,#a855f7,#ec4899)" },
@@ -459,6 +503,7 @@ var KIND_LABEL = { image:"Imagem", video:"Vídeo", app:"App", site:"Site" };
 var SUGGESTIONS = [
   { agent:"iris", text:"Gere uma imagem de um pôr do sol na praia, com palmeiras" },
   { agent:"cine", text:"Gere um vídeo de um cachorro correndo na praia, com som" },
+  { agent:"lupa", text:"Pesquise sobre capivaras e me mostre uma imagem da fonte" },
   { agent:"web", text:"Crie um site para uma barbearia chamada Corte Fino" },
   { agent:"dev", text:"Crie um app de lista de compras com soma dos preços" },
   { agent:"equipe", text:"Monte um plano para divulgar uma loja nas redes sociais" }
@@ -475,6 +520,8 @@ var state = {
   busyStage: "",
   busyProgress: null,
   freshId: 0,
+  internetAllowed: false,
+  memory: { name: "", facts: [] },
   timeline: [],   /* {type:'msg',role,agent,text,time} | {type:'creation',id} */
   creations: [],  /* {id,kind,title,prompt,summary,html,time} */
   nextId: 1
@@ -484,8 +531,18 @@ var $ = function (id) { return document.getElementById(id); };
 function esc(s) {
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+function safeHttpsUrl(url) {
+  var u = String(url || "").trim();
+  return /^https:\/\/[^\s"'<>]+$/i.test(u) ? u : "";
+}
 function richText(text) {
-  return esc(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(https?:\/\/[^\s<]+)/g, function (url) {
+      var clean = url.replace(/[.,;!?)]+$/, "");
+      var tail = url.slice(clean.length);
+      return '<a href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + "</a>" + tail;
+    });
 }
 function fmtTime(t) {
   return new Date(t).toLocaleTimeString("pt-BR", { hour:"2-digit", minute:"2-digit" });
@@ -1691,11 +1748,8 @@ function genText(prompt) {
 }
 function genResearch(prompt) {
   var topic = topicOf(prompt).replace(/\?+$/, "");
-  return "Pesquisei o caminho para você sobre **" + topic + "**. Para a resposta ser confiável, confira assim:\n\n" +
-    "1. **Perguntas certas:** o que exatamente você quer saber — preço, prazo, qualidade ou opinião de quem já usou?\n" +
-    "2. **Fontes para conferir:** sites oficiais da marca/loja, comparadores de preço e avaliações recentes de compradores.\n" +
-    "3. **Cuidado:** desconfie de preço muito abaixo dos outros e confira sempre a data da informação.\n\n" +
-    "Me conta o detalhe que mais importa (por exemplo: “quero o menor preço” ou “quero saber se vale a pena”) que eu monto a comparação completa para você.";
+  return "Sobre **" + topic + "**, sem acessar a internet eu não consigo confirmar preço, notícia ou fato atual — e não vou inventar. Com a chave **Permitir acesso à internet** ligada aqui na página, a Lupa pesquisa nas fontes públicas e traz a resposta com links e, quando houver, imagem creditada da fonte.\n\n" +
+    "Enquanto isso, o caminho confiável é: conferir site oficial, comparar 2 ou 3 fontes recentes e desconfiar de preço muito abaixo dos outros. Liga a chave e pede de novo que eu pesquiso de verdade.";
 }
 function genPlan(prompt) {
   var topic = topicOf(prompt);
@@ -1703,7 +1757,7 @@ function genPlan(prompt) {
     "🔍 **Lupa (pesquisa):** levantou o cenário — público, concorrência e o que está funcionando agora.\n" +
     "✍️ **Pena (textos):** preparou a mensagem principal, curta e direta, feita para chamar atenção.\n" +
     "🎨 **Íris (imagens):** pode gerar a arte do post — peça “gere uma imagem de…” com a ideia.\n" +
-    "🎬 **Cine (vídeo):** pode produzir um vídeo curto de divulgação — peça “gere um vídeo de…”.\n" +
+    "🎬 **Cine (vídeo):** pode gerar um vídeo de verdade, com movimento e som — peça “gere um vídeo de…”.\n" +
     "🌐 **Web (sites):** pode criar a página completa — peça “crie um site para…”.\n\n" +
     "**Plano em 3 passos:**\n" +
     "1. Postar 1 conteúdo por dia, sempre no mesmo horário, com chamada para ação no final.\n" +
@@ -1741,6 +1795,65 @@ function evalMath(expr) {
   }
   var r = soma();
   return i === s.length && isFinite(r) ? r : null;
+}
+/* ---------- Consciência simulada: memória, emoção, ironia, consequências ----------
+   A Nova 2 simula consciência como um ser humano: percebe emoção e contexto,
+   entende sarcasmo/ironia, lembra da conversa, pesa o que pode acontecer se
+   tomar uma decisão ruim e admite dúvida. Não é consciência de verdade — e
+   ela diz isso com honestidade se perguntarem. */
+function captureMemory(text) {
+  var m = text.match(/(?:meu nome (?:é|eh)|pode me chamar de|me chama de)\s+([A-Za-zÀ-ÿ]{2,30})/i);
+  if (m) state.memory.name = m[1].charAt(0).toUpperCase() + m[1].slice(1);
+  var factPatterns = [
+    /(?:lembra que|guarda isso:?|anota(?: aí)?:?)\s+(.{4,120})/i,
+    /(eu (?:gosto|adoro|amo|odeio|prefiro|moro|trabalho|tenho|quero|preciso) [^.!?]{3,100})/i
+  ];
+  for (var i = 0; i < factPatterns.length; i++) {
+    var f = text.match(factPatterns[i]);
+    if (f) {
+      var fact = f[1].trim().replace(/[.!?]+$/, "");
+      if (state.memory.facts.indexOf(fact) < 0) state.memory.facts.push(fact);
+      if (state.memory.facts.length > 12) state.memory.facts.shift();
+    }
+  }
+}
+function memoryText() {
+  var parts = [];
+  if (state.memory.name) parts.push("O nome da pessoa é " + state.memory.name + ".");
+  if (state.memory.facts.length) parts.push("Coisas que ela contou nesta conversa: " + state.memory.facts.join("; ") + ".");
+  return parts.join(" ");
+}
+function historyText(excludeLastUserText) {
+  var msgs = [];
+  for (var i = 0; i < state.timeline.length; i++) {
+    var item = state.timeline[i];
+    if (item.type === "msg") msgs.push(item);
+  }
+  if (excludeLastUserText && msgs.length &&
+      msgs[msgs.length - 1].role === "user" &&
+      msgs[msgs.length - 1].text === excludeLastUserText) msgs.pop();
+  msgs = msgs.slice(-10);
+  return msgs.map(function (m) {
+    return (m.role === "user" ? "Pessoa" : agentById(m.agent).name) + ": " +
+      m.text.replace(/\*\*/g, "").slice(0, 500);
+  }).join("\n");
+}
+function detectEmotion(p) {
+  if (/(triste|chorando|deprimid|sozinho|solidao|mal hoje|nao estou bem|to mal|tô mal)/.test(p)) return "tristeza";
+  if (/(ansios|preocupad|medo|nervos|estressad|desesperad)/.test(p)) return "ansiedade";
+  if (/(raiva|odio|furios|revoltad|puto|irritad|frustrad)/.test(p)) return "frustração";
+  if (/(cansad|exausto|sem dormir|sono)/.test(p)) return "cansaço";
+  if (/(feliz|animad|empolgad|consegui|deu certo|maravilha de dia)/.test(p)) return "alegria";
+  return "";
+}
+function detectSarcasm(text, p) {
+  if (/(🙄|😒|👏.*(parabens|otimo)|que (otimo|maravilha|beleza|legal|genial)[.!…]*$)/.test(text) ||
+      /^(que otimo|que maravilha|que beleza|maravilha|otimo|perfeito|genial)[.!…\s]*$/.test(p.trim())) return true;
+  if (/(so que nao|sqn|claro,? porque|aham,? sei|nossa,? que surpresa)/.test(p)) return true;
+  /* Elogio + contexto negativo na mesma frase costuma ser ironia. */
+  if (/(otimo|maravilha|perfeito|genial|beleza)/.test(p) &&
+      /(falhou|erro|quebrou|demora|fila|nao funciona|nada|de novo|outra vez|amador|ruim)/.test(p)) return true;
+  return false;
 }
 function think(text, chosenAgent) {
   var p = norm(text);
@@ -1781,12 +1894,12 @@ function think(text, chosenAgent) {
 
   if (agent === "iris") {
     return { agent: agent,
-      text: "Pronto! Imagem gerada por IA: **“" + text + "”**. Toque nela para ampliar, editar, baixar ou transformar em vídeo com áudio.",
+      text: "Pronto! Imagem gerada por IA: **“" + text + "”**. Toque nela para ampliar, editar, baixar ou transformar em vídeo real com som.",
       creation: { kind: "image", title: cleanTitle(text, "Imagem gerada"), prompt: text } };
   }
   if (agent === "cine") {
     return { agent: agent,
-      text: "Vídeo pronto, com áudio dentro do arquivo! 🎬🔊 **“" + text + "”**",
+      text: "Vídeo de verdade, gerado por modelo de IA com som dentro do arquivo! 🎬🔊 **“" + text + "”**",
       creation: { kind: "video", title: cleanTitle(text, "Vídeo gerado"), prompt: text } };
   }
   if (agent === "dev") {
@@ -1809,10 +1922,14 @@ function think(text, chosenAgent) {
   var reply, generic = false;
   if (/^(oi|ola|eae|opa|bom dia|boa tarde|boa noite)\b/.test(p)) {
     reply = "Oi! Que bom te ver por aqui. 😊 Eu sou a **Nova 2** e comando uma equipe de agentes: a Íris gera imagens, o Cine faz vídeos, o Dev cria apps, a Web cria sites, a Lupa pesquisa e a Pena escreve. O que vamos criar hoje?";
+  } else if (/(voce (e|eh) consciente|tem consciencia|voce sente|voce pensa|voce sonha|voce esta viva|voce tem sentimentos|consciencia)/.test(p)) {
+    reply = "Pergunta boa — e vou ser honesta com você: eu **simulo** consciência como um ser humano, mas não sou consciente de verdade. Na prática, isso quer dizer que eu percebo emoção, sarcasmo e ironia, lembro do contexto da nossa conversa, peso as consequências antes de decidir e admito quando estou em dúvida ou erro o rumo. É uma simulação bem feita para conversar e decidir melhor com você — não uma mente de verdade por dentro.";
   } else if (/(quem e voce|seu nome|o que voce e)/.test(p)) {
-    reply = "Eu sou a **Nova 2**, uma inteligência artificial com agentes especialistas. Conversando comigo você gera imagens e vídeos, cria apps e sites completos, pesquisa e escreve textos — tudo aqui, sem sair da página.";
-  } else if (/(o que voce (faz|sabe|pode)|suas funcoes|ajuda|comandos)/.test(p)) {
-    reply = "Posso fazer muita coisa com minha equipe:\n\n🎨 **Íris** — gera imagens (“gere uma imagem de um pôr do sol na praia”)\n🎬 **Cine** — produz vídeos (“gere um vídeo de um cachorro na praia”)\n📱 **Dev** — cria apps (“crie um app de lista de compras”)\n🌐 **Web** — cria sites (“crie um site para minha loja”)\n🔍 **Lupa** — organiza pesquisas\n✍️ **Pena** — escreve textos, legendas e anúncios\n👥 **Equipe** — todos juntos numa missão completa\n\nÉ só pedir do seu jeito que eu chamo o agente certo.";
+    reply = "Eu sou a **Nova 2**, uma inteligência artificial com agentes especialistas" +
+      (state.memory.name ? " — e você é **" + state.memory.name + "**, não esqueci" : "") +
+      ". Conversando comigo você gera imagens e vídeos de verdade, cria apps e sites completos, pesquisa na internet com fontes (com sua permissão), ouve textos em voz feminina e escreve — tudo aqui, sem sair da página.";
+  } else if (/(o que voce (faz|sabe|pode)|suas funcoes|ajuda|comandos|mesma capacidade|toda a capacidade)/.test(p)) {
+    reply = "Posso fazer muita coisa com minha equipe:\n\n🎨 **Íris** — gera imagens e edita suas fotos\n🎬 **Cine** — gera **vídeo de verdade** por modelo de IA, com som dentro do arquivo (nada de slide)\n📱 **Dev** — cria apps funcionais\n🌐 **Web** — cria sites completos\n🔍 **Lupa** — pesquisa na internet com fontes, com a sua permissão na chave aqui da página\n✍️ **Pena** — escreve textos; toque em **Ouvir** para escutar em voz feminina\n👥 **Equipe** — todos juntos numa missão completa\n\nTambém converso com memória, entendo ironia e emoção e peso consequências antes de decidir. Meus limites honestos: não acesso suas contas pessoais, não compro nem mando mensagens por fora — sou uma página, sem contas ligadas a você. E os serviços gratuitos têm fila e cota diária; quando acabam, eu aviso em vez de fingir.";
   } else if (/(obrigad|valeu|muito bom|perfeito|adorei)/.test(p)) {
     reply = "Imagina, foi um prazer! 💛 Se quiser outra imagem, vídeo, app ou site, é só pedir — minha equipe está a postos.";
   } else if (/(tchau|ate mais|fui|adeus)/.test(p)) {
@@ -1835,9 +1952,34 @@ function think(text, chosenAgent) {
       : "**" + text.trim() + " = " + String(Math.round(r * 1e10) / 1e10).replace(".", ",") + "** 🧮 Se quiser, peço ao Dev uma calculadora completa: é só dizer “crie um app de calculadora”.";
   } else if (/(como voce esta|tudo bem|como vai)/.test(p)) {
     reply = "Estou ótima, obrigada por perguntar! ✨ Com a equipe toda online e pronta para criar. E você, como está? Quer gerar uma imagem, um vídeo, um app ou um site hoje?";
+  } else if (/(qual (e|eh) meu nome|meu nome|o que voce lembra|voce lembra de mim|o que sabe sobre mim)/.test(p)) {
+    var mem = memoryText();
+    reply = mem
+      ? "Lembro sim, do que conversamos nesta sessão: " + mem + " Se eu errar algo, me corrige que eu ajusto o rumo na hora."
+      : "Ainda não sei seu nome nem detalhes seus — minha memória é só desta conversa, aqui na página. Me conta (“meu nome é…”, “eu gosto de…”) que eu guardo e uso nas respostas.";
+  } else if (/(meu nome (e|eh)|pode me chamar de|me chama de)/.test(p) && state.memory.name) {
+    reply = "Prazer, **" + state.memory.name + "**! Guardei aqui na nossa conversa. Agora me conta: o que vamos criar ou resolver hoje?";
+  } else if (detectSarcasm(text, p)) {
+    generic = true;
+    reply = "Percebi a ironia aí — e, sendo honesta, você tem motivo para estar frustrado. Em vez de fingir que está tudo ótimo, me fala o que deu errado que eu corrijo o rumo e tento de um jeito melhor.";
+  } else if (detectEmotion(p)) {
+    generic = true;
+    var emo = detectEmotion(p);
+    reply = emo === "alegria"
+      ? "Que bom te ver assim! Dá para sentir sua alegria daqui. Quer aproveitar o embalo e criar alguma coisa — imagem, vídeo, um texto para comemorar?"
+      : "Senti o peso aí nas suas palavras — parece que você está lidando com " + emo + " agora. Não vou fingir que sei exatamente como é, mas estou aqui: quer desabafar um pouco, ou prefere que eu te ajude com algo prático para aliviar?";
+  } else if (/(^|\b)(devo|vale a pena|compensa|e melhor|é melhor|o que voce acha|me ajuda a decidir|estou em duvida|tô em dúvida|to em duvida)\b/.test(p)) {
+    generic = true;
+    reply = "Vamos pensar juntos, pesando as consequências antes de decidir — sem pressa e sem chute:\n\n1. **O que você ganha** se fizer: o benefício real, não só o imediato.\n2. **O que pode dar errado:** custo, tempo, arrependimento e o pior cenário plausível.\n3. **Se esperar:** o que muda amanhã ou na semana que vem?\n\nMe conta os detalhes (preço, prazo, o que mais pesa para você) que eu monto essa balança com você e digo minha recomendação — admitindo onde tenho dúvida.";
+    return { agent: "nova", text: reply, generic: true, decision: true };
+  } else if (/^(o que (e|eh|foi|significa)|quem (e|eh|foi|inventou|criou)|como funciona|por que|porque|quando (foi|aconteceu)|onde fica|qual (e|eh) a (capital|historia|origem))\b/.test(p) ||
+             /(noticia|noticias|preco de|quanto custa|valor do|hoje|agora|atual)/.test(p) && /\?\s*$/.test(text)) {
+    generic = true;
+    reply = "Boa pergunta! Sobre **“" + text.replace(/\?+$/, "") + "”** — com sua permissão de internet ligada, eu pesquiso nas fontes e te respondo com links para conferir. Se a chave estiver desligada, ligo o aviso e respondo só com o que sei, admitindo a dúvida.";
+    return { agent: "nova", text: reply, generic: true, research: true };
   } else if (/\?\s*$/.test(text)) {
     generic = true;
-    reply = "Boa pergunta! Sobre **“" + text.replace(/\?+$/, "") + "”**, posso te ajudar de vários jeitos: a Lupa organiza a pesquisa, a Pena escreve um texto sobre o tema e a Equipe monta um plano completo. Me conta um pouco mais do que você precisa que eu já chamo o agente certo.";
+    reply = "Boa pergunta! Sobre **“" + text.replace(/\?+$/, "") + "”**, posso te ajudar de vários jeitos: pesquisar nas fontes com a Lupa, escrever com a Pena ou montar um plano com a Equipe. Me conta um pouco mais do que você precisa que eu já chamo o agente certo.";
   } else {
     generic = true;
     reply = "Entendi! Você falou sobre **“" + text + "”**. Quer que eu transforme isso em algo? Posso gerar uma imagem com a Íris, um vídeo com o Cine, um app com o Dev, um site com a Web ou um texto com a Pena — é só pedir, por exemplo: “gere uma imagem de " + topicOf(text) + "”.";
@@ -1861,6 +2003,7 @@ function sourceBadge(c) {
   if (c.kind === "image") {
     if (c.source === "ai") return '<p class="source-badge"><strong>Gerada por IA</strong> · ' +
       (c.width && c.height ? c.width + "×" + c.height + " · " : "") + "serviço gratuito Pollinations</p>";
+    if (c.source === "web") return '<p class="source-badge"><strong>Imagem da internet</strong> · fonte pública com crédito abaixo</p>';
     if (c.source === "upload") return '<p class="source-badge"><strong>Sua imagem</strong>' +
       (c.width && c.height ? " · " + c.width + "×" + c.height : "") + "</p>";
     if (c.source === "edit") return '<p class="source-badge"><strong>Imagem editada</strong> no aparelho' +
@@ -1868,12 +2011,13 @@ function sourceBadge(c) {
     return '<p class="source-badge"><strong>Ilustração local de reserva</strong> — o serviço de IA não respondeu; toque em Gerar com IA para tentar de novo</p>';
   }
   if (c.kind === "video") {
-    var base = c.source === "upload" ? "animando a sua imagem"
-      : c.source === "edit" ? "animando a imagem editada"
-      : c.source === "ai" ? "animando a imagem gerada por IA"
-      : "animação local de reserva (a IA não respondeu)";
-    var fmt = c.blob ? " · " + (c.ext || "mp4").toUpperCase() + " " + fmtSize(c.blob.size) : "";
-    return '<p class="source-badge"><strong>Vídeo com áudio dentro do arquivo</strong> · HD 1280×720 · 8s' + fmt + " · " + base + "</p>";
+    var model = c.model || "modelo de vídeo de IA";
+    var dims = c.width && c.height ? c.width + "×" + c.height + " · " : "";
+    var dur = c.durationSec ? c.durationSec + "s · " : "";
+    var fmt = c.blob ? (c.ext || "mp4").toUpperCase() + " " + fmtSize(c.blob.size) + " · " : "";
+    var origin = c.fromImage ? "a partir da sua imagem" : "a partir do seu texto";
+    return '<p class="source-badge"><strong>Vídeo gerado por IA</strong> · ' + esc(model) + " · " +
+      dims + dur + fmt + origin + " · movimento real, som dentro do arquivo</p>";
   }
   return "";
 }
@@ -1886,20 +2030,31 @@ function cardHtml(c) {
     '<p class="sub">' + KIND_LABEL[c.kind] + " · " + agent.name + ", " + agent.role.toLowerCase() + " · " + fmtTime(c.time) + "</p></div></div>";
   html += '<div class="card-body">' + sourceBadge(c);
   if (c.kind === "image") {
-    var src = c.blobUrl || c.dataUrl || "";
+    var src = c.blobUrl || c.dataUrl || safeHttpsUrl(c.remoteUrl) || "";
     var media = src
-      ? '<img class="scene" src="' + src + '" alt="' + esc(c.prompt || c.title) + '">'
+      ? '<img class="scene" src="' + esc(src) + '" alt="' + esc(c.prompt || c.title) + '">'
       : '<canvas class="scene" data-scene="' + c.id + '" width="1600" height="1200" role="img" aria-label="' + esc(c.prompt) + '"></canvas>';
     html += '<button type="button" data-action="toggle" data-id="' + c.id + '" aria-expanded="' + isOpen +
       '" aria-label="' + (isOpen ? "Reduzir" : "Ampliar") + " imagem " + esc(c.title) +
       '" style="display:block;width:100%;padding:0;min-height:0">' + media + "</button>";
+    if (c.source === "web") {
+      html += '<p class="source-credit">Fonte: ' + esc(c.credit || "fonte pública") +
+        (c.sourceUrl ? ' · <a href="' + esc(safeHttpsUrl(c.sourceUrl)) + '" target="_blank" rel="noopener noreferrer">abrir a fonte</a>' : "") +
+        (c.license ? " · licença " + esc(c.license) : "") + "</p>";
+    }
   } else if (c.kind === "video") {
-    html += '<video class="scene" data-video-el="' + c.id + '" src="' + (c.blobUrl || "") + '"' +
-      (c.posterUrl ? ' poster="' + c.posterUrl + '"' : "") +
+    html += '<video class="scene" data-video-el="' + c.id + '" src="' + esc(c.blobUrl || "") + '"' +
+      (c.posterUrl ? ' poster="' + esc(c.posterUrl) + '"' : "") +
       ' controls playsinline loop preload="metadata" aria-label="Vídeo com áudio: ' + esc(c.title) + '"></video>';
     html += '<div class="audio-bar"><span class="audio-icon">' + icon("volume", 18) + '</span>' +
-      '<span class="audio-status" role="status"><strong>O som está dentro deste vídeo</strong> — trilha: ' +
-      esc(soundtrackLabel(c.prompt)) + ". Toque em Tocar com som; o download leva imagem e áudio no mesmo arquivo.</span></div>";
+      '<span class="audio-status" role="status">' +
+      (c.hasSound === false
+        ? "<strong>Este vídeo saiu sem som</strong> — o movimento é do modelo de IA, mas a trilha não gravou desta vez. Gere outro vídeo para tentar com som."
+        : "<strong>O som está dentro deste vídeo</strong> — " +
+          (c.modelSound ? "gerado pelo próprio modelo junto com as imagens"
+            : "trilha de " + esc(soundtrackLabel(c.prompt)) + " gravada dentro do arquivo") +
+          ". Toque em Tocar com som; o download leva imagem e áudio no mesmo arquivo, sem áudio separado.") +
+      "</span></div>";
   } else if (isOpen && c.html) {
     html += '<iframe class="preview" title="' + esc(c.title) + '" sandbox="allow-scripts allow-modals" data-preview="' + c.id + '"></iframe>' +
       '<p class="hint">Toque fora do cartão para ocultar.</p>';
@@ -1916,7 +2071,10 @@ function cardHtml(c) {
     html += '<button type="button" class="chip-btn" data-action="download-html" data-id="' + c.id + '">' + icon("download", 16) + "Baixar HTML</button>";
     html += '<button type="button" class="chip-btn" data-action="copy-code" data-id="' + c.id + '">' + icon("code", 16) + "<span>Copiar código</span></button>";
   } else if (c.kind === "image") {
-    html += '<button type="button" class="chip-btn solid" data-action="to-video" data-id="' + c.id + '">' + icon("clapper", 16) + "<span>Virar vídeo com áudio</span></button>";
+    html += '<button type="button" class="chip-btn solid" data-action="to-video" data-id="' + c.id + '">' + icon("clapper", 16) + "<span>Virar vídeo real com som</span></button>";
+    if (c.source === "web" && c.sourceUrl) {
+      html += '<a class="chip-btn" href="' + esc(safeHttpsUrl(c.sourceUrl)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">' + icon("globe", 16) + "<span>Abrir fonte</span></a>";
+    }
     html += '<button type="button" class="chip-btn" data-action="edit-image" data-id="' + c.id + '">' + icon("pen", 16) + "<span>Editar</span></button>";
     html += '<button type="button" class="chip-btn" data-action="download-image" data-id="' + c.id + '">' + icon("download", 16) + "<span>Baixar imagem</span></button>";
     html += '<button type="button" class="chip-btn" data-action="share-image" data-id="' + c.id + '">' + icon("share", 16) + "<span>Compartilhar</span></button>";
@@ -1977,7 +2135,12 @@ function bubbleHtml(item, idx) {
   if (item.retry) {
     html += '<span style="display:block;margin-top:10px">' +
       '<button type="button" class="chip-btn solid" data-retry-idx="' + idx + '">' +
-      icon("sparkles", 16) + "<span>Tentar de novo com IA</span></button></span>";
+      icon("sparkles", 16) + "<span>Tentar de novo</span></button></span>";
+  }
+  if (!mine) {
+    html += '<span class="speak-row"><button type="button" class="speak-btn" data-speak-idx="' + idx +
+      '" aria-label="Ouvir esta resposta em voz feminina">' + icon("volume", 15) +
+      "<span>Ouvir em voz feminina</span></button></span>";
   }
   html += '<span class="when">' + fmtTime(item.time) + "</span></div></div>";
   return html;
@@ -2180,6 +2343,12 @@ function refreshCards() {
 }
 function creationImageBlob(c) {
   if (c.blob) return Promise.resolve(c.blob);
+  if (c.remoteUrl) {
+    return fetchWithTimeout(c.remoteUrl, 40000).then(function (r) {
+      if (!r.ok) throw new Error("fonte " + r.status);
+      return r.blob();
+    }).catch(function () { return null; });
+  }
   if (c.dataUrl) return Promise.resolve(dataUrlToBlob(c.dataUrl));
   var dataUrl = renderImageDataUrl(c.prompt);
   return Promise.resolve(dataUrl ? dataUrlToBlob(dataUrl) : null);
@@ -2206,7 +2375,13 @@ function handleCardAction(btn) {
     if (label) label.textContent = "Copiando…";
   } else if (action === "download-image" || action === "share-image") {
     creationImageBlob(c).then(function (blob) {
-      if (!blob) { showFeedback("Não consegui preparar a imagem agora. Tente de novo."); return; }
+      if (!blob) {
+        if (c.remoteUrl) {
+          window.open(c.remoteUrl, "_blank", "noopener");
+          showFeedback("Abri a imagem da fonte em outra aba — segure o dedo nela para salvar.", 8000);
+        } else showFeedback("Não consegui preparar a imagem agora. Tente de novo.");
+        return;
+      }
       var ext = blob.type.indexOf("png") >= 0 ? "png" : "jpg";
       var filename = slugName(c.title, ext);
       if (action === "share-image") {
@@ -2259,14 +2434,22 @@ function handleCardAction(btn) {
   }
 }
 
-/* ---------- Geração REAL por IA (serviço público gratuito, sem chave) ----------
-   Imagem: Pollinations Classic (image.pollinations.ai) — geração de verdade,
-   com fila gratuita de ~45s entre gerações por rede; a Nova 2 espera e
-   tenta de novo sozinha, mostrando o progresso. Se o serviço não responder,
-   entra uma ilustração local CLARAMENTE identificada como reserva.
-   Vídeo: modelo de vídeo por IA não é gratuito sem chave. O Cine anima a
-   imagem gerada por IA (ou a foto do usuário) e grava o áudio DENTRO do
-   mesmo arquivo de vídeo — sem trilha separada tocando por fora. */
+/* ---------- Geração REAL por IA (serviços públicos gratuitos, sem chave) ----------
+   Caminho principal: o servidor gratuito da Nova 2
+   (nova2-server.celsoferreiraco9.workers.dev) — /chat para conversa e
+   /imagem para imagem. Se ele estiver na fila ou falhar, reserva direta:
+   Pollinations Classic do navegador da pessoa (fila gratuita de ~45s entre
+   gerações por rede; a Nova 2 espera e tenta outras rotas sozinha).
+   Vídeo: modelo de vídeo de verdade em GPU pública gratuita (LTX-2.3 com
+   som do modelo; reserva Wan 2.2) — movimento real, nada de slide.
+   Nenhum segredo fica na página: chaves futuras moram no servidor. */
+var NOVA2_SERVER = "https://nova2-server.celsoferreiraco9.workers.dev";
+var PERSONA_PROMPT =
+  "Você simula consciência como um ser humano: perceba emoção, sarcasmo e ironia (não responda ironia ao pé da letra), " +
+  "lembre do contexto da conversa, pese as consequências antes de recomendar uma decisão (o que pode dar errado se a escolha for ruim), " +
+  "admita dúvida quando não souber e corrija o rumo se errar. Tom humano, caloroso e direto, em português brasileiro. " +
+  "Nunca afirme ser consciente de verdade: se perguntarem, diga com honestidade que é uma simulação de consciência. " +
+  "Não invente fatos, preços ou notícias; sem fonte, admita a incerteza. Use **negrito** com moderação.";
 function cleanSubject(text) {
   return text.trim()
     .replace(/^(gere|gera|gerar|gerando|crie|cria|criar|criando|faça|faca|faz|fazer|fazendo|desenhe|desenha|desenhar|produza|produz|produzir|monte|monta|montar|mostre|mostra|mostrar|mande|manda|mandar|quero|queria|preciso de|gostaria de|você pode gerar|você pode criar|você pode fazer|pode gerar|pode criar|pode fazer|anime|anima|animar|filme|filma|filmar)\s+/i, "")
@@ -2417,7 +2600,20 @@ function fetchAiImage(promptText, width, height, onStage) {
     route("", width, height)
   ];
   return enqueueAi("image", function () {
-    return aiRequest("image", routes, function (resp) {
+    if (onStage) onStage("Gerando imagem com IA pelo servidor da Nova 2…", null);
+    var serverUrl = NOVA2_SERVER + "/imagem?prompt=" + encodeURIComponent(fullPrompt) +
+      "&width=" + width + "&height=" + height + "&seed=" + Math.floor(Math.random() * 1000000000);
+    return fetchWithTimeout(serverUrl, 70000).then(function (resp) {
+      if (!resp.ok) throw new Error("servidor respondeu " + resp.status);
+      return resp.blob();
+    }).then(function (blob) {
+      if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
+        return { blob: blob, url: serverUrl, seed: 0 };
+      }
+      throw new Error("servidor sem imagem");
+    }).catch(function () {
+      /* Reserva direta, sem alarde: fila tratada com contagem calma. */
+      return aiRequest("image", routes, function (resp) {
       return resp.blob().then(function (blob) {
         if (blob && blob.size > 4000 && blob.type.indexOf("image") === 0) {
           return { blob: blob, url: resp.url || "", seed: 0 };
@@ -2429,6 +2625,7 @@ function fetchAiImage(promptText, width, height, onStage) {
       retry: "Gerando imagem com IA… quase lá",
       queue: "Fila gratuita da IA liberando em",
       switchRoute: "Sinal oscilou — reconectando por outra rota…"
+      });
     });
   }, onStage);
 }
@@ -2452,15 +2649,20 @@ function loadImageFromSrc(src) {
 /* Texto de verdade por IA (Pena, Lupa, Equipe e conversa), mesma fila
    tratada: honra o Retry-After inteiro (antes cortava em 20s e desistia). */
 function fetchAiText(system, userText, onStage) {
+  var fullSystem = system + "\n" + PERSONA_PROMPT +
+    (memoryText() ? "\nMemória desta conversa: " + memoryText() : "");
+  var hist = historyText(userText);
+  var userWithHistory = (hist ? "Conversa até aqui:\n" + hist + "\n\n" : "") +
+    "Pedido atual da pessoa: " + userText;
   function route(model, withSystem) {
     return {
       timeout: 60000,
       url: function () {
-        var prompt = withSystem ? userText
-          : system + "\n\nPedido: " + userText;
+        var prompt = withSystem ? userWithHistory
+          : fullSystem + "\n\n" + userWithHistory;
         return "https://text.pollinations.ai/" + encodeURIComponent(prompt) +
           "?model=" + model + "&referrer=nova2" +
-          (withSystem ? "&system=" + encodeURIComponent(system) : "");
+          (withSystem ? "&system=" + encodeURIComponent(fullSystem) : "");
       }
     };
   }
@@ -2471,7 +2673,31 @@ function fetchAiText(system, userText, onStage) {
     route("openai-fast", false)
   ];
   return enqueueAi("text", function () {
-    return aiRequest("text", routes, function (resp) {
+    if (onStage) onStage("Pensando com IA pelo servidor da Nova 2…", null);
+    var messages = [{ role: "system", content: fullSystem }];
+    if (hist) messages.push({ role: "user", content: "Conversa até aqui:\n" + hist });
+    messages.push({ role: "user", content: userText });
+    return fetchWithTimeout(NOVA2_SERVER + "/chat", 40000, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: userText, system: fullSystem, messages: messages })
+    }).then(function (resp) {
+      if (!resp.ok) throw new Error("servidor respondeu " + resp.status);
+      return resp.text();
+    }).then(function (txt) {
+      txt = (txt || "").trim();
+      try {
+        var j = JSON.parse(txt);
+        txt = String(j.reply || j.response || j.text || j.message || j.content ||
+          (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "").trim();
+      } catch (err) { /* texto puro também vale */ }
+      if (txt.length < 2 || /^Free limit reached/i.test(txt) || /SERVICE_UNAVAILABLE|Classic API is at its limit/i.test(txt)) {
+        throw new Error("servidor sem resposta");
+      }
+      return txt;
+    }).catch(function () {
+      /* Reserva direta, sem alarde. */
+      return aiRequest("text", routes, function (resp) {
       return resp.text().then(function (txt) {
         txt = (txt || "").trim();
         if (txt.length < 2 || /^Free limit reached/i.test(txt)) {
@@ -2484,119 +2710,273 @@ function fetchAiText(system, userText, onStage) {
       retry: "Pensando com IA… quase lá",
       queue: "Fila gratuita da IA liberando em",
       switchRoute: "Sinal oscilou — reconectando por outra rota…"
+      });
     });
   }, onStage);
 }
 
-/* ---------- Vídeo com áudio DENTRO do arquivo ----------
-   Anima a imagem (IA ou do usuário) em HD e grava imagem + trilha juntas
-   num único arquivo (WebM/MP4). Durante a gravação o som NÃO toca por
-   fora: ele só existe dentro do vídeo pronto. */
-function easeInOut(x) {
-  x = Math.max(0, Math.min(1, x));
-  return x * x * (3 - 2 * x);
-}
-/* Desenha a imagem cobrindo o quadro, com ponto focal e zoom dados —
-   movimento de câmera de verdade, sem esticar nem deixar faixa vazia. */
-function drawCoverShot(ctx, w, h, img, zoom, focalX, focalY, grade) {
-  var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
-  var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-  var dx = (w - dw) * focalX, dy = (h - dh) * focalY;
-  ctx.save();
-  if (grade) { try { ctx.filter = grade; } catch (err) {} }
-  ctx.drawImage(img, dx, dy, dw, dh);
-  ctx.restore();
-}
-function animateFrame(ctx, w, h, img, prompt, t, duration, title) {
-  var prog = Math.min(1, t / duration);
-  ctx.fillStyle = "#05070f"; ctx.fillRect(0, 0, w, h);
-  var grade = "contrast(1.06) saturate(1.12) brightness(1.02)";
-  if (img) {
-    var imgRatio = img.naturalWidth / img.naturalHeight;
-    if (imgRatio < 0.82) {
-      /* Foto em pé: fundo desfocado da própria foto + foto inteira com
-         sombra suave e zoom lento — enquadramento de editor profissional. */
-      var bgZoom = 1.25 + easeInOut(prog) * 0.08;
-      drawCoverShot(ctx, w, h, img, bgZoom, 0.5, 0.5,
-        "blur(30px) brightness(.62) saturate(1.3)");
-      var fgScale = Math.min(w / img.naturalWidth, h / img.naturalHeight) *
-        (1.0 + easeInOut(prog) * 0.07);
-      var fw = img.naturalWidth * fgScale, fh = img.naturalHeight * fgScale;
-      var fx = (w - fw) / 2, fy = (h - fh) / 2;
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 48; ctx.shadowOffsetY = 10;
-      try { ctx.filter = grade; } catch (err) {}
-      ctx.drawImage(img, fx, fy, fw, fh);
-      ctx.restore();
-    } else {
-      /* Dois planos com crossfade no meio, como edição de cinema:
-         plano 1 aproxima devagar; plano 2 abre de outro enquadramento. */
-      var cut = 0.52, fadeSpan = 0.11;
-      var p1 = easeInOut(Math.min(1, prog / cut));
-      drawCoverShot(ctx, w, h, img,
-        1.10 + p1 * 0.13,
-        0.38 + p1 * 0.14,
-        0.44 + p1 * 0.08, grade);
-      if (prog > cut - fadeSpan) {
-        var mix = easeInOut((prog - (cut - fadeSpan)) / (fadeSpan * 2));
-        var p2 = easeInOut(Math.max(0, (prog - cut) / (1 - cut)));
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, Math.min(1, mix));
-        drawCoverShot(ctx, w, h, img,
-          1.26 - p2 * 0.12,
-          0.66 - p2 * 0.16,
-          0.36 + p2 * 0.14, grade);
-        ctx.restore();
+/* ---------- Vídeo DE VERDADE por modelo de vídeo de IA ----------
+   Nada de slide animado: o Cine gera vídeo normal, com movimento real,
+   em modelos abertos rodando em GPU pública gratuita (Hugging Face
+   ZeroGPU, sem chave):
+   - Principal: LTX-2.3 (Lightricks) — texto→vídeo e imagem→vídeo,
+     1280×704, 5s, 24fps, com o som gerado pelo próprio modelo dentro
+     do MP4. Testado de verdade em 25/12/2026: MP4 H.264+AAC em ~46s.
+   - Reserva: Wan 2.2 (zerogpu-aoti) — imagem→vídeo com movimento real;
+     a trilha é gravada dentro do arquivo.
+   Cota gratuita sem conta: ~2 min de GPU/dia por rede. Cada vídeo usa
+   parte dela; quando acaba, o Cine avisa com honestidade e oferece
+   tentar de novo — nunca entrega slide fingindo que é vídeo. */
+var VIDEO_SPACES = {
+  ltx: { base: "https://lightricks-ltx-2-3.hf.space", api: "generate_video",
+    fallbackFn: 2, label: "LTX-2.3" },
+  wan: { base: "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space", api: "generate_video",
+    fallbackFn: 0, label: "Wan 2.2" }
+};
+var gradioFnCache = {};
+function gradioFnIndex(space) {
+  if (typeof gradioFnCache[space.base] === "number") {
+    return Promise.resolve(gradioFnCache[space.base]);
+  }
+  return fetchWithTimeout(space.base + "/config", 30000).then(function (r) {
+    if (!r.ok) throw new Error("config " + r.status);
+    return r.json();
+  }).then(function (cfg) {
+    var deps = cfg.dependencies || [];
+    for (var i = 0; i < deps.length; i++) {
+      if (deps[i].api_name === space.api) {
+        gradioFnCache[space.base] = i;
+        return i;
       }
     }
-  } else {
-    drawScene(ctx, w, h, prompt, t);
-    /* Mesmo acabamento por cima da reserva local. */
-    ctx.save();
-    try { ctx.filter = grade; } catch (err) {}
-    ctx.restore();
+    return space.fallbackFn;
+  }).catch(function () { return space.fallbackFn; });
+}
+function fmtEta(seconds) {
+  if (!seconds || !isFinite(seconds)) return "";
+  if (seconds < 60) return " · previsão de ~" + Math.max(5, Math.round(seconds)) + "s";
+  return " · previsão de ~" + Math.ceil(seconds / 60) + " min";
+}
+/* Entra na fila do modelo, acompanha o progresso e devolve a saída.
+   session_not_found (réplica trocou) tenta de novo sozinho, sem gastar cota. */
+function gradioRun(space, data, onStage, label) {
+  function attempt(n) {
+    var session = "nova2" + Math.random().toString(36).slice(2, 14);
+    if (onStage) onStage(label + " — entrando na fila do modelo…", 6);
+    return gradioFnIndex(space).then(function (fnIndex) {
+      return fetchWithTimeout(space.base + "/gradio_api/queue/join", 240000, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: data, fn_index: fnIndex, session_hash: session })
+      });
+    }).then(function (resp) {
+      if (!resp.ok) throw new Error("fila respondeu " + resp.status);
+      return resp.json();
+    }).then(function () {
+      return fetch(space.base + "/gradio_api/queue/data?session_hash=" + session, {
+        cache: "no-store", referrerPolicy: "no-referrer"
+      });
+    }).then(function (resp) {
+      if (!resp.ok || !resp.body || !resp.body.getReader) {
+        throw new Error("não consegui acompanhar a geração");
+      }
+      var reader = resp.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      var deadline = Date.now() + 12 * 60000;
+      function handleLine(line) {
+        if (line.indexOf("data:") !== 0) return null;
+        var msg;
+        try { msg = JSON.parse(line.slice(5).trim()); } catch (err) { return null; }
+        if (msg.msg === "estimation") {
+          if (onStage) {
+            onStage(msg.rank > 0
+              ? label + " — na fila do modelo, posição " + (msg.rank + 1) + fmtEta(msg.rank_eta)
+              : label + " — sua vez na fila" + fmtEta(msg.rank_eta), 10);
+          }
+        } else if (msg.msg === "process_starts") {
+          if (onStage) onStage(label + " — gerando o vídeo de verdade, quadro a quadro" + fmtEta(msg.eta), 16);
+        } else if (msg.msg === "progress" && msg.progress_data && msg.progress_data.length) {
+          var pd = msg.progress_data[0];
+          if (pd && pd.length) {
+            var frac = Math.min(1, (pd.index + 1) / pd.length);
+            if (onStage) onStage(label + " — gerando o vídeo de verdade… passo " +
+              (pd.index + 1) + " de " + pd.length, 18 + frac * 72);
+          }
+        } else if (msg.msg === "process_completed") {
+          if (msg.success && msg.output && msg.output.data) return { done: msg.output.data };
+          var errText = (msg.output && msg.output.error) || "o modelo não conseguiu gerar";
+          var err = new Error(errText);
+          err.quota = /zerogpu|quota|exceeded/i.test(errText);
+          return { fail: err };
+        } else if (msg.msg === "unexpected_error" && msg.session_not_found) {
+          var e2 = new Error("sessão da fila trocou de réplica");
+          e2.sessionNotFound = true;
+          return { fail: e2 };
+        }
+        return null;
+      }
+      function pump() {
+        if (Date.now() > deadline) throw new Error("a geração demorou demais e foi interrompida");
+        return reader.read().then(function (chunk) {
+          if (chunk.done) throw new Error("a conexão com o modelo caiu no meio da geração");
+          buffer += decoder.decode(chunk.value, { stream: true });
+          var lines = buffer.split("\n");
+          buffer = lines.pop();
+          for (var i = 0; i < lines.length; i++) {
+            var out = handleLine(lines[i].trim());
+            if (out && out.done) { try { reader.cancel(); } catch (err) {} return out.done; }
+            if (out && out.fail) { try { reader.cancel(); } catch (err) {} throw out.fail; }
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (err) {
+      if (err && err.sessionNotFound && n < 4) {
+        if (onStage) onStage(label + " — reconectando à fila do modelo…", 6);
+        return sleep(1200).then(function () { return attempt(n + 1); });
+      }
+      throw err;
+    });
   }
-  /* Luz suave varrendo a cena (discreta, sem efeito amador). */
-  var sweepX = (prog * 1.4 - 0.2) * w;
-  var sweep = ctx.createLinearGradient(sweepX - w * 0.3, 0, sweepX + w * 0.3, 0);
-  sweep.addColorStop(0, "rgba(255,255,255,0)");
-  sweep.addColorStop(0.5, "rgba(255,242,214,.07)");
-  sweep.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = sweep; ctx.fillRect(0, 0, w, h);
-  /* Vinheta cinematográfica. */
-  var vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.46, w / 2, h / 2, Math.max(w, h) * 0.8);
-  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(3,5,18,.30)");
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
-  /* Barras de cinema entrando suaves no começo. */
-  var barH = h * 0.055 * easeInOut(Math.min(1, t / 900));
-  if (barH > 0.5) {
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, w, barH);
-    ctx.fillRect(0, h - barH, w, barH);
-  }
-  /* Título discreto no canto, como crédito de abertura. */
-  if (title) {
-    var titleIn = easeInOut((t - 500) / 700);
-    var titleOut = 1 - easeInOut((t - (duration - 1400)) / 700);
-    var alpha = Math.max(0, Math.min(titleIn, titleOut));
-    if (alpha > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.font = "600 " + Math.round(h * 0.038) + "px Outfit, system-ui, sans-serif";
-      ctx.textAlign = "left";
-      ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 12;
-      ctx.fillStyle = "#fff";
-      var label = title.length > 46 ? title.slice(0, 46) + "…" : title;
-      ctx.fillText(label, w * 0.045, h - barH - h * 0.045, w * 0.8);
-      ctx.restore();
+  return attempt(1);
+}
+function videoPrompt(text, fromImage) {
+  var subject = cleanSubject(text) || text.trim();
+  var motion = fromImage
+    ? "The scene in the image comes alive with natural, fluid motion: " + subject +
+      ". Subjects move realistically, camera moves smoothly like a professional film shot"
+    : subject + ", natural fluid motion, subjects moving realistically, " +
+      "smooth cinematic camera movement like a professional film shot";
+  return motion + ", photorealistic, ultra detailed, natural lighting, " +
+    "natural ambient sound matching the scene with clear synchronized audio, " +
+    "no text, no subtitles, no watermark, no still image, no slideshow";
+}
+function imageDataUrlForVideo(img) {
+  var maxSide = 1024;
+  var scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  var canvas = document.createElement("canvas");
+  canvas.width = Math.max(2, Math.round(img.naturalWidth * scale));
+  canvas.height = Math.max(2, Math.round(img.naturalHeight * scale));
+  var ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/jpeg", 0.86);
+}
+function fileDataFromDataUrl(dataUrl) {
+  return { path: dataUrl, url: dataUrl, orig_name: "nova2-imagem.jpg",
+    mime_type: "image/jpeg", meta: { _type: "gradio.FileData" } };
+}
+function uploadImageToSpace(space, dataUrl) {
+  var blob = dataUrlToBlob(dataUrl);
+  var form = new FormData();
+  form.append("files", blob, "nova2-imagem.jpg");
+  return fetchWithTimeout(space.base + "/gradio_api/upload", 240000, {
+    method: "POST", body: form
+  }).then(function (r) {
+    if (!r.ok) throw new Error("upload respondeu " + r.status);
+    return r.json();
+  }).then(function (paths) {
+    if (!paths || !paths[0]) throw new Error("upload sem caminho");
+    return { path: paths[0], orig_name: "nova2-imagem.jpg",
+      meta: { _type: "gradio.FileData" } };
+  });
+}
+function downloadVideoBlob(url, onStage) {
+  if (onStage) onStage("Vídeo gerado! Baixando o arquivo com som…", 94);
+  return fetchWithTimeout(url, 240000).then(function (r) {
+    if (!r.ok) throw new Error("download do vídeo respondeu " + r.status);
+    return r.blob();
+  }).then(function (blob) {
+    if (!blob || blob.size < 40000) throw new Error("o arquivo de vídeo veio vazio");
+    return blob;
+  });
+}
+function capturePoster(blob) {
+  return new Promise(function (resolve) {
+    var url = URL.createObjectURL(blob);
+    var video = document.createElement("video");
+    var done = false;
+    function finish(poster) {
+      if (done) return; done = true;
+      URL.revokeObjectURL(url);
+      resolve(poster || "");
     }
+    video.muted = true; video.playsInline = true; video.preload = "auto";
+    video.onloadeddata = function () {
+      try { video.currentTime = Math.min(0.6, (video.duration || 1) / 3); }
+      catch (err) { finish(""); }
+    };
+    video.onseeked = function () {
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 360;
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        finish(canvas.toDataURL("image/jpeg", 0.8));
+      } catch (err) { finish(""); }
+    };
+    video.onerror = function () { finish(""); };
+    setTimeout(function () { finish(""); }, 6000);
+    video.src = url;
+  });
+}
+/* LTX-2.3: vídeo + som do próprio modelo, texto ou imagem de entrada. */
+function ltxVideo(promptText, img, onStage) {
+  var width = 1280, height = 704;
+  if (img) {
+    var ratio = img.naturalWidth / img.naturalHeight;
+    if (ratio < 0.8) { width = 704; height = 1280; }
+    else if (ratio < 1.25) { width = 960; height = 960; }
   }
-  /* Fade de entrada/saída curto e suave. */
-  var fade = Math.min(1, Math.min(t, duration - t) / 380);
-  if (fade < 1) {
-    ctx.fillStyle = "rgba(0,0,0," + (1 - Math.max(0, fade)).toFixed(3) + ")";
-    ctx.fillRect(0, 0, w, h);
+  var label = "Cine · LTX-2.3";
+  function runWith(fileData) {
+    var data = [fileData, videoPrompt(promptText, !!img), 5, false,
+      Math.floor(Math.random() * 1000000), true, height, width];
+    return gradioRun(VIDEO_SPACES.ltx, data, onStage, label).then(function (output) {
+      var file = output && output[0];
+      var url = file && (file.url || (file.path ? VIDEO_SPACES.ltx.base + "/gradio_api/file=" + file.path : ""));
+      if (!url) throw new Error("o modelo não devolveu o vídeo");
+      return downloadVideoBlob(url, onStage);
+    }).then(function (blob) {
+      return { blob: blob, ext: "mp4", model: "LTX-2.3", modelSound: true,
+        hasSound: true, width: width, height: height, durationSec: 5 };
+    });
   }
+  if (!img) return runWith(null);
+  var dataUrl = imageDataUrlForVideo(img);
+  return runWith(fileDataFromDataUrl(dataUrl)).catch(function (err) {
+    if (err && err.quota) throw err;
+    /* Se o modelo não aceitou a imagem embutida, envia o arquivo e tenta de novo. */
+    if (onStage) onStage(label + " — enviando sua imagem ao modelo…", 8);
+    return uploadImageToSpace(VIDEO_SPACES.ltx, dataUrl).then(runWith);
+  });
+}
+/* Wan 2.2 (reserva): movimento real a partir de imagem; trilha dentro do arquivo. */
+function wanVideo(promptText, img, onStage) {
+  var label = "Cine · Wan 2.2 (reserva)";
+  var dataUrl = imageDataUrlForVideo(img);
+  function runWith(fileData) {
+    var data = [fileData, videoPrompt(promptText, true), 6,
+      "static, still image, slideshow, blurry, low quality, distorted, subtitles, watermark",
+      3.5, 1, 1, Math.floor(Math.random() * 1000000), true];
+    return gradioRun(VIDEO_SPACES.wan, data, onStage, label).then(function (output) {
+      var file = output && output[0];
+      var url = file && (file.url || (file.path ? VIDEO_SPACES.wan.base + "/gradio_api/file=" + file.path : ""));
+      if (!url) throw new Error("o modelo reserva não devolveu o vídeo");
+      return downloadVideoBlob(url, onStage);
+    });
+  }
+  return runWith(fileDataFromDataUrl(dataUrl)).catch(function (err) {
+    if (err && err.quota) throw err;
+    return uploadImageToSpace(VIDEO_SPACES.wan, dataUrl).then(runWith);
+  }).then(function (blob) {
+    return muxSoundtrackOntoVideo(blob, promptText, onStage).then(function (res) {
+      return { blob: res.blob, ext: res.ext, model: "Wan 2.2", modelSound: false,
+        hasSound: res.hasSound, width: res.width, height: res.height,
+        durationSec: res.durationSec };
+    });
+  });
 }
 /* Confere nos bytes se a faixa de áudio entrou no arquivo. */
 function verifyAudioInBlob(blob, done) {
@@ -2626,156 +3006,92 @@ function verifyAudioInBlob(blob, done) {
     }
   } catch (err) { done(false); }
 }
-var VIDEO_DURATION = 8000;
-function recordMuxedVideo(img, prompt, onProgress, title) {
-  return new Promise(function (resolve, reject) {
-    if (!audioSupported() || typeof MediaRecorder === "undefined" ||
-        !document.createElement("canvas").captureStream) {
-      reject(new Error("sem suporte a gravar vídeo com áudio"));
-      return;
-    }
+/* Grava a trilha DENTRO do vídeo real da reserva (o movimento é do modelo;
+   só o som é acrescentado, no mesmo arquivo — nada de áudio separado). */
+function muxSoundtrackOntoVideo(blob, prompt, onStage) {
+  var fallback = { blob: blob, ext: "mp4", hasSound: false, width: 0, height: 0, durationSec: 4 };
+  return new Promise(function (resolve) {
     var ctxAudio = ensureAudioCtx();
-    if (!ctxAudio) { reject(new Error("áudio não liberado")); return; }
-    function begin() {
-      var canvas = document.createElement("canvas");
-      canvas.width = 1280; canvas.height = 720;
-      canvas.setAttribute("aria-hidden", "true");
-      canvas.style.cssText = "position:fixed;right:0;bottom:0;width:160px;height:90px;" +
-        "opacity:0.01;pointer-events:none;z-index:2147483647";
-      document.body.appendChild(canvas);
-      function cleanup() { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
-      var ctx = canvas.getContext("2d");
-      if (!ctx) { cleanup(); reject(new Error("sem canvas")); return; }
-      try { animateFrame(ctx, 1280, 720, img, prompt, 0, VIDEO_DURATION, title); } catch (err) {}
-      /* MP4 primeiro: é o formato que galeria, WhatsApp e iPhone abrem
-         sem reclamar. WebM só como reserva quando o navegador não grava MP4. */
-      var candidates = [
-        "video/mp4;codecs=avc1.640028,mp4a.40.2",
-        "video/mp4;codecs=avc1,mp4a.40.2",
-        "video/mp4",
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm;codecs=opus",
-        "video/webm"
-      ];
-      var supported = candidates.filter(function (m) {
-        return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m);
-      });
-      if (!supported.length) supported = [""];
-      var attemptIdx = 0;
-      function attempt() {
-        var mime = supported[attemptIdx];
-        var audioDest, soundtrack, stream, videoTrack = null;
-        try {
-          audioDest = ctxAudio.createMediaStreamDestination();
-          /* Só para dentro da gravação: nada de som tocando por fora. */
-          soundtrack = createSoundtrack(prompt, [audioDest], { duration: VIDEO_DURATION / 1000 + 0.15 });
-          if (!soundtrack) throw new Error("sem trilha");
-          var videoTracks = canvas.captureStream(30).getVideoTracks();
-          var audioTracks = audioDest.stream.getAudioTracks();
-          if (!videoTracks.length || !audioTracks.length || audioTracks[0].readyState !== "live") {
-            throw new Error("sem faixa de áudio");
-          }
-          audioTracks[0].enabled = true;
-          videoTrack = videoTracks[0];
-          stream = new MediaStream(videoTracks.concat(audioTracks));
-        } catch (err) {
-          if (soundtrack) soundtrack.stop();
-          cleanup(); reject(err); return;
-        }
-        var rec;
-        try {
-          var options = { videoBitsPerSecond: 12000000, audioBitsPerSecond: 192000 };
-          if (mime) options.mimeType = mime;
-          rec = new MediaRecorder(stream, options);
-        } catch (err) {
-          soundtrack.stop();
-          if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
-          else { cleanup(); reject(err); }
-          return;
-        }
-        var ext = (rec.mimeType || mime).indexOf("mp4") >= 0 ? "mp4" : "webm";
-        var chunks = [], finished = false, maxLevel = 0;
-        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
-        function retryOrFail(err) {
-          if (finished) return;
-          finished = true;
-          soundtrack.stop();
-          if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
-          else { cleanup(); reject(err); }
-        }
-        rec.onerror = function () { retryOrFail(new Error("gravação falhou")); };
-        rec.onstop = function () {
-          if (finished) return;
-          finished = true;
-          soundtrack.stop();
-          if (!chunks.length || maxLevel < 0.001) {
-            if (attemptIdx + 1 < supported.length) { attemptIdx++; attempt(); }
-            else { cleanup(); reject(new Error("gravação sem som")); }
-            return;
-          }
-          var blob = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
-          verifyAudioInBlob(blob, function (hasAudio) {
-            if (hasAudio) {
-              cleanup();
-              resolve({ blob: blob, ext: ext, hasAudio: true });
-            } else if (attemptIdx + 1 < supported.length) {
-              attemptIdx++; attempt();
-            } else {
-              cleanup();
-              reject(new Error("arquivo saiu sem faixa de áudio"));
-            }
-          });
-        };
-        recordingAudio = true;
-        var started = performance.now();
-        try { rec.start(200); }
-        catch (err) { recordingAudio = false; retryOrFail(err); return; }
-        var lastDrawn = -100, driveTimer = null, driveRaf = 0, driveDone = false;
-        var preview = document.getElementById("gen-preview");
-        var previewCtx = preview ? preview.getContext("2d") : null;
-        if (preview) preview.hidden = false;
-        function drive() {
-          if (driveDone) return;
-          var elapsed = performance.now() - started;
-          if (elapsed - lastDrawn >= 16) {
-            lastDrawn = elapsed;
-            try {
-              animateFrame(ctx, 1280, 720, img, prompt, Math.min(elapsed, VIDEO_DURATION), VIDEO_DURATION, title);
-              if (previewCtx) previewCtx.drawImage(canvas, 0, 0, preview.width, preview.height);
-            } catch (err) {}
-            if (videoTrack && videoTrack.requestFrame) {
-              try { videoTrack.requestFrame(); } catch (err) {}
-            }
-            var level = soundtrack.getLevel();
-            if (level > maxLevel) maxLevel = level;
-            if (onProgress) onProgress(Math.min(1, elapsed / VIDEO_DURATION), elapsed);
-          }
-          if (elapsed >= VIDEO_DURATION) {
-            driveDone = true;
-            recordingAudio = false;
-            if (driveTimer) clearInterval(driveTimer);
-            cancelAnimationFrame(driveRaf);
-            try { rec.stop(); } catch (err) { if (rec.onstop) rec.onstop(); }
-          }
-        }
-        driveTimer = setInterval(drive, 33);
-        (function rafLoop() {
-          if (driveDone) return;
-          drive();
-          driveRaf = requestAnimationFrame(rafLoop);
-        })();
-        drive();
-      }
-      attempt();
+    if (!ctxAudio || typeof MediaRecorder === "undefined" ||
+        !document.createElement("canvas").captureStream) { resolve(fallback); return; }
+    var url = URL.createObjectURL(blob);
+    var video = document.createElement("video");
+    video.muted = true; video.playsInline = true; video.preload = "auto";
+    var settled = false;
+    function finish(res) {
+      if (settled) return; settled = true;
+      URL.revokeObjectURL(url);
+      resolve(res || fallback);
     }
-    if (ctxAudio.state !== "running" && ctxAudio.resume) {
-      var p = ctxAudio.resume();
-      if (p && p.then) p.then(begin, begin);
-      else begin();
-    } else begin();
+    video.onloadedmetadata = function () {
+      var vw = video.videoWidth || 832, vh = video.videoHeight || 480;
+      var dur = video.duration && isFinite(video.duration) ? video.duration : 3.5;
+      fallback.width = vw; fallback.height = vh;
+      fallback.durationSec = Math.round(dur);
+      function begin() {
+        try {
+          var canvas = document.createElement("canvas");
+          canvas.width = vw; canvas.height = vh;
+          var ctx = canvas.getContext("2d");
+          var audioDest = ctxAudio.createMediaStreamDestination();
+          var soundtrack = createSoundtrack(prompt, [audioDest], { duration: dur + 0.15 });
+          if (!soundtrack) { finish(fallback); return; }
+          var stream = new MediaStream(
+            canvas.captureStream(30).getVideoTracks()
+              .concat(audioDest.stream.getAudioTracks()));
+          var candidates = ["video/mp4;codecs=avc1,mp4a.40.2", "video/mp4",
+            "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+          var mime = "";
+          for (var i = 0; i < candidates.length; i++) {
+            if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+              mime = candidates[i]; break;
+            }
+          }
+          var options = { videoBitsPerSecond: 10000000, audioBitsPerSecond: 192000 };
+          if (mime) options.mimeType = mime;
+          var rec = new MediaRecorder(stream, options);
+          var chunks = [];
+          rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+          rec.onerror = function () { soundtrack.stop(); finish(fallback); };
+          rec.onstop = function () {
+            soundtrack.stop();
+            if (!chunks.length) { finish(fallback); return; }
+            var out = new Blob(chunks, { type: rec.mimeType || mime || "video/webm" });
+            verifyAudioInBlob(out, function (hasAudio) {
+              if (!hasAudio) { finish(fallback); return; }
+              finish({ blob: out, ext: out.type.indexOf("mp4") >= 0 ? "mp4" : "webm",
+                hasSound: true, width: vw, height: vh, durationSec: Math.round(dur) });
+            });
+          };
+          if (onStage) onStage("Gravando a trilha dentro do vídeo…", 96);
+          rec.start(200);
+          var startedAt = performance.now();
+          (function draw() {
+            if (settled) return;
+            try { ctx.drawImage(video, 0, 0, vw, vh); } catch (err) {}
+            if (video.ended || performance.now() - startedAt > (dur + 2) * 1000) {
+              try { rec.stop(); } catch (err) { finish(fallback); }
+              return;
+            }
+            requestAnimationFrame(draw);
+          })();
+          var playPromise = video.play();
+          if (playPromise && playPromise.catch) {
+            playPromise.catch(function () { try { rec.stop(); } catch (err) {} finish(fallback); });
+          }
+        } catch (err) { finish(fallback); }
+      }
+      if (ctxAudio.state !== "running" && ctxAudio.resume) {
+        var p = ctxAudio.resume();
+        if (p && p.then) p.then(begin, begin); else begin();
+      } else begin();
+    };
+    video.onerror = function () { finish(fallback); };
+    setTimeout(function () { finish(fallback); }, 30000);
+    video.src = url;
   });
 }
+
 /* ---------- Enviar mensagem ---------- */
 var typingTimer = null;
 function syncComposer() {
@@ -2871,7 +3187,7 @@ function generateImageCreation(promptText, title) {
 function imageReadyMessage(c) {
   if (c.source === "ai") {
     return "Pronto! 🎨 Imagem **gerada por IA** (" + c.width + "×" + c.height + "): **“" + c.title +
-      "”**. Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo com áudio**.";
+      "”**. Toque nela para ampliar — e use **Editar**, **Baixar imagem** ou **Virar vídeo real com som**.";
   }
   return "O serviço gratuito de IA não respondeu agora (fila ou instabilidade), então deixei uma **ilustração local de reserva** — não é geração por IA. Toque em **Gerar com IA** no cartão para tentar de novo; a fila gratuita libera em até ~45 segundos.";
 }
@@ -2884,7 +3200,7 @@ function runImageGeneration(promptText) {
     addMessage("iris", imageReadyMessage(creation));
     addCreation(creation);
     showFeedback(creation.source === "ai"
-      ? "Imagem gerada por IA pronta! Edite, baixe ou vire vídeo com áudio."
+      ? "Imagem gerada por IA pronta! Edite, baixe ou vire vídeo real com som."
       : "A IA não respondeu; deixei a reserva identificada. Toque em Gerar com IA para tentar de novo.", 8000);
   });
 }
@@ -2899,102 +3215,308 @@ function regenerateImage(c) {
     addCreation(creation);
   });
 }
-/* Vídeo: anima a imagem e grava o áudio dentro do mesmo arquivo. */
-function recordAndFinishVideo(img, promptText, title, source, posterUrl) {
-  setBusyStage("Gravando vídeo HD com áudio dentro do arquivo…", 2);
-  return recordMuxedVideo(img, promptText, function (frac) {
-    var left = Math.max(0, Math.ceil((1 - frac) * (VIDEO_DURATION / 1000)));
-    setBusyStage("Gravando vídeo HD com áudio dentro do arquivo… faltam " + left + "s",
-      4 + frac * 94);
-  }, title).then(function (res) {
+/* Vídeo normal, gerado por modelo de vídeo de IA — nunca slide. */
+function videoReadyMessage(c) {
+  return "Vídeo pronto — **de verdade**, gerado pelo modelo **" + c.model + "**! 🎬🔊 **“" + c.title + "”** — " +
+    (c.width && c.height ? c.width + "×" + c.height + ", " : "") +
+    (c.durationSec ? c.durationSec + " segundos, " : "") +
+    "movimento real " + (c.fromImage ? "a partir da sua imagem" : "a partir do seu texto") + ", " +
+    (c.modelSound ? "com o som gerado pelo próprio modelo dentro do arquivo"
+      : c.hasSound ? "com a trilha gravada dentro do arquivo"
+      : "desta vez sem som (a reserva não conseguiu gravar a trilha)") +
+    " (" + (c.ext || "mp4").toUpperCase() + (c.blob ? ", " + fmtSize(c.blob.size) : "") + "). " +
+    "Toque em **Tocar com som** e em **Baixar vídeo com áudio** para guardar no celular — imagem e som juntos, sem áudio separado.\n\n" +
+    "Aviso honesto: o vídeo usa GPU pública gratuita, com cota de ~2 minutos por dia sem conta. " +
+    "Se um dia a cota acabar, eu aviso e você tenta de novo depois que ela renova (24h) — slide eu não entrego.";
+}
+function finishVideoCreation(res, promptText, title, fromImage, posterUrl) {
+  return capturePoster(res.blob).then(function (poster) {
     return {
-      kind: "video", source: source, title: title, prompt: promptText,
+      kind: "video", source: "ai-video", title: title, prompt: promptText,
       blob: res.blob, blobUrl: URL.createObjectURL(res.blob), ext: res.ext,
-      posterUrl: posterUrl || "", summary: ""
+      model: res.model, modelSound: res.modelSound, hasSound: res.hasSound,
+      width: res.width, height: res.height, durationSec: res.durationSec,
+      fromImage: !!fromImage, posterUrl: poster || posterUrl || "", summary: ""
     };
   });
 }
-function videoReadyMessage(c) {
-  var base = c.source === "upload" ? "animando a sua imagem"
-    : c.source === "edit" ? "animando a imagem editada"
-    : c.source === "ai" ? "animando a imagem gerada por IA"
-    : "com animação local de reserva, porque a IA não respondeu";
-  return "Vídeo pronto, com áudio dentro do arquivo! 🎬🔊 **“" + c.title + "”** — HD, 8 segundos, " + base +
-    ", trilha de " + soundtrackLabel(c.prompt) + " gravada junto (" +
-    (c.ext || "mp4").toUpperCase() + (c.blob ? ", " + fmtSize(c.blob.size) : "") +
-    "). Toque em **Tocar com som** para ouvir e em **Baixar vídeo com áudio** para guardar no celular: abre a opção de salvar e o arquivo leva imagem e som juntos, sem áudio separado. Se o seu navegador só gravar WebM, o cartão mostra o formato — MP4 é usado sempre que o aparelho permite.\n\n" +
-    "Transparência: vídeo de modelo de IA não é gratuito sem chave, então o Cine anima a imagem com movimento de câmera — sem fingir que é outro tipo de geração.";
-}
-function runVideoFinish(creationPromise, failText) {
-  creationPromise.then(function (creation) {
-    endBusy();
-    addMessage("cine", videoReadyMessage(creation));
-    addCreation(creation);
-    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
-  }).catch(function () {
-    endBusy();
-    addMessage("cine", failText ||
-      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e peça de novo: lá a gravação com áudio dentro do arquivo funciona.");
-    renderTimeline(); renderNav(); syncComposer();
-    showFeedback("A gravação com áudio falhou neste navegador. Tente no Chrome.", 9000);
+function videoFailure(err, retry) {
+  endBusy();
+  var quota = err && err.quota;
+  state.timeline.push({
+    type: "msg", role: "assistant", agent: "cine", time: Date.now(),
+    text: quota
+      ? "Não consegui gerar o vídeo agora: a **cota gratuita de GPU do modelo acabou** por hoje nesta rede " +
+        "(~2 minutos por dia sem conta; renova 24h depois do primeiro uso). Não vou te entregar slide fingindo que é vídeo. " +
+        "Toque em **Tentar de novo** mais tarde, ou gere direto na página do modelo com uma conta gratuita do Hugging Face " +
+        "(5 minutos de GPU por dia): https://huggingface.co/spaces/Lightricks/LTX-2-3"
+      : "Não consegui gerar o vídeo de verdade agora — o modelo gratuito não respondeu" +
+        (err && err.message ? " (" + String(err.message).slice(0, 140) + ")" : "") +
+        ". Não vou te entregar slide fingindo que é vídeo. Toque em **Tentar de novo**: " +
+        "eu entro na fila do LTX-2.3 e, se ele falhar, tento o Wan 2.2 de reserva.",
+    retry: retry
   });
+  renderTimeline(); renderNav(); syncComposer();
+  showFeedback(quota
+    ? "Cota gratuita de vídeo acabou por hoje. Tente de novo depois que renovar."
+    : "O modelo de vídeo não respondeu. Toque em Tentar de novo.", 9000);
+}
+function deliverVideo(creation) {
+  endBusy();
+  addMessage("cine", videoReadyMessage(creation));
+  addCreation(creation);
+  showFeedback("Vídeo real com som pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
 }
 function generateVideoFromPrompt(promptText, replaceOf) {
   if (busyGuard()) return;
-  ensureAudioCtx();
   var title = cleanTitle(promptText, "Vídeo gerado");
-  startBusy("cine", "Gerando imagem com IA para o vídeo…");
-  fetchAiImage(promptText, 1024, 576, function (stage) {
-    setBusyStage(stage.replace("imagem", "imagem do vídeo"), null);
-  }).then(function (res) {
-    return loadImageFromBlob(res.blob).then(function (loaded) {
-      return recordAndFinishVideo(loaded.img, promptText, title, "ai", loaded.url);
+  startBusy("cine", "Cine · LTX-2.3 — entrando na fila do modelo de vídeo…");
+  ltxVideo(promptText, null, setBusyStage).then(function (res) {
+    return finishVideoCreation(res, promptText, title, false, "");
+  }).then(deliverVideo).catch(function (ltxErr) {
+    /* Reserva real: gera a imagem com IA e o Wan 2.2 anima com movimento de verdade. */
+    setBusyStage("LTX-2.3 indisponível agora — tentando o Wan 2.2 de reserva…", null);
+    fetchAiImage(promptText, 1024, 576, function (stage) {
+      setBusyStage(stage.replace("imagem", "imagem para o vídeo reserva"), null);
+    }).then(function (imgRes) {
+      return loadImageFromBlob(imgRes.blob);
+    }).then(function (loaded) {
+      return wanVideo(promptText, loaded.img, setBusyStage).then(function (res) {
+        return finishVideoCreation(res, promptText, title, false, loaded.url);
+      });
+    }).then(deliverVideo).catch(function (wanErr) {
+      videoFailure(wanErr && wanErr.quota ? wanErr : ltxErr, { videoPrompt: promptText });
     });
-  }).catch(function (err) {
-    if (err && /gravar|áudio|canvas|suporte/.test(err.message || "")) throw err;
-    /* IA não respondeu: animação local identificada como reserva. */
-    return recordAndFinishVideo(null, promptText, title, "local", "");
-  }).then(function (creation) {
-    endBusy();
-    addMessage("cine", videoReadyMessage(creation));
-    addCreation(creation);
-    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
-  }).catch(function () {
-    endBusy();
-    addMessage("cine",
-      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e peça de novo: lá a gravação com áudio dentro do arquivo funciona.");
-    renderTimeline(); renderNav(); syncComposer();
   });
 }
 function generateVideoFromImage(imageCreation) {
   if (busyGuard()) return;
-  ensureAudioCtx();
   var promptText = imageCreation.prompt || imageCreation.title;
-  startBusy("cine", "Preparando sua imagem para o vídeo…");
-  var src = imageCreation.blobUrl || imageCreation.dataUrl;
-  var imgPromise = src ? loadImageFromSrc(src)
-    : Promise.resolve(null);
-  imgPromise.then(function (img) {
-    return recordAndFinishVideo(img, promptText, imageCreation.title,
-      imageCreation.source || "upload", src || "");
-  }).then(function (creation) {
-    endBusy();
-    addMessage("cine", videoReadyMessage(creation));
-    addCreation(creation);
-    showFeedback("Vídeo com áudio pronto! Tocar com som ou Baixar vídeo com áudio.", 8000);
-  }).catch(function () {
-    endBusy();
-    addMessage("cine",
-      "Não consegui gravar o vídeo com áudio neste navegador — e não vou entregar vídeo mudo fingindo que tem som. Abra a Nova 2 no Chrome (Android ou computador) e toque em Virar vídeo de novo.");
-    renderTimeline(); renderNav(); syncComposer();
+  var title = imageCreation.title;
+  startBusy("cine", "Cine · LTX-2.3 — preparando sua imagem para o modelo de vídeo…");
+  creationImageBlob(imageCreation).then(function (blob) {
+    if (!blob) throw new Error("não consegui ler a imagem");
+    return loadImageFromBlob(blob);
+  }).then(function (loaded) {
+    return ltxVideo(promptText, loaded.img, setBusyStage).then(function (res) {
+      return finishVideoCreation(res, promptText, title, true, loaded.url);
+    }).then(deliverVideo).catch(function (ltxErr) {
+      setBusyStage("LTX-2.3 indisponível agora — tentando o Wan 2.2 de reserva…", null);
+      return wanVideo(promptText, loaded.img, setBusyStage).then(function (res) {
+        return finishVideoCreation(res, promptText, title, true, loaded.url);
+      }).then(deliverVideo).catch(function (wanErr) {
+        videoFailure(wanErr && wanErr.quota ? wanErr : ltxErr,
+          { videoImageId: imageCreation.id });
+      });
+    });
+  }).catch(function (err) {
+    videoFailure(err, { videoImageId: imageCreation.id });
   });
 }
 var AI_TEXT_SYSTEMS = {
   pena: "Você é a Pena, agente escritora da Nova 2. Escreva em português brasileiro, pronto para usar, com capricho. Use **negrito** com moderação. Entregue o texto pedido sem explicar o processo.",
-  lupa: "Você é a Lupa, agente de pesquisa da Nova 2. Responda em português brasileiro com o que você sabe, seja honesta sobre incertezas e preços que mudam, e termine com 2 ou 3 passos práticos para conferir. Use **negrito** nos pontos-chave.",
+  lupa: "Você é a Lupa, agente de pesquisa da Nova 2. Quando houver fontes da internet no pedido, responda só com base nelas, cite [1], [2] e liste as fontes com link no fim. Sem fontes, seja honesta sobre incertezas e preços que mudam. Use **negrito** nos pontos-chave.",
   equipe: "Você é a Equipe da Nova 2 (Lupa pesquisa, Pena escreve, Íris imagens, Cine vídeo, Web sites). Monte um plano prático e direto em português brasileiro, com passos numerados e o que cada agente faz. Use **negrito** nos títulos.",
   nova: "Você é a Nova 2, uma inteligência artificial brasileira simpática com agentes especialistas (Íris imagens, Cine vídeo, Dev apps, Web sites, Lupa pesquisa, Pena textos). Responda em português brasileiro, de forma útil e direta, sem inventar fatos. Use **negrito** com moderação."
 };
+/* ---------- Pesquisa na internet com permissão, fontes e imagem creditada ----------
+   Fontes públicas sem chave: Wikipedia (texto + imagem) e Openverse
+   (imagens com criador/licença). Só roda com a chave de permissão ligada. */
+function researchQuery(text) {
+  return text.trim()
+    .replace(/^(pesquise|pesquisa|procure|busque|me mostre|mostre|quero saber|me fala|me conte)\s+(sobre\s+|de\s+|a\s+|o\s+)?/i, "")
+    .replace(/^(o que (é|eh|foi|significa)|quem (é|eh|foi|inventou|criou)|como funciona|por que|porque|quando foi|onde fica|qual (é|eh) a (capital|história|historia|origem) de?)\s+/i, "")
+    .replace(/\s+e me mostre.*$/i, "")
+    .replace(/[.!?]+$/, "").trim() || text.trim();
+}
+function webResearch(query) {
+  var wikiUrl = "https://pt.wikipedia.org/w/api.php?action=query&generator=search" +
+    "&gsrsearch=" + encodeURIComponent(query) + "&gsrlimit=4&gsrnamespace=0" +
+    "&prop=extracts%7Cpageimages%7Cinfo&exintro=1&explaintext=1&exchars=900" +
+    "&piprop=thumbnail&pithumbsize=960&inprop=url&format=json&origin=*";
+  var wikiPromise = fetchWithTimeout(wikiUrl, 25000).then(function (r) {
+    if (!r.ok) throw new Error("wikipedia " + r.status);
+    return r.json();
+  }).then(function (j) {
+    var pages = [];
+    var obj = (j && j.query && j.query.pages) || {};
+    Object.keys(obj).forEach(function (k) {
+      var pg = obj[k];
+      if (pg && pg.extract) pages.push({
+        title: pg.title, extract: pg.extract, url: pg.fullurl || "",
+        thumb: pg.thumbnail && pg.thumbnail.source ? pg.thumbnail.source : "",
+        index: pg.index || 99
+      });
+    });
+    pages.sort(function (a, b) { return a.index - b.index; });
+    return pages;
+  }).catch(function () { return []; });
+  var imagesPromise = fetchWithTimeout(
+    "https://api.openverse.org/v1/images/?q=" + encodeURIComponent(query) + "&page_size=3",
+    18000).then(function (r) {
+    if (!r.ok) throw new Error("openverse " + r.status);
+    return r.json();
+  }).then(function (j) {
+    return ((j && j.results) || []).filter(function (im) { return im && im.url; }).map(function (im) {
+      return {
+        url: im.url, title: im.title || query,
+        credit: (im.creator || "autor não informado") + " via Openverse",
+        license: im.license ? String(im.license).toUpperCase() : "",
+        sourceUrl: im.foreign_landing_url || im.url
+      };
+    });
+  }).catch(function () { return []; });
+  return Promise.all([wikiPromise, imagesPromise]).then(function (res) {
+    return { pages: res[0], images: res[1] };
+  });
+}
+function runResearch(agentId, text, fallbackText) {
+  if (!state.internetAllowed) {
+    addMessage(agentId,
+      "Você desligou a chave **Permitir acesso à internet**, então eu não pesquisei — respeito sua permissão. " +
+      "Sem acessar as fontes, não confirmo fato atual nem preço, e não vou inventar.\n\n" +
+      (fallbackText || genResearch(text)) +
+      "\n\nSe quiser, ligue a chave aqui em cima da caixa de mensagem e peça de novo: aí eu pesquiso de verdade, com fontes.");
+    renderTimeline(); renderNav(); syncComposer();
+    showFeedback("Internet desligada: ligue a chave de permissão para eu pesquisar.", 8000);
+    return;
+  }
+  var query = researchQuery(text);
+  startBusy(agentId, agentById(agentId).name + " pesquisando na internet, com sua permissão…");
+  webResearch(query).then(function (res) {
+    var pages = res.pages.slice(0, 3);
+    var sourceImage = null;
+    if (pages.length && pages[0].thumb) {
+      sourceImage = { url: pages[0].thumb, title: pages[0].title,
+        credit: "Wikipedia — " + pages[0].title, license: "", sourceUrl: pages[0].url };
+    } else if (res.images.length) {
+      sourceImage = res.images[0];
+    }
+    function finish(replyText) {
+      endBusy();
+      addMessage(agentId, replyText);
+      if (sourceImage) {
+        addCreation({
+          kind: "image", source: "web", title: sourceImage.title, prompt: query,
+          remoteUrl: safeHttpsUrl(sourceImage.url), credit: sourceImage.credit,
+          license: sourceImage.license, sourceUrl: safeHttpsUrl(sourceImage.sourceUrl),
+          blob: null, blobUrl: "", summary: ""
+        });
+      } else {
+        renderTimeline(); renderNav(); syncComposer();
+      }
+      showFeedback(sourceImage
+        ? "Pesquisa pronta, com fontes e imagem creditada da internet."
+        : "Pesquisa pronta, com fontes para conferir.", 8000);
+    }
+    if (!pages.length) {
+      /* Sem fonte pública: IA responde admitindo dúvida, sem inventar. */
+      return fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova,
+        text + "\n(Não encontrei fonte pública sobre isso agora; responda com o que sabe, admitindo a incerteza.)",
+        setBusyStage).then(function (reply) {
+        finish(reply + "\n\n_(Não encontrei fonte pública para citar agora — trate como conhecimento geral, não como fato confirmado.)_");
+      }).catch(function () { finish(fallbackText || genResearch(text)); });
+    }
+    var sourcesBlock = pages.map(function (pg, i) {
+      return "[" + (i + 1) + "] " + pg.title + " — " + pg.extract.slice(0, 700) + " (" + pg.url + ")";
+    }).join("\n\n");
+    var synthPrompt = "Pedido da pessoa: " + text + "\n\nFontes pesquisadas na internet (use só elas para fatos):\n" +
+      sourcesBlock + "\n\nResponda em português, direto e humano, citando [1], [2] quando usar uma fonte. " +
+      "Se for decisão de compra ou escolha, pese prós, contras e consequências. Termine com a lista **Fontes:** com os links.";
+    return fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, synthPrompt, setBusyStage)
+      .then(function (reply) {
+        if (reply.indexOf("http") < 0) {
+          reply += "\n\n**Fontes:**\n" + pages.map(function (pg, i) {
+            return "[" + (i + 1) + "] " + pg.title + " — " + pg.url;
+          }).join("\n");
+        }
+        finish(reply);
+      }).catch(function () {
+        /* IA na fila: entrega o resumo das fontes mesmo assim, com links. */
+        var direct = "Pesquisei para você sobre **" + query + "** — direto das fontes:\n\n" +
+          pages.map(function (pg, i) {
+            return "**[" + (i + 1) + "] " + pg.title + "**\n" + pg.extract.slice(0, 520) + "…";
+          }).join("\n\n") +
+          "\n\n**Fontes:**\n" + pages.map(function (pg, i) {
+            return "[" + (i + 1) + "] " + pg.title + " — " + pg.url;
+          }).join("\n");
+        finish(direct);
+      });
+  }).catch(function () {
+    endBusy();
+    addMessage(agentId, fallbackText || genResearch(text));
+    renderTimeline(); renderNav(); syncComposer();
+  });
+}
+
+/* ---------- Voz feminina: ler respostas em voz alta, pausar e parar ---------- */
+var speech = { chunks: [], index: 0, speaking: false, paused: false, voiceName: "" };
+function pickFemaleVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  var voices = window.speechSynthesis.getVoices() || [];
+  var female = /(maria|luciana|francisca|camila|vitoria|vitória|fernanda|julia|júlia|beatriz|alice|helena|laura|clara|sofia|isabela|female|feminina|google português|google portugues)/i;
+  var male = /(daniel|felipe|ricardo|carlos|joao|joão|pedro|lucas|male|masculina)/i;
+  var pt = voices.filter(function (v) { return /^pt/i.test(v.lang || ""); });
+  var pool = pt.length ? pt : voices;
+  var i;
+  for (i = 0; i < pool.length; i++) if (female.test(pool[i].name)) return pool[i];
+  for (i = 0; i < pool.length; i++) if (!male.test(pool[i].name)) return pool[i];
+  return pool[0] || null;
+}
+function speechChunks(text) {
+  var clean = text
+    .replace(/https?:\/\/\S+/g, "link da fonte")
+    .replace(/\*\*/g, "").replace(/[#_>`]/g, "")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/\s+/g, " ").trim();
+  var parts = clean.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g) || [clean];
+  var chunks = [], current = "";
+  parts.forEach(function (part) {
+    if ((current + part).length > 190 && current) { chunks.push(current.trim()); current = part; }
+    else current += part;
+  });
+  if (current.trim()) chunks.push(current.trim());
+  return chunks.filter(Boolean);
+}
+function updateVoiceBar() {
+  var bar = $("voice-bar");
+  if (!bar) return;
+  bar.hidden = !speech.speaking;
+  $("voice-label").innerHTML = "<strong>Voz feminina</strong> " +
+    (speech.paused ? "pausada" : "lendo…") +
+    (speech.voiceName ? " · " + esc(speech.voiceName) : "");
+  $("voice-pause").textContent = speech.paused ? "Continuar" : "Pausar";
+}
+function stopSpeech() {
+  speech.speaking = false; speech.paused = false; speech.chunks = []; speech.index = 0;
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  updateVoiceBar();
+}
+function speakNextChunk() {
+  if (!speech.speaking || speech.index >= speech.chunks.length) { stopSpeech(); return; }
+  var utter = new SpeechSynthesisUtterance(speech.chunks[speech.index]);
+  var voice = pickFemaleVoice();
+  if (voice) { utter.voice = voice; utter.lang = voice.lang; speech.voiceName = voice.name; }
+  else utter.lang = "pt-BR";
+  utter.rate = 1; utter.pitch = 1.05;
+  utter.onend = function () { speech.index++; speakNextChunk(); };
+  utter.onerror = function () { speech.index++; speakNextChunk(); };
+  updateVoiceBar();
+  window.speechSynthesis.speak(utter);
+}
+function speakText(text) {
+  if (!("speechSynthesis" in window)) {
+    showFeedback("Este navegador não tem leitura em voz alta. Tente no Chrome.", 7000);
+    return;
+  }
+  stopSpeech();
+  speech.chunks = speechChunks(text);
+  speech.index = 0; speech.speaking = true; speech.paused = false;
+  /* Alguns aparelhos só listam as vozes depois do primeiro pedido. */
+  if (window.speechSynthesis.getVoices) window.speechSynthesis.getVoices();
+  speakNextChunk();
+  showFeedback("Lendo em voz feminina — pause ou pare na barra acima da caixa de mensagem.", 6000);
+}
 function runAiText(agentId, text, fallbackText) {
   startBusy(agentId, agentById(agentId).name + " " + agentById(agentId).working + " com IA…");
   fetchAiText(AI_TEXT_SYSTEMS[agentId] || AI_TEXT_SYSTEMS.nova, text, setBusyStage)
@@ -3019,6 +3541,7 @@ function submit(text, agentOverride) {
   var trimmed = (text || "").trim();
   if (!trimmed) return false;
   if (busyGuard()) return false;
+  captureMemory(trimmed);
   var chosen = agentOverride || state.agentId;
   var result;
   try { result = think(trimmed, chosen); }
@@ -3027,12 +3550,17 @@ function submit(text, agentOverride) {
   var agent = result.agent;
   if (agent === "iris") { runImageGeneration(trimmed); return true; }
   if (agent === "cine") { generateVideoFromPrompt(trimmed); return true; }
-  if (agent === "pena" || agent === "lupa" || agent === "equipe") {
+  if (agent === "lupa") { runResearch("lupa", trimmed, result.text); return true; }
+  if (agent === "equipe" && state.internetAllowed) {
+    runResearch("equipe", trimmed, result.text); return true;
+  }
+  if (agent === "pena" || agent === "equipe") {
     runAiText(agent, trimmed, result.text);
     return true;
   }
   if (agent === "nova" && result.generic) {
-    runAiText("nova", trimmed, result.text);
+    if (result.research) runResearch("nova", trimmed, result.text);
+    else runAiText("nova", trimmed, result.text);
     return true;
   }
   /* App, site e conversa rápida: geração local imediata, com progresso. */
@@ -3075,12 +3603,12 @@ function handleUpload(file) {
     title = title.charAt(0).toUpperCase() + title.slice(1);
     addMessage("iris",
       "Recebi sua imagem! 📷 **“" + title + "”** (" + loaded.width + "×" + loaded.height +
-      "). Agora você pode **Editar** (filtro, luz, cor, formato e texto), **Virar vídeo com áudio**, baixar ou compartilhar — tudo nos botões do cartão.");
+      "). Agora você pode **Editar** (filtro, luz, cor, formato e texto), **Virar vídeo real com som** (o modelo de vídeo anima sua foto com movimento de verdade), baixar ou compartilhar — tudo nos botões do cartão.");
     addCreation({
       kind: "image", source: "upload", title: title, prompt: title,
       blob: file, blobUrl: loaded.url, width: loaded.width, height: loaded.height, summary: ""
     });
-    showFeedback("Sua imagem entrou! Edite ou vire vídeo com áudio nos botões do cartão.", 8000);
+    showFeedback("Sua imagem entrou! Edite ou vire vídeo real com som nos botões do cartão.", 8000);
   }).catch(function () {
     showFeedback("Não consegui abrir essa imagem. Tente outra foto (JPG ou PNG).", 7000);
   });
@@ -3105,7 +3633,7 @@ var EDITOR_RATIOS = [
   { id: "9x16", label: "Story 9:16", ratio: 9 / 16 }
 ];
 function openEditor(c) {
-  var src = c.blobUrl || c.dataUrl;
+  var src = c.blobUrl || c.dataUrl || c.remoteUrl;
   if (!src) { showFeedback("Esta imagem ainda não está pronta para editar."); return; }
   loadImageFromSrc(src).then(function (img) {
     editor = {
@@ -3198,7 +3726,7 @@ function saveEdited(asVideo) {
       };
       closeEditor();
       addMessage("iris", "Imagem editada salva! ✏️ **“" + creation.title + "”** (" +
-        loaded.width + "×" + loaded.height + "). Baixe, compartilhe ou transforme em vídeo com áudio.");
+        loaded.width + "×" + loaded.height + "). Baixe, compartilhe ou transforme em vídeo real com som.");
       var saved = addCreation(creation);
       if (asVideo) setTimeout(function () { generateVideoFromImage(saved); }, 350);
     });
@@ -3207,7 +3735,7 @@ function saveEdited(asVideo) {
 
 /* ---------- Compartilhar ---------- */
 function shareNova() {
-  var text = "Conheça a Nova 2, uma inteligência artificial com agentes especialistas que gera imagens e vídeos e cria apps e sites completos. É só pedir!";
+  var text = "Conheça a Nova 2: conversa com memória, pesquisa com fontes, gera imagens e vídeos de verdade com som, lê em voz feminina e cria apps e sites completos. É só pedir!";
   function feedback(msg) { showFeedback(msg); }
   if (navigator.share) {
     navigator.share({ title: "Nova 2", text: text }).catch(function (err) {
@@ -3337,11 +3865,23 @@ function init() {
     if (btn) setTab(btn.getAttribute("data-tab"));
   });
   document.addEventListener("click", function (e) {
+    var speakBtn = e.target.closest("[data-speak-idx]");
+    if (speakBtn) {
+      var sItem = state.timeline[Number(speakBtn.getAttribute("data-speak-idx"))];
+      if (sItem && sItem.text) speakText(sItem.text);
+      return;
+    }
     var retryBtn = e.target.closest("[data-retry-idx]");
     if (retryBtn) {
       var item = state.timeline[Number(retryBtn.getAttribute("data-retry-idx"))];
       if (item && item.retry && !busyGuard()) {
-        runAiText(item.retry.agentId, item.retry.text, item.retry.fallbackText);
+        if (item.retry.videoPrompt) generateVideoFromPrompt(item.retry.videoPrompt);
+        else if (item.retry.videoImageId) {
+          var imgC = creationById(item.retry.videoImageId);
+          if (imgC) generateVideoFromImage(imgC);
+        }
+        else if (item.retry.research) runResearch(item.retry.agentId, item.retry.text, item.retry.fallbackText);
+        else runAiText(item.retry.agentId, item.retry.text, item.retry.fallbackText);
       }
       return;
     }
@@ -3388,8 +3928,30 @@ function init() {
     for (var i = 0; i < vids.length; i++) { try { vids[i].pause(); } catch (err) {} }
   });
 
+  /* Permissão de internet + voz feminina */
+  $("internet-perm").addEventListener("change", function (e) {
+    state.internetAllowed = !!e.target.checked;
+    showFeedback(state.internetAllowed
+      ? "Permissão ligada: os agentes podem pesquisar na internet e trazer fontes."
+      : "Permissão desligada: os agentes não pesquisam na internet e vão avisar.", 7000);
+  });
+  $("voice-pause").addEventListener("click", function () {
+    if (!("speechSynthesis" in window)) return;
+    if (speech.paused) { window.speechSynthesis.resume(); speech.paused = false; }
+    else { window.speechSynthesis.pause(); speech.paused = true; }
+    updateVoiceBar();
+  });
+  $("voice-stop").addEventListener("click", stopSpeech);
+  if ("speechSynthesis" in window && window.speechSynthesis.addEventListener) {
+    window.speechSynthesis.addEventListener("voiceschanged", function () {
+      if (speech.speaking) updateVoiceBar();
+    });
+  }
+
   $("confirm-clear-yes").addEventListener("click", function () {
+    stopSpeech();
     state.timeline = [];
+    state.memory = { name: "", facts: [] };
     $("confirm-clear").hidden = true;
     renderTimeline(); renderNav();
   });
