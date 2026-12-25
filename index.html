@@ -419,27 +419,42 @@
   .remote-apps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .remote-steps{margin:10px 0 0;padding-left:20px;line-height:1.65;color:var(--dim)}
   .remote-steps strong{color:var(--text)}
-  /* Funcoes das IAs: comparativo + ferramentas equivalentes */
-  .ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
-  .ai-card{border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:16px}
-  .ai-card h3{margin:0 0 4px;font-size:18px}
-  .ai-card .ver{color:var(--accent);font-weight:800;font-size:13.5px}
-  .ai-card p,.ai-card li{color:var(--dim);line-height:1.55;font-size:14.5px}
-  .ai-card ul{margin:8px 0;padding-left:18px}
-  .ai-card a{color:var(--accent);font-weight:700}
-  .ai-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-  .ai-table th,.ai-table td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top;line-height:1.45}
-  .ai-table th{background:var(--surface-alt)}
-  .ai-tag{display:inline-block;border-radius:9999px;padding:2px 9px;font-size:12px;font-weight:800}
-  .ai-tag.new{background:#dcfce7;color:#166534}
-  .ai-tag.had{background:var(--surface-alt);color:var(--dim);border:1px solid var(--border)}
-  .ai-tag.limit{background:#fef3c7;color:#92400e}
-  @media (max-width:700px){
-    .ai-table thead{display:none}
-    .ai-table tr{display:block;border:1px solid var(--border);border-radius:14px;margin-bottom:10px;padding:6px}
-    .ai-table td{display:block;border:0;padding:6px 8px}
-    .ai-table td::before{content:attr(data-l) ": ";font-weight:800;color:var(--dim)}
-  }
+  /* Páginas próprias das funções da Nova */
+  .fn-wrap{max-width:880px}
+  .fn-hero{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--border);
+    border-radius:26px;padding:22px;color:#fff;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,var(--fn-a,#4f46e5),var(--fn-b,#0891b2));
+    box-shadow:0 16px 38px rgba(20,26,51,.22)}
+  .fn-hero::after{content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;
+    border-radius:9999px;background:rgba(255,255,255,.16)}
+  .fn-hero-ico{position:relative;z-index:1;width:64px;height:64px;flex-shrink:0;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;font-size:32px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+  .fn-hero h2{position:relative;z-index:1;margin:0;font-size:clamp(25px,5vw,34px);line-height:1.12}
+  .fn-hero p{position:relative;z-index:1;margin:8px 0 0;line-height:1.6;font-size:15.5px;
+    color:rgba(255,255,255,.94);max-width:620px}
+  .fn-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .fn-tags span{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);
+    border-radius:9999px;padding:5px 11px;font-size:12.5px;font-weight:700}
+  .fn-steps{display:grid;gap:10px;margin-top:14px}
+  @media(min-width:700px){.fn-steps{grid-template-columns:repeat(3,1fr)}}
+  .fn-step{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:14px}
+  .fn-step strong{display:flex;align-items:center;gap:8px;font-size:14.5px}
+  .fn-step strong i{font-style:normal;width:24px;height:24px;border-radius:9999px;flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;background:var(--accent);
+    color:var(--on-accent);font-size:13px}
+  .fn-step p{margin:7px 0 0;color:var(--dim);font-size:14px;line-height:1.55}
+  .fn-examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .fn-examples .fn-ex-label{width:100%;font-size:13px;font-weight:800;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--dim)}
+  .fn-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;
+    border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:16px}
+  .fn-foot p{flex:1;min-width:220px;margin:0;color:var(--dim);line-height:1.55;font-size:14.5px}
+  .fn-foot p strong{color:var(--text)}
+  .nav-group{padding:16px 12px 5px;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--dim)}
+  body.side-collapsed .nav-group{display:none}
+  @media(max-width:560px){.fn-hero{padding:18px}.fn-hero-ico{width:52px;height:52px;font-size:26px;border-radius:16px}}
   .ai-form{display:grid;gap:10px;margin-top:12px}
   .ai-form label{font-weight:700;font-size:14px;display:grid;gap:6px}
   .ai-form input,.ai-form select,.ai-form textarea{width:100%;border:1px solid var(--border);
@@ -1812,9 +1827,28 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
 
 
   <div class="view" id="view-mapa" hidden>
-    <main class="wrap">
-      <h2 class="page-title">Mapa, rotas e segurança</h2>
-      <p class="page-sub">Mapa em <strong>2D ao vivo</strong>, <strong>3D ao vivo</strong> e <strong>vista da rua com foto real</strong>: a linha do caminho fica desenhada do ponto atual até o destino e anda com você em tempo real (com a localização permitida), encolhendo conforme você chega — se sair do caminho, a rota recalcula sozinha. Rota a pé, de carro, bicicleta ou transporte, chuva no destino, estimativa de trânsito e passo a passo falado em voz humanizada. Salve lugares e rotas com nome — “Casa ao trabalho” — e depois peça pelo nome, escrevendo ou falando.</p>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#047857;--fn-b:#1d4ed8">
+        <div class="fn-hero-ico" aria-hidden="true">🗺️</div>
+        <div><h2>Mapa da Nova</h2>
+        <p>O mapa próprio da Nova 2: rota desenhada do começo ao fim, 2D e 3D ao vivo acompanhando você, vista da rua com foto real, chuva no destino, trânsito estimado com honestidade e seus lugares salvos no seu ID.</p>
+        <div class="fn-tags"><span>Rota a pé, carro, bike e transporte</span><span>2D ao vivo</span><span>3D ao vivo</span><span>Rua com foto real</span><span>Chuva e trânsito</span><span>Lugares salvos</span></div></div>
+      </header>
+      <div class="fn-steps">
+        <div class="fn-step"><strong><i>1</i>Busque ou fale</strong><p>Escreva o destino, toque num atalho de lugar perto ou fale o comando.</p></div>
+        <div class="fn-step"><strong><i>2</i>Calcule a rota</strong><p>A linha do caminho aparece no 2D e no 3D, com tempo, distância e passo a passo falado.</p></div>
+        <div class="fn-step"><strong><i>3</i>Acompanhe ao vivo</strong><p>Com a localização permitida, a linha anda com você e recalcula se sair do caminho.</p></div>
+      </div>
+      <div class="fn-examples"><span class="fn-ex-label">Lugares perto de mim</span>
+        <button type="button" class="suggestion" data-map-near="farmácia">💊 Farmácia</button>
+        <button type="button" class="suggestion" data-map-near="mercado">🛒 Mercado</button>
+        <button type="button" class="suggestion" data-map-near="posto de gasolina">⛽ Posto</button>
+        <button type="button" class="suggestion" data-map-near="hospital">🏥 Hospital</button>
+        <button type="button" class="suggestion" data-map-near="banco">🏦 Banco</button>
+        <button type="button" class="suggestion" data-map-near="restaurante">🍽️ Restaurante</button>
+        <button type="button" class="suggestion" data-map-near="padaria">🥖 Padaria</button>
+        <button type="button" class="suggestion" data-map-near="oficina mecânica">🔧 Oficina</button>
+      </div>
 
       <section class="panel" aria-labelledby="map-search-title">
         <h3 id="map-search-title">Buscar lugar</h3>
@@ -1878,7 +1912,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView (colaboração de motoristas, CC BY-SA) — quando não houver foto gratuita perto do ponto, abro a vista da rua do Google Maps como reserva, sem fingir que é foto daqui. A foto pode ser antiga: a data aparece junto dela. Trânsito em tempo real não é gratuito sem chave: aqui vai estimativa por horário, dita como estimativa, com atalho para conferir ao vivo. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <p class="hint">Fontes gratuitas: busca OpenStreetMap/Photon, rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView (colaboração de motoristas, CC BY-SA) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
       </section>
 
 
@@ -2019,57 +2053,54 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
   </div>
 
 
-  <div class="view" id="view-funcoes" hidden>
-    <main class="wrap" style="max-width:1040px">
-      <h2 class="page-title">✨ Funções das IAs · o melhor de cada uma, na Nova</h2>
-      <p class="page-sub">Pesquisei nas <strong>fontes oficiais</strong> em <strong>25/12/2026</strong> as versões e funções atuais de <strong>ChatGPT, Gemini, Claude, Grok e do assistente Muse/Meta AI</strong>, comparei com a Nova e implementei aqui embaixo o <strong>equivalente viável de graça</strong> de cada função importante que faltava. Honesto: a Nova <strong>não é</strong> nenhum deles, não copia marca nem finge modelo pago — onde o original exige servidor pago, conta conectada ou rede social fechada, eu digo o limite e entrego o caminho gratuito mais próximo.</p>
-
-      <div class="ai-grid" aria-label="Comparativo das IAs">
-        <article class="ai-card"><h3>ChatGPT</h3><p class="ver">GPT-6.3 Astra (pago) · GPT-6 Luna (grátis)</p>
-          <ul><li>Pesquisa profunda com citações, busca web</li><li>Canvas, Projetos, GPTs personalizados</li><li>Tarefas agendadas, memória editável</li><li>Análise de dados com código, voz, imagem/vídeo, agente no computador</li></ul>
-          <p><a href="https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview?silentLogin=done" target="_blank" rel="noopener noreferrer">Fonte oficial OpenAI ↗</a></p></article>
-        <article class="ai-card"><h3>Gemini</h3><p class="ver">Gemini 4 Neon/Omni · Helium · Live 1 · Nano Banana 3</p>
-          <ul><li>Agente contínuo proativo, tarefas em segundo plano</li><li>Live com câmera/tela, Deep Research + Canvas</li><li>Gems, NotebookLM (resumo em áudio), memória</li><li>Conectado a Gmail, Agenda, Drive, Fotos e YouTube</li></ul>
-          <p><a href="https://blog.google/intl/en-au/products/explore-get-answers/the-new-gemini-agent-australia/" target="_blank" rel="noopener noreferrer">Fonte oficial Google ↗</a></p></article>
-        <article class="ai-card"><h3>Claude</h3><p class="ver">Opus 5.6 · Sonnet 5.6 (grátis) · Duet</p>
-          <ul><li>Artifacts ao lado da conversa (código, site, documento, 3D)</li><li>Projetos com conhecimento e instruções próprias</li><li>Pensamento estendido visível, Claude Code</li><li>Agente proativo e uso do computador</li></ul>
-          <p><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Fonte oficial Anthropic ↗</a></p></article>
-        <article class="ai-card"><h3>Grok</h3><p class="ver">Grok 4.7 (documentação oficial) · 4.8 em beta prometido</p>
-          <ul><li>Busca web e busca no X em tempo real</li><li>Raciocínio configurável (low até xhigh), código</li><li>Imagem, vídeo e voz próprios</li><li>Personalidades e tom direto/divertido</li></ul>
-          <p><a href="https://docs.grok.com/developers/models" target="_blank" rel="noopener noreferrer">Fonte oficial Grok ↗</a></p></article>
-        <article class="ai-card"><h3>Assistente Muse / Meta AI</h3><p class="ver">Muse Spark · Muse Image 2 · Muse Video 2</p>
-          <ul><li>Agente pessoal que executa tarefas e conecta apps</li><li>Spaces (painéis vivos), memória ativa, voz em tempo real</li><li>Imagem/vídeo com som, compras e reservas assistidas</li><li>Presente no WhatsApp, Instagram e óculos</li></ul>
-          <p><a href="https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/" target="_blank" rel="noopener noreferrer">Fonte oficial Meta ↗</a></p></article>
-        <article class="ai-card"><h3>Nova 2</h3><p class="ver">Grátis, sem fingir modelo pago</p>
-          <ul><li>Conversa com memória, agentes especialistas, voz feminina e ligação</li><li>Imagem, vídeo com som, música, tradutor, Blender 3D</li><li>Android REAL por servidor, loja/API, mapa 2D/3D com rua real</li><li>Agora também: pesquisa profunda, canvas, dados, arquivo, meu agente, projetos, tarefas e resumo em áudio</li></ul>
-          <p>Chave gratuita do Gemini continua opcional, na aba própria.</p></article>
-      </div>
-
-      <section class="panel" aria-labelledby="ai-compare-title">
-        <h3 id="ai-compare-title">Função por função: onde tem e como ficou na Nova</h3>
-        <table class="ai-table"><thead><tr><th>Função</th><th>Quem tem</th><th>Na Nova 2</th></tr></thead>
-        <tbody id="ai-compare-body"></tbody></table>
-        <p class="hint">Versões e funções mudam rápido; o comparativo é a foto de 25/12/2026 das fontes oficiais acima. Função paga dos outros não vira grátis por mágica: o equivalente da Nova usa rotas gratuitas e o seu aparelho, e diz quando para.</p>
-      </section>
-
+  <div class="view" id="view-pesquisa-profunda" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#0e7490;--fn-b:#4f46e5">
+        <div class="fn-hero-ico" aria-hidden="true">🔎</div>
+        <div><h2>Pesquisa profunda</h2><p>Para assuntos que merecem mais do que uma resposta rápida: a Nova faz várias buscas, lê as fontes, compara o que elas dizem e entrega um relatório organizado, citando cada fonte para você conferir.</p>
+        <div class="fn-tags"><span>Fontes citadas [1], [2]…</span><span>Resumo e recomendação</span><span>Salva em Criações</span><span>Usa seu projeto ativo</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Escreva o tema</strong><p>Quanto mais claro o tema, melhor: inclua lugar, prazo ou o que você quer decidir.</p></div><div class="fn-step"><strong><i>2</i>Escolha a profundidade</strong><p>Rápida para decidir logo; máxima para comparar ângulos, riscos e divergências.</p></div><div class="fn-step"><strong><i>3</i>Leia e confira</strong><p>O relatório cita as fontes com link. Baixe, copie ou abra no Canvas para editar.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Experimente um tema</span><button type="button" class="suggestion" data-fn-fill="deep-q" data-fn-value="Vale a pena vender produtos de cozinha na internet em 2027?">Vale a pena vender produtos de cozinha na internet em 2027?</button><button type="button" class="suggestion" data-fn-fill="deep-q" data-fn-value="Quais são as melhores formas de divulgar uma loja pequena no Instagram?">Quais são as melhores formas de divulgar uma loja pequena no Ins</button><button type="button" class="suggestion" data-fn-fill="deep-q" data-fn-value="O que devo saber antes de comprar um celular novo para trabalhar?">O que devo saber antes de comprar um celular novo para trabalhar</button></div>
       <section class="panel" aria-labelledby="deep-title">
-        <h3 id="deep-title">🔎 Pesquisa profunda com fontes <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Equivalente ao Deep Research: a Nova faz <strong>várias buscas</strong>, junta as fontes, escreve relatório estruturado <strong>citando [1], [2]…</strong> e salva em Criações para baixar. Precisa da permissão de internet ligada.</p>
+        <h3 id="deep-title">🔎 Pesquisar agora</h3>
+        <p class="panel-sub">A Nova faz <strong>várias buscas</strong>, junta as fontes, escreve relatório estruturado <strong>citando [1], [2]…</strong> e salva em Criações para baixar. Precisa da permissão de internet ligada.</p>
         <form class="ai-form" id="deep-form">
           <label>Tema da pesquisa profunda
             <input type="text" id="deep-q" autocomplete="off" placeholder="Ex.: vale a pena vender no Mercado Livre em 2026?"></label>
-          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Pesquisar fundo agora</button></div>
+          <label>Profundidade<select id="deep-depth">
+            <option value="rapida">Rápida · poucas buscas, resposta direta</option>
+            <option value="profunda" selected>Profunda · várias buscas e relatório completo</option>
+            <option value="maxima">Máxima · mais ângulos, riscos e conferência</option>
+          </select></label>
+          <div class="panel-actions" style="margin-top:0"><button type="submit" class="chip-btn solid">Pesquisar fundo agora</button>
+          <button type="button" class="chip-btn" id="deep-download" disabled>⬇ Baixar relatório</button>
+          <button type="button" class="chip-btn" id="deep-copy" disabled>Copiar relatório</button>
+          <button type="button" class="chip-btn" id="deep-to-canvas" disabled>Abrir no Canvas</button></div>
         </form>
         <p class="store-status" id="deep-status" role="status"></p>
         <div class="ai-out" id="deep-out" aria-live="polite"></div>
       </section>
+      <div class="fn-foot"><p>Precisa da <strong>permissão de internet</strong> ligada, na conversa principal. Sem fonte suficiente, a Nova avisa em vez de inventar.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-canvas" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#7c3aed;--fn-b:#db2777">
+        <div class="fn-hero-ico" aria-hidden="true">📝</div>
+        <div><h2>Canvas da Nova</h2><p>Um documento vivo para escrever junto com a Nova: você escreve, ela melhora, resume, organiza em tópicos e lê em voz alta — sem perder o seu texto original de vista.</p>
+        <div class="fn-tags"><span>Melhorar clareza</span><span>Resumir e virar tópicos</span><span>Ouvir em voz alta</span><span>Salvar no seu ID</span><span>Baixar .md</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Escreva ou cole</strong><p>Comece do zero, cole um texto pronto ou abra um documento salvo.</p></div><div class="fn-step"><strong><i>2</i>Trabalhe junto</strong><p>Peça melhoria, resumo ou tópicos e veja o resultado direto no documento.</p></div><div class="fn-step"><strong><i>3</i>Guarde do seu jeito</strong><p>Salve no seu ID, baixe em Markdown ou copie para usar onde quiser.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Comece com um modelo</span><button type="button" class="suggestion" data-fn-fill="canvas-text" data-fn-value="Promoção da semana na minha loja: produtos de cozinha e pets com preço especial para quem comprar hoje. Chame no direct e garanta o seu antes que acabe!">Promoção da semana na minha loja: produtos de cozinha e pets com</button><button type="button" class="suggestion" data-fn-fill="canvas-text" data-fn-value="Ata da reunião: decidimos divulgar a loja todos os dias, responder clientes em até uma hora e revisar os preços toda segunda-feira.">Ata da reunião: decidimos divulgar a loja todos os dias, respond</button></div>
       <section class="panel" aria-labelledby="canvas-title">
-        <h3 id="canvas-title">📝 Canvas da Nova · escrever e editar junto <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Documento vivo ao lado da conversa, como Canvas/Artifacts: escreva, peça resumo/melhoria, vire tópicos, salve no seu ID e baixe em Markdown.</p>
+        <h3 id="canvas-title">📝 Seu documento</h3>
+        <p class="panel-sub">Escreva aqui e trabalhe junto com a Nova: peça resumo ou melhoria, vire tópicos, ouça o texto, salve no seu ID e baixe em Markdown quando quiser.</p>
         <div class="ai-form">
           <label>Título<input type="text" id="canvas-title-input" autocomplete="off" placeholder="Meu documento"></label>
-          <label>Texto<textarea id="canvas-text" placeholder="Cole ou escreva seu texto aqui…"></textarea></label>
+          <label>Texto<textarea id="canvas-text" style="min-height:260px" placeholder="Cole ou escreva seu texto aqui…"></textarea></label>
         </div>
         <p class="hint" id="canvas-count"></p>
         <div class="panel-actions">
@@ -2081,13 +2112,40 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn solid" id="canvas-save">Salvar no meu ID</button>
           <button type="button" class="chip-btn" id="canvas-download">⬇ Baixar .md</button>
         </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn" id="canvas-new">＋ Novo documento</button>
+          <button type="button" class="chip-btn" id="canvas-copy">Copiar texto</button>
+          <button type="button" class="chip-btn" id="canvas-preview-btn">Pré-visualizar</button>
+        </div>
+        <div class="ai-out" id="canvas-preview" hidden></div>
         <p class="store-status" id="canvas-status" role="status"></p>
         <div class="ai-list" id="canvas-list"></div>
       </section>
+      <div class="fn-foot"><p>Seus documentos ficam <strong>guardados no seu ID</strong>, separados dos outros perfis deste aparelho.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-analisar-dados" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#047857;--fn-b:#0891b2">
+        <div class="fn-hero-ico" aria-hidden="true">📊</div>
+        <div><h2>Analisar dados</h2><p>Cole ou envie uma tabela em CSV e a Nova calcula soma, média, mediana, mínimo, máximo e tendência de cada coluna numérica — com gráfico de barras e relatório pronto para baixar.</p>
+        <div class="fn-tags"><span>Gráfico de barras</span><span>Soma, média e tendência</span><span>Tudo no seu aparelho</span><span>Relatório baixável</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Cole ou envie o CSV</strong><p>A primeira linha é o cabeçalho: produto, vendas, preço…</p></div><div class="fn-step"><strong><i>2</i>Toque em Analisar</strong><p>A Nova lê os números aqui mesmo, sem enviar sua tabela para fora.</p></div><div class="fn-step"><strong><i>3</i>Veja o que importa</strong><p>Gráfico, maior valor, tendência e a leitura da Nova sobre os números.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Sem tabela à mão?</span><button type="button" class="suggestion" data-fn-fill="data-csv" data-fn-value="produto,vendas,preco
+Caneca,120,29.9
+Camiseta,85,59.9
+Mochila,40,149.9
+Boné,95,39.9
+Garrafa,150,24.9">produto,vendas,preco
+Caneca,120,29.9
+Camiseta,85,59.9
+Mochila,40</button></div>
       <section class="panel" aria-labelledby="data-title">
-        <h3 id="data-title">📊 Analisar dados (CSV) com gráfico <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Equivalente à análise de dados: cole ou envie um CSV e a Nova calcula soma, média, mínimo, máximo e tendência <strong>no seu aparelho</strong>, com gráfico de barras e relatório baixável.</p>
+        <h3 id="data-title">📊 Seus dados</h3>
+        <p class="panel-sub">Cole ou envie um CSV e a Nova calcula soma, média, mínimo, máximo e tendência <strong>no seu aparelho</strong>, com gráfico de barras e relatório baixável.</p>
         <div class="ai-form">
           <label>Dados em CSV<textarea id="data-csv" placeholder="produto,vendas&#10;Caneca,120&#10;Camiseta,85"></textarea></label>
         </div>
@@ -2096,15 +2154,29 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn" id="data-example">Usar exemplo</button>
           <label class="chip-btn emu-file">Enviar CSV<input type="file" id="data-file" accept=".csv,.txt" hidden></label>
           <button type="button" class="chip-btn" id="data-download" disabled>⬇ Baixar relatório</button>
+          <button type="button" class="chip-btn" id="data-insight" disabled>✨ Leitura da Nova sobre os números</button>
         </div>
         <p class="store-status" id="data-status" role="status"></p>
         <div id="data-chart"></div>
         <div class="ai-out" id="data-out" aria-live="polite"></div>
         <div class="ai-scroll" id="data-table"></div>
       </section>
+      <div class="fn-foot"><p>A análise roda <strong>no seu aparelho</strong>: suas vendas e números não saem daqui para serem calculados.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-perguntar-arquivo" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#b45309;--fn-b:#dc2626">
+        <div class="fn-hero-ico" aria-hidden="true">📄</div>
+        <div><h2>Perguntar ao arquivo</h2><p>Envie um texto, contrato, lista ou documento e pergunte em português: a Nova encontra os trechos certos e responde citando o próprio arquivo, sem inventar nada fora dele.</p>
+        <div class="fn-tags"><span>Resposta com trechos citados</span><span>Texto, Markdown, CSV e JSON</span><span>Sem sair do arquivo</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Envie ou cole o conteúdo</strong><p>Arquivo de texto, Markdown, CSV ou JSON, direto do aparelho.</p></div><div class="fn-step"><strong><i>2</i>Pergunte do seu jeito</strong><p>Prazo, preço, regra, nome… usando as palavras que você lembra.</p></div><div class="fn-step"><strong><i>3</i>Confira os trechos</strong><p>A resposta mostra de onde saiu, trecho por trecho.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Perguntas para testar</span><button type="button" class="suggestion" data-fn-fill="fileqa-q" data-fn-value="Qual é o prazo de entrega?">Qual é o prazo de entrega?</button><button type="button" class="suggestion" data-fn-fill="fileqa-q" data-fn-value="Quais são as formas de pagamento?">Quais são as formas de pagamento?</button><button type="button" class="suggestion" data-fn-fill="fileqa-q" data-fn-value="O que acontece se eu quiser trocar o produto?">O que acontece se eu quiser trocar o produto?</button></div>
       <section class="panel" aria-labelledby="fileqa-title">
-        <h3 id="fileqa-title">📄 Perguntar ao arquivo <span class="ai-tag new">novo</span></h3>
+        <h3 id="fileqa-title">📄 Seu arquivo e sua pergunta</h3>
         <p class="panel-sub">Envie texto, Markdown, CSV ou JSON e pergunte: a Nova acha os trechos certos <strong>no aparelho</strong> e responde citando o trecho, sem inventar fora do arquivo.</p>
         <div class="ai-form">
           <label>Conteúdo do arquivo<textarea id="fileqa-text" placeholder="Cole o conteúdo ou envie o arquivo abaixo…"></textarea></label>
@@ -2113,21 +2185,36 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div class="panel-actions">
           <button type="button" class="chip-btn solid" id="fileqa-run">Perguntar</button>
           <label class="chip-btn emu-file">Enviar arquivo<input type="file" id="fileqa-file" accept=".txt,.md,.csv,.json" hidden></label>
+          <button type="button" class="chip-btn" id="fileqa-example">Usar texto de exemplo</button>
+          <button type="button" class="chip-btn" id="fileqa-clear">Limpar</button>
         </div>
         <p class="store-status" id="fileqa-status" role="status"></p>
         <div class="ai-out" id="fileqa-out" aria-live="polite"></div>
       </section>
+      <div class="fn-foot"><p>Se o arquivo não responder, a Nova <strong>diz que não achou</strong> — ela não completa com chute.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-agente-personalizado" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#4f46e5;--fn-b:#7c3aed">
+        <div class="fn-hero-ico" aria-hidden="true">🤖</div>
+        <div><h2>Meu agente personalizado</h2><p>Crie um agente do seu jeito, com nome, instruções e tom próprios: um vendedor para a sua loja, um professor paciente, um atendente simpático… Ele fica guardado no seu ID e responde seguindo as suas regras.</p>
+        <div class="fn-tags"><span>Nome e instruções suas</span><span>Tom à sua escolha</span><span>Guardado no seu ID</span><span>Teste na hora</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Dê nome e instruções</strong><p>Diga quem ele é, o que deve fazer e o que nunca deve fazer.</p></div><div class="fn-step"><strong><i>2</i>Escolha o tom</strong><p>Amigável, formal, divertido, professor ou direto ao ponto.</p></div><div class="fn-step"><strong><i>3</i>Salve e converse</strong><p>Teste aqui embaixo e ajuste as instruções quando quiser.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Modelos prontos para começar</span><button type="button" class="suggestion" data-fn-fill="myagent-name" data-fn-value="Vendedor da minha loja" data-fn-fill2="myagent-inst" data-fn-value2="Você vende os produtos da minha loja com alegria e honestidade. Em cada resposta, sugira 1 produto que combine com o que a pessoa pediu, diga o benefício principal e termine com uma chamada gentil para comprar. Nunca invente preço nem promoção.">Vendedor da minha loja</button><button type="button" class="suggestion" data-fn-fill="myagent-name" data-fn-value="Professor paciente" data-fn-fill2="myagent-inst" data-fn-value2="Você ensina qualquer assunto passo a passo, com exemplos do dia a dia. Depois de explicar, faça uma pergunta curta para conferir se a pessoa entendeu. Nunca pule etapas.">Professor paciente</button><button type="button" class="suggestion" data-fn-fill="myagent-name" data-fn-value="Atendente da loja" data-fn-fill2="myagent-inst" data-fn-value2="Você atende clientes com simpatia e clareza. Responda sobre produtos, prazos e trocas usando só as informações que eu te passar. Se não souber, diga que vai confirmar com o dono da loja.">Atendente da loja</button></div>
       <section class="panel" aria-labelledby="myagent-title">
-        <h3 id="myagent-title">🤖 Meu agente personalizado <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Equivalente a GPT personalizado/Gem: crie um agente com nome, instruções e tom, guardado no seu ID, e teste conversando com ele aqui.</p>
+        <h3 id="myagent-title">🤖 Criar e testar seu agente</h3>
+        <p class="panel-sub">Crie um agente com nome, instruções e tom, guardado no seu ID, e teste conversando com ele aqui.</p>
         <form class="ai-form" id="myagent-form">
           <label>Nome do agente<input type="text" id="myagent-name" autocomplete="off" placeholder="Ex.: Vendedor da Meteorostar"></label>
           <label>Instruções<textarea id="myagent-inst" placeholder="Ex.: Você vende produtos da Meteorostar com alegria, sempre sugere 1 produto e termina com chamada para comprar."></textarea></label>
           <label>Tom<select id="myagent-tone">
             <option value="amigável e direto">Amigável e direto</option>
             <option value="formal e profissional">Formal e profissional</option>
-            <option value="divertido, com humor leve">Divertido (estilo personalidade)</option>
+            <option value="divertido, com humor leve">Divertido, com humor leve</option>
             <option value="professor paciente, passo a passo">Professor paciente</option>
             <option value="curto e objetivo, sem rodeio">Curto e objetivo</option>
           </select></label>
@@ -2142,10 +2229,23 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <p class="store-status" id="myagent-status" role="status"></p>
         <div class="ai-out" id="myagent-out" aria-live="polite"></div>
       </section>
+      <div class="fn-foot"><p>Seu agente usa o <strong>projeto ativo</strong> como contexto, se você tiver um ligado na página Projetos.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-projetos" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#0f766e;--fn-b:#65a30d">
+        <div class="fn-hero-ico" aria-hidden="true">🗂️</div>
+        <div><h2>Projetos</h2><p>Cada trabalho com seu contexto guardado: objetivo, público, notas e decisões. Com um projeto ativo, a pesquisa profunda e o seu agente já começam sabendo do que se trata — sem você repetir tudo.</p>
+        <div class="fn-tags"><span>Contexto guardado</span><span>Projeto ativo na pesquisa</span><span>Projeto ativo no seu agente</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Crie o projeto</strong><p>Nome curto e as notas que importam: objetivo, público e foco.</p></div><div class="fn-step"><strong><i>2</i>Ative quando for trabalhar</strong><p>Um projeto ativo por vez, para o contexto ficar limpo.</p></div><div class="fn-step"><strong><i>3</i>A Nova lembra por você</strong><p>Pesquisa e agente usam as notas automaticamente.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Modelos de projeto</span><button type="button" class="suggestion" data-fn-fill="project-name" data-fn-value="Minha loja na internet" data-fn-fill2="project-notes" data-fn-value2="Objetivo: vender mais todos os dias. Público: quem compra para casa, cozinha e pets. Foco: posts diários, preço justo e atendimento rápido.">Minha loja na internet</button><button type="button" class="suggestion" data-fn-fill="project-name" data-fn-value="Estudos do ano" data-fn-fill2="project-notes" data-fn-value2="Objetivo: passar nas provas estudando 1 hora por dia. Matérias difíceis primeiro, com resumo e exercícios no fim de cada estudo.">Estudos do ano</button></div>
       <section class="panel" aria-labelledby="project-title">
-        <h3 id="project-title">🗂️ Projetos com contexto <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Como Projects: agrupe objetivo e notas; o projeto ativo entra como contexto na pesquisa profunda e no seu agente.</p>
+        <h3 id="project-title">🗂️ Seus projetos</h3>
+        <p class="panel-sub">Agrupe objetivo e notas de cada trabalho; o projeto ativo entra como contexto na pesquisa profunda e no seu agente.</p>
         <form class="ai-form" id="project-form">
           <label>Nome do projeto<input type="text" id="project-name" autocomplete="off" placeholder="Ex.: Loja Meteorostar 2027"></label>
           <label>Objetivo e notas<textarea id="project-notes" placeholder="Ex.: vender mais no Instagram; público: donas de casa; foco em cozinha e pets."></textarea></label>
@@ -2154,10 +2254,23 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <p class="store-status" id="project-status" role="status"></p>
         <div class="ai-list" id="project-list"></div>
       </section>
+      <div class="fn-foot"><p>Desative o projeto quando quiser uma conversa <strong>sem contexto</strong>, do zero.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-tarefas-agendadas" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#c026d3;--fn-b:#4f46e5">
+        <div class="fn-hero-ico" aria-hidden="true">⏰</div>
+        <div><h2>Tarefas agendadas</h2><p>Peça para a Nova te lembrar na hora certa: postar o produto do dia, responder um cliente, revisar preços… Uma vez, todo dia ou toda semana, com aviso na tela e notificação do aparelho.</p>
+        <div class="fn-tags"><span>Uma vez, diário ou semanal</span><span>Aviso na tela</span><span>Notificação do aparelho</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Escreva o lembrete</strong><p>Curto e claro, do jeito que você quer ler na hora do aviso.</p></div><div class="fn-step"><strong><i>2</i>Escolha quando</strong><p>Data e hora, ou um atalho: daqui a 1 hora, amanhã às 9h…</p></div><div class="fn-step"><strong><i>3</i>Receba o aviso</strong><p>Na hora marcada, com a Nova aberta — e notificação, se você permitir.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Lembretes para testar</span><button type="button" class="suggestion" data-fn-fill="task-text" data-fn-value="Postar o produto do dia e responder os comentários">Postar o produto do dia e responder os comentários</button><button type="button" class="suggestion" data-fn-fill="task-text" data-fn-value="Revisar os preços da loja e conferir o estoque">Revisar os preços da loja e conferir o estoque</button><button type="button" class="suggestion" data-fn-fill="task-text" data-fn-value="Beber água e alongar por 5 minutos">Beber água e alongar por 5 minutos</button></div>
       <section class="panel" aria-labelledby="task-title">
-        <h3 id="task-title">⏰ Tarefas agendadas e lembretes <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Equivalente às tarefas agendadas: a Nova avisa na hora marcada <strong>com a página aberta</strong> (e notificação do aparelho, se você permitir). Sem servidor pago, ela não acorda sozinha com tudo fechado — limite dito, sem fingir.</p>
+        <h3 id="task-title">⏰ Agendar lembrete</h3>
+        <p class="panel-sub">A Nova avisa na hora marcada <strong>com a página aberta</strong> (e notificação do aparelho, se você permitir). Sem servidor pago, ela não acorda sozinha com tudo fechado — limite dito, sem fingir.</p>
         <form class="ai-form" id="task-form">
           <label>Lembrete<input type="text" id="task-text" autocomplete="off" placeholder="Ex.: postar o produto do dia no Instagram"></label>
           <label>Quando<input type="datetime-local" id="task-when" aria-label="Data e hora do lembrete"></label>
@@ -2167,15 +2280,32 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <div class="panel-actions" style="margin-top:0">
             <button type="submit" class="chip-btn solid">Agendar</button>
             <button type="button" class="chip-btn" id="task-notify">Permitir notificação</button>
+            <button type="button" class="chip-btn" data-fn-when="1h">Daqui a 1 hora</button>
+            <button type="button" class="chip-btn" data-fn-when="amanha9">Amanhã às 9h</button>
+            <button type="button" class="chip-btn" data-fn-when="amanha18">Amanhã às 18h</button>
+            <button type="button" class="chip-btn" data-fn-when="semana">Daqui a 1 semana</button>
           </div>
         </form>
         <p class="store-status" id="task-status" role="status"></p>
         <div class="ai-list" id="task-list"></div>
       </section>
+      <div class="fn-foot"><p>Honesto: o aviso chega com a <strong>Nova aberta</strong> (ou pela notificação permitida). Sem servidor pago, ela não acorda sozinha com tudo fechado.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-resumo-audio" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#db2777;--fn-b:#f97316">
+        <div class="fn-hero-ico" aria-hidden="true">🎙️</div>
+        <div><h2>Resumo em áudio</h2><p>Transforme qualquer texto longo numa conversa gostosa de ouvir: duas apresentadoras contam os pontos principais em voz alta, enquanto você faz outra coisa. O roteiro fica pronto para baixar.</p>
+        <div class="fn-tags"><span>Duas vozes conversando</span><span>Roteiro baixável</span><span>Ideal para texto longo</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Cole o texto</strong><p>Artigo, relatório, anotações da reunião, capítulo de estudo…</p></div><div class="fn-step"><strong><i>2</i>Toque em Ouvir</strong><p>A Nova monta a conversa e lê em voz alta aqui mesmo.</p></div><div class="fn-step"><strong><i>3</i>Guarde o roteiro</strong><p>Baixe a conversa em texto para reler ou compartilhar.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Texto de exemplo para ouvir</span><button type="button" class="suggestion" data-fn-fill="audio-text" data-fn-value="Vender na internet exige constância. Quem posta todos os dias mantém a loja na memória dos clientes. Fotos claras e preço visível aumentam a confiança de quem compra. Responder rápido no direct transforma dúvida em pedido. Por fim, revisar os produtos mais vendidos ajuda a investir no que realmente gira.">Vender na internet exige constância. Quem posta todos os dias ma</button></div>
       <section class="panel" aria-labelledby="audio-title">
-        <h3 id="audio-title">🎙️ Resumo em áudio com 2 vozes <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Equivalente ao resumo em áudio estilo podcast: cole um texto e a Nova monta uma conversa entre duas apresentadoras e lê em voz alta aqui, com roteiro baixável.</p>
+        <h3 id="audio-title">🎙️ Ouvir o resumo</h3>
+        <p class="panel-sub">Cole um texto e a Nova monta uma conversa entre duas apresentadoras, lê em voz alta aqui e deixa o roteiro pronto para baixar.</p>
         <div class="ai-form">
           <label>Texto para virar conversa<textarea id="audio-text" placeholder="Cole o artigo, relatório ou anotações…"></textarea></label>
         </div>
@@ -2184,13 +2314,27 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn" id="audio-stop">■ Parar</button>
           <button type="button" class="chip-btn" id="audio-download" disabled>⬇ Baixar roteiro</button>
         </div>
-        <p class="store-status" id="audio-status" role="status"></p>
+        <p class="hint" id="audio-count"></p>
+        <p class="store-status" id="audio-summary-status" role="status"></p>
         <div class="ai-out" id="audio-out" aria-live="polite"></div>
       </section>
+      <div class="fn-foot"><p>Funciona melhor com textos de <strong>alguns parágrafos</strong>: quanto mais conteúdo, mais rica a conversa.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-raciocinio" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#1d4ed8;--fn-b:#0e7490">
+        <div class="fn-hero-ico" aria-hidden="true">🧠</div>
+        <div><h2>Raciocínio passo a passo</h2><p>Para decisão difícil ou problema enrolado: a Nova monta um plano, resolve por etapas, mostra prós e contras e confere o resultado antes de concluir — você acompanha cada passo do pensamento.</p>
+        <div class="fn-tags"><span>Plano antes da resposta</span><span>Prós, contras e riscos</span><span>Conferência no fim</span><span>Esforço ajustável</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Descreva o problema</strong><p>Conte o contexto: valores, prazos e o que você quer alcançar.</p></div><div class="fn-step"><strong><i>2</i>Escolha o esforço</strong><p>Rápido para o dia a dia; máximo para decisão que não pode errar.</p></div><div class="fn-step"><strong><i>3</i>Acompanhe as etapas</strong><p>Plano, análise, conferência e conclusão com próximo passo.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Decisões para pensar junto</span><button type="button" class="suggestion" data-fn-fill="think-q" data-fn-value="Tenho R$ 500 para divulgar minha loja. Onde invisto primeiro e por quê?">Tenho R$ 500 para divulgar minha loja. Onde invisto primeiro e p</button><button type="button" class="suggestion" data-fn-fill="think-q" data-fn-value="Vale mais a pena baixar o preço ou oferecer frete grátis para vender mais?">Vale mais a pena baixar o preço ou oferecer frete grátis para ve</button><button type="button" class="suggestion" data-fn-fill="think-q" data-fn-value="Como organizo meu dia para cuidar da loja, da casa e ainda estudar?">Como organizo meu dia para cuidar da loja, da casa e ainda estud</button></div>
       <section class="panel" aria-labelledby="think-title">
-        <h3 id="think-title">🧠 Raciocínio passo a passo <span class="ai-tag new">novo</span></h3>
-        <p class="panel-sub">Como Think/pensamento estendido: a Nova mostra o plano, resolve por etapas e confere o resultado antes de concluir.</p>
+        <h3 id="think-title">🧠 Resolver com calma</h3>
+        <p class="panel-sub">A Nova mostra o plano, resolve por etapas e confere o resultado antes de concluir.</p>
         <form class="ai-form" id="think-form">
           <label>Problema ou decisão<textarea id="think-q" placeholder="Ex.: tenho R$ 500 para divulgar a loja; onde invisto primeiro e por quê?"></textarea></label>
           <label>Esforço<select id="think-effort">
@@ -2201,10 +2345,31 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <p class="store-status" id="think-status" role="status"></p>
         <div class="ai-out" id="think-out" aria-live="polite"></div>
       </section>
+      <div class="fn-foot"><p>Se a rota de IA estiver ocupada, a Nova entrega o <strong>roteiro de conferência</strong> aqui mesmo, sem te deixar sem resposta.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
 
+  <div class="view" id="view-memoria" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#059669;--fn-b:#4f46e5">
+        <div class="fn-hero-ico" aria-hidden="true">🧩</div>
+        <div><h2>Memória editável</h2><p>A Nova aprende com você neste ID — seu nome, sua loja, seu jeito de falar — e aqui você vê tudo, ensina coisas novas, apaga fato por fato ou limpa de uma vez. A memória é sua, sob seu controle.</p>
+        <div class="fn-tags"><span>Veja o que ela sabe</span><span>Ensine algo novo</span><span>Apague fato por fato</span><span>Exporte quando quiser</span></div></div>
+      </header>
+      <div class="fn-steps"><div class="fn-step"><strong><i>1</i>Veja o que ela lembra</strong><p>Resumo do que foi aprendido com você neste ID.</p></div><div class="fn-step"><strong><i>2</i>Ensine ou corrija</strong><p>Guarde um fato novo ou apague o que não vale mais.</p></div><div class="fn-step"><strong><i>3</i>Use na conversa</strong><p>A conversa principal usa essa memória para responder do seu jeito.</p></div></div>
+      <div class="fn-examples"><span class="fn-ex-label">Ensine algo agora</span><button type="button" class="suggestion" data-fn-fill="memory-add" data-fn-value="Minha loja vende produtos de cozinha, pets, eletrônicos e moda">Minha loja vende produtos de cozinha, pets, eletrônicos e moda</button><button type="button" class="suggestion" data-fn-fill="memory-add" data-fn-value="Prefiro respostas curtas e diretas, sem rodeio">Prefiro respostas curtas e diretas, sem rodeio</button><button type="button" class="suggestion" data-fn-fill="memory-add" data-fn-value="Posto produtos novos todos os dias de manhã">Posto produtos novos todos os dias de manhã</button></div>
       <section class="panel" aria-labelledby="memory-title">
-        <h3 id="memory-title">🧩 Memória que você controla <span class="ai-tag new">novo</span></h3>
+        <h3 id="memory-title">🧩 O que a Nova lembra de você</h3>
         <p class="panel-sub">Veja o que a Nova aprendeu com você neste ID, apague fato por fato ou limpe tudo. Memória sua, sob seu controle.</p>
+        <form class="ai-form" id="memory-add-form">
+          <label>Ensinar algo novo para a Nova lembrar
+            <input type="text" id="memory-add" autocomplete="off" placeholder="Ex.: minha loja vende produtos de cozinha e pets"></label>
+          <div class="panel-actions" style="margin-top:0">
+            <button type="submit" class="chip-btn solid">Guardar na memória</button>
+            <button type="button" class="chip-btn" id="memory-export">⬇ Exportar memória</button>
+          </div>
+        </form>
         <div class="ai-out" id="memory-out"></div>
         <div class="ai-list" id="memory-list"></div>
         <div class="panel-actions">
@@ -2213,6 +2378,121 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         </div>
         <p class="store-status" id="memory-status" role="status"></p>
       </section>
+      <div class="fn-foot"><p>Cada ID tem a <strong>sua própria memória</strong>, separada dos outros perfis deste aparelho.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Usar na conversa principal</button></div>
+    </main>
+  </div>
+
+
+  <div class="view" id="view-sistemas" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#0f766e;--fn-b:#4f46e5">
+        <div class="fn-hero-ico" aria-hidden="true">🏗️</div>
+        <div><h2>Sistemas inteiros</h2>
+        <p>Não é só uma telinha: a Nova monta o sistema completo do seu negócio — painel com números, cadastros, produtos ou serviços, pedidos, relatórios e busca — funcionando aqui dentro e pronto para baixar e usar.</p>
+        <div class="fn-tags"><span>Painel com totais</span><span>Cadastro completo</span><span>Pedidos e vendas</span><span>Relatório e gráfico</span><span>Exportar CSV</span><span>Baixar o sistema</span></div></div>
+      </header>
+      <div class="fn-steps">
+        <div class="fn-step"><strong><i>1</i>Escolha o tipo</strong><p>Loja, clínica, escola, delivery, academia, oficina… ou descreva o seu.</p></div>
+        <div class="fn-step"><strong><i>2</i>Marque os módulos</strong><p>Cadastros, estoque, pedidos, relatórios: só o que o seu negócio usa.</p></div>
+        <div class="fn-step"><strong><i>3</i>Use e baixe</strong><p>O sistema abre funcionando aqui, fica em Criações e baixa em arquivo único.</p></div>
+      </div>
+      <div class="fn-examples"><span class="fn-ex-label">Sistemas para começar</span>
+        <button type="button" class="suggestion" data-fn-fill="sistema-nome" data-fn-value="Minha Loja Completa" data-fn-fill2="sistema-desc" data-fn-value2="Loja de cozinha, pets, eletrônicos e moda, com vendas todos os dias">Sistema de loja completa</button>
+        <button type="button" class="suggestion" data-fn-fill="sistema-nome" data-fn-value="Clínica Vida" data-fn-fill2="sistema-desc" data-fn-value2="Consultas, pacientes e agenda da clínica">Sistema de clínica</button>
+        <button type="button" class="suggestion" data-fn-fill="sistema-nome" data-fn-value="Delivery Sabor" data-fn-fill2="sistema-desc" data-fn-value2="Cardápio, pedidos e entregas do restaurante">Sistema de delivery</button>
+      </div>
+      <section class="panel" aria-labelledby="sistema-title">
+        <h3 id="sistema-title">🏗️ Montar meu sistema</h3>
+        <form class="ai-form" id="sistema-form">
+          <label>Nome do sistema<input type="text" id="sistema-nome" autocomplete="off" placeholder="Ex.: Minha Loja Completa"></label>
+          <label>Tipo de negócio<select id="sistema-tipo">
+            <option value="loja">Loja / vendas</option>
+            <option value="clinica">Clínica / consultório</option>
+            <option value="escola">Escola / cursos</option>
+            <option value="delivery">Delivery / restaurante</option>
+            <option value="academia">Academia</option>
+            <option value="oficina">Oficina / serviços</option>
+            <option value="estoque">Estoque e pedidos</option>
+          </select></label>
+          <label>Descreva o negócio<textarea id="sistema-desc" placeholder="Ex.: vendo produtos de cozinha e pets, atendo pelo WhatsApp e entrego na cidade"></textarea></label>
+          <fieldset style="border:1px solid var(--border);border-radius:14px;padding:12px">
+            <legend style="font-weight:800;padding:0 6px">Módulos do sistema</legend>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="sistema-mod" value="painel" checked style="width:20px;height:20px"> Painel com totais e gráfico</label>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="sistema-mod" value="cadastros" checked style="width:20px;height:20px"> Cadastros (clientes/pacientes/alunos)</label>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="sistema-mod" value="itens" checked style="width:20px;height:20px"> Produtos, serviços ou estoque</label>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="sistema-mod" value="pedidos" checked style="width:20px;height:20px"> Pedidos e vendas</label>
+            <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" class="sistema-mod" value="relatorios" checked style="width:20px;height:20px"> Relatórios e exportar CSV</label>
+          </fieldset>
+          <div class="panel-actions" style="margin-top:0">
+            <button type="submit" class="chip-btn solid">Criar sistema inteiro agora</button>
+            <button type="button" class="chip-btn" id="sistema-download" disabled>⬇ Baixar o sistema (.html)</button>
+          </div>
+        </form>
+        <p class="store-status" id="sistema-status" role="status"></p>
+        <div id="sistema-preview"></div>
+      </section>
+      <div class="fn-foot"><p>Também funciona pela <strong>conversa principal</strong>: peça “crie um sistema inteiro para minha loja” que a Nova monta e entrega aqui e em Criações. Para sistema operacional do zero, peça ao Dev.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Pedir na conversa principal</button></div>
+    </main>
+  </div>
+
+  <div class="view" id="view-seguranca" hidden>
+    <main class="wrap fn-wrap">
+      <header class="fn-hero" style="--fn-a:#166534;--fn-b:#0e7490">
+        <div class="fn-hero-ico" aria-hidden="true">🛡️</div>
+        <div><h2>Segurança e proteção</h2>
+        <p>Proteção levada a sério, do jeito certo: suas chaves nunca entram na conversa, permissões só com o seu toque, confirmação antes de apagar, privacidade separada por ID e ferramentas para farejar golpe antes de cair nele.</p>
+        <div class="fn-tags"><span>Chave fora do chat</span><span>Permissão com seu toque</span><span>Confirmação antes de apagar</span><span>Privacidade por ID</span><span>Anti-golpe</span></div></div>
+      </header>
+      <section class="panel" aria-labelledby="sec-status-title">
+        <h3 id="sec-status-title">🛡️ Sua proteção agora</h3>
+        <div class="ai-out" id="sec-status"></div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn" id="sec-refresh">Conferir de novo</button>
+          <button type="button" class="chip-btn" data-tab="perfil">Meu ID e backup</button>
+          <button type="button" class="chip-btn" data-tab="memoria">Memória editável</button>
+          <button type="button" class="chip-btn" data-tab="gemini">Minha chave conectada</button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="sec-scam-title">
+        <h3 id="sec-scam-title">🚨 Verificar mensagem ou link suspeito</h3>
+        <p class="panel-sub">Recebeu mensagem estranha, prêmio, cobrança ou link? Cole aqui <strong>antes de tocar ou responder</strong>: a Nova fareja os sinais clássicos de golpe no seu aparelho e explica o risco.</p>
+        <div class="ai-form">
+          <label>Mensagem ou link<textarea id="sec-scam-text" placeholder="Cole a mensagem ou o link suspeito aqui…"></textarea></label>
+        </div>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="sec-scam-run">Verificar agora</button>
+          <button type="button" class="chip-btn" id="sec-scam-example">Ver um exemplo de golpe</button>
+        </div>
+        <div class="ai-out" id="sec-scam-out" aria-live="polite"></div>
+      </section>
+      <section class="panel" aria-labelledby="sec-pass-title">
+        <h3 id="sec-pass-title">🔐 Senha forte</h3>
+        <p class="panel-sub">Gere uma senha forte aqui mesmo, no aparelho, ou teste a força de uma senha sua — <strong>nada é guardado nem enviado</strong>. Nunca cole sua senha de verdade no chat: a Nova intercepta e não registra.</p>
+        <div class="ai-form">
+          <label>Testar uma senha (não fica guardada)<input type="password" id="sec-pass-test" autocomplete="off" placeholder="Digite para testar a força"></label>
+        </div>
+        <p class="hint" id="sec-pass-meter" role="status"></p>
+        <div class="panel-actions">
+          <button type="button" class="chip-btn solid" id="sec-pass-gen">Gerar senha forte</button>
+          <button type="button" class="chip-btn" id="sec-pass-copy" disabled>Copiar senha gerada</button>
+        </div>
+        <p class="store-status" id="sec-pass-out" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="sec-rules-title">
+        <h3 id="sec-rules-title">Como a Nova te protege</h3>
+        <ul class="honest-list">
+          <li><strong>Chave e senha fora do chat:</strong> se você colar uma chave de acesso na conversa, ela é interceptada antes de entrar no histórico e levada só para o campo certo. Senha, código de verificação e número de cartão também são barrados.</li>
+          <li><strong>Permissão com seu toque:</strong> internet, localização, microfone, câmera e notificações só funcionam depois que você permite — e dá para desligar quando quiser.</li>
+          <li><strong>Confirmação antes de apagar:</strong> histórico, memória e criações só somem depois da sua confirmação explícita.</li>
+          <li><strong>Privacidade por ID:</strong> cada ID tem perfil, conversas, memória, projetos e lugares salvos separados; um ID não vê o outro.</li>
+          <li><strong>Sem pedir senha nunca:</strong> a Nova não pede senha de banco, rede social ou loja. Quem pede isso se passando por empresa é golpe — desligue e procure o canal oficial.</li>
+          <li><strong>Honesto sobre o limite:</strong> esta proteção roda na página e no seu aparelho. Ela não substitui antivírus, autenticação em duas etapas das suas contas nem o cuidado com links — por isso o verificador acima existe.</li>
+        </ul>
+      </section>
+      <div class="fn-foot"><p>Na dúvida sobre uma mensagem, <strong>não toque, não pague, não passe código</strong>: cole aqui ou pergunte na conversa principal antes.</p>
+        <button type="button" class="chip-btn solid" data-tab="conversa">💬 Perguntar na conversa principal</button></div>
     </main>
   </div>
 
@@ -2602,6 +2882,10 @@ var ICONS = {
   monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
   key: '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16.5 6.5l3 3M13.8 9.2l2.2 2.2"/>',
   cube: '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  file: '<path d="M6 2.5h8L19 7.5v14H6z"/><path d="M13.5 2.5v5.5H19M9 13h6M9 17h6"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  brain: '<path d="M9 4a3.5 3.5 0 0 0-3.5 3.5c-1.7.4-3 1.9-3 3.8 0 1.2.6 2.3 1.5 3A4 4 0 0 0 8 21.5c.6 0 1-.4 1-1V5.5C9 4.7 9 4 9 4z"/><path d="M15 4a3.5 3.5 0 0 1 3.5 3.5c1.7.4 3 1.9 3 3.8 0 1.2-.6 2.3-1.5 3A4 4 0 0 1 16 21.5c-.6 0-1-.4-1-1V5.5c0-.8 0-1.5 0-1.5z"/>',
   megaphone: '<path d="M3 11v3l4 .5V10.5z"/><path d="M7 10.5L19 5v13l-12-3.5"/><path d="M9 15v4.5a1.8 1.8 0 0 0 3.6 0V16"/>'
 };
 function icon(name, size, width) {
@@ -10547,7 +10831,7 @@ function think(text, chosenAgent) {
       (state.memory.name ? " — e você é **" + state.memory.name + "**, não esqueci" : "") +
       ". Conversando comigo você gera imagens e vídeos de verdade, cria apps e sites completos, pesquisa na internet com fontes (com sua permissão), ouve textos em voz feminina e escreve — tudo aqui, sem sair da página.";
   } else if (/(o que voce (faz|sabe|pode)|suas funcoes|ajuda|comandos|mesma capacidade|toda a capacidade)/.test(p)) {
-    reply = "Posso fazer muita coisa com minha equipe:\n\n🎨 **Íris** — gera imagens e edita suas fotos\n🎬 **Cine** — gera **vídeo de verdade** por modelo de IA, com som dentro do arquivo (nada de slide)\n📱 **Dev** — cria apps e **jogos completos** (cobrinha, Tetris, quiz, forca, corrida…) conforme o comando\n🛍️ **Loja e API** — na aba **Loja**, pegue a API da Nova 2 para sua loja online, monte o catálogo, atenda clientes com sugestões de produtos e gere vídeo de marketing do produto\n🌐 **Web** — cria sites completos\n🔍 **Lupa** — pesquisa na internet com fontes, com a sua permissão na chave aqui da página\n✍️ **Pena** — escreve textos; toque em **Ouvir** para escutar em voz feminina\n🕐 **Relógio ao vivo** — hora com segundos, data, dia da semana e seu fuso, na tela inicial e junto da caixa de mensagem; pergunte “que horas são?” por texto ou por voz que eu respondo\n👥 **Equipe** — todos juntos numa missão completa\n\n🧠 **Aprendizado contínuo e por reforço** — aprendo com você neste ID (preferências, correções, temas, agentes, rotas e produtos) e os botões **Gostei/Não gostei** ajustam meu estilo; veja no Perfil o que aprendi e apague quando quiser. Honesto: é memória/perfil, não retreino do modelo gigante.\n\nTambém converso com memória, entendo ironia e emoção e peso consequências antes de decidir. Meus limites honestos: não acesso suas contas pessoais, não compro nem mando mensagens por fora — sou uma página, sem contas ligadas a você. E os serviços gratuitos têm fila e cota diária; quando acabam, eu aviso em vez de fingir.";
+    reply = "Posso fazer muita coisa com minha equipe:\n\n🎨 **Íris** — gera imagens e edita suas fotos\n🎬 **Cine** — gera **vídeo de verdade** por modelo de IA, com som dentro do arquivo (nada de slide)\n📱 **Dev** — cria apps e **jogos completos** (cobrinha, Tetris, quiz, forca, corrida…) conforme o comando\n🛍️ **Loja e API** — na aba **Loja**, pegue a API da Nova 2 para sua loja online, monte o catálogo, atenda clientes com sugestões de produtos e gere vídeo de marketing do produto\n🌐 **Web** — cria sites completos\n🔍 **Lupa** — pesquisa na internet com fontes, com a sua permissão na chave aqui da página\n✍️ **Pena** — escreve textos; toque em **Ouvir** para escutar em voz feminina\n🕐 **Relógio ao vivo** — hora com segundos, data, dia da semana e seu fuso, na tela inicial e junto da caixa de mensagem; pergunte “que horas são?” por texto ou por voz que eu respondo\n👥 **Equipe** — todos juntos numa missão completa\n🔎 **Pesquisa profunda, Canvas, Analisar dados, Perguntar ao arquivo, Meu agente, Projetos, Tarefas agendadas, Resumo em áudio, Raciocínio passo a passo e Memória editável** — cada função com página própria no menu, e eu abro a certa pelo seu pedido aqui na conversa\n🏗️ **Sistemas inteiros** — monto o sistema completo do negócio (painel, cadastros, pedidos, relatórios)\n🛡️ **Segurança e proteção** — verificador anti-golpe, senha forte e suas permissões sob seu controle\n🗺️ **Mapa da Nova** — rota 2D/3D ao vivo, rua com foto real, chuva, trânsito estimado e lugares salvos\n\n🧠 **Aprendizado contínuo e por reforço** — aprendo com você neste ID (preferências, correções, temas, agentes, rotas e produtos) e os botões **Gostei/Não gostei** ajustam meu estilo; veja no Perfil o que aprendi e apague quando quiser. Honesto: é memória/perfil, não retreino do modelo gigante.\n\nTambém converso com memória, entendo ironia e emoção e peso consequências antes de decidir. Meus limites honestos: não acesso suas contas pessoais, não compro nem mando mensagens por fora — sou uma página, sem contas ligadas a você. E os serviços gratuitos têm fila e cota diária; quando acabam, eu aviso em vez de fingir.";
   } else if (/(obrigad|valeu|muito bom|perfeito|adorei)/.test(p)) {
     reply = "Imagina, foi um prazer! 💛 Se quiser outra imagem, vídeo, app ou site, é só pedir — minha equipe está a postos.";
   } else if (/(tchau|ate mais|fui|adeus)/.test(p)) {
@@ -11075,6 +11359,9 @@ function renderChips() {
   } else note.hidden = true;
   $("draft").placeholder = sel.placeholder;
 }
+var FN_TABS = ["pesquisa-profunda", "canvas", "analisar-dados", "perguntar-arquivo",
+  "agente-personalizado", "projetos", "tarefas-agendadas", "resumo-audio",
+  "raciocinio", "memoria", "sistemas", "seguranca"];
 var TABS = [
   { id: "conversa", label: "Conversa principal", icon: "chat" },
   { id: "iris", label: "Íris · imagem", icon: "image" },
@@ -11093,7 +11380,19 @@ var TABS = [
   { id: "loja", label: "Loja, API e Meteorostar", icon: "bag" },
   { id: "publicidade", label: "Publicidade e anúncios", icon: "megaphone" },
   { id: "gemini", label: "Google AI Studio · Gemini", icon: "key" },
-  { id: "funcoes", label: "Funções das IAs · comparativo", icon: "sparkles" },
+  { group: "Funções da Nova" },
+  { id: "pesquisa-profunda", label: "Pesquisa profunda", icon: "search" },
+  { id: "canvas", label: "Canvas da Nova", icon: "pen" },
+  { id: "analisar-dados", label: "Analisar dados", icon: "chart" },
+  { id: "perguntar-arquivo", label: "Perguntar ao arquivo", icon: "file" },
+  { id: "agente-personalizado", label: "Meu agente personalizado", icon: "cpu" },
+  { id: "projetos", label: "Projetos", icon: "folder" },
+  { id: "tarefas-agendadas", label: "Tarefas agendadas", icon: "clock" },
+  { id: "resumo-audio", label: "Resumo em áudio", icon: "volume" },
+  { id: "raciocinio", label: "Raciocínio passo a passo", icon: "brain" },
+  { id: "memoria", label: "Memória editável", icon: "sparkles" },
+  { id: "sistemas", label: "Sistemas inteiros", icon: "grid" },
+  { id: "seguranca", label: "Segurança e proteção", icon: "check" },
   { id: "mapa", label: "Mapa 2D/3D e rotas", icon: "map" },
   { id: "criacoes", label: "Criações", icon: "grid" },
   { id: "perfil", label: "Perfil, ajustes e cores", icon: "user" },
@@ -11179,6 +11478,7 @@ function renderAgentTimeline() {
 }
 function renderNav() {
   var html = TABS.map(function (t) {
+    if (t.group) return '<div class="nav-group">' + esc(t.group) + "</div>";
     var active = state.tab === t.id;
     var badge = t.id === "criacoes" && state.creations.length
       ? '<span class="nav-badge">' + state.creations.length + "</span>"
@@ -11221,7 +11521,7 @@ function setTab(tab) {
   $("view-mapa").hidden = tab !== "mapa";
   $("view-perfil").hidden = tab !== "perfil";
   $("view-gemini").hidden = tab !== "gemini";
-  $("view-funcoes").hidden = tab !== "funcoes";
+  FN_TABS.forEach(function (id) { $("view-" + id).hidden = tab !== id; });
   $("composer").hidden = tab !== "conversa";
   if (tab === "conversa") renderTimeline();
   else if (isAgentPage) { state.agentId = AGENT_PAGES[tab].agent; renderChips(); renderAgentPage(); }
@@ -11241,7 +11541,7 @@ function setTab(tab) {
   else if (tab === "mapa") { renderSavedMapItems(); mountNovaMap(); }
   else if (tab === "perfil") { renderPerfil(); if (state.profile) applyTheme(state.profile.theme || null, false); }
   else if (tab === "gemini") { $("view-gemini").scrollTop = 0; renderGemini(); }
-  else if (tab === "funcoes") renderAiTools();
+  else if (FN_TABS.indexOf(tab) >= 0) { $("view-" + tab).scrollTop = 0; renderAiTools(); }
   else if (tab === "criacoes") renderCreations();
   else stopAnims();
   closeSideMenu();
@@ -14189,6 +14489,7 @@ function submit(text, agentOverride) {
      histórico nem é enviada a serviço nenhum — vai só para o campo
      certo da tela do Gemini, neste aparelho. */
   if (guardApiKeyInChat(trimmed)) return true;
+  if (guardSecretInChat(trimmed)) return true;
   /* "para" durante o Agente navegador interrompe na hora, mesmo com
      a Nova ocupada executando os passos. */
   if (browserAgent.running &&
@@ -16199,7 +16500,7 @@ var PLAY_CATALOG = [
   { id: "whatsapp", name: "WhatsApp", ico: "💬", cat: "Social", kind: "web", url: "https://web.whatsapp.com/", desc: "Ícone instalado na tela inicial do Android SIMULADO. Honesto: o WhatsApp Web bloqueia abrir embutido, então aqui NÃO aparecem QR nem conversas e o modo leitura não é o app funcionando. WhatsApp de verdade: no Android REAL acima (Play Store verdadeira ou APK oficial) ou no site oficial. Número, código e senha só dentro do WhatsApp oficial, nunca na Nova.", rating: "4,2", size: "web" },
   { id: "instagram", name: "Instagram", ico: "📸", cat: "Social", kind: "web", url: "https://www.instagram.com/", desc: "Versão web oficial do Instagram dentro do emulador, em modo leitura quando ele bloqueia embutir.", rating: "3,9", size: "web" },
   { id: "telegram", name: "Telegram", ico: "✈️", cat: "Social", kind: "web", url: "https://web.telegram.org/", desc: "Telegram Web oficial dentro do emulador. Conta e código só no site oficial.", rating: "4,4", size: "web" },
-  { id: "maps", name: "Google Maps", ico: "🗺️", cat: "Ferramentas", kind: "web", url: "https://www.google.com/maps", desc: "Mapas na versão web dentro do emulador. Para rota completa com trânsito e vista da rua, use a aba Mapa da Nova 2.", rating: "4,0", size: "web" },
+  { id: "maps", name: "Mapas", ico: "🗺️", cat: "Ferramentas", kind: "web", url: "https://www.openstreetmap.org/export/embed.html", desc: "Mapa na versão web dentro do emulador. Para rota completa com trânsito estimado, chuva e vista da rua com foto real, use a página Mapa da Nova 2.", rating: "4,0", size: "web" },
   { id: "gmail", name: "Gmail", ico: "✉️", cat: "Ferramentas", kind: "web", url: "https://mail.google.com/", desc: "Gmail web oficial. Login nunca dentro da Nova: a leitura explica e o botão leva ao site oficial.", rating: "4,2", size: "web" },
   { id: "meteorostar", name: "Meteorostar", ico: "☄️", cat: "Loja", kind: "web", url: "https://meteorostar.com/", desc: "A loja Meteorostar dentro do celular emulado: catálogo completo aqui dentro; comprar é na página oficial do produto.", rating: "5,0", size: "web" },
   { id: "wikipedia", name: "Wikipedia", ico: "📚", cat: "Ferramentas", kind: "web", url: "https://pt.wikipedia.org/wiki/Capivara", desc: "Wikipedia em português aberta e legível dentro do emulador.", rating: "4,6", size: "web" },
@@ -19306,26 +19607,42 @@ function detectSpecialIntent(text, chosenAgent) {
   if (/blender|modelo 3d|objeto 3d|modelagem 3d|gerar (um )?3d|exportar (glb|obj|stl)|arquivo (glb|obj|blend)/.test(p)) {
     return { agent: "dev", special: { type: "blender" } };
   }
-  if (/(comparar|comparativo|funcoes|funções).{0,40}(chatgpt|gemini|claude|grok)|chatgpt|\bgrok\b|claude/.test(p) && !/(crie|gere|faca|faça).{0,24}(app|site|jogo|imagem|video)/.test(p)) {
-    return { agent: "nova", special: { type: "funcoes-ia" } };
+  if (/pesquisa profunda|pesquisar fundo|relatorio com fontes|relatório com fontes/.test(p)) {
+    return { agent: "lupa", special: { type: "funcao", tab: "pesquisa-profunda", focus: "deep-q", label: "Pesquisa profunda" } };
   }
-  if (/pesquisa profunda|deep research|pesquisar fundo/.test(p)) {
-    return { agent: "lupa", special: { type: "funcoes-ia", focus: "deep-q" } };
+  if (/\bcanvas\b|documento vivo|escrever junto|editar (o )?texto junto/.test(p)) {
+    return { agent: "pena", special: { type: "funcao", tab: "canvas", focus: "canvas-text", label: "Canvas da Nova" } };
   }
-  if (/\bcanvas\b|documento vivo|escrever junto/.test(p)) {
-    return { agent: "pena", special: { type: "funcoes-ia", focus: "canvas-text" } };
+  if (/analisar (dados|csv|planilha)|analise de dados|grafico (da|de) (planilha|tabela|vendas)/.test(p)) {
+    return { agent: "dev", special: { type: "funcao", tab: "analisar-dados", focus: "data-csv", label: "Analisar dados" } };
   }
-  if (/analisar (dados|csv|planilha)|analise de dados/.test(p)) {
-    return { agent: "dev", special: { type: "funcoes-ia", focus: "data-csv" } };
+  if (/perguntar ao arquivo|pergunta(r)? (sobre|ao) (o )?arquivo|ler (o|esse|este) arquivo e responder/.test(p)) {
+    return { agent: "reverso", special: { type: "funcao", tab: "perguntar-arquivo", focus: "fileqa-text", label: "Perguntar ao arquivo" } };
   }
-  if (/meu agente|agente personalizado|gpt personalizado|criar (um )?gem\b/.test(p)) {
-    return { agent: "nova", special: { type: "funcoes-ia", focus: "myagent-name" } };
+  if (/meu agente|agente personalizado|criar (um )?agente (meu|personalizado|proprio)/.test(p)) {
+    return { agent: "nova", special: { type: "funcao", tab: "agente-personalizado", focus: "myagent-name", label: "Meu agente personalizado" } };
   }
-  if (/tarefa agendada|agendar (um )?lembrete|lembra(r)? de mim/.test(p)) {
-    return { agent: "equipe", special: { type: "funcoes-ia", focus: "task-text" } };
+  if (/\bprojetos?\b.{0,30}(contexto|criar|novo|ativar|abrir)|abrir (os )?projetos/.test(p)) {
+    return { agent: "equipe", special: { type: "funcao", tab: "projetos", focus: "project-name", label: "Projetos" } };
   }
-  if (/resumo em audio|resumo em áudio|podcast do (texto|artigo)|audio overview/.test(p)) {
-    return { agent: "som", special: { type: "funcoes-ia", focus: "audio-text" } };
+  if (/tarefa agendada|agendar (um )?lembrete|lembra(r)? de mim|me lembra(r)? (de|as|às)/.test(p)) {
+    return { agent: "equipe", special: { type: "funcao", tab: "tarefas-agendadas", focus: "task-text", label: "Tarefas agendadas" } };
+  }
+  if (/resumo em audio|resumo em áudio|ouvir (o )?resumo|podcast do (texto|artigo)/.test(p)) {
+    return { agent: "som", special: { type: "funcao", tab: "resumo-audio", focus: "audio-text", label: "Resumo em áudio" } };
+  }
+  if (/raciocinio passo a passo|raciocínio passo a passo|pensar passo a passo|pensamento passo a passo/.test(p)) {
+    return { agent: "nova", special: { type: "funcao", tab: "raciocinio", focus: "think-q", label: "Raciocínio passo a passo" } };
+  }
+  if (/memoria editavel|memória editável|o que voce lembra (de|sobre) mim|apagar (a )?memoria|editar (a )?memoria/.test(p)) {
+    return { agent: "nova", special: { type: "funcao", tab: "memoria", focus: "memory-add", label: "Memória editável" } };
+  }
+  if (/(crie|cria|criar|monte|monta|montar|gere|gera|gerar|faca|faz|fazer).{0,34}sistema (inteiro|completo|de|para|pra)|sistema inteiro/.test(p) &&
+      !/sistema operacional/.test(p)) {
+    return { agent: "dev", special: { type: "sistema", request: text } };
+  }
+  if (/(seguranca|protecao|anti.?golpe|verificar (link|mensagem)|mensagem suspeita|link suspeito|senha forte|isso e golpe|e golpe)/.test(p)) {
+    return { agent: "nova", special: { type: "funcao", tab: "seguranca", focus: "sec-scam-text", label: "Segurança e proteção" } };
   }
   if (/(android (real|de verdade|remoto)|servidor android|android no servidor|tela ao vivo.*android|android.*tela ao vivo|instalar apk de verdade|apk de verdade|real de verdade.*(android|emulador)|(android|emulador).*real de verdade|funcionando de verdade.*android)/.test(p)) {
     return { agent: "dev", special: { type: "android-real" } };
@@ -19442,8 +19759,8 @@ function runSpecialIntent(result, text) {
     return;
   }
   if (special.type === "blender") { b3OpenFromChat(text); return; }
-  if (special.type === "funcoes-ia") {
-    setTab("funcoes");
+  if (special.type === "funcao") {
+    setTab(special.tab);
     if (special.focus) {
       var focusEl = $(special.focus);
       if (focusEl) setTimeout(function () {
@@ -19451,7 +19768,17 @@ function runSpecialIntent(result, text) {
         focusEl.focus({ preventScroll: true });
       }, 350);
     }
-    addMessage("nova", "Abri **✨ Funções das IAs**: comparativo pesquisado nas fontes oficiais (ChatGPT, Gemini, Claude, Grok e Muse/Meta AI) e as funções novas funcionando na Nova — **pesquisa profunda com fontes, canvas, analisar dados CSV, perguntar ao arquivo, meu agente personalizado, projetos, tarefas agendadas, resumo em áudio com 2 vozes, raciocínio passo a passo e memória sob seu controle**. Sem copiar marca nem fingir modelo pago: onde o original é pago/conectado, eu digo o limite.");
+    addMessage("nova", "Abri **" + special.label + "** na página própria dela, no menu. A **conversa principal continua unindo todas as funções**: peça aqui do seu jeito que eu abro a página certa, já no campo de começar.");
+    renderTimeline(true);
+    return;
+  }
+  if (special.type === "sistema") {
+    var sysName = sistemaNameFromText(special.request);
+    var sysHtml = buildWholeSystemHtml(sysName, sistemaTypeFromText(special.request), "", null);
+    addCreation({ kind: "app", title: sysName, prompt: special.request,
+      summary: "Sistema inteiro funcionando: painel, cadastros, itens, pedidos, relatórios e exportar CSV.",
+      html: sysHtml, source: "local" });
+    addMessage("dev", "Sistema inteiro pronto! 🏗️ **" + sysName + "** abre funcionando aqui embaixo e fica em **Criações**: painel com totais e gráfico, cadastros, produtos/serviços, pedidos, relatórios e exportar CSV. Para montar do seu jeito, com módulos escolhidos, abra a página **Sistemas inteiros** no menu.");
     renderTimeline(true);
     return;
   }
@@ -19732,13 +20059,9 @@ function streetRouteStripHtml() {
 
 /* ---------- Vista da rua: foto real ----------
    Fonte gratuita e embutível: KartaView (fotos de rua de
-   contribuidores, CC BY-SA, sem chave). Se não houver foto perto
-   do ponto, a reserva honesta é abrir a vista da rua do Google
-   Maps fora da página — nunca fingimos foto que não existe. */
-function googleStreetUrl(place) {
-  return "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" +
-    place.lat + "," + place.lng;
-}
+   contribuidores, CC BY-SA, sem chave), buscando num raio cada vez
+   maior. Se não houver foto perto do ponto, avisamos com
+   honestidade — nunca fingimos foto que não existe. */
 function fetchStreetPhotos(place) {
   var radii = [250, 600, 1200];
   function attempt(idx) {
@@ -19843,17 +20166,14 @@ function renderStreetView(message) {
       '<div class="street-actions">' +
       '<button type="button" class="chip-btn" id="street-prev">← Foto anterior</button>' +
       '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua →</button>' +
-      (place ? '<a class="chip-btn" target="_blank" rel="noopener" href="' +
-        esc(googleStreetUrl(place)) + '">Abrir no Google Street View</a>' : "") +
       '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
       "</div>";
   } else {
-    html += '<div class="street-empty"><p><strong>Não achei foto gratuita de rua perto deste ponto</strong> ' +
-      "na fonte aberta (KartaView). Não vou fingir uma foto: a reserva honesta é abrir a " +
-      "vista da rua do Google Maps, que tem cobertura maior, fora da página.</p>" +
+    html += '<div class="street-empty"><p><strong>Não achei foto real de rua perto deste ponto</strong> ' +
+      "na fonte aberta de fotos (KartaView), mesmo buscando num raio maior. " +
+      "Não vou fingir uma foto: o mapa 2D/3D e a linha do caminho continuam ao vivo aqui em cima, " +
+      "e você pode tentar um ponto mais movimentado da cidade, onde há mais fotos de rua.</p>" +
       '<div class="street-actions" style="padding:4px 0 0">' +
-      (place ? '<a class="chip-btn solid" target="_blank" rel="noopener" href="' +
-        esc(googleStreetUrl(place)) + '">Abrir vista da rua no Google Maps</a>' : "") +
       '<button type="button" class="chip-btn ghost" id="street-close">Fechar vista da rua</button>' +
       "</div></div>";
   }
@@ -19906,8 +20226,8 @@ function openStreetView(place, label, scroll) {
     showFeedback(photos.length
       ? "Vista da rua aberta: foto real perto de " + place.name +
         ". Toque em “Andar pela rua” para ver as próximas fotos."
-      : "Sem foto gratuita perto de " + place.name +
-        ": deixei o botão para abrir a vista da rua no Google Maps.", 9000);
+      : "Sem foto real de rua perto de " + place.name +
+        " na fonte aberta. O mapa e a rota continuam ao vivo aqui.", 9000);
     return photos.length > 0;
   });
 }
@@ -20658,8 +20978,7 @@ function renderRouteResult() {
           travelmode: mapState.mode === "foot" ? "walking" : mapState.mode === "bike" ? "bicycling" :
             mapState.mode === "transit" ? "transit" : "driving" }) || "#") +
       '">Abrir no mapa do aparelho</a>' +
-    '<a class="chip-btn" target="_blank" rel="noopener" style="text-decoration:none" href="https://www.google.com/maps/@' +
-      mapState.dest.lat + "," + mapState.dest.lng + ',13z/data=!5m1!1e1">Conferir trânsito ao vivo</a>' +
+    "" +
     "</div>";
   $("map-speak-steps").addEventListener("click", speakRouteSteps);
   var streetOriginBtn = $("map-street-origin"), streetDestBtn = $("map-street-dest");
@@ -20869,7 +21188,7 @@ function runMapCommand(text) {
       addMessage("mapa",
         "Abrindo a **vista da rua de verdade** 📷 de **" + place.name + "**: foto real da rua " +
         "(fonte gratuita KartaView, com a data da foto). Se não houver foto gratuita perto do ponto, " +
-        "deixo o botão para abrir a vista da rua do Google Maps. A linha do caminho e o " +
+        "aviso com honestidade, sem fingir foto. A linha do caminho e o " +
         "acompanhamento ao vivo continuam no mapa, em 2D ou 3D.");
       renderTimeline(); renderNav(); syncComposer();
       setTab("mapa");
@@ -21079,6 +21398,32 @@ function stopTracking() {
 }
 function initMapa() {
   renderSavedMapItems();
+  document.querySelectorAll("[data-map-near]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var what = btn.getAttribute("data-map-near");
+      $("map-search").value = what;
+      $("map-status").textContent = "Procurando " + what + " perto de você…";
+      currentLocation().then(function (here) {
+        mapState.origin = here;
+        $("map-origin").value = "Minha localização";
+        return geocodePlace(what + " perto de " + here.name);
+      }).catch(function () { return geocodePlace(what); }).then(function (results) {
+        mapState.searchResults = results || [];
+        $("map-search-results").innerHTML = mapState.searchResults.length
+          ? mapState.searchResults.map(function (r, idx) {
+              return '<button type="button" class="chip-btn yt-result" data-map-result="' + idx + '"><span>' +
+                esc(r.fullName) + "</span></button>";
+            }).join("")
+          : '<p class="hint">Nada encontrado por perto. Tente com o nome do bairro ou da cidade junto.</p>';
+        $("map-status").textContent = mapState.searchResults.length
+          ? "Achei opções de " + what + ". Toque numa para marcar o destino e calcular a rota."
+          : "Não achei " + what + " por aqui agora.";
+        mountNovaMap();
+      }).catch(function () {
+        $("map-status").textContent = "A busca do mapa não respondeu agora. Tente de novo em instantes.";
+      });
+    });
+  });
   $("map-search-btn").addEventListener("click", function () {
     var query = $("map-search").value.trim();
     if (!query) { showFeedback("Escreva o lugar para buscar.", 6000); $("map-search").focus(); return; }
@@ -21602,7 +21947,7 @@ function initCarro() {
     if (!place) { showFeedback("Ainda não tenho a posição do seu carro para copiar.", 8000); return; }
     copyTextLoja("Meu carro " + fmtPlate(savedCar().plate) + " — última posição: " +
       place.lat.toFixed(6) + ", " + place.lng.toFixed(6) +
-      " · https://www.google.com/maps/search/?api=1&query=" + place.lat + "," + place.lng,
+      " (cole as coordenadas no mapa da Nova para ver o ponto)",
       "Localização do meu carro");
   });
   $("car-theft").addEventListener("click", function () {
@@ -22299,31 +22644,11 @@ function initIso() {
 }
 
 
-/* ---------- Funcoes das IAs: comparativo + equivalentes gratuitos ----------
-   Pesquisa nas fontes oficiais (25/12/2026) de ChatGPT, Gemini, Claude,
-   Grok e Muse/Meta AI. A Nova nao copia marca nem finge modelo pago:
-   implementa o equivalente viavel de graca (pesquisa profunda, canvas,
-   dados, arquivo, agente personalizado, projetos, tarefas, resumo em
-   audio, raciocinio e memoria editavel) e diz o limite do resto. */
-var AI_COMPARE_ROWS = [
-  ["Pesquisa profunda com citações", "ChatGPT, Gemini, Grok", "new", "Novo: várias buscas + relatório citando [1], [2]…"],
-  ["Canvas / Artifacts (documento vivo)", "ChatGPT, Gemini, Claude", "new", "Novo: Canvas da Nova com salvar/baixar"],
-  ["Projetos com contexto", "ChatGPT, Claude", "new", "Novo: projeto ativo entra no contexto"],
-  ["Agente personalizado (GPT/Gem)", "ChatGPT, Gemini", "new", "Novo: Meu agente com instruções e tom"],
-  ["Tarefas agendadas", "ChatGPT, Gemini, Muse", "limit", "Novo, com limite: avisa com a Nova aberta"],
-  ["Memória editável", "ChatGPT, Gemini, Muse", "new", "Novo: ver/apagar fato por fato"],
-  ["Análise de dados CSV/gráfico", "ChatGPT, Gemini, Claude", "new", "Novo: estatísticas + gráfico no aparelho"],
-  ["Perguntar ao arquivo", "Todos", "new", "Novo: trechos citados, sem sair do arquivo"],
-  ["Resumo em áudio (podcast)", "Gemini/NotebookLM", "new", "Novo: conversa com 2 vozes + roteiro"],
-  ["Raciocínio passo a passo", "Todos (Think/Deep Think)", "new", "Novo: plano, etapas e conferência"],
-  ["Voz ao vivo / ligação", "Todos", "had", "Já tinha: ligação por áudio e voz feminina"],
-  ["Imagem e vídeo gerados", "Todos", "had", "Já tinha: imagem, vídeo com som, edição"],
-  ["Agente no navegador/computador", "ChatGPT, Gemini, Claude, Muse", "had", "Já tinha: agente navegador + extensão; Android REAL por servidor"],
-  ["Modelos 3D / artefatos 3D", "Claude 3D Builds", "had", "Já tinha: Estúdio Blender 3D com GLB/OBJ"],
-  ["Conectores Gmail/Agenda/Drive", "Gemini, Muse, Claude", "limit", "Limite: exige conta conectada; caminho grátis é enviar arquivo ou chave Gemini"],
-  ["Tempo real da rede X", "Grok", "limit", "Limite: rede fechada; Nova pesquisa web pública com fontes"],
-  ["Compras/reservas assistidas", "Muse, Gemini", "had", "Já tinha: loja/API Meteorostar e pesquisa de produtos com fontes"]
-];
+/* ---------- Funções da Nova, cada uma na sua página ----------
+   Pesquisa profunda, Canvas, analisar dados, perguntar ao arquivo,
+   agente personalizado, projetos, tarefas agendadas, resumo em áudio,
+   raciocínio passo a passo e memória editável. Páginas próprias no
+   menu esquerdo; a conversa principal abre a função certa pelo pedido. */
 var aiToolsState = { deepReport: "", dataReport: "", audioScript: [], audioPlaying: false,
   selectedAgentId: 0, taskTimer: 0 };
 function aiStatus(id, msg) { var el = $(id); if (el) el.textContent = msg; }
@@ -22443,18 +22768,6 @@ function aiAudioScript(text) {
   script.push({ who: "Ana", line: "E esse foi o resumo. Se quiser, peça para a Nova detalhar qualquer ponto." });
   return script;
 }
-function renderAiCompare() {
-  var body = $("ai-compare-body");
-  if (!body || body.innerHTML.trim()) return;
-  body.innerHTML = AI_COMPARE_ROWS.map(function (r) {
-    var tag = r[2] === "new" ? '<span class="ai-tag new">novo na Nova</span>'
-      : r[2] === "had" ? '<span class="ai-tag had">já tinha</span>'
-      : '<span class="ai-tag limit">com limite honesto</span>';
-    return "<tr><td data-l=\"Função\"><strong>" + esc(r[0]) + "</strong></td>" +
-      "<td data-l=\"Quem tem\">" + esc(r[1]) + "</td>" +
-      "<td data-l=\"Na Nova\">" + tag + "<br>" + esc(r[3]) + "</td></tr>";
-  }).join("");
-}
 function aiDeepResearch() {
   var q = $("deep-q").value.trim();
   if (!q) { aiStatus("deep-status", "Escreva o tema da pesquisa profunda primeiro."); return; }
@@ -22464,7 +22777,11 @@ function aiDeepResearch() {
   }
   aiStatus("deep-status", "Pesquisa profunda: fazendo várias buscas e juntando fontes…");
   $("deep-out").textContent = "";
-  var queries = [q, q + " vantagens desvantagens", q + " atual 2026"];
+  var depth = ($("deep-depth") || {}).value || "profunda";
+  var queries = depth === "rapida" ? [q, q + " atual 2026"]
+    : depth === "maxima" ? [q, q + " vantagens desvantagens", q + " riscos problemas",
+        q + " preço custo Brasil", q + " atual 2026", q + " como começar passo a passo"]
+    : [q, q + " vantagens desvantagens", q + " atual 2026"];
   Promise.all(queries.map(function (query) {
     return webResearch(query).catch(function () { return { pages: [], images: [] }; });
   })).then(function (results) {
@@ -22474,7 +22791,7 @@ function aiDeepResearch() {
         if (pg.url && !seen[pg.url]) { seen[pg.url] = true; pages.push(pg); }
       });
     });
-    pages = pages.slice(0, 8);
+    pages = pages.slice(0, depth === "maxima" ? 12 : 8);
     if (!pages.length) {
       aiStatus("deep-status", "Não achei fonte pública suficiente agora. Tente um tema mais específico; sem fonte eu não invento relatório.");
       return null;
@@ -22497,6 +22814,9 @@ function aiDeepResearch() {
       .then(function (report) {
         aiToolsState.deepReport = report;
         $("deep-out").textContent = report;
+        ["deep-download", "deep-copy", "deep-to-canvas"].forEach(function (id) {
+          if ($(id)) $(id).disabled = false;
+        });
         aiStatus("deep-status", "Pesquisa profunda pronta com " + pages.length + " fonte(s). Salvei em Criações para baixar.");
         addCreation({ kind: "analysis", title: "Pesquisa profunda: " + q.slice(0, 60),
           prompt: q, report: report, summary: "Relatório de pesquisa profunda com " + pages.length + " fontes citadas." });
@@ -22579,6 +22899,7 @@ function aiAnalyzeData() {
   aiToolsState.dataReport = lines.join("\n");
   $("data-out").textContent = aiToolsState.dataReport;
   $("data-download").disabled = false;
+  if ($("data-insight")) $("data-insight").disabled = false;
   $("data-table").innerHTML = "<table><thead><tr>" +
     parsed.headers.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") +
     "</tr></thead><tbody>" + parsed.rows.slice(0, 12).map(function (r) {
@@ -22695,7 +23016,7 @@ function renderMemoryTools() {
   }).join("") || '<p class="hint">Nenhum fato guardado ainda. Conte algo na conversa, tipo “lembra que eu vendo no Instagram”.</p>';
 }
 function renderAiTools() {
-  renderAiCompare();
+  renderSecurityStatus();
   aiCanvasCount();
   renderCanvasDocs();
   renderMyAgents();
@@ -22703,9 +23024,295 @@ function renderAiTools() {
   renderTasks();
   renderMemoryTools();
 }
+
+/* ---------- Segurança e proteção + Sistemas inteiros ---------- */
+function guardSecretInChat(text) {
+  var t = String(text || "");
+  var pass = t.match(/senha\s*(?:é|eh|:|=)\s*(\S{4,})/i);
+  var weakWords = { forte: 1, fraca: 1, segura: 1, insegura: 1, nova: 1, antiga: 1, errada: 1, certa: 1 };
+  var isPass = pass && !weakWords[norm(pass[1]).replace(/[^a-z]/g, "")];
+  var isCard = /\b(?:\d{4}[\s-]?){3}\d{4}\b/.test(t);
+  var isCode = /(codigo|código).{0,30}\b\d{4,8}\b/i.test(t) &&
+    /(verifica|sms|whatsapp|banco|login|acesso|confirm)/i.test(norm(t));
+  if (!isPass && !isCard && !isCode) return false;
+  addMessage("nova", "🛡️ Parei aqui para te proteger: isso parece **" +
+    (isCard ? "número de cartão" : isCode ? "código de verificação" : "sua senha") +
+    "**, então **não guardei na conversa nem no histórico** e não enviei para lugar nenhum. " +
+    "Nunca cole senha, código ou cartão em chat nenhum — nem comigo. Se alguém pediu isso, é sinal forte de golpe: " +
+    "abra a página **Segurança e proteção** no menu e cole a mensagem suspeita no verificador.");
+  renderTimeline(true);
+  showFeedback("Proteção ativa: segredo barrado e fora do histórico.", 9000);
+  return true;
+}
+function scamAnalyze(text) {
+  var t = String(text || ""), p = norm(t), score = 0, signs = [];
+  function hit(cond, pts, msg) { if (cond) { score += pts; signs.push(msg); } }
+  hit(/urgente|agora mesmo|ultima chance|expira hoje|conta (sera|vai ser) (bloqueada|encerrada)|suspens/.test(p), 2,
+    "Pressa e ameaça de bloqueio: golpe quer que você aja sem pensar.");
+  hit(/pix|transferencia|deposito|pagamento antecipado|taxa para (liberar|receber)/.test(p), 2,
+    "Pedido de dinheiro/Pix ou taxa antecipada.");
+  hit(/codigo de verifica|informe o codigo|passe o codigo|senha|token/.test(p), 3,
+    "Pede código, senha ou token: empresa séria nunca pede isso por mensagem.");
+  hit(/premio|ganhou|sorteio|resgate seu|bonus gratis|dinheiro facil/.test(p), 2,
+    "Promessa de prêmio ou dinheiro fácil sem você ter participado de nada.");
+  hit(/clique (aqui|no link)|acesse o link|atualize seus dados|confirme seus dados|regularize/.test(p), 1,
+    "Empurra você para clicar e preencher dados.");
+  var urls = t.match(/https?:\/\/[^\s]+|www\.[^\s]+/gi) || [];
+  urls.forEach(function (u) {
+    var host = u.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split(/[\/?#]/)[0].toLowerCase();
+    if (/^(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|is\.gd|rb\.gy|encurtador)/.test(host)) {
+      score += 2; signs.push("Link encurtado (" + host + "): esconde o destino de verdade.");
+    }
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(host)) { score += 3; signs.push("Link com número de IP no lugar do nome do site."); }
+    if (host.indexOf("xn--") >= 0) { score += 3; signs.push("Domínio disfarçado (xn--), feito para imitar site conhecido."); }
+    if (/@/.test(u)) { score += 2; signs.push("Link com @, truque para esconder o endereço real."); }
+    if (/(banco|caixa|itau|bradesco|santander|nubank|mercadolivre|amazon|correios|gov|receita)/.test(host) &&
+        !/\.(com\.br|gov\.br)$/.test(host)) {
+      score += 2; signs.push("Usa nome de empresa/órgão conhecido fora do domínio oficial dela: " + host);
+    }
+    if (/^http:\/\//i.test(u)) { score += 1; signs.push("Link sem cadeado (http, sem o s de segurança)."); }
+  });
+  hit(/nao conte|segredo|sigilo|sem falar com ninguem/.test(p), 2,
+    "Pede segredo: golpe não quer que você peça ajuda.");
+  var level = score >= 5 ? "RISCO ALTO de golpe" : score >= 3 ? "Suspeito: trate como golpe até provar o contrário"
+    : score >= 1 ? "Alguns sinais de alerta" : "Nenhum sinal clássico encontrado";
+  return { score: score, level: level, signs: signs };
+}
+function renderSecurityStatus() {
+  var box = $("sec-status");
+  if (!box) return;
+  var lines = [];
+  lines.push("👤 Privacidade por ID: você está no ID " +
+    (state.profile ? state.profile.id : "—") + " — perfil, conversas, memória e lugares salvos separados dos outros IDs.");
+  lines.push(state.internetAllowed
+    ? "🌐 Internet: permissão LIGADA por você (pesquisa e agentes podem acessar a web com fontes)."
+    : "🌐 Internet: permissão DESLIGADA (nenhum agente pesquisa sem você ligar).");
+  var hasKey = typeof geminiConnected === "function" && geminiConnected();
+  lines.push(hasKey
+    ? "🔑 Chave conectada: sim, guardada neste aparelho e mostrada só pelos últimos caracteres (" + geminiMask() + "). Ela nunca entra na conversa."
+    : "🔑 Chave conectada: nenhuma. Se conectar, ela fica neste aparelho, fora do chat e do histórico.");
+  lines.push("🛡️ Barreiras ativas no chat: chave de acesso, senha, código de verificação e número de cartão são interceptados antes de entrar no histórico.");
+  lines.push("🧠 Memória: sob seu controle na página Memória editável — ver, ensinar, apagar fato por fato ou exportar.");
+  lines.push("🗑️ Apagar: histórico e memória só somem com a sua confirmação explícita.");
+  if ("Notification" in window) {
+    lines.push("🔔 Notificações: " + (Notification.permission === "granted" ? "permitidas por você"
+      : Notification.permission === "denied" ? "bloqueadas no aparelho" : "ainda não pedidas"));
+  }
+  box.textContent = lines.join("\n\n");
+}
+function sistemaNameFromText(text) {
+  var m = String(text || "").match(/sistema (?:inteiro |completo )?(?:de|para|pra|da|do)\s+(.{3,42})/i);
+  var name = m ? m[1].replace(/[.!?]+$/, "").trim() : "";
+  if (!name || /^(minha|meu|uma|um)\b/i.test(name) && name.length < 8) name = "Meu sistema completo";
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+function sistemaTypeFromText(text) {
+  var p = norm(text);
+  if (/clinica|consultorio|paciente|medico|dentista/.test(p)) return "clinica";
+  if (/escola|curso|aluno|aula/.test(p)) return "escola";
+  if (/delivery|restaurante|lanchonete|pizzaria|entrega/.test(p)) return "delivery";
+  if (/academia|treino|musculacao/.test(p)) return "academia";
+  if (/oficina|mecanica|servico/.test(p)) return "oficina";
+  if (/estoque/.test(p)) return "estoque";
+  return "loja";
+}
+var SISTEMA_SEED = {
+  loja: { cad: "Clientes", item: "Produtos", ped: "Vendas",
+    items: [["Caneca personalizada", 29.9, 40], ["Camiseta estampada", 59.9, 25], ["Ração premium 3kg", 89.9, 18], ["Fone sem fio", 149.9, 12]],
+    people: [["Maria Silva", "maria@exemplo.com"], ["João Santos", "joao@exemplo.com"], ["Ana Costa", "ana@exemplo.com"]] },
+  clinica: { cad: "Pacientes", item: "Consultas e serviços", ped: "Atendimentos",
+    items: [["Consulta clínica", 180, 20], ["Retorno", 90, 20], ["Exame de rotina", 120, 15]],
+    people: [["Maria Silva", "maria@exemplo.com"], ["João Santos", "joao@exemplo.com"]] },
+  escola: { cad: "Alunos", item: "Cursos", ped: "Matrículas",
+    items: [["Informática básica", 199, 30], ["Inglês iniciante", 249, 25], ["Matemática reforço", 149, 20]],
+    people: [["Ana Costa", "ana@exemplo.com"], ["Pedro Lima", "pedro@exemplo.com"]] },
+  delivery: { cad: "Clientes", item: "Cardápio", ped: "Pedidos",
+    items: [["Pizza grande", 54.9, 50], ["Hambúrguer artesanal", 32.9, 60], ["Suco natural 500ml", 12.9, 80]],
+    people: [["Maria Silva", "maria@exemplo.com"], ["João Santos", "joao@exemplo.com"]] },
+  academia: { cad: "Alunos", item: "Planos", ped: "Mensalidades",
+    items: [["Plano mensal", 99.9, 100], ["Plano trimestral", 249.9, 60], ["Avaliação física", 49.9, 30]],
+    people: [["Ana Costa", "ana@exemplo.com"], ["Pedro Lima", "pedro@exemplo.com"]] },
+  oficina: { cad: "Clientes", item: "Serviços", ped: "Ordens de serviço",
+    items: [["Troca de óleo", 149.9, 20], ["Revisão completa", 399.9, 8], ["Alinhamento", 119.9, 15]],
+    people: [["João Santos", "joao@exemplo.com"], ["Maria Silva", "maria@exemplo.com"]] },
+  estoque: { cad: "Fornecedores", item: "Estoque", ped: "Pedidos",
+    items: [["Caixa de papelão", 4.5, 500], ["Fita adesiva", 7.9, 200], ["Etiqueta adesiva", 12.9, 300]],
+    people: [["Fornecedor Central", "contato@exemplo.com"]] }
+};
+function buildWholeSystemHtml(name, type, desc, modules) {
+  var seed = SISTEMA_SEED[type] || SISTEMA_SEED.loja;
+  var mods = modules && modules.length ? modules : ["painel", "cadastros", "itens", "pedidos", "relatorios"];
+  var cfg = JSON.stringify({ name: name, desc: desc || "", cad: seed.cad, item: seed.item,
+    ped: seed.ped, items: seed.items, people: seed.people, mods: mods });
+  var css = "body{font-family:system-ui,sans-serif;margin:0;background:#eef1fb;color:#141a33}" +
+    "header{background:linear-gradient(135deg,#0f766e,#4f46e5);color:#fff;padding:22px}" +
+    "header h1{margin:0;font-size:26px}header p{margin:6px 0 0;opacity:.92}" +
+    "nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px}nav button{border:1px solid #c7d0f2;background:#fff;" +
+    "border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}" +
+    "nav button.on{background:#4f46e5;color:#fff}main{padding:0 14px 28px;max-width:980px;margin:auto}" +
+    ".cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}" +
+    ".card{background:#fff;border:1px solid #d3dbf2;border-radius:18px;padding:16px}" +
+    ".card b{font-size:26px;display:block}.card span{color:#5b6485}" +
+    "table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}" +
+    "th,td{padding:10px;border-bottom:1px solid #e2e8fa;text-align:left}" +
+    "input,select{padding:11px;border:1px solid #c7d0f2;border-radius:12px;font:inherit;min-height:44px}" +
+    ".row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btn{background:#4f46e5;color:#fff;border:0;" +
+    "border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:44px}" +
+    ".ghost{background:#fff;color:#141a33;border:1px solid #c7d0f2}.bar{height:18px;background:#4f46e5;border-radius:999px}" +
+    ".track{background:#e2e8fa;border-radius:999px;overflow:hidden;margin:4px 0 12px}" +
+    "@media(max-width:640px){th,td{padding:8px 6px;font-size:14px}}";
+  var js = "var C=" + cfg + ";var KEY='sistema-'+C.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');" +
+    "var db;try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}" +
+    "if(!db){db={people:C.people.map(function(p,i){return{id:i+1,name:p[0],contact:p[1]}})," +
+    "items:C.items.map(function(p,i){return{id:i+1,name:p[0],price:p[1],qty:p[2]}})," +
+    "orders:[{id:1,who:C.people[0][0],item:C.items[0][0],value:C.items[0][1],status:'Concluído'}]};save()}" +
+    "function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}" +
+    "function money(v){return 'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2})}" +
+    "function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}" +
+    "var tab='painel';" +
+    "function totals(){var rev=db.orders.reduce(function(a,o){return a+Number(o.value||0)},0);" +
+    "var stock=db.items.reduce(function(a,i){return a+Number(i.qty||0)},0);return{rev:rev,stock:stock}}" +
+    "function render(){var t=totals();var h='';" +
+    "document.querySelectorAll('nav button').forEach(function(b){b.className=b.dataset.tab===tab?'on':''});" +
+    "if(tab==='painel'){h='<div class=cards><div class=card><span>'+C.ped+' (total)</span><b>'+money(t.rev)+'</b></div>'" +
+    "+'<div class=card><span>'+C.cad+'</span><b>'+db.people.length+'</b></div>'" +
+    "+'<div class=card><span>Itens em estoque/ativos</span><b>'+t.stock+'</b></div>'" +
+    "+'<div class=card><span>'+C.ped+' registrados</span><b>'+db.orders.length+'</b></div></div>'" +
+    "+'<div class=card style=margin-top:12px><h3>'+C.item+' por quantidade</h3>'+db.items.map(function(i){" +
+    "var pct=Math.min(100,i.qty);return '<div>'+esc(i.name)+' · '+i.qty+'</div><div class=track><div class=bar style=width:'+pct+'%></div></div>'}).join('')+'</div>'}" +
+    "else if(tab==='cadastros'){h='<h2>'+C.cad+'</h2><div class=row><input id=n placeholder=Nome><input id=c placeholder=Contato>" +
+    "<button class=btn onclick=addPerson()>Cadastrar</button><input id=q placeholder=Buscar oninput=render()></div>'" +
+    "+'<table><tr><th>Nome</th><th>Contato</th><th></th></tr>'+db.people.filter(function(p){var q=(document.getElementById('q')||{}).value||'';" +
+    "return p.name.toLowerCase().indexOf(q.toLowerCase())>=0}).map(function(p){return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.contact)" +
+    "+'</td><td><button class=\"btn ghost\" onclick=delPerson('+p.id+')>Apagar</button></td></tr>'}).join('')+'</table>'}" +
+    "else if(tab==='itens'){h='<h2>'+C.item+'</h2><div class=row><input id=n placeholder=Nome><input id=p type=number step=0.01 placeholder=Preço>" +
+    "<input id=q2 type=number placeholder=Quantidade><button class=btn onclick=addItem()>Adicionar</button></div>'" +
+    "+'<table><tr><th>Nome</th><th>Preço</th><th>Qtd.</th><th></th></tr>'+db.items.map(function(i){return '<tr><td>'+esc(i.name)" +
+    "+'</td><td>'+money(i.price)+'</td><td>'+i.qty+'</td><td><button class=\"btn ghost\" onclick=delItem('+i.id+')>Apagar</button></td></tr>'}).join('')+'</table>'}" +
+    "else if(tab==='pedidos'){h='<h2>'+C.ped+'</h2><div class=row><input id=w placeholder=\"Cliente\">" +
+    "<select id=it>'+db.items.map(function(i){return '<option>'+esc(i.name)+'</option>'}).join('')+'</select>" +
+    "<button class=btn onclick=addOrder()>Registrar</button></div>'" +
+    "+'<table><tr><th>Cliente</th><th>Item</th><th>Valor</th><th>Status</th></tr>'+db.orders.map(function(o){" +
+    "return '<tr><td>'+esc(o.who)+'</td><td>'+esc(o.item)+'</td><td>'+money(o.value)+'</td><td>'+esc(o.status)+'</td></tr>'}).join('')+'</table>'}" +
+    "else{h='<h2>Relatórios</h2><div class=card><p>Total em '+C.ped.toLowerCase()+': <b>'+money(t.rev)+'</b></p>" +
+    "<p>'+C.cad+': '+db.people.length+' · Itens: '+db.items.length+' · Estoque/ativos: '+t.stock+'</p>" +
+    "<button class=btn onclick=exportCsv()>Exportar CSV</button></div>'}" +
+    "document.getElementById('main').innerHTML=h}" +
+    "function addPerson(){var n=document.getElementById('n').value.trim();if(!n)return;" +
+    "db.people.push({id:Date.now(),name:n,contact:document.getElementById('c').value.trim()});save();render()}" +
+    "function delPerson(id){db.people=db.people.filter(function(p){return p.id!==id});save();render()}" +
+    "function addItem(){var n=document.getElementById('n').value.trim();if(!n)return;" +
+    "db.items.push({id:Date.now(),name:n,price:Number(document.getElementById('p').value||0)," +
+    "qty:Number(document.getElementById('q2').value||0)});save();render()}" +
+    "function delItem(id){db.items=db.items.filter(function(i){return i.id!==id});save();render()}" +
+    "function addOrder(){var it=document.getElementById('it').value;" +
+    "var item=db.items.filter(function(i){return i.name===it})[0];" +
+    "db.orders.push({id:Date.now(),who:document.getElementById('w').value.trim()||'Cliente',item:it," +
+    "value:item?item.price:0,status:'Novo'});if(item&&item.qty>0)item.qty--;save();render()}" +
+    "function exportCsv(){var rows=[['tipo','nome','valor']];" +
+    "db.orders.forEach(function(o){rows.push(['pedido',o.who+' - '+o.item,o.value])});" +
+    "db.items.forEach(function(i){rows.push(['item',i.name,i.price])});" +
+    "var csv=rows.map(function(r){return r.join(';')}).join('\\n');" +
+    "var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));" +
+    "a.download='relatorio.csv';a.click()}" +
+    "document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;render()}});" +
+    "if(C.mods.indexOf('painel')<0)tab=C.mods[0]||'painel';render();";
+  var nav = mods.map(function (m) {
+    var label = m === "painel" ? "Painel" : m === "cadastros" ? seed.cad
+      : m === "itens" ? seed.item : m === "pedidos" ? seed.ped : "Relatórios";
+    return '<button data-tab="' + m + '">' + label + "</button>";
+  }).join("");
+  return "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">" +
+    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" + esc(name) +
+    "</title><style>" + css + "</style></head><body><header><h1>" + esc(name) + "</h1><p>" +
+    esc(desc || "Sistema completo criado pela Nova 2") + "</p></header><nav>" + nav +
+    "</nav><main id=\"main\"></main><script>" + js + "<\/script></body></html>";
+}
+var sistemaState = { html: "", name: "" };
+function initSegurancaSistemas() {
+  renderSecurityStatus();
+  $("sec-refresh").addEventListener("click", renderSecurityStatus);
+  $("sec-scam-example").addEventListener("click", function () {
+    $("sec-scam-text").value = "URGENTE: sua conta será bloqueada hoje! Você ganhou um prêmio, " +
+      "clique aqui http://bit.ly/resgate-premio e informe o código de verificação e pague a taxa via Pix para liberar.";
+  });
+  $("sec-scam-run").addEventListener("click", function () {
+    var text = $("sec-scam-text").value.trim();
+    if (!text) { $("sec-scam-out").textContent = "Cole a mensagem ou o link suspeito primeiro."; return; }
+    var r = scamAnalyze(text);
+    $("sec-scam-out").textContent = (r.score >= 3 ? "🚨 " : r.score >= 1 ? "⚠️ " : "✅ ") + r.level +
+      " (sinais: " + r.score + ")\n\n" +
+      (r.signs.length ? r.signs.map(function (x) { return "• " + x; }).join("\n") + "\n\n" : "") +
+      (r.score >= 3
+        ? "O que fazer: não toque no link, não pague, não passe código nem senha. Apague a mensagem e, se for de um banco ou empresa, procure o canal oficial pelo aplicativo ou pelo número atrás do cartão."
+        : r.score >= 1
+        ? "O que fazer: confira pelo canal oficial antes de tocar em qualquer link ou pagar qualquer valor."
+        : "Mesmo assim, confira o remetente e nunca passe senha ou código por mensagem.");
+  });
+  function passStrength(v) {
+    var score = 0;
+    if (v.length >= 8) score++;
+    if (v.length >= 12) score++;
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) score++;
+    if (/\d/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    return score;
+  }
+  $("sec-pass-test").addEventListener("input", function () {
+    var v = $("sec-pass-test").value;
+    if (!v) { $("sec-pass-meter").textContent = ""; return; }
+    var s = passStrength(v);
+    $("sec-pass-meter").textContent = "Força: " +
+      (s <= 2 ? "fraca — aumente o tamanho e misture letras, números e símbolos"
+        : s <= 3 ? "média — 12+ caracteres deixa bem melhor"
+        : s === 4 ? "forte" : "muito forte") + " · nada fica guardado aqui.";
+  });
+  $("sec-pass-gen").addEventListener("click", function () {
+    var chars = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789!@#$%&*?";
+    var arr = new Uint32Array(16);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(arr)
+      : arr.forEach(function (_, i) { arr[i] = Math.floor(Math.random() * 1e9); });
+    var pass = Array.prototype.map.call(arr, function (n) { return chars[n % chars.length]; }).join("");
+    $("sec-pass-out").textContent = "Senha gerada neste aparelho: " + pass +
+      " — guarde num lugar seguro e não reuse em outra conta.";
+    $("sec-pass-copy").disabled = false;
+    $("sec-pass-copy").dataset.pass = pass;
+  });
+  $("sec-pass-copy").addEventListener("click", function () {
+    var pass = $("sec-pass-copy").dataset.pass || "";
+    if (navigator.clipboard && pass) navigator.clipboard.writeText(pass).then(function () {
+      showFeedback("Senha copiada. Cole no cadastro e guarde com segurança.", 7000);
+    });
+  });
+  $("sistema-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("sistema-nome").value.trim() || "Meu sistema completo";
+    var mods = Array.prototype.map.call(
+      document.querySelectorAll(".sistema-mod:checked"), function (c) { return c.value; });
+    if (!mods.length) { aiStatus("sistema-status", "Marque pelo menos um módulo do sistema."); return; }
+    var html = buildWholeSystemHtml(name, $("sistema-tipo").value,
+      $("sistema-desc").value.trim(), mods);
+    sistemaState = { html: html, name: name };
+    $("sistema-download").disabled = false;
+    $("sistema-preview").innerHTML =
+      '<iframe class="preview" title="Prévia do sistema" style="width:100%;height:min(72dvh,680px);border:1px solid var(--border);border-radius:16px;background:#fff"></iframe>';
+    $("sistema-preview").querySelector("iframe").srcdoc = html;
+    addCreation({ kind: "app", title: name, prompt: "Sistema inteiro: " + name,
+      summary: "Sistema inteiro funcionando: painel, cadastros, itens, pedidos, relatórios e exportar CSV.",
+      html: html, source: "local" });
+    aiStatus("sistema-status", "Sistema inteiro pronto e funcionando aqui embaixo — também ficou em Criações. Teste os módulos, cadastre, venda e exporte.");
+  });
+  $("sistema-download").addEventListener("click", function () {
+    if (!sistemaState.html) return;
+    downloadBlob(new Blob([sistemaState.html], { type: "text/html;charset=utf-8" }),
+      slugName(sistemaState.name, "html"));
+  });
+}
+
 function initAiTools() {
-  if (!$("view-funcoes")) return;
+  if (!$("deep-form")) return;
   renderAiTools();
+  initSegurancaSistemas();
   $("deep-form").addEventListener("submit", function (e) { e.preventDefault(); aiDeepResearch(); });
   $("canvas-text").addEventListener("input", aiCanvasCount);
   $("canvas-improve").addEventListener("click", function () {
@@ -22925,19 +23532,19 @@ function initAiTools() {
   if (!aiToolsState.taskTimer) aiToolsState.taskTimer = setInterval(aiCheckTasks, 20000);
   $("audio-play").addEventListener("click", function () {
     var text = $("audio-text").value.trim();
-    if (!text) { aiStatus("audio-status", "Cole um texto para virar resumo em áudio."); return; }
+    if (!text) { aiStatus("audio-summary-status", "Cole um texto para virar resumo em áudio."); return; }
     var script = aiAudioScript(text);
-    if (!script.length) { aiStatus("audio-status", "Texto curto demais para montar a conversa."); return; }
+    if (!script.length) { aiStatus("audio-summary-status", "Texto curto demais para montar a conversa."); return; }
     aiToolsState.audioScript = script;
     $("audio-out").textContent = script.map(function (l) { return l.who + ": " + l.line; }).join("\n\n");
     $("audio-download").disabled = false;
     aiToolsState.audioPlaying = true;
-    aiStatus("audio-status", "Tocando o resumo com 2 vozes…");
+    aiStatus("audio-summary-status", "Tocando o resumo com 2 vozes…");
     var i = 0;
     function nextLine() {
       if (!aiToolsState.audioPlaying || i >= script.length) {
         aiToolsState.audioPlaying = false;
-        aiStatus("audio-status", "Resumo em áudio terminado. Roteiro pronto para baixar.");
+        aiStatus("audio-summary-status", "Resumo em áudio terminado. Roteiro pronto para baixar.");
         return;
       }
       var line = script[i++];
@@ -22949,7 +23556,7 @@ function initAiTools() {
   $("audio-stop").addEventListener("click", function () {
     aiToolsState.audioPlaying = false;
     stopSpeech();
-    aiStatus("audio-status", "Resumo em áudio parado.");
+    aiStatus("audio-summary-status", "Resumo em áudio parado.");
   });
   $("audio-download").addEventListener("click", function () {
     if (!aiToolsState.audioScript.length) return;
@@ -22987,6 +23594,121 @@ function initAiTools() {
     state.memory.facts = [];
     renderMemoryTools();
     aiStatus("memory-status", "Fatos aprendidos apagados deste ID.");
+  });
+  /* Exemplos tocáveis e atalhos das páginas das funções */
+  document.querySelectorAll("[data-fn-fill]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = $(btn.getAttribute("data-fn-fill"));
+      if (el) { el.value = btn.getAttribute("data-fn-value") || ""; el.dispatchEvent(new Event("input")); }
+      var el2 = btn.getAttribute("data-fn-fill2") ? $(btn.getAttribute("data-fn-fill2")) : null;
+      if (el2) { el2.value = btn.getAttribute("data-fn-value2") || ""; el2.dispatchEvent(new Event("input")); }
+      var target = el2 || el;
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.focus({ preventScroll: true }); }
+    });
+  });
+  document.querySelectorAll("[data-fn-when]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var kind = btn.getAttribute("data-fn-when"), d = new Date();
+      if (kind === "1h") d = new Date(Date.now() + 3600 * 1000);
+      else if (kind === "amanha9") { d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); }
+      else if (kind === "amanha18") { d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0); }
+      else if (kind === "semana") d = new Date(Date.now() + 7 * 24 * 3600 * 1000);
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      $("task-when").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+        "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      aiStatus("task-status", "Horário escolhido: " + d.toLocaleString("pt-BR") + ". Agora toque em Agendar.");
+    });
+  });
+  function copyText(text, statusId, msg) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { aiStatus(statusId, msg); },
+        function () { aiStatus(statusId, "Não consegui copiar aqui; selecione o texto e copie manualmente."); });
+    } else aiStatus(statusId, "Selecione o texto e copie manualmente neste aparelho.");
+  }
+  $("deep-download").addEventListener("click", function () {
+    if (aiToolsState.deepReport) downloadBlob(new Blob([aiToolsState.deepReport],
+      { type: "text/markdown;charset=utf-8" }), "pesquisa-profunda-nova.md");
+  });
+  $("deep-copy").addEventListener("click", function () {
+    copyText(aiToolsState.deepReport, "deep-status", "Relatório copiado.");
+  });
+  $("deep-to-canvas").addEventListener("click", function () {
+    if (!aiToolsState.deepReport) return;
+    $("canvas-title-input").value = "Pesquisa profunda: " + $("deep-q").value.trim().slice(0, 60);
+    $("canvas-text").value = aiToolsState.deepReport;
+    aiCanvasCount();
+    setTab("canvas");
+    aiStatus("canvas-status", "Relatório aberto no Canvas: edite, resuma, ouça ou salve no seu ID.");
+  });
+  $("canvas-new").addEventListener("click", function () {
+    $("canvas-title-input").value = ""; $("canvas-text").value = "";
+    $("canvas-preview").hidden = true; aiCanvasCount();
+    aiStatus("canvas-status", "Documento novo, folha em branco. O que você salvou continua na lista abaixo.");
+    $("canvas-text").focus();
+  });
+  $("canvas-copy").addEventListener("click", function () {
+    copyText($("canvas-text").value, "canvas-status", "Texto copiado.");
+  });
+  $("canvas-preview-btn").addEventListener("click", function () {
+    var box = $("canvas-preview"), text = $("canvas-text").value.trim();
+    if (!text) { aiStatus("canvas-status", "Escreva um texto para pré-visualizar."); return; }
+    box.hidden = !box.hidden;
+    if (!box.hidden) {
+      box.innerHTML = text.split(/\n{2,}/).map(function (par) {
+        var h = par.match(/^(#{1,3})\s+(.*)$/);
+        if (h) return "<h" + (h[1].length + 2) + " style=\"margin:10px 0 6px\">" + esc(h[2]) + "</h" + (h[1].length + 2) + ">";
+        return "<p style=\"margin:0 0 10px\">" + esc(par).replace(/\n/g, "<br>") + "</p>";
+      }).join("");
+      aiStatus("canvas-status", "Pré-visualização do documento, como ele fica organizado.");
+    }
+  });
+  $("data-insight").addEventListener("click", function () {
+    if (!aiToolsState.dataReport) return;
+    aiStatus("data-status", "A Nova está lendo os números…");
+    fetchAiText("Você interpreta números em português claro, sem inventar dado que não esteja no relatório.",
+      "Relatório de dados:\n" + aiToolsState.dataReport +
+      "\n\nEscreva: o que mais chama atenção, um risco ou cuidado, e uma ação prática recomendada. Curto e direto.", null, true)
+      .then(function (out) {
+        $("data-out").textContent = aiToolsState.dataReport + "\n\nLeitura da Nova:\n" + out.trim();
+        aiStatus("data-status", "Leitura pronta, junto do relatório.");
+      }).catch(function () {
+        aiStatus("data-status", "A rota de IA está ocupada; o relatório com os números continua completo acima.");
+      });
+  });
+  $("fileqa-example").addEventListener("click", function () {
+    $("fileqa-text").value = "Política da loja\n\nO prazo de entrega é de 3 a 7 dias úteis para todo o Brasil.\n\nAs formas de pagamento são Pix, cartão de crédito em até 3 vezes e boleto.\n\nPara trocar um produto, o cliente tem 30 dias após o recebimento, com o produto sem uso e na embalagem original. O frete da primeira troca é por conta da loja.";
+    aiStatus("fileqa-status", "Texto de exemplo carregado. Agora faça uma pergunta sobre ele.");
+    $("fileqa-q").focus();
+  });
+  $("fileqa-clear").addEventListener("click", function () {
+    $("fileqa-text").value = ""; $("fileqa-q").value = ""; $("fileqa-out").textContent = "";
+    aiStatus("fileqa-status", "Arquivo e pergunta limpos desta página.");
+  });
+  function audioCount() {
+    var words = $("audio-text").value.trim() ? $("audio-text").value.trim().split(/\s+/).length : 0;
+    $("audio-count").textContent = words + " palavra(s) · conversa de ~" +
+      Math.max(1, Math.round(words / 130)) + " min de áudio";
+  }
+  $("audio-text").addEventListener("input", audioCount); audioCount();
+  $("memory-add-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fact = $("memory-add").value.trim();
+    if (fact.length < 4) { aiStatus("memory-status", "Escreva o fato completo para eu guardar."); return; }
+    learnFact(fact);
+    if (state.memory.facts.indexOf(fact) < 0) state.memory.facts.push(fact);
+    $("memory-add").value = "";
+    renderMemoryTools();
+    aiStatus("memory-status", "Guardado na memória deste ID. A conversa principal já usa isso.");
+  });
+  $("memory-export").addEventListener("click", function () {
+    var lines = [];
+    try { lines = learningSummaryLines(); } catch (err) { lines = []; }
+    var facts = (learning().facts || []).concat(state.memory.facts || []);
+    downloadBlob(new Blob(["Memória da Nova 2 neste ID\n\n" + lines.join("\n") +
+      "\n\nFatos guardados:\n" + facts.map(function (f) { return "- " + f; }).join("\n")],
+      { type: "text/plain;charset=utf-8" }), "memoria-nova2.txt");
+    aiStatus("memory-status", "Memória exportada em arquivo de texto.");
   });
   $("memory-list").addEventListener("click", function (e) {
     var del = e.target.closest("[data-memory-del]");
