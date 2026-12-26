@@ -834,7 +834,7 @@
   .street-stage:focus{outline:none}
   .street-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--star)}
   .street-stage.ground-hover{cursor:pointer}
-  .street-stage.moving .street-photo{transition:transform .38s ease-out,opacity .38s ease-out}
+  .street-stage.moving .street-photo{transition:transform .18s ease-out}
   .street-stage.moving{background-position:inherit;transition:background-position .38s ease-out,background-size .38s ease-out}
   .street-hint-bar{position:absolute;left:10px;top:10px;z-index:2;pointer-events:none;
     background:rgba(10,14,35,.82);color:#fff;border-radius:999px;padding:7px 13px;
@@ -1041,8 +1041,7 @@
      nítida no meio, nada cobrindo a vista. */
   .street-photo-wrap::before{content:none;display:none}
   .street-stage.is-pano .street-photo-wrap::before{display:none}
-  .street-photo{position:relative;z-index:1;background:transparent;image-rendering:auto;
-    transition:filter .35s ease}
+  .street-photo{position:relative;z-index:1;background:transparent;image-rendering:auto}
   .street-photo-wrap{transition:filter .35s ease}
   .street-walk-hint{display:none !important}
   .street-hint-bar{left:10px;top:10px;max-width:min(340px,calc(100% - 84px));
@@ -2276,7 +2275,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D ao vivo</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
-          <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite (opcional)</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-full-mode">⛶ Mapa em tela cheia</button>
         </div>
         <div class="map-hear-row">
@@ -23165,9 +23164,14 @@ function streetMinimapHtml(place, photo) {
 }
 function streetPreload(photo) {
   if (!photo || streetState.preloaded[photo.url]) return;
-  streetState.preloaded[photo.url] = 1;
   var img = new Image();
+  img.decoding = "async";
+  try { img.fetchPriority = "low"; } catch (e) {}
+  streetState.preloaded[photo.url] = img;
   img.src = photo.url;
+  /* Decodifica antes do passo: ao andar, a foto já entra pronta e
+     nítida, sem pintura progressiva borrada no meio do caminho. */
+  if (img.decode) img.decode().catch(function () {});
 }
 function streetPhotoAddress(photo) {
   var key = photo.lat.toFixed(4) + "," + photo.lng.toFixed(4);
@@ -23668,8 +23672,15 @@ function streetUpgradeResolution(img, photo) {
   if (!img || !photo || photo._hdChecked) return;
   photo._hdChecked = true;
   var current = img.naturalWidth || 0;
+  /* A primeira URL já é a maior versão da fonte (KartaView "proc" =
+     arquivo completo; Panoramax "hd"). Sondar as menores a cada passo
+     roubava banda da próxima foto e fazia o andar borrar/esperar.
+     Só procuro versão maior se o que chegou for pequeno de verdade. */
+  if (current >= 1600) return;
+  if (photo.declaredWidth && current >= photo.declaredWidth * 0.95) return;
   var alts = (photo.hdUrls || []).filter(function (u) {
-    return u && u !== photo.url && u !== img.src;
+    return u && u !== photo.url && u !== img.src &&
+      !/\/(lth|th)\//.test(u);
   });
   if (!current || !alts.length) return;
   var best = null;
@@ -23714,6 +23725,7 @@ function renderStreetView(message) {
     "O meio da foto fica livre: <strong>arraste</strong> com o mouse ou o dedo para girar a câmera e " +
     "<strong>clique ou toque no chão da rua</strong> para andar para frente, uma foto de cada vez, em ordem, pelo mesmo trajeto. " +
     "Os controles ficam só nos cantos (o botão ⋯ recolhe todos). Se houver um buraco nas fotos — túnel ou trecho sem foto — eu aviso antes de atravessar, sem salto de cena. " +
+    "Ao andar, a próxima foto só entra quando já carregou inteira e nítida — sem esticar nem borrar no passo — mantendo a direção e o zoom que você deixou. A nitidez máxima é a da foto real da fonte aberta (foto antiga pode ser menos nítida; a data e a resolução aparecem abaixo, sem inventar detalhe). " +
     "Foto clara fica como está; só foto escura de verdade (túnel/noite) eu clareio, e aviso antes de atravessar trecho sem foto. A foto abre inteira, sem corte e nivelada; para ficar bem maior, toque em <strong>Tela cheia</strong> (no celular, vire o aparelho deitado)." +
     (placeInfo ? "<br><strong>Ponto pedido:</strong> " + esc(placeInfo) : "") +
     "</p></div>";
@@ -23824,7 +23836,7 @@ function renderStreetView(message) {
       'seta para cima anda, seta para baixo volta, setas laterais giram.">' +
       '<div class="street-photo-wrap" id="street-photo-wrap" style="--street-bg:url(\'' +
       esc(String(photo.thumb || photo.url).replace(/'/g, "%27")) + '\')">' +
-      '<img class="street-photo" id="street-photo-img" decoding="async" fetchpriority="high" src="' + esc(photo.url) +
+      '<img class="street-photo" id="street-photo-img" decoding="sync" fetchpriority="high" src="' + esc(photo.url) +
       '" alt="Foto real da rua perto de ' +
       esc(place ? place.name : "lugar escolhido") + '" draggable="false"></div>' +
       '<div class="street-hint-bar" id="street-hint-bar">Arraste para girar · toque no chão para andar</div>' +
@@ -23984,11 +23996,9 @@ function renderStreetView(message) {
   });
   if (!streetState.photos.length || message) return;
   var current = streetState.photos[streetState.index];
-  streetPreload(streetState.photos[streetState.index + 1]);
-  streetPreload(streetState.photos[streetState.index + 2]);
-  streetPreload(streetState.photos[streetState.index + 3]);
-  streetPreload(streetState.photos[streetState.index - 1]);
-  streetPreload(streetState.photos[streetState.index - 2]);
+  [1, 2, 3, 4, 5, 6, -1, -2, -3].forEach(function (off) {
+    streetPreload(streetState.photos[streetState.index + off]);
+  });
   streetPhotoAddress(current);
   initStreetStage(current);
   analyzeStreetBrightness(current, true);
@@ -24994,31 +25004,23 @@ function goStreet(delta, opts) {
     : "";
   var reduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var startedAt = Date.now();
-  var stage = $("street-stage");
-  /* Zoom do passo é só animação: o zoom de verdade volta ao que era
-     (antes ele somava +22% a cada passo e a foto borrava andando). */
+  /* SEM animação de zoom no passo: ampliar a foto atual para fingir
+     avanço era o que saía borrando/esticando ao andar. A foto atual
+     fica nítida e parada até a próxima estar decodificada; aí troca
+     de uma vez, na mesma direção e no mesmo zoom. */
   var baseScale = streetState.view.scale;
-  if (stage && !reduced && streetState.applyView) {
-    stage.classList.add("moving");
-    streetState.view.scale = Math.min(streetState.maxZoom || 4,
-      baseScale * (delta > 0 ? 1.18 : 0.92));
-    streetState.applyView();
-  }
+  var baseX = streetState.view.x, baseY = streetState.view.y;
   function show() {
     streetState.loading = false;
     streetState.index = target;
     streetState.deadEnd = 0;
     streetState.prefetchChain = 0;
-    if (streetState.zoomLocked) {
-      streetState.view.scale = baseScale;
-    } else {
-      /* Andou: volta à foto inteira, zoom normal, sem corte —
-         zoom só continua se a pessoa travar no botão 🔒. */
-      var panoX = streetState.photos[target] &&
-        streetState.photos[target].pano ? streetState.view.x : 0;
-      streetState.view = { scale: 1, x: panoX, y: 0 };
-    }
+    /* Direção mantida sempre; zoom mantido por padrão (🔒 ligado ao
+       abrir). Só volta à foto inteira se a pessoa destravar. */
+    streetState.view = {
+      scale: streetState.zoomLocked ? baseScale : 1,
+      x: baseX, y: streetState.zoomLocked ? baseY : 0
+    };
     streetState.brightness = null;
     if (gapNotice) {
       streetState.joinNotice = gapNotice;
@@ -25033,45 +25035,65 @@ function goStreet(delta, opts) {
     } else {
       streetState.joinNotice = "";
     }
-    streetState.keepView = !!streetState.zoomLocked;
+    streetState.keepView = true;
     streetState.aheadKey = "";
     streetResetBrightnessFor(streetState.photos[target]);
-    streetState.enterZoom = reduced || !streetState.zoomLocked
-      ? 0 : (delta > 0 ? 1.10 : 0.95);
+streetState.enterZoom = 0; /* sem zoom de entrada: nada de borrar */
     streetState.refocus = true;
     streetState.walkedOnce = true;
     renderStreetView();
     scheduleMapFocusOnStreet();
   }
-  function showAfterStep() {
-    var wait = reduced ? 0 : Math.max(0, 240 - (Date.now() - startedAt));
-    if (wait) setTimeout(show, wait); else show();
-  }
-  var probe = new Image();
+  /* Só troca quando a próxima foto baixou E decodificou inteira
+     (normalmente já veio do pré-carregamento, troca instantânea). */
+  var probe = streetState.preloaded[photo.url] || new Image();
+  streetState.preloaded[photo.url] = probe;
   var done = false;
-  var timer = setTimeout(function () {
-    if (!done) { done = true; show(); }
-  }, 2800);
-  probe.onload = function () {
+  function finishStep() {
+    if (done) return;
+    if (!probe.naturalWidth) { failStep(); return; }
+    done = true;
+    clearTimeout(timer);
+    show();
+  }
+  function failStep() {
     if (done) return;
     done = true;
     clearTimeout(timer);
-    showAfterStep();
-  };
-  probe.onerror = function () {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    showAfterStep();
-  };
+    streetState.loading = false;
+    delete streetState.preloaded[photo.url];
+    var el = $("street-loading");
+    if (el) {
+      el.hidden = false;
+      el.textContent = "A próxima foto não carregou na fonte agora. " +
+        "Toque no chão para tentar de novo.";
+    }
+  }
+  /* Sem troca forçada: foto incompleta nunca entra (era o borrão).
+     Se a fonte travar, fico na foto atual nítida e libero tentar
+     de novo tocando no chão. */
+  var timer = setTimeout(failStep, 15000);
   streetState.loading = true;
   var loading = $("street-loading");
-  if (loading && !probe.complete) loading.hidden = false;
-  probe.src = photo.url;
-  if (probe.complete && probe.naturalWidth) {
-    done = true;
-    clearTimeout(timer);
-    showAfterStep();
+  if (loading && !(probe.complete && probe.naturalWidth)) {
+    loading.hidden = false;
+    loading.textContent = "Carregando a próxima foto nítida…";
+  }
+  if (!probe.src) probe.src = photo.url;
+  if (probe.decode) {
+    probe.decode().then(finishStep).catch(function () {
+      if (probe.complete && probe.naturalWidth) finishStep();
+      else if (probe.complete) failStep();
+      else {
+        probe.onload = finishStep;
+        probe.onerror = failStep;
+      }
+    });
+  } else if (probe.complete && probe.naturalWidth) {
+    finishStep();
+  } else {
+    probe.onload = finishStep;
+    probe.onerror = failStep;
   }
 }
 
@@ -25150,7 +25172,7 @@ function openStreetView(place, label, scroll) {
   streetState.view = { scale: 1, x: 0, y: 0 };
   streetState.viewFor = "";
   streetState.brightness = null;
-  streetState.zoomLocked = false;
+  streetState.zoomLocked = true; /* andar mantém direção e zoom */
   streetState.seqQuality = null;
   streetState.aheadKey = "";
   streetState.checkingStep = false;
