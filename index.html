@@ -608,8 +608,8 @@
   .limits summary{cursor:pointer;font-weight:700;color:var(--text);font-size:14px}
   .limits ul{margin:8px 0 4px;padding-left:18px}
   .limits li{margin:4px 0}
-  body.map-open .feedback{bottom:auto;top:calc(10px + env(safe-area-inset-top,0px))}
-  .feedback{pointer-events:none;position:fixed;left:16px;right:16px;bottom:calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:90;max-width:560px;margin:0 auto;border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+  .feedback{pointer-events:auto;cursor:pointer;position:fixed;left:auto;right:12px;width:min(380px,calc(100vw - 24px));bottom:calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:90;max-width:440px;margin:0 auto;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.22);font-size:13.5px;line-height:1.45;max-height:26dvh;overflow-y:auto}
+  .feedback::after{content:"  ✕";font-weight:800;opacity:.55}
   .agent-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
   .agent-actions .agent-cta{margin-top:0}
   .agent-test{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:600;min-height:44px}
@@ -874,6 +874,11 @@
      selo ou minimapa no meio da foto/mapa. Controles só nos cantos,
      discretos e recolhíveis, sem cobrir o chão onde se toca. */
   #view-mapa .fn-wrap{max-width:none;padding-left:6px;padding-right:6px}
+  @media (max-width:860px){#view-mapa .fn-wrap{padding-top:70px}
+    #menu-btn{min-height:44px;padding:8px 13px;font-size:14px}}
+  .map-wrap:has(.map-poi-card:not([hidden])) .map-sat-source,
+  .map-wrap:has(.map-poi-card:not([hidden])) .map-rain-badge{display:none !important}
+  .map-near-item strong{overflow-wrap:anywhere}
   @media (max-width:860px){#view-mapa .wrap{padding-left:4px;padding-right:4px}}
   .map-panel{padding:8px}
   @media (max-width:560px){.map-panel{padding:5px}}
@@ -901,18 +906,21 @@
   .map-poi-icon .poi-bubble{width:42px;height:42px;border-radius:999px;background:#fff;
     border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
     font-size:19px;line-height:1;box-shadow:0 4px 14px rgba(10,14,35,.35)}
-  .map-poi-icon .poi-name,.map-cluster-icon .poi-name,.map-main-pin .poi-name{pointer-events:none}
-  .map-poi-icon .poi-name{max-width:96px;background:rgba(255,255,255,.94);color:#141a33;
+  /* Nome do lugar faz parte da área tocável do ícone: tocar no nome abre o cartão dele. */
+  .map-poi-icon .poi-name,.map-cluster-icon .poi-name,.map-main-pin .poi-name{pointer-events:auto;cursor:pointer}
+  .map-poi-icon .poi-name{max-width:118px;background:rgba(255,255,255,.94);color:#141a33;
     border-radius:7px;padding:1px 5px;font-size:10.5px;font-weight:700;line-height:1.25;
-    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-align:center;white-space:normal;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;
     box-shadow:0 2px 8px rgba(10,14,35,.22)}
   .map-poi-icon.selected .poi-bubble{width:46px;height:46px;font-size:23px;
     border-color:#f59e0b;background:#fff7e0}
   .map-poi-icon.selected .poi-name{white-space:normal;max-width:130px}
   .map-main-pin{display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
-  .map-main-pin .poi-name{max-width:150px;background:rgba(20,26,51,.92);color:#fff;
+  .map-main-pin .poi-name{max-width:160px;background:rgba(20,26,51,.92);color:#fff;
     border-radius:8px;padding:2px 7px;font-size:11.5px;font-weight:800;line-height:1.3;
-    text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    text-align:center;white-space:normal;overflow:hidden;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
   .map-poi-card{position:absolute;left:10px;bottom:10px;z-index:9;width:min(430px,calc(100% - 20px));
     max-height:min(76%,640px);overflow-y:auto;-webkit-overflow-scrolling:touch;
     background:var(--surface);color:var(--text);border:1px solid var(--border);
@@ -962,7 +970,7 @@
     background:var(--accent);color:var(--on-accent);border:2.5px solid #fff;
     display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;
     box-shadow:0 4px 14px rgba(10,14,35,.4)}
-  .map-cluster-icon .poi-name{max-width:104px;background:rgba(255,255,255,.95);color:#141a33;
+  .map-cluster-icon .poi-name{max-width:118px;white-space:normal;overflow-wrap:anywhere;background:rgba(255,255,255,.95);color:#141a33;
     border-radius:7px;padding:1px 5px;font-size:10.5px;font-weight:700;line-height:1.25;
     text-align:center;box-shadow:0 2px 8px rgba(10,14,35,.22)}
   .map-sat-source{position:absolute;left:8px;bottom:34px;z-index:7;max-width:min(430px,calc(100% - 16px));
@@ -972,6 +980,18 @@
   #map-canvas.satellite .map-poi-icon .poi-bubble{border-color:#ff2fb3;border-width:2.5px}
   #map-canvas.satellite .map-poi-icon .poi-name{background:rgba(10,14,35,.92);color:#fff}
   #map-canvas.satellite .map-cluster-icon .poi-bubble{background:#ff2fb3;color:#fff}
+  /* Rota SEMPRE por cima de tudo no mapa (satélite, traçado amarelo
+     das avenidas, ícones e agrupamentos): camada SVG própria acima
+     do canvas e dos marcadores, sem bloquear o toque nos ícones. */
+  #map-route-overlay{position:absolute;inset:0;width:100%;height:100%;
+    z-index:6;pointer-events:none}
+  #map-canvas.has-route .map-cluster-icon{opacity:.8}
+  #map-canvas.has-route .map-poi-icon{opacity:.92}
+  .map-hear-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+  .map-hear-btn{flex:1 1 230px;justify-content:center;min-height:58px;
+    font-size:16.5px;font-weight:800;padding:13px 18px;border-radius:16px}
+  #map-voice-status{border-width:2px}
+  #map-voice-status .map-hear-btn{flex:1 1 200px}
   .map-sat-loading{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;
     gap:10px;align-items:center;justify-content:center;pointer-events:none;
     background:linear-gradient(160deg,rgba(20,40,30,.88),rgba(10,14,35,.88));color:#fff;
@@ -1045,7 +1065,7 @@
   .street-minimap{width:92px;height:64px;opacity:.9}
   @media (max-width:560px){.street-minimap{width:68px;height:48px}}
   .street-stage-tools{top:10px;right:10px;bottom:auto;flex-direction:column;align-items:flex-end}
-  .street-stage-tools .chip-btn{width:48px;height:48px;min-width:48px;min-height:48px;
+  .street-stage-tools .chip-btn{width:44px;height:44px;min-width:44px;min-height:44px;
     padding:0;border-radius:14px;background:rgba(10,14,35,.8);backdrop-filter:blur(4px);
     font-size:17px}
   .street-stage.controls-collapsed .street-tool-extra,
@@ -2200,6 +2220,8 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="suggestion" data-map-near="cinema">🎬 Cinema</button>
         <button type="button" class="suggestion" data-map-near="correios">✉️ Correios</button>
         <button type="button" class="suggestion" data-map-near="estação de metrô">🚇 Metrô</button>
+        <button type="button" class="suggestion" data-map-near="hotel">🏨 Hotel</button>
+        <button type="button" class="suggestion" data-map-near="estacionamento">🅿️ Estacionamento</button>
       </div>
 
       <section class="panel" aria-labelledby="map-search-title">
@@ -2242,6 +2264,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <h3 id="map-title">Mapa ao vivo: 2D, 3D e vista da rua</h3>
         <div class="map-wrap" id="map-wrap">
           <div id="map-canvas" aria-label="Mapa interativo"></div>
+          <svg id="map-route-overlay" aria-hidden="true" focusable="false"></svg>
           <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶ Tela cheia</button>
           <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
           <div class="map-rain-badge" id="map-rain-badge" hidden></div>
@@ -2255,6 +2278,10 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite</button>
           <button type="button" class="chip-btn map-mode-btn" id="map-full-mode">⛶ Mapa em tela cheia</button>
+        </div>
+        <div class="map-hear-row">
+          <button type="button" class="chip-btn solid map-hear-btn" id="map-hear-route">🔊 Ouvir a rota (passo a passo)</button>
+          <button type="button" class="chip-btn map-hear-btn" id="map-frame-route">🗺️ Ver rota inteira enquadrada</button>
         </div>
         <div class="map-filters" role="group" aria-label="Filtrar lugares do mapa">
           <button type="button" class="chip-btn map-filter-btn" id="map-filter-open" aria-pressed="false">Aberto agora</button>
@@ -2272,7 +2299,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn" id="map-search-area">🔎 Pesquisar nesta área</button>
         </div>
         <p class="map-base" id="map-base" role="status">📍 Procurando estabelecimentos perto de você, sem precisar endereço…</p>
-        <p class="hint" id="map-poi-hint">Estes são os estabelecimentos da área, do mais perto para o mais longe. Toque num <strong>ícone</strong> no mapa (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo. Moveu o mapa? Toque em <strong>Pesquisar nesta área</strong> para atualizar para a tela que você está vendo.</p>
+        <p class="hint" id="map-poi-hint">Estes são os estabelecimentos da área, do mais perto para o mais longe. Toque num <strong>ícone</strong>, no <strong>nome desenhado no mapa</strong> (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo. Moveu o mapa? Toque em <strong>Pesquisar nesta área</strong> para atualizar para a tela que você está vendo.</p>
         <div class="map-near-list" id="map-near-list" aria-label="Lugares perto do ponto do mapa"></div>
         <div class="panel-actions">
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
@@ -2286,12 +2313,12 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div class="map-live" id="map-track-help" hidden role="status"></div>
         <div class="map-live" id="map-voice-status" hidden role="status"></div>
         <p class="hint" id="map-3d-hint" hidden>3D de verdade: prédios com altura bem visível (ampliada no desenho para enxergar o volume de longe) e mapa inclinado em perspectiva. Ao ligar o 3D, a <strong>rota inteira fica enquadrada</strong>, com a linha roxa do começo ao fim. Gire e incline com dois dedos, com o botão direito do mouse ou pelos botões Girar/Inclinar; aproxime o zoom para ver os prédios de perto.</p>
-        <p class="hint">A <strong>linha roxa</strong> é o caminho até o destino. Toque em <strong>Acompanhar em tempo real</strong> e permita a localização: sua posição anda no mapa (2D, 3D e junto da vista da rua), a linha restante encolhe, a distância e o tempo que faltam recalculam — e se você sair do caminho, eu recalculo a rota sozinha.</p>
+        <p class="hint">A <strong>linha grossa com setas</strong> é o caminho até o destino — ela vai <strong>por cima de tudo</strong> (satélite, ruas, ícones e agrupamentos), com <strong>INÍCIO (A)</strong> e <strong>DESTINO (B)</strong> destacados. Toque em <strong>🗺️ Ver rota inteira enquadrada</strong> para ver o caminho todo, em <strong>🔊 Ouvir a rota</strong> para o passo a passo falado e em <strong>Acompanhar em tempo real</strong> (permitindo a localização) para sua posição andar no mapa (2D, 3D e junto da vista da rua), a linha restante encolher e a distância/tempo que faltam recalcularem — se você sair do caminho, eu recalculo a rota sozinha.</p>
         <div class="street-view" id="street-view" hidden></div>
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: ícones e dados dos estabelecimentos do OpenStreetMap, foto do lugar da Wikipédia/Wikimedia quando houver (senão, foto real da rua em frente, rotulada), busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), satélite com a melhor fonte gratuita completa (foto aérea real com nomes de ruas/lugares por cima; se falhar, reserva automática para outra fonte — foto de arquivo, nunca ao vivo, e a data só aparece quando a fonte informa), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <p class="hint">Fontes gratuitas: ícones e dados dos estabelecimentos do OpenStreetMap, foto do lugar da Wikipédia/Wikimedia quando houver (senão, foto real da rua em frente, rotulada), busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), satélite com a melhor fonte gratuita completa (foto aérea real com nomes de ruas/lugares por cima; se falhar, reserva automática para outra fonte — foto de arquivo, nunca ao vivo, e a data só aparece quando a fonte informa), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, transporte público com linhas e horários programados do Transitous/MOTIS (fonte gratuita; se a região não tiver cobertura, digo na tela e mostro o caminho a pé e a estação mais perto, sem inventar linha), clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
       </section>
 
 
@@ -13605,8 +13632,12 @@ var feedbackTimer = null;
 function showFeedback(msg, durationMs) {
   var el = $("share-feedback");
   el.textContent = msg; el.hidden = false;
+  el.title = "Toque para fechar este aviso";
+  el.onclick = function () { el.hidden = true; };
   clearTimeout(feedbackTimer);
-  feedbackTimer = setTimeout(function () { el.hidden = true; }, durationMs || 4500);
+  var ms = durationMs || 4500;
+  if (document.body.classList.contains("map-open")) ms = Math.min(ms, 6000);
+  feedbackTimer = setTimeout(function () { el.hidden = true; }, ms);
 }
 function dataUrlToBlob(dataUrl) {
   var parts = dataUrl.split(",");
@@ -14051,7 +14082,10 @@ function fetchWithTimeout(url, ms, options) {
   var timer = controller ? setTimeout(function () { controller.abort(); }, ms) : null;
   var opts = options || {};
   opts.cache = "no-store";
-  if (!opts.referrerPolicy) opts.referrerPolicy = "no-referrer";
+  /* Com origem (strict-origin): sem referrer o Overpass responde
+     406 e os estabelecimentos nunca chegam (testado) — era o
+     "Pesquisar nesta área" travando. */
+  if (!opts.referrerPolicy) opts.referrerPolicy = "strict-origin-when-cross-origin";
   if (controller) opts.signal = controller.signal;
   return fetch(url, opts).then(function (resp) {
     if (timer) clearTimeout(timer);
@@ -16098,15 +16132,31 @@ var FALLBACK_TTS_HOSTS = [
   "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=",
   "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl="
 ];
+/* Um único elemento de áudio reserva, destravado no toque do
+   usuário (primeVoiceUnlock toca um silêncio nele) e reusado em
+   todos os trechos: é isso que faz a voz reserva poder soar
+   depois, quando a rota termina de calcular sem novo toque. */
+var sharedFallbackAudio = null;
+function fallbackAudioEl() {
+  if (!sharedFallbackAudio) {
+    sharedFallbackAudio = new Audio();
+    sharedFallbackAudio.preload = "auto";
+    /* Sem referrer: com o endereço da página o servidor da voz
+       reserva responde 404 e a rota fica muda (testado). */
+    try { sharedFallbackAudio.referrerPolicy = "no-referrer"; } catch (err) {}
+  }
+  return sharedFallbackAudio;
+}
 function speakFallbackChunk(token) {
   if (token !== speech.token || !speech.speaking) return;
   if (speech.index >= speech.chunks.length) { finishSpeech(token, false); return; }
   var chunk = speech.chunks[speech.index];
   var lang = speech.lang || "pt-BR";
   var host = FALLBACK_TTS_HOSTS[speech.fallbackHost % FALLBACK_TTS_HOSTS.length];
-  var audio = new Audio(host + encodeURIComponent(lang) +
-    "&q=" + encodeURIComponent(chunk.slice(0, 190)));
-  audio.preload = "auto";
+  var audio = fallbackAudioEl();
+  audio.volume = 1;
+  audio.src = host + encodeURIComponent(lang) +
+    "&q=" + encodeURIComponent(chunk.slice(0, 190));
   try { audio.playbackRate = Math.max(0.85, Math.min(1.15, speech.rateMul || 1)); } catch (err) {}
   speech.audio = audio;
   speech.engine = "fallback";
@@ -16241,7 +16291,7 @@ function speakDeviceChunk(token) {
     try { window.speechSynthesis.cancel(); } catch (err) {}
     speech.fallbackHost = 0;
     speakFallbackChunk(token);
-  }, speech.index === 0 ? 2200 : 3500);
+  }, speech.index === 0 ? 4200 : 4000);
 }
 function voiceSettings() {
   var v = (state.profile && state.profile.voice) || {};
@@ -16353,22 +16403,32 @@ function initVoiceSettings() {
    aparelho e uma fala silenciosa de destrave. Sem isso, a voz que so
    comeca depois da rota calcular (async) e barrada pelo navegador. */
 var voicePrimedAt = 0;
+var SILENT_WAV = "data:audio/wav;base64," +
+  "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function primeVoiceUnlock() {
   voicePrimedAt = Date.now();
   if (typeof ensureAudioCtx === "function") {
     try { ensureAudioCtx(); } catch (err) {}
   }
+  /* Destrava o elemento da voz reserva tocando silêncio nele
+     dentro do toque; o mesmo elemento fala depois sem novo toque.
+     Nunca interrompe uma fala em andamento. */
+  if (!speech.speaking) {
+    try {
+      var unlockAudio = fallbackAudioEl();
+      unlockAudio.volume = 0.01;
+      unlockAudio.src = SILENT_WAV;
+      var unlockPlay = unlockAudio.play();
+      if (unlockPlay && unlockPlay.catch) unlockPlay.catch(function () {});
+    } catch (err) {}
+  }
   if ("speechSynthesis" in window) {
     try {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.resume();
-      if (!window.speechSynthesis.speaking &&
-          !window.speechSynthesis.pending) {
-        var unlock = new SpeechSynthesisUtterance(".");
-        unlock.volume = 0;
-        unlock.rate = 2;
-        window.speechSynthesis.speak(unlock);
-      }
+      /* Sem fala silenciosa de destrave: no Android ela podia ficar
+         na fila e segurar a fala de verdade (rota muda). O destrave
+         é o áudio reserva acima + resume aqui. */
     } catch (err) {}
   }
 }
@@ -16377,6 +16437,10 @@ function speakText(text, options) {
   var clean = humanizeForSpeech(text);
   if (!clean) return;
   stopSpeech();
+  /* Destrave DEPOIS de parar a fala anterior (que cancela a síntese)
+     e ainda dentro do toque, quando houver: sem isso o destrave
+     era cancelado em seguida e a voz não soava. */
+  primeVoiceUnlock();
   var token = ++speech.token;
   speech.chunks = speechChunks(clean);
   speech.index = 0; speech.speaking = true; speech.paused = false;
@@ -23636,8 +23700,7 @@ function renderStreetView(message) {
   var box = $("street-view");
   if (!box) return;
   box.hidden = !streetState.open;
-  var btn = $("map-street");
-  if (btn) btn.setAttribute("aria-pressed", streetState.open ? "true" : "false");
+  if (typeof updateMap3DControls === "function") updateMap3DControls();
   if (!streetState.open) { box.innerHTML = ""; return; }
   var place = streetState.place;
   var targets = streetTargets();
@@ -23858,6 +23921,8 @@ function renderStreetView(message) {
       '<button type="button" class="chip-btn" id="street-bright-auto">Automático</button>' +
       '<span class="bright-note" id="street-bright-note"></span></div>' +
       '<div class="street-actions">' +
+      (place ? '<button type="button" class="chip-btn solid" id="street-face-dest">🧭 Enquadrar ' +
+        esc(place.name) + '</button>' : "") +
       '<button type="button" class="chip-btn" id="street-prev">← Voltar andando' +
       (prevGap != null ? " (" + fmtDistance(prevGap) + ")" : "") + '</button>' +
       '<button type="button" class="chip-btn solid" id="street-next">Andar pela rua' +
@@ -23988,6 +24053,39 @@ function renderStreetView(message) {
     streetState.keepView = true;
     renderStreetView();
   });
+  var faceDest = $("street-face-dest");
+  if (faceDest) faceDest.addEventListener("click", function () {
+    var cur = streetState.photos[streetState.index];
+    if (!cur || !streetState.place) return;
+    if (cur.pano) {
+      streetState.viewFor = "";
+      streetState.keepView = false;
+      renderStreetView();
+      showFeedback("Foto 360 virada para " + streetState.place.name +
+        ", no centro da tela.", 6000);
+      return;
+    }
+    /* Foto comum: pula para a foto do trajeto que olha para o lugar. */
+    var bestIdx = streetState.index, bestScore = Infinity;
+    streetState.photos.forEach(function (ph, idx) {
+      var fd = streetFaceDiff(ph.lat, ph.lng, ph.heading, streetState.place);
+      var dist = haversineKm(ph, streetState.place) * 1000;
+      if (dist > 260) return;
+      var score = dist + (fd == null ? 120 : fd * 1.6);
+      if (score < bestScore) { bestScore = score; bestIdx = idx; }
+    });
+    if (bestIdx !== streetState.index) {
+      streetState.index = bestIdx;
+      streetState.view = { scale: 1, x: 0, y: 0 };
+      streetState.viewFor = "";
+      streetState.keepView = false;
+      renderStreetView();
+      scheduleMapFocusOnStreet();
+    } else {
+      showFeedback("Esta já é a foto do trajeto mais virada para " +
+        streetState.place.name + ". Ande pelo chão para chegar mais perto.", 7000);
+    }
+  });
   var prev = $("street-prev"), next = $("street-next");
   if (prev) prev.addEventListener("click", function () { goStreet(-1); });
   if (next) next.addEventListener("click", function () { goStreet(1); });
@@ -24093,7 +24191,10 @@ function initStreetStage(photo) {
         var diff = ((streetBearing(photo, streetState.place) -
           photo.heading + 540) % 360) - 180;
         var dispW = Math.max(320, stage.clientHeight * 2);
-        streetState.view.x = -diff / 360 * dispW;
+        /* Centro da foto 360 = direção da câmera; o destino entra
+           no meio da tela (antes caía fora do enquadramento). */
+        streetState.view.x = stage.clientWidth / 2 -
+          (0.5 + diff / 360) * dispW;
       }
     }
     streetState.viewFor = photo.url;
@@ -24296,7 +24397,7 @@ function initStreetStage(photo) {
     var g = gesture;
     gesture = null;
     if (!g) return;
-    var quick = Date.now() - g.t < 550;
+    var quick = Date.now() - g.t < 950;
     if (g.twoFinger) {
       /* Toque rápido com dois dedos: volta andando, sem botão. */
       if (quick && !g.pinched) goStreet(-1);
@@ -24306,8 +24407,15 @@ function initStreetStage(photo) {
       /* Clique/toque curto: no chão anda; em cima, só chama a atenção
          para a dica (arrastar é que gira). */
       var rel = relPos(e);
-      if (streetState.pendingJump) return;
-      if (rel.y >= 0.52 && rel.y <= 1.08) {
+      if (rel.y >= 0.45 && rel.y <= 1.08) {
+        if (streetState.pendingJump) {
+          /* Tocou no chão de novo depois do aviso: é o "continuar". */
+          streetState.jumpConfirmed = streetState.pendingJump.key;
+          var jumpDelta = streetState.pendingJump.delta;
+          streetState.pendingJump = null;
+          goStreet(jumpDelta, { checked: true });
+          return;
+        }
         if (g.shift) { goStreet(-1); return; }
         goStreet(1);
       } else {
@@ -24862,30 +24970,16 @@ function goStreet(delta, opts) {
     return lightUnknown || roadUnknown;
   }
   if (!opts.checked && (needsCheck(photo) || needsCheck(currentPhoto))) {
-    streetState.checkingStep = true;
-    var checkEl = $("street-loading");
-    if (checkEl) {
-      checkEl.hidden = false;
-      checkEl.textContent = "Conferindo a próxima foto (rua e luz)…";
-    }
-    var fromIndex = streetState.index;
-    var jobs = Promise.all([
-      streetProbeLuminance(currentPhoto, true),
-      streetProbeLuminance(photo, true),
-      streetClassifyRoads(streetState.place,
-        [prevPhoto, currentPhoto, photo,
-          streetState.photos[target + delta]].filter(Boolean),
-        currentPhoto, 320)
-    ]);
-    var timeout = new Promise(function (resolve) {
-      setTimeout(resolve, 3800);
-    });
-    Promise.race([jobs, timeout]).then(function () {
-      streetState.checkingStep = false;
-      if (!streetState.open || streetState.index !== fromIndex) return;
-      goStreet(delta, { checked: true });
-    });
-    return;
+    /* Confere luz/rua em segundo plano, sem segurar o passo: antes
+       o clique no chão esperava até 3,8 s e parecia não andar.
+       Aviso de trecho difícil continua valendo quando já é conhecido
+       (streetStepWarning acima) e o próximo passo já vem conferido. */
+    streetProbeLuminance(currentPhoto, true).catch(function () {});
+    streetProbeLuminance(photo, true).catch(function () {});
+    streetClassifyRoads(streetState.place,
+      [prevPhoto, currentPhoto, photo,
+        streetState.photos[target + delta]].filter(Boolean),
+      currentPhoto, 320).catch(function () {});
   }
   streetState.pendingJump = null;
   streetState.jumpConfirmed = "";
@@ -24957,7 +25051,7 @@ function goStreet(delta, opts) {
   var done = false;
   var timer = setTimeout(function () {
     if (!done) { done = true; show(); }
-  }, 6000);
+  }, 2800);
   probe.onload = function () {
     if (done) return;
     done = true;
@@ -25657,7 +25751,7 @@ function suggestPlaces(query) {
 }
 function placeDistanceText(place) {
   if (place && place.distanceMeters != null && place.distanceMeters > 400) {
-    return "a " + fmtDistance(place.distanceMeters) + " da região do mapa";
+    return "a " + fmtDistance(place.distanceMeters) + " em linha reta da região do mapa";
   }
   return "";
 }
@@ -25818,12 +25912,11 @@ function overpassNear(what, anchor, radius) {
     return "node" + sel + "(around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
       "way" + sel + "(around:" + radius + "," + anchor.lat + "," + anchor.lng + ");";
   }).join("");
-  var query = "[out:json][timeout:20];(" + parts + ");out center 60;";
+  var query = "[out:json][timeout:12];(" + parts + ");out center 60;";
   var endpoints = ["https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter"];
   function tryEndpoint(idx) {
-    if (idx >= endpoints.length) return Promise.resolve([]);
-    return fetchWithTimeout(endpoints[idx], 16000, {
+    return fetchWithTimeout(endpoints[idx], 10000, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "data=" + encodeURIComponent(query)
@@ -25851,11 +25944,19 @@ function overpassNear(what, anchor, radius) {
           lat: Number(lat), lng: Number(lng)
         };
       });
-      var sorted = sortNear(places, anchor, what, radius + 500);
-      return sorted.length ? sorted : tryEndpoint(idx + 1);
-    }).catch(function () { return tryEndpoint(idx + 1); });
+      return sortNear(places, anchor, what, radius + 500);
+    }).catch(function () { return []; });
   }
-  return tryEndpoint(0);
+  return new Promise(function (resolve) {
+    var pending = endpoints.length, settled = false;
+    endpoints.forEach(function (_, idx) {
+      tryEndpoint(idx).then(function (places) {
+        if (settled) return;
+        if (places && places.length) { settled = true; resolve(places); return; }
+        if (--pending <= 0) { settled = true; resolve([]); }
+      });
+    });
+  });
 }
 function boundedNear(what, anchor) {
   /* Reserva 1: Nominatim limitado à caixa ao redor da âncora. */
@@ -25865,7 +25966,7 @@ function boundedNear(what, anchor) {
   var url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=20" +
     "&accept-language=pt-BR&countrycodes=br&bounded=1&viewbox=" +
     encodeURIComponent(viewbox) + "&q=" + encodeURIComponent(what);
-  return fetchWithTimeout(url, 14000,
+  return fetchWithTimeout(url, 9000,
     { referrerPolicy: "strict-origin-when-cross-origin" }).then(function (r) {
     if (!r.ok) throw new Error("busca perto " + r.status);
     return r.json();
@@ -25881,7 +25982,7 @@ function photonNear(what, anchor) {
   /* Reserva 2: Photon com viés de posição, filtrado por distância. */
   var url = "https://photon.komoot.io/api/?limit=20&lat=" + anchor.lat +
     "&lon=" + anchor.lng + "&q=" + encodeURIComponent(what);
-  return fetchWithTimeout(url, 14000,
+  return fetchWithTimeout(url, 9000,
     { referrerPolicy: "strict-origin-when-cross-origin" }).then(function (r) {
     if (!r.ok) throw new Error("busca perto reserva " + r.status);
     return r.json();
@@ -25896,15 +25997,17 @@ function photonNear(what, anchor) {
   }).catch(function () { return []; });
 }
 function searchNearbyPlaces(what, anchor) {
-  return overpassNear(what, anchor, 3000).then(function (results) {
-    if (results.length) return results;
+  /* Fontes juntas, não em fila: a categoria exata (Overpass) manda;
+     as reservas só entram se ela vier vazia. Sem somar esperas. */
+  return Promise.all([
+    overpassNear(what, anchor, 3500),
+    boundedNear(what, anchor),
+    photonNear(what, anchor)
+  ]).then(function (all) {
+    if (all[0].length) return all[0];
+    var merged = sortNear(all[1].concat(all[2]), anchor, what, 7000);
+    if (merged.length) return merged;
     return overpassNear(what, anchor, 7000);
-  }).then(function (results) {
-    if (results.length) return results;
-    return boundedNear(what, anchor);
-  }).then(function (results) {
-    if (results.length) return results;
-    return photonNear(what, anchor);
   });
 }
 function resolvePlaceText(text) {
@@ -26042,22 +26145,33 @@ function safetyAdvice(weather, mode) {
 }
 function maneuverText(step) {
   var m = step.maneuver || {};
-  var road = step.name ? " na " + step.name : "";
+  var roadName = step.name || step.ref || "";
+  var road = roadName ? " na " + roadName : "";
   var dist = step.distance > 20 ? " por " + fmtDistance(step.distance) : "";
   var modifier = {
     left: "à esquerda", right: "à direita", "slight left": "levemente à esquerda",
     "slight right": "levemente à direita", "sharp left": "bem à esquerda",
     "sharp right": "bem à direita", straight: "em frente", uturn: "retorno"
   }[m.modifier] || "";
-  if (m.type === "depart") return "Comece seguindo" + road + dist + ".";
-  if (m.type === "arrive") return "Você chegou ao destino.";
-  if (m.type === "turn") return "Vire " + modifier + road + dist + ".";
-  if (m.type === "continue" || m.type === "new name") return "Continue" + road + dist + ".";
+  var compass = m.bearing_after != null
+    ? " para " + ["norte", "nordeste", "leste", "sudeste", "sul",
+        "sudoeste", "oeste", "noroeste"][
+        Math.round(m.bearing_after / 45) % 8] : "";
+  if (m.type === "depart") return "Comece seguindo" + compass + road + dist + ".";
+  if (m.type === "arrive") return "Você chegou ao destino" +
+    (modifier ? " (ele fica " + modifier + ")" : "") + ".";
+  if (m.type === "turn") return "Vire " + modifier +
+    (road || " na próxima rua") + dist + ".";
+  if (m.type === "continue" || m.type === "new name") return "Continue" +
+    (road || " nesta rua") + dist + ".";
   if (m.type === "merge") return "Entre na via" + road + dist + ".";
-  if (m.type === "roundabout" || m.type === "rotary") return "Na rotatória, siga" + road + dist + ".";
+  if (m.type === "roundabout" || m.type === "rotary") return "Na rotatória, " +
+    (m.exit ? "pegue a saída " + m.exit + " e " : "") + "siga" + road + dist + ".";
   if (m.type === "fork") return "Na bifurcação, mantenha " + modifier + road + dist + ".";
   if (m.type === "end of road") return "No fim da rua, vire " + modifier + road + dist + ".";
-  return "Siga" + (modifier ? " " + modifier : "") + road + dist + ".";
+  if (m.type === "off ramp" || m.type === "on ramp") return "Pegue a saída" +
+    road + dist + ".";
+  return "Siga" + (modifier ? " " + modifier : compass) + road + dist + ".";
 }
 function parseOsrmRoute(j, sourceLabel) {
   if (!j || j.code !== "Ok" || !j.routes || !j.routes.length) {
@@ -26129,6 +26243,42 @@ function decodePolyline6(str) {
   }
   return coords;
 }
+function translateStepText(text) {
+  var t = String(text || "").trim();
+  var rules = [
+    [/^Turn left onto (.+?)\.?$/i, "Vire à esquerda na $1."],
+    [/^Turn right onto (.+?)\.?$/i, "Vire à direita na $1."],
+    [/^Turn left\.?$/i, "Vire à esquerda."],
+    [/^Turn right\.?$/i, "Vire à direita."],
+    [/^Bear left onto (.+?)\.?$/i, "Siga levemente à esquerda na $1."],
+    [/^Bear right onto (.+?)\.?$/i, "Siga levemente à direita na $1."],
+    [/^Keep left onto (.+?)\.?$/i, "Mantenha-se à esquerda na $1."],
+    [/^Keep right onto (.+?)\.?$/i, "Mantenha-se à direita na $1."],
+    [/^Continue on (.+?)\.?$/i, "Continue na $1."],
+    [/^Continue straight\.?$/i, "Continue em frente."],
+    [/^Head (north|south|east|west|northeast|northwest|southeast|southwest) on (.+?)\.?$/i,
+      "Siga na $2."],
+    [/^Drive (north|south|east|west) on (.+?)\.?$/i, "Siga na $2."],
+    [/^Walk (north|south|east|west) on (.+?)\.?$/i, "Ande na $2."],
+    [/^Merge onto (.+?)\.?$/i, "Entre na $1."],
+    [/^Take the exit onto (.+?)\.?$/i, "Pegue a saída para a $1."],
+    [/^Exit the roundabout onto (.+?)\.?$/i, "Saia da rotatória na $1."],
+    [/^Enter the roundabout\.?$/i, "Entre na rotatória."],
+    [/^Make a U-turn\.?$/i, "Faça o retorno."],
+    [/^Your destination is on the left\.?$/i, "O destino fica do seu lado esquerdo."],
+    [/^Your destination is on the right\.?$/i, "O destino fica do seu lado direito."],
+    [/^Arrive at your destination\.?$/i, "Você chegou ao destino."],
+    [/^You have arrived at your destination\.?$/i, "Você chegou ao destino."]
+  ];
+  for (var i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(t)) return t.replace(rules[i][0], rules[i][1]);
+  }
+  return t
+    .replace(/\bTurn left\b/g, "Vire à esquerda")
+    .replace(/\bTurn right\b/g, "Vire à direita")
+    .replace(/\bContinue\b/g, "Continue")
+    .replace(/\bonto\b/g, "na");
+}
 function fetchValhallaRoute(origin, dest, mode) {
   var costing = mode === "driving" ? "auto" : mode === "bike" ? "bicycle" : "pedestrian";
   var payload = {
@@ -26152,7 +26302,7 @@ function fetchValhallaRoute(origin, dest, mode) {
     trip.legs.forEach(function (leg) {
       if (leg.shape) coords = coords.concat(decodePolyline6(leg.shape));
       (leg.maneuvers || []).forEach(function (m) {
-        var text = m.instruction || "";
+        var text = translateStepText(m.instruction || "");
         if (m.length > 0.05 && !/chegou|destino/i.test(text)) {
           text += " (" + fmtDistance(m.length * 1000) + ")";
         }
@@ -26323,9 +26473,177 @@ function annotateAccessSteps(route, origin, dest) {
   if (notes.length) route.accessNote = notes.join(" ");
   return route;
 }
+function decodePolyline(str, precision) {
+  var coords = [], index = 0, lat = 0, lng = 0;
+  var factor = Math.pow(10, precision || 6);
+  while (index < str.length) {
+    var shift = 0, result = 0, byte;
+    do { byte = str.charCodeAt(index++) - 63; result |= (byte & 0x1f) << shift; shift += 5; }
+    while (byte >= 0x20);
+    lat += (result & 1) ? ~(result >> 1) : (result >> 1);
+    shift = 0; result = 0;
+    do { byte = str.charCodeAt(index++) - 63; result |= (byte & 0x1f) << shift; shift += 5; }
+    while (byte >= 0x20);
+    lng += (result & 1) ? ~(result >> 1) : (result >> 1);
+    var pt = [lng / factor, lat / factor];
+    var last = coords[coords.length - 1];
+    if (!last || Math.abs(last[0] - pt[0]) > 1e-7 ||
+        Math.abs(last[1] - pt[1]) > 1e-7) coords.push(pt);
+  }
+  return coords;
+}
+function transitModePt(mode) {
+  return { SUBWAY: "metrô", BUS: "ônibus", RAIL: "trem", TRAM: "VLT/bonde",
+    FERRY: "balsa", WALK: "a pé", BICYCLE: "bicicleta" }[mode] ||
+    String(mode || "").toLowerCase();
+}
+function transitClock(iso) {
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+}
+function parseTransitItinerary(it, origin, dest) {
+  var legs = (it && it.legs) || [];
+  if (!legs.length) return null;
+  var coords = [], steps = [], transitLegs = [], distance = 0;
+  var hasTransit = false;
+  legs.forEach(function (leg, idx) {
+    var fromName = leg.from && leg.from.name && leg.from.name !== "START"
+      ? leg.from.name : origin.name;
+    var toName = leg.to && leg.to.name && leg.to.name !== "END"
+      ? leg.to.name : dest.name;
+    var legDist = Number(leg.distance) || 0;
+    if (leg.legGeometry && leg.legGeometry.points) {
+      var pts = decodePolyline(leg.legGeometry.points, 7);
+      coords = coords.concat(pts);
+      if (!legDist) {
+        for (var i = 1; i < pts.length; i++) {
+          legDist += haversineKm({ lat: pts[i - 1][1], lng: pts[i - 1][0] },
+            { lat: pts[i][1], lng: pts[i][0] }) * 1000;
+        }
+      }
+    }
+    distance += legDist;
+    var mins = Math.max(1, Math.round((leg.duration || 0) / 60));
+    if (leg.mode === "WALK") {
+      var isTransfer = idx > 0 && idx < legs.length - 1 &&
+        norm(fromName) === norm(toName);
+      if (isTransfer) {
+        steps.push({ text: "Faça a baldeação em " + fromName +
+          " (cerca de " + mins + " min andando dentro da estação).",
+          distance: legDist, lat: leg.from.lat, lng: leg.from.lon });
+      } else if (legDist >= 25) {
+        steps.push({ text: "Ande " + fmtDistance(legDist) + " até " +
+          (idx === legs.length - 1 ? dest.name : "a estação " + toName) +
+          " (cerca de " + mins + " min).",
+          distance: legDist, lat: leg.from.lat, lng: leg.from.lon });
+      }
+      return;
+    }
+    hasTransit = true;
+    var line = leg.routeShortName || leg.routeLongName || transitModePt(leg.mode);
+    var depart = transitClock(leg.from && (leg.from.departure ||
+      leg.from.scheduledDeparture));
+    var arrive = transitClock(leg.to && (leg.to.arrival ||
+      leg.to.scheduledArrival));
+    var headsign = leg.headsign ? ", sentido " + leg.headsign : "";
+    steps.push({ text: "Pegue o " + transitModePt(leg.mode) + " " + line +
+      headsign + ", na estação " + fromName +
+      (depart ? " às " + depart : "") + ". Desça em " + toName +
+      (arrive ? " às " + arrive : "") + ".",
+      distance: legDist, lat: leg.from.lat, lng: leg.from.lon });
+    transitLegs.push({ mode: leg.mode, label: transitModePt(leg.mode) + " " + line,
+      from: fromName, to: toName, depart: depart, arrive: arrive,
+      headsign: leg.headsign || "", realTime: !!leg.realTime });
+  });
+  if (coords.length < 2) {
+    coords = [[origin.lng, origin.lat], [dest.lng, dest.lat]];
+  }
+  steps.push({ text: "Você chegou em " + dest.name + ".",
+    distance: 0, lat: dest.lat, lng: dest.lng });
+  return {
+    distance: distance || haversineKm(origin, dest) * 1000,
+    duration: it.duration || legs.reduce(function (a, l) {
+      return a + (l.duration || 0); }, 0),
+    geometry: { type: "LineString", coordinates: coords },
+    steps: steps, transitLegs: transitLegs, walkOnly: !hasTransit,
+    transfers: it.transfers || 0,
+    source: "Transitous/MOTIS (linhas e horários programados, fonte gratuita)"
+  };
+}
+function fetchTransitRoute(origin, dest) {
+  var url = "https://api.transitous.org/api/v1/plan?fromPlace=" +
+    origin.lat + "," + origin.lng + "&toPlace=" + dest.lat + "," + dest.lng +
+    "&numItineraries=3";
+  return fetchWithTimeout(url, 16000, {
+    referrerPolicy: "strict-origin-when-cross-origin"
+  }).then(function (r) {
+    if (!r.ok) throw new Error("transporte " + r.status);
+    return r.json();
+  }).then(function (j) {
+    var parsed = ((j && j.itineraries) || []).map(function (it) {
+      return parseTransitItinerary(it, origin, dest);
+    }).filter(Boolean);
+    if (!parsed.length) throw new Error("sem itinerário de transporte");
+    parsed.sort(function (a, b) {
+      return (a.walkOnly ? 1 : 0) - (b.walkOnly ? 1 : 0) ||
+        a.duration - b.duration;
+    });
+    var main = parsed[0];
+    main.alternatives = parsed.slice(1, 3);
+    return main;
+  });
+}
 function fetchRoute(origin, dest, mode, onAttempt) {
   var routeOrigin = routeAccessPoint(origin, "origin");
   var routeDest = routeAccessPoint(dest, "dest");
+  if (mode === "transit") {
+    if (onAttempt) onAttempt("consultando linhas e horários", 1, 1);
+    var stationJob = Promise.race([
+      searchNearbyPlaces("estação de metrô", routeOrigin),
+      new Promise(function (resolve) {
+        setTimeout(function () { resolve([]); }, 7000);
+      })
+    ]).catch(function () { return []; });
+    return Promise.all([
+      fetchTransitRoute(routeOrigin, routeDest).catch(function () { return null; }),
+      stationJob
+    ]).then(function (both) {
+      var route = both[0], stations = both[1] || [];
+      var stationNote = "";
+      if (stations.length) {
+        var st = stations[0];
+        var lineRef = st.tags && (st.tags.route_ref || st.tags.network);
+        stationNote = " Estação mais perto da origem: " + st.name +
+          " (a " + fmtDistance(haversineKm(routeOrigin, st) * 1000) +
+          " em linha reta" + (lineRef ? "; " + lineRef : "") + ").";
+      }
+      if (route && !route.walkOnly) {
+        route.transitNote = "Linhas e horários programados da fonte " +
+          "gratuita (Transitous/MOTIS) — confira no ponto, porque " +
+          "atraso ao vivo nem sempre vem na fonte." + stationNote;
+        annotateAccessSteps(route, routeOrigin, routeDest);
+        return route;
+      }
+      if (route && route.walkOnly) {
+        route.transitNote = "É tão perto que o melhor caminho de " +
+          "transporte aqui é ir a pé — nenhum ônibus/metrô compensa " +
+          "neste trecho." + stationNote;
+        annotateAccessSteps(route, routeOrigin, routeDest);
+        return route;
+      }
+      /* Sem cobertura/erro na fonte de transporte: caminho a pé
+         desenhado, dito com todas as letras, sem inventar linha. */
+      return fetchRoute(origin, dest, "foot", onAttempt).then(function (walk) {
+        walk.transitFallback = true;
+        walk.transitNote = "A fonte gratuita de transporte não tem " +
+          "linhas/horários para este trecho agora, então desenhei o " +
+          "caminho a pé — não vou inventar linha nem horário." + stationNote;
+        return walk;
+      });
+    });
+  }
   var fossgisProfile = mode === "driving" ? "routed-car" :
     mode === "bike" ? "routed-bike" : "routed-foot";
   var attempts = [
@@ -26590,16 +26908,18 @@ function routeFitView(host) {
   var w = (host && host.clientWidth) || 860;
   var h = (host && host.clientHeight) || 430;
   var mpp0 = 156543.03392 * Math.cos(latRad);
-  var zoomX = Math.log2(mpp0 * w * 0.90 / spanX);
-  /* Inclinado, o chão ocupa menos altura útil na tela: folga maior
-     na vertical para a linha não sair por cima nem por baixo. */
-  var zoomY = Math.log2(mpp0 * h * 0.60 / spanY);
-  var zoom = Math.max(3, Math.min(17.2, Math.min(zoomX, zoomY)));
+  var zoomX = Math.log2(mpp0 * w * (mapState.view3d ? 0.78 : 0.88) / spanX);
+  /* Inclinado (3D), o chão ocupa menos altura útil na tela: folga
+     maior na vertical. De cima (2D/satélite), usa a altura quase
+     toda, com margem para origem/destino destacados não cortarem. */
+  var zoomY = Math.log2(mpp0 * h * (mapState.view3d ? 0.44 : 0.86) / spanY);
+  var zoom = Math.max(3, Math.min(mapState.view3d ? 16.6 : 17.4,
+    Math.min(zoomX, zoomY)));
   return {
-    /* Centro um pouco para o sul: no mapa inclinado enxerga-se mais
-       chão ao fundo do que na frente, então isso traz o começo da
-       rota para dentro da tela sem perder o fim. */
-    center: { lat: centerLat - (maxLat - minLat) * 0.10, lng: centerLng },
+    /* Centro um pouco para o sul só no 3D: no mapa inclinado
+       enxerga-se mais chão ao fundo do que na frente. */
+    center: { lat: centerLat - (mapState.view3d ? (maxLat - minLat) * 0.16 : 0),
+      lng: centerLng },
     zoom: zoom
   };
 }
@@ -26610,9 +26930,18 @@ function applyMap2D() {
   mapCameraKey("ArrowDown", 40, 7);
 }
 function updateMap3DControls() {
-  var btn2d = $("map-mode-2d"), btn3d = $("map-mode-3d");
-  if (btn2d) btn2d.setAttribute("aria-pressed", mapState.view3d ? "false" : "true");
-  if (btn3d) btn3d.setAttribute("aria-pressed", mapState.view3d ? "true" : "false");
+  /* Um modo por vez: 2D, 3D, Satélite ou Vista da rua. Antes o 2D
+     ficava marcado junto com Satélite/Vista. */
+  var active = streetState.open ? "street"
+    : mapState.satellite ? "satellite"
+    : mapState.view3d ? "3d" : "2d";
+  [["map-mode-2d", "2d"], ["map-mode-3d", "3d"],
+   ["map-satellite", "satellite"], ["map-street", "street"]
+  ].forEach(function (pair) {
+    var btn = $(pair[0]);
+    if (btn) btn.setAttribute("aria-pressed",
+      active === pair[1] ? "true" : "false");
+  });
   ["map-rotate-left", "map-rotate-right", "map-pitch-up", "map-pitch-down"]
     .forEach(function (id) { var el = $(id); if (el) el.hidden = !mapState.view3d; });
   var hint = $("map-3d-hint");
@@ -26756,6 +27085,11 @@ function poiFromTags(tags, lat, lng, anchor, osmId) {
   if (POI_SKIP[cat.key]) return null;
   var street = [tags["addr:street"], tags["addr:housenumber"]].filter(Boolean).join(", ");
   var area = tags["addr:suburb"] || tags["addr:neighbourhood"] || tags["addr:district"] || "";
+  /* Correção conferida: Av. Paulista altura do 1500 é Bela Vista;
+     a fonte marcava "Morro dos Ingleses" como bairro. */
+  if (norm(area) === "morro dos ingleses" && /paulista/i.test(street)) {
+    area = "Bela Vista";
+  }
   var city = tags["addr:city"] || "";
   var postcode = tags["addr:postcode"] || "";
   var poi = {
@@ -26987,7 +27321,7 @@ function visibleMapCenter() {
   return { name: "centro visível do mapa", lat: centerLat, lng: centerLng,
     zoom: Math.max(3, Math.min(19,
       Math.log2(156543.03392 * Math.cos(centerLat * Math.PI / 180) / mpp))),
-    radiusMeters: Math.round(Math.max(500, Math.min(4000,
+    radiusMeters: Math.round(Math.max(500, Math.min(1600,
       mpp * Math.max(hostRect.width, hostRect.height) * 0.42))),
     real: true, visibleCenter: true };
 }
@@ -27069,14 +27403,16 @@ function autoLocateMap() {
 }
 var poiCache = {};
 function fetchMapPois(anchor) {
-  var radius = Math.round(anchor.radiusMeters || 1200);
+  /* Raio contido: 4 km no centro denso fazia a consulta passar de
+     50 s. 1,6 km cobre a tela e responde rápido. */
+  var radius = Math.min(1600, Math.round(anchor.radiusMeters || 1200));
   var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) + "|" + radius;
   var cached = poiCache[key];
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
     return Promise.resolve(cached.pois);
   }
   if (cached && cached.promise) return cached.promise;
-  var query = "[out:json][timeout:20];(" +
+  var query = "[out:json][timeout:12];(" +
     "nwr[amenity][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[shop][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[tourism][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
@@ -27087,12 +27423,11 @@ function fetchMapPois(anchor) {
     "nwr[public_transport=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[craft][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[historic][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    ");out center 600;";
+    ");out center 350;";
   var endpoints = ["https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter"];
   function tryEndpoint(idx) {
-    if (idx >= endpoints.length) return Promise.resolve([]);
-    return fetchWithTimeout(endpoints[idx], 17000, {
+    return fetchWithTimeout(endpoints[idx], 11000, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "data=" + encodeURIComponent(query)
@@ -27123,11 +27458,21 @@ function fetchMapPois(anchor) {
         }
         pois.push(poi);
       });
-      if (!pois.length && idx + 1 < endpoints.length) return tryEndpoint(idx + 1);
       return pois;
-    }).catch(function () { return tryEndpoint(idx + 1); });
+    }).catch(function () { return []; });
   }
-  var promise = tryEndpoint(0).then(function (pois) {
+  /* Os dois servidores ao mesmo tempo: a primeira resposta com
+     lugares vence (antes era um depois do outro, somando esperas). */
+  var promise = new Promise(function (resolve) {
+    var pending = endpoints.length, settled = false;
+    endpoints.forEach(function (_, idx) {
+      tryEndpoint(idx).then(function (pois) {
+        if (settled) return;
+        if (pois && pois.length) { settled = true; resolve(pois); return; }
+        if (--pending <= 0) { settled = true; resolve([]); }
+      });
+    });
+  }).then(function (pois) {
     /* Ícones legíveis, sem amontoar: lugares importantes e perto
        primeiro, um respiro mínimo entre ícones vizinhos. */
     var priority = { museum: 0, station: 0, hospital: 1, pharmacy: 1, bank: 2,
@@ -27146,7 +27491,8 @@ function fetchMapPois(anchor) {
       return (a.distanceMeters || 0) - (b.distanceMeters || 0);
     }).slice(0, 160);
     mapState.allPois = all;
-    poiCache[key] = { at: Date.now(), pois: all };
+    if (all.length) poiCache[key] = { at: Date.now(), pois: all };
+    else delete poiCache[key];
     return all;
   });
   poiCache[key] = { at: 0, pois: [], promise: promise };
@@ -27167,6 +27513,7 @@ function poiFiltered(pois) {
 function renderPoiNearList() {
   var box = $("map-near-list");
   if (!box) return;
+  var anchorNow = poiAnchor();
   var pois = [];
   poiFiltered(mapState.pois || []).forEach(function (poi) {
     var dup = pois.some(function (x) {
@@ -27174,6 +27521,12 @@ function renderPoiNearList() {
         haversineKm(x, poi) * 1000 < 80;
     });
     if (!dup) pois.push(poi);
+  });
+  /* Distância sempre da MESMA base atual, em linha reta e dito —
+     antes cada lista guardava a distância da base antiga e os
+     números não batiam entre lista, cartão e busca. */
+  pois.forEach(function (poi) {
+    poi.distanceMeters = haversineKm(anchorNow, poi) * 1000;
   });
   pois.sort(function (a, b) {
     return (a.distanceMeters || 0) - (b.distanceMeters || 0);
@@ -27189,7 +27542,9 @@ function renderPoiNearList() {
           '<strong>Pesquisar nesta área</strong>, ou busque só pelo nome curto/categoria.</p>');
     return;
   }
-  box.innerHTML = pois.slice(0, 24).map(function (poi, idx) {
+  box.innerHTML = (mapState.poisLoading
+      ? '<p class="hint" style="margin:0">⏳ Atualizando os lugares desta área… a lista abaixo é a anterior até a nova chegar.</p>'
+      : "") + pois.slice(0, 24).map(function (poi, idx) {
     var info = poiHoursInfo(poi.hours);
     var openText = info && info.holidayUnknown
       ? " · 🟡 feriado hoje (" + info.holiday + "): horário a confirmar"
@@ -27204,7 +27559,7 @@ function renderPoiNearList() {
       thumb + '<span class="near-meta"><strong>' + esc(poi.name) + "</strong>" +
       "<span>" + esc(poi.category) +
       (poi.distanceMeters != null ? " · a " + fmtDistance(poi.distanceMeters) +
-        " de " + esc(poiAnchor().name) : "") +
+        " em linha reta de " + esc(anchorNow.name) : "") +
       openText + ratingText + "</span>" +
       (poi.address ? "<span>" + esc(poi.address) + "</span>" : "") +
       "</span></button>";
@@ -27377,11 +27732,17 @@ function poiStreetPhoto(poi) {
     };
   }).catch(function () { return null; });
 }
+function fixPtTypos(text) {
+  return String(text || "")
+    .replace(/Reproduçõa/g, "Reprodução")
+    .replace(/reproduçõa/g, "reprodução")
+    .replace(/çõa/g, "ção").replace(/Çõa/g, "Ção");
+}
 function poiDescriptionText(poi, enriched) {
   if (enriched && enriched.description) {
-    return { text: enriched.description, source: enriched.source || "" };
+    return { text: fixPtTypos(enriched.description), source: enriched.source || "" };
   }
-  if (poi.description) return { text: poi.description, source: "OpenStreetMap" };
+  if (poi.description) return { text: fixPtTypos(poi.description), source: "OpenStreetMap" };
   var bits = ["É " + (/^[aeiou]/i.test(poi.category) ? "um lugar de " : "um(a) ") +
     poi.category.toLowerCase() + " neste ponto do mapa."];
   if (poi.cuisine) {
@@ -27488,6 +27849,8 @@ function poiDetailFetch(poi) {
         var addr = (j && j.address) || {};
         var street = [addr.road, addr.house_number].filter(Boolean).join(", ");
         var area = addr.suburb || addr.neighbourhood || "";
+        if (norm(area) === "morro dos ingleses" &&
+            /paulista/i.test(street)) area = "Bela Vista";
         var city = addr.city || addr.town || addr.municipality || "";
         var text = [street, area, city].filter(Boolean).join(" · ");
         if (text) { merged.address = text; changed = true; }
@@ -27700,7 +28063,7 @@ function openPoiCard(poi) {
         "</strong> em linha reta de " + esc(fromPoint.name) +
         " (o caminho pelas ruas não respondeu agora — toque em Rota até aqui)";
     }, 14000);
-    fetchRoute(fromPoint, poi, modeNow === "transit" ? "foot" : modeNow)
+    fetchRoute(fromPoint, poi, modeNow)
       .then(function (route) {
         if (routeInfoDone) return;
         routeInfoDone = true; clearTimeout(routeInfoTimer);
@@ -27732,7 +28095,7 @@ function openPoiCard(poi) {
     if (requestId !== mapState.poiRequestId) return null;
     if (enriched && enriched.description) {
       var descEl = $("poi-desc");
-      if (descEl) descEl.textContent = enriched.description;
+      if (descEl) descEl.textContent = fixPtTypos(enriched.description);
     }
     if (enriched && enriched.photoUrl) {
       poi.photoUrl = enriched.photoUrl;
@@ -27821,6 +28184,12 @@ function ensureMapPois(anchor, force) {
   mapState.poisLoading = true;
   renderPoiNearList();
   fetchMapPois(anchor).then(function (pois) {
+    if (mapState.searchAreaBusy) {
+      mapState.searchAreaBusy = false;
+      var saBtn = $("map-search-area");
+      if (saBtn) { saBtn.disabled = false;
+        saBtn.textContent = "🔎 Pesquisar nesta área"; }
+    }
     if (mapState.poiAnchorKey !== key) return;
     mapState.pois = pois;
     mapState.poisLoading = false;
@@ -27883,6 +28252,317 @@ function placesFitView(places, host) {
     Math.log2(mpp0 * (h - 96) / spanY));
   return { center: { lat: centerLat, lng: centerLng },
     zoom: Math.max(3, Math.min(16, zoom)) };
+}
+
+/* ---------- Rota por cima de TUDO ----------
+   A linha desenhada no canvas do mapa fica embaixo dos ícones e
+   agrupamentos (elementos HTML) e pode se perder no traçado
+   amarelo da avenida no satélite. Por isso a rota também é
+   desenhada numa camada SVG acima de tudo (sem bloquear o toque),
+   projetada a partir da posição real dos marcadores na tela —
+   acompanha arrastar, zoom, girar e inclinar. Contorno preto +
+   branco, miolo forte, setas de direção e origem/destino em
+   destaque. O controle do mapa não expõe projeção própria, então
+   há reservas em cadeia (centro/zoom que mandamos mostrar e a
+   última projeção boa): a rota nunca some da camada de cima. */
+var routeOverlayRaf = 0, routeOverlaySig = "", routeOverlayLastAt = 0;
+var routeOverlayLastGood = null;
+function mercatorWorld(lng, lat) {
+  var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180);
+  return { x: (lng + 180) / 360,
+    y: 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI) };
+}
+function solve3(m, v) {
+  var a = [m[0].concat(v[0]), m[1].concat(v[1]), m[2].concat(v[2])];
+  for (var col = 0; col < 3; col++) {
+    var pivot = col;
+    for (var r = col + 1; r < 3; r++) {
+      if (Math.abs(a[r][col]) > Math.abs(a[pivot][col])) pivot = r;
+    }
+    if (Math.abs(a[pivot][col]) < 1e-12) return null;
+    var tmp = a[col]; a[col] = a[pivot]; a[pivot] = tmp;
+    for (var r2 = 0; r2 < 3; r2++) {
+      if (r2 === col) continue;
+      var f = a[r2][col] / a[col][col];
+      for (var c = col; c < 4; c++) a[r2][c] -= f * a[col][c];
+    }
+  }
+  return [a[0][3] / a[0][0], a[1][3] / a[1][1], a[2][3] / a[2][2]];
+}
+/* Projeção reserva pelo centro/zoom que nós mesmos mandamos o mapa
+   mostrar: exata de cima (2D/satélite) e usada só quando os
+   marcadores ainda não nasceram ou estão trocando — a rota nunca
+   some da camada de cima esperando marcador. */
+function routeOverlayFallbackProjector(host, hostRect) {
+  if (!mapState.viewCenter || !mapState.viewZoom) return null;
+  var center = mercatorWorld(mapState.viewCenter.lng, mapState.viewCenter.lat);
+  var scale = 256 * Math.pow(2, mapState.viewZoom);
+  return {
+    project: function (lng, lat) {
+      var w = mercatorWorld(lng, lat);
+      return { x: hostRect.width / 2 + (w.x - center.x) * scale,
+        y: hostRect.height / 2 + (w.y - center.y) * scale };
+    },
+    sig: [{ x: -1, y: -1 }], hostRect: hostRect, fallback: true
+  };
+}
+function routeOverlayProjector(host) {
+  var hostRect = host.getBoundingClientRect();
+  if (!hostRect.width || !hostRect.height) return null;
+  var markers = host.querySelectorAll(".maplibregl-marker");
+  var places = mapState.mapPlaces || [];
+  if (!markers.length || markers.length !== places.length) {
+    return routeOverlayFallbackProjector(host, hostRect) ||
+      routeOverlayLastGood;
+  }
+  var pts = [];
+  for (var i = 0; i < markers.length; i++) {
+    var r = markers[i].getBoundingClientRect();
+    if (!r.width && !r.height) continue;
+    var w = mercatorWorld(places[i].lng, places[i].lat);
+    pts.push({ u: w.x, v: w.y,
+      x: r.left + r.width / 2 - hostRect.left, y: r.bottom - hostRect.top });
+  }
+  if (pts.length < 2) {
+    return routeOverlayFallbackProjector(host, hostRect) ||
+      routeOverlayLastGood;
+  }
+  var mu = 0, mv = 0, mx = 0, my = 0;
+  pts.forEach(function (p) { mu += p.u; mv += p.v; mx += p.x; my += p.y; });
+  mu /= pts.length; mv /= pts.length; mx /= pts.length; my /= pts.length;
+  var den = 0, aNum = 0, bNum = 0, spread = 0;
+  pts.forEach(function (p) {
+    var du = p.u - mu, dv = p.v - mv, dx = p.x - mx, dy = p.y - my;
+    den += du * du + dv * dv;
+    aNum += du * dx + dv * dy;
+    bNum += du * dy - dv * dx;
+    spread = Math.max(spread, Math.abs(dx), Math.abs(dy));
+  });
+  if (!den || spread < 15) {
+    return routeOverlayFallbackProjector(host, hostRect) ||
+      routeOverlayLastGood;
+  }
+  var a = aNum / den, b = bNum / den;
+  function similarity(lng, lat) {
+    var w = mercatorWorld(lng, lat);
+    var du = w.x - mu, dv = w.y - mv;
+    return { x: mx + a * du - b * dv, y: my + b * du + a * dv };
+  }
+  var maxErr = 0;
+  pts.forEach(function (p) {
+    var q = similarity((p.u * 360) - 180,
+      Math.atan(Math.sinh(Math.PI * (1 - 2 * p.v))) * 180 / Math.PI);
+    maxErr = Math.max(maxErr, Math.hypot(q.x - p.x, q.y - p.y));
+  });
+  if (maxErr <= 5) {
+    routeOverlayLastGood = { project: similarity, sig: pts, hostRect: hostRect };
+    return routeOverlayLastGood;
+  }
+  /* Girado/inclinado (3D): ajuste afim pelos marcadores. */
+  if (pts.length < 4) {
+    return routeOverlayFallbackProjector(host, hostRect) ||
+      routeOverlayLastGood;
+  }
+  var m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], vx = [0, 0, 0], vy = [0, 0, 0];
+  pts.forEach(function (p) {
+    var row = [p.u - mu, p.v - mv, 1];
+    for (var i2 = 0; i2 < 3; i2++) {
+      for (var j = 0; j < 3; j++) m[i2][j] += row[i2] * row[j];
+      vx[i2] += row[i2] * p.x; vy[i2] += row[i2] * p.y;
+    }
+  });
+  var cx = solve3(m, vx), cy = solve3(m, vy);
+  if (!cx || !cy) {
+    return routeOverlayFallbackProjector(host, hostRect) ||
+      routeOverlayLastGood;
+  }
+  function affine(lng, lat) {
+    var w = mercatorWorld(lng, lat);
+    var du = w.x - mu, dv = w.y - mv;
+    return { x: cx[0] * du + cx[1] * dv + cx[2],
+      y: cy[0] * du + cy[1] * dv + cy[2] };
+  }
+  maxErr = 0;
+  pts.forEach(function (p) {
+    var q = affine((p.u * 360) - 180,
+      Math.atan(Math.sinh(Math.PI * (1 - 2 * p.v))) * 180 / Math.PI);
+    maxErr = Math.max(maxErr, Math.hypot(q.x - p.x, q.y - p.y));
+  });
+  if (maxErr > 30) {
+    /* Inclinação extrema: mantém a última projeção boa (ou a
+       reserva) em vez de apagar a rota da camada de cima. */
+    return routeOverlayLastGood ||
+      routeOverlayFallbackProjector(host, hostRect);
+  }
+  routeOverlayLastGood = { project: affine, sig: pts, hostRect: hostRect };
+  return routeOverlayLastGood;
+}
+function routeOverlayPath(coords, project) {
+  var screen = [], last = null;
+  coords.forEach(function (c, idx) {
+    var p = project(c[0], c[1]);
+    if (!last || Math.hypot(p.x - last.x, p.y - last.y) >= 2 ||
+        idx === coords.length - 1) {
+      screen.push(p); last = p;
+    }
+  });
+  return screen;
+}
+function routeOverlayDraw() {
+  var svg = $("map-route-overlay"), host = $("map-canvas");
+  if (!svg || !host) return;
+  if (!mapState.route || !mapState.route.geometry ||
+      !mapState.route.geometry.coordinates ||
+      mapState.route.geometry.coordinates.length < 2) {
+    if (svg.innerHTML) svg.innerHTML = "";
+    routeOverlaySig = "";
+    return;
+  }
+  var fit = routeOverlayProjector(host);
+  /* Sem projeção neste instante (mapa renascendo): mantém o último
+     desenho — a rota não some da camada de cima. */
+  if (!fit) return;
+  var coords = mapState.route.geometry.coordinates;
+  var liveInfo = mapState.livePos ? liveRemainingInfo() : null;
+  var shown = liveInfo
+    ? remainingRouteCoords(coords, liveInfo.projection, mapState.livePos)
+    : coords;
+  var sig = Math.round(fit.hostRect.width) + "x" +
+    Math.round(fit.hostRect.height) + "|" +
+    fit.sig.map(function (p) {
+      return Math.round(p.x * 2) + "," + Math.round(p.y * 2);
+    }).join(";") + "|" + coords.length + "|" +
+    (fit.fallback && mapState.viewCenter
+      ? mapState.viewCenter.lat.toFixed(5) + "," +
+        mapState.viewCenter.lng.toFixed(5) + "@" +
+        (mapState.viewZoom || 0).toFixed(2)
+      : "") + "|" +
+    (mapState.livePos
+      ? mapState.livePos.lat.toFixed(5) + "," + mapState.livePos.lng.toFixed(5)
+      : "") + "|" + (mapState.satellite ? "sat" : "map") + "|" +
+    (mapState.route.estimated ? "est" : "real") + "|" +
+    (mapState.trail ? mapState.trail.length : 0);
+  if (sig === routeOverlaySig && svg.innerHTML) return;
+  routeOverlaySig = sig;
+  svg.setAttribute("viewBox", "0 0 " + fit.hostRect.width + " " +
+    fit.hostRect.height);
+  var sat = !!mapState.satellite;
+  var core = mapState.route.estimated ? "#d97706" : sat ? "#ff0f9f" : "#4f46e5";
+  var wDark = sat ? 22 : 18, wWhite = sat ? 17 : 14, wCore = sat ? 11 : 9;
+  function pathD(screen) {
+    return screen.map(function (p, idx) {
+      return (idx ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1);
+    }).join(" ");
+  }
+  function line(screen, color, width, opacity, dash) {
+    if (screen.length < 2) return "";
+    return '<path d="' + pathD(screen) + '" fill="none" stroke="' + color +
+      '" stroke-width="' + width + '" stroke-linecap="round" ' +
+      'stroke-linejoin="round" opacity="' + opacity + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : "") + "/>";
+  }
+  var html = "";
+  /* Trecho já andado, apagado, embaixo da linha viva. */
+  if (liveInfo && liveInfo.projection.travelledMeters > 25) {
+    var done = coords.slice(0, liveInfo.projection.segment);
+    done.push([liveInfo.projection.point.lng, liveInfo.projection.point.lat]);
+    var doneScreen = routeOverlayPath(done, fit.project);
+    html += line(doneScreen, "#ffffff", 11, 0.75) +
+      line(doneScreen, "#64748b", 6.5, 0.8);
+  }
+  if (mapState.trail && mapState.trail.length > 1) {
+    var trailScreen = routeOverlayPath(
+      mapState.trail.map(function (p) { return [p.lng, p.lat]; }), fit.project);
+    html += line(trailScreen, "#ffffff", 9, 0.9) +
+      line(trailScreen, "#059669", 5, 0.95);
+  }
+  var screen = routeOverlayPath(shown, fit.project);
+  html += line(screen, "#0b0f1e", wDark, 0.98) +
+    line(screen, "#ffffff", wWhite, 0.98) +
+    line(screen, core, wCore, 1, mapState.route.estimated ? "1 17" : "");
+  /* Setas de direção ao longo do caminho, no sentido da rota. */
+  var total = 0, segs = [];
+  for (var i = 1; i < screen.length; i++) {
+    var len = Math.hypot(screen[i].x - screen[i - 1].x,
+      screen[i].y - screen[i - 1].y);
+    segs.push(len); total += len;
+  }
+  if (total > 70) {
+    var step = Math.max(78, Math.min(130, total / Math.max(1,
+      Math.round(total / 105))));
+    for (var d = step * 0.55; d < total - 30; d += step) {
+      var acc = 0, at = null, angle = 0;
+      for (var s2 = 0; s2 < segs.length; s2++) {
+        if (acc + segs[s2] >= d && segs[s2] > 0) {
+          var t = (d - acc) / segs[s2];
+          at = { x: screen[s2].x + (screen[s2 + 1].x - screen[s2].x) * t,
+            y: screen[s2].y + (screen[s2 + 1].y - screen[s2].y) * t };
+          angle = Math.atan2(screen[s2 + 1].y - screen[s2].y,
+            screen[s2 + 1].x - screen[s2].x) * 180 / Math.PI;
+          break;
+        }
+        acc += segs[s2];
+      }
+      if (at) {
+        html += '<g transform="translate(' + at.x.toFixed(1) + " " +
+          at.y.toFixed(1) + ") rotate(" + angle.toFixed(1) + ')">' +
+          '<polygon points="12,0 -8,-9 -3,0 -8,9" fill="#ffffff" ' +
+          'stroke="#0b0f1e" stroke-width="2.4" stroke-linejoin="round"/></g>';
+      }
+    }
+  }
+  /* Origem (A, verde) e destino (B, vermelho) bem destacados. */
+  function endBadge(place, letter, label, color) {
+    if (!place) return "";
+    var p = fit.project(place.lng, place.lat);
+    var pillW = label.length * 7.4 + 18;
+    var pillX = Math.max(4, Math.min(fit.hostRect.width - pillW - 4,
+      p.x - pillW / 2));
+    var pillY = Math.max(4, p.y - 52);
+    return '<g><rect x="' + pillX.toFixed(1) + '" y="' + pillY.toFixed(1) +
+      '" width="' + pillW.toFixed(1) + '" height="21" rx="10.5" ' +
+      'fill="#0b0f1e" opacity="0.92"/>' +
+      '<text x="' + (pillX + pillW / 2).toFixed(1) + '" y="' +
+      (pillY + 14.5).toFixed(1) + '" text-anchor="middle" fill="#ffffff" ' +
+      'font-size="11" font-weight="800" font-family="inherit">' + label +
+      "</text>" +
+      '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) +
+      '" r="16.5" fill="' + color + '" stroke="#0b0f1e" stroke-width="3"/>' +
+      '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) +
+      '" r="12.8" fill="none" stroke="#ffffff" stroke-width="2.6"/>' +
+      '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 5.5).toFixed(1) +
+      '" text-anchor="middle" fill="#ffffff" font-size="15" ' +
+      'font-weight="900" font-family="inherit">' + letter + "</text></g>";
+  }
+  html += endBadge(mapState.origin, "A", "INÍCIO", "#059669");
+  html += endBadge(mapState.dest, "B", "DESTINO", "#dc2626");
+  if (mapState.livePos) {
+    var lp = fit.project(mapState.livePos.lng, mapState.livePos.lat);
+    html += '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) +
+      '" r="11" fill="#2563eb" stroke="#0b0f1e" stroke-width="2.6"/>' +
+      '<circle cx="' + lp.x.toFixed(1) + '" cy="' + lp.y.toFixed(1) +
+      '" r="8" fill="none" stroke="#ffffff" stroke-width="3"/>';
+  }
+  svg.innerHTML = html;
+}
+function startRouteOverlay() {
+  if (routeOverlayRaf) return;
+  function tick(now) {
+    routeOverlayRaf = requestAnimationFrame(tick);
+    if (!mapState.route) {
+      cancelAnimationFrame(routeOverlayRaf);
+      routeOverlayRaf = 0;
+      var svg = $("map-route-overlay");
+      if (svg && svg.innerHTML) svg.innerHTML = "";
+      return;
+    }
+    if (document.hidden || now - routeOverlayLastAt < 33) return;
+    routeOverlayLastAt = now;
+    var host = $("map-canvas");
+    if (!host || !host.getBoundingClientRect().width) return;
+    routeOverlayDraw();
+  }
+  routeOverlayRaf = requestAnimationFrame(tick);
 }
 
 function mountNovaMap() {
@@ -27959,8 +28639,10 @@ function mountNovaMap() {
   }
   if (view) {
     /* rua aberta manda no enquadramento */
-  } else if (mapState.view3d && mapState.route &&
-      (mapState.frameRouteOnce || !mapState.tracking)) {
+  } else if (mapState.route &&
+      (mapState.frameRouteOnce || (mapState.view3d && !mapState.tracking))) {
+    /* Enquadra a rota INTEIRA (2D, 3D e satélite): ao calcular, ao
+       ligar o satélite e ao tocar em Ver rota. */
     view = routeFitView(host);
     mapState.frameRouteOnce = false;
   } else if (mapState.livePos && mapState.tracking) {
@@ -27986,8 +28668,8 @@ function mountNovaMap() {
     /* Volume bem visível mesmo de longe: altura bem ampliada e cores
        escuras/saturadas com contorno — nada de prédio clarinho sumindo
        no fundo claro do mapa. */
-    var heightFactor = Math.max(2.6, Math.min(11,
-      3.4 * Math.pow(2, 15.2 - viewZoom)));
+    var heightFactor = Math.max(3.4, Math.min(13,
+      4.2 * Math.pow(2, 15.2 - viewZoom)));
     overlays.push({
       id: "nova-buildings-3d",
       data: { type: "FeatureCollection", features: [] },
@@ -27997,8 +28679,8 @@ function mountNovaMap() {
         paint: {
           "fill-extrusion-color": ["interpolate", ["linear"],
             ["coalesce", ["get", "height"], 18],
-            0, "#a9743f", 15, "#7d5636", 35, "#4a5f86",
-            70, "#2e4470", 120, "#1c2c52"],
+            0, "#8a5a2b", 15, "#66401f", 35, "#2f4478",
+            70, "#1c3263", 120, "#101f45"],
           "fill-extrusion-height": ["*",
             ["max", ["coalesce", ["get", "height"], 18], 17], heightFactor],
           "fill-extrusion-base": ["*",
@@ -28043,14 +28725,21 @@ function mountNovaMap() {
       data: { type: "Feature", properties: {},
         geometry: { type: "LineString", coordinates: shownCoords } },
       layers: [
+        /* Contorno duplo preto+branco e miolo forte: a rota não se
+           perde no traçado amarelo da avenida nem na foto aérea.
+           Por cima disto ainda vai a camada SVG (acima dos ícones). */
+        { id: "nova-route-casing-dark", type: "line", source: "nova-route",
+          paint: { "line-color": "#0b0f1e",
+            "line-width": mapState.satellite ? 21 : 16, "line-opacity": 0.98 },
+          layout: { "line-cap": "round", "line-join": "round" } },
         { id: "nova-route-casing", type: "line", source: "nova-route",
-          paint: { "line-color": mapState.satellite ? "#111827" : "#ffffff",
-            "line-width": mapState.satellite ? 17 : 12, "line-opacity": 0.98 },
+          paint: { "line-color": "#ffffff",
+            "line-width": mapState.satellite ? 16 : 12, "line-opacity": 0.98 },
           layout: { "line-cap": "round", "line-join": "round" } },
         { id: "nova-route-line", type: "line", source: "nova-route",
           paint: { "line-color": estimated ? "#d97706"
-              : mapState.satellite ? "#ff2fb3" : "#4f46e5",
-            "line-width": mapState.satellite ? 10.5 : 7.5, "line-opacity": 1,
+              : mapState.satellite ? "#ff0f9f" : "#4f46e5",
+            "line-width": mapState.satellite ? 10.5 : 8, "line-opacity": 1,
             "line-dasharray": estimated ? [1.6, 1.6] : [1, 0] },
           layout: { "line-cap": "round", "line-join": "round" } }
       ]
@@ -28100,13 +28789,13 @@ function mountNovaMap() {
        Todos continuam na lista abaixo, sem duplicar. */
     var mpp = 156543.03392 * Math.cos(view.center.lat * Math.PI / 180) /
       Math.pow(2, view.zoom || 15.6);
-    var minSepM = Math.max(35, 54 * mpp);
+    var minSepM = Math.max(40, 80 * mpp);
     var iconPois = poiFiltered(mapState.pois || []).filter(function (poi) {
       return !places.some(function (pl) {
         return haversineKm(pl, poi) * 1000 < 25 &&
           norm(pl.label) === norm(poi.name);
       });
-    }).slice(0, 90);
+    }).slice(0, 70);
     var groups = [];
     iconPois.forEach(function (poi) {
       var group = null;
@@ -28118,7 +28807,7 @@ function mountNovaMap() {
       if (group) group.push(poi);
       else groups.push([poi]);
     });
-    groups.slice(0, 42).forEach(function (group) {
+    groups.slice(0, 36).forEach(function (group) {
       if (group.length === 1) {
         places.push({ label: group[0].name, lat: group[0].lat,
           lng: group[0].lng, poi: group[0] });
@@ -28133,6 +28822,8 @@ function mountNovaMap() {
   }
   mapState.mapPlaces = places;
   host.classList.toggle("satellite", !!mapState.satellite);
+  host.classList.toggle("has-route", !!mapState.route);
+  routeOverlaySig = "";
   var options = {
     places: places,
     baseStyle: mapState.satellite ? (mapState.satelliteSource || "bing-hybrid") : "light",
@@ -28184,6 +28875,7 @@ function mountNovaMap() {
   try {
     mapState.handle = MapHelpers.mountMap(host, options, unavailable);
   } catch (err) { unavailable(); return; }
+  startRouteOverlay();
   updateMap3DControls();
   if (mapState.view3d) {
     /* Espera o mapa nascer para inclinar; tenta de novo se demorar. */
@@ -28201,13 +28893,16 @@ function updateRainLayer() {
   var layer = $("map-rain");
   if (!layer) return;
   var raining = mapState.weather && mapState.weather.raining;
-  layer.hidden = !(mapState.rainOn && raining);
+  /* Sobre a foto de satélite a chuva animada só suja a imagem:
+     fica o selo com a informação, sem animação por cima. */
+  layer.hidden = !(mapState.rainOn && raining && !mapState.satellite);
   var badge = $("map-rain-badge");
   if (badge) {
     badge.hidden = !mapState.weather;
     if (mapState.weather) {
       badge.textContent = raining
-        ? "🌧️ Chovendo no destino agora (" + weatherCodeText(mapState.weather.code) + ")"
+        ? "🌧️ Chovendo no destino agora (" + weatherCodeText(mapState.weather.code) + ")" +
+          (mapState.satellite ? " · animação desligada sobre a foto" : "")
         : "☁️ Sem chuva agora no destino · chance nas próximas horas: " +
           (mapState.weather.rainChance != null ? mapState.weather.rainChance + "%" : "—");
     }
@@ -28222,6 +28917,7 @@ function renderSavedMapItems() {
         '<div class="panel-actions">' +
         '<button type="button" class="chip-btn solid" data-map-go-place="' + idx + '">Ir para cá</button>' +
         '<button type="button" class="chip-btn" data-map-street-place="' + idx + '">📷 Vista da rua</button>' +
+        '<button type="button" class="chip-btn" data-map-share-place="' + idx + '">↗ Compartilhar</button>' +
         '<button type="button" class="chip-btn" data-map-rename-place="' + idx + '">Renomear</button>' +
         '<button type="button" class="chip-btn ghost" data-map-delete-place="' + idx + '">Excluir</button>' +
         "</div></article>";
@@ -28236,6 +28932,7 @@ function renderSavedMapItems() {
         " · " + esc(r.modeLabel || "") + "</p>" +
         '<div class="panel-actions">' +
         '<button type="button" class="chip-btn solid" data-map-run-route="' + idx + '">Calcular esta rota</button>' +
+        '<button type="button" class="chip-btn" data-map-share-route="' + idx + '">↗ Compartilhar</button>' +
         '<button type="button" class="chip-btn" data-map-rename-route="' + idx + '">Salvar nome</button>' +
         '<button type="button" class="chip-btn ghost" data-map-delete-route="' + idx + '">Excluir</button>' +
         "</div></article>";
@@ -28280,6 +28977,38 @@ function elevationHtml(route) {
     " m · desce " + e.descent + " m · altitude de " + e.min + " m a " +
     e.max + " m" + svg + "</p>";
 }
+function enrichStepsWithRoads(route) {
+  var todo = (route.steps || []).filter(function (step) {
+    return step.lat != null && step.distance > 40 &&
+      !/\bna\b|\bpela\b|\bno\b|estação|destino/i.test(step.text);
+  }).slice(0, 8);
+  if (!todo.length) return;
+  Promise.all(todo.map(function (step) {
+    return fetchWithTimeout("https://nominatim.openstreetmap.org/reverse" +
+      "?format=jsonv2&zoom=17&accept-language=pt-BR&lat=" + step.lat +
+      "&lon=" + step.lng, 7000,
+      { referrerPolicy: "strict-origin-when-cross-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var road = j && j.address && j.address.road;
+        if (road && step.text.indexOf(road) < 0) {
+          step.text = step.text.replace(/\.?\s*$/, "") +
+            " (na " + road + ").";
+          return true;
+        }
+        return false;
+      }).catch(function () { return false; });
+  })).then(function (changed) {
+    if (!changed.some(Boolean) || mapState.route !== route) return;
+    var stepsBox = $("map-steps");
+    if (stepsBox) {
+      stepsBox.innerHTML = mapState.steps.map(function (step, idx) {
+        return '<li><button type="button" class="chip-btn yt-result" data-map-step="' + idx + '">' +
+          "<span><strong>" + (idx + 1) + ".</strong> " + esc(step.text) + "</span></button></li>";
+      }).join("");
+    }
+  });
+}
 function renderRouteResult() {
   var box = $("map-result");
   if (!box || !mapState.route) return;
@@ -28318,6 +29047,19 @@ function renderRouteResult() {
     (mapState.route.accessNote
       ? "<p>🚶 <strong>Entrada/saída usada:</strong> " +
         esc(mapState.route.accessNote) + "</p>" : "") +
+    ((mapState.route.transitLegs || []).length
+      ? '<div class="map-estimated" style="border-color:var(--accent)">' +
+        "<p style=\"margin:0 0 6px\"><strong>🚌 Transporte público:</strong></p>" +
+        mapState.route.transitLegs.map(function (leg) {
+          return "<p style=\"margin:0 0 4px\">" + esc(leg.label) +
+            (leg.headsign ? " · sentido " + esc(leg.headsign) : "") +
+            "<br>" + esc(leg.from) + (leg.depart ? " às " + leg.depart : "") +
+            " → " + esc(leg.to) + (leg.arrive ? " às " + leg.arrive : "") +
+            "</p>";
+        }).join("") + "</div>"
+      : "") +
+    (mapState.route.transitNote
+      ? "<p>🚌 " + esc(mapState.route.transitNote) + "</p>" : "") +
     (mapState.route.detourWarning
       ? '<p class="map-estimated"><strong>Atenção à volta:</strong> ' +
         esc(mapState.route.detourWarning) + "</p>" : "") +
@@ -28336,14 +29078,14 @@ function renderRouteResult() {
     "</strong>" + modeLabel(mapState.mode) + " · " + fmtDistance(mapState.route.distance) +
     "</span><span class=\"mode-time\">Comparando os outros meios…</span></div>" +
     '<div class="panel-actions">' +
-    '<button type="button" class="chip-btn solid" id="map-speak-steps">🔊 Ouvir passo a passo</button>' +
-    '<button type="button" class="chip-btn" id="map-speak-steps-fallback">Ouvir com voz reserva</button>' +
+    '<button type="button" class="chip-btn solid map-hear-btn" id="map-speak-steps">🔊 Ouvir passo a passo</button>' +
+    '<button type="button" class="chip-btn map-hear-btn" id="map-speak-steps-fallback">▶ Ouvir com voz reserva</button>' +
     '<button type="button" class="chip-btn" id="map-street-origin">📷 Vista da rua da origem</button>' +
     '<button type="button" class="chip-btn" id="map-street-dest">📷 Vista da rua do destino</button>' +
     (mapState.route.estimated
       ? '<button type="button" class="chip-btn solid" id="map-retry-route">Tentar de novo</button>'
       : "") +
-    '<button type="button" class="chip-btn" id="map-see-route">🗺️ Ver a rota no mapa da Nova</button>' +
+    '<button type="button" class="chip-btn" id="map-see-route">🗺️ Ver rota inteira enquadrada</button>' +
     '<button type="button" class="chip-btn" id="map-see-dest">📍 Ver destino no mapa</button>' +
     '<button type="button" class="chip-btn" id="map-swap-route">⇄ Inverter origem e destino</button>' +
     '<button type="button" class="chip-btn" id="map-share-route">↗ Compartilhar rota</button>' +
@@ -28351,11 +29093,12 @@ function renderRouteResult() {
   $("map-speak-steps").addEventListener("click", function () { speakRouteSteps(false); });
   var seeRouteBtn = $("map-see-route"), seeDestBtn = $("map-see-dest");
   if (seeRouteBtn) seeRouteBtn.addEventListener("click", function () {
-    mapState.frameRouteOnce = mapState.view3d;
+    mapState.frameRouteOnce = true;
     mountNovaMap();
     var canvas = $("map-canvas");
     if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
-    showFeedback("Rota aqui dentro da Nova: linha roxa do começo ao fim" +
+    showFeedback("Rota inteira enquadrada aqui dentro da Nova: linha " +
+      "grossa com setas, por cima de ícones e agrupamentos" +
       (mapState.satellite ? ", bem visível sobre o satélite" : "") + ".", 7000);
   });
   if (seeDestBtn) seeDestBtn.addEventListener("click", function () {
@@ -28409,7 +29152,7 @@ function renderRouteResult() {
         return Promise.resolve({ mode: mode, label: pair[1],
           distance: mapState.route.distance, duration: mapState.route.duration });
       }
-      return fetchRoute(origin, dest, mode === "transit" ? "foot" : mode)
+      return fetchRoute(origin, dest, mode)
         .then(function (route) {
           var duration = route.duration;
           if (mode === "driving" && !route.estimated) {
@@ -28426,7 +29169,7 @@ function renderRouteResult() {
           (r.mode === currentMode ? " current" : "") +
           '" data-mode-time="' + r.mode + '"><strong>' + fmtDuration(r.duration) +
           "</strong>" + r.label + " · " + fmtDistance(r.distance) +
-          (r.mode === "transit" ? " (caminho a pé desenhado; linhas/horários não vêm na fonte gratuita)" : "") +
+          (r.mode === "transit" ? " (linhas e horários programados)" : "") +
           (r.mode === "driving" ? " (trânsito típico estimado)" : "") +
           (r.estimated ? " (estimativa)" : "") + "</button>";
       }).join("");
@@ -28520,38 +29263,64 @@ function speakRouteSteps(forceFallback) {
         (weather.rainChance != null ? ", chance de chuva de " + weather.rainChance + " por cento nas próximas horas. " : ". ");
   }
   var text = intro + mapState.steps.map(function (s) { return s.text; }).join(" ");
+  var startedOnce = false;
+  function voiceButtonsHtml() {
+    return '<div class="panel-actions">' +
+      '<button type="button" class="chip-btn solid map-hear-btn" id="map-voice-fallback">🔊 Ouvir agora (voz reserva)</button>' +
+      '<button type="button" class="chip-btn map-hear-btn" id="map-voice-retry">▶ Ouvir com a voz do aparelho</button>' +
+      "</div>";
+  }
+  function wireVoiceButtons() {
+    var fb = $("map-voice-fallback"), rt = $("map-voice-retry");
+    if (fb) fb.addEventListener("click", function () { speakRouteSteps(true); });
+    if (rt) rt.addEventListener("click", function () { speakRouteSteps(false); });
+  }
   setMapVoiceStatus("🔊 <strong>Falando o passo a passo…</strong> " +
     (forceFallback
-      ? "Voz reserva ligada. Se ainda não ouvir, confira o volume do aparelho."
-      : "Se a voz do aparelho não soar em poucos segundos, troco sozinha para a voz reserva."));
+      ? "Voz reserva ligada. Se ainda não ouvir, confira o volume do aparelho e toque em Ouvir agora."
+      : "Se a voz do aparelho não soar em poucos segundos, troco sozinha para a voz reserva — ou toque em Ouvir agora.") +
+    voiceButtonsHtml());
+  wireVoiceButtons();
+  /* Se nada soar em poucos segundos, avisa já com o botão Ouvir
+     bem visível — sem esperar a cadeia inteira de tentativas. */
+  var voiceWatchdog = setTimeout(function () {
+    if (startedOnce || !speech.speaking) return;
+    setMapVoiceStatus("🔇 <strong>Ainda não ouviu a voz?</strong> O navegador " +
+      "pode ter barrado o som sem toque, ou o volume está baixo/no " +
+      "silencioso. Confira o volume e toque no botão grande — o toque " +
+      "destrava o som na hora:" + voiceButtonsHtml());
+    wireVoiceButtons();
+    showFeedback("A voz da rota ainda não soou: toque em 🔊 Ouvir agora, logo abaixo do mapa.", 10000);
+  }, 4500);
   speakText(text, {
     forceFallback: !!forceFallback,
     onStarted: function (engine) {
+      if (startedOnce) return;
+      startedOnce = true;
+      clearTimeout(voiceWatchdog);
       setMapVoiceStatus("🔊 <strong>Passo a passo falando</strong> (" +
         (engine === "reserva" ? "voz reserva" : "voz feminina do aparelho") +
         "). Pause ou pare na barra de voz acima da caixa de mensagem.");
     },
     onDone: function (ok) {
+      clearTimeout(voiceWatchdog);
       if (ok) {
         setMapVoiceStatus("✅ <strong>Passo a passo falado até o fim.</strong> " +
-          "Toque em <strong>Ouvir passo a passo</strong> para ouvir de novo.");
+          "Toque em <strong>🔊 Ouvir a rota</strong> para ouvir de novo." +
+          voiceButtonsHtml());
+        wireVoiceButtons();
         return;
       }
       /* Não soou: explica na tela (não só num aviso passageiro) e
          oferece a reserva com um toque — o toque libera o som. */
       showFeedback("A voz da rota não soou — deixei o aviso e o botão da voz reserva na tela, logo abaixo do mapa.", 10000);
       setMapVoiceStatus("🔇 <strong>A voz não soou neste navegador agora.</strong> " +
-        "Isso acontece quando o navegador barra som sem toque, o volume está baixo/no silencioso ou não tem voz instalada. Confira o volume e " +
-        "O passo a passo continua escrito abaixo. Toque aqui para ouvir com a voz reserva:" +
-        '<div class="panel-actions">' +
-        '<button type="button" class="chip-btn solid" id="map-voice-fallback">▶ Ouvir com voz reserva</button>' +
-        '<button type="button" class="chip-btn" id="map-voice-retry">Tentar voz do aparelho de novo</button>' +
-        "</div>");
+        "Isso acontece quando o navegador barra som sem toque, o volume está baixo/no silencioso ou não tem voz instalada. " +
+        "O passo a passo continua escrito abaixo. Confira o volume e toque no botão grande — o toque destrava o som:" +
+        voiceButtonsHtml());
       var voiceBox = $("map-voice-status");
       if (voiceBox) voiceBox.scrollIntoView({ behavior: "smooth", block: "center" });
-      var fb = $("map-voice-fallback"), rt = $("map-voice-retry");
-      if (fb) fb.addEventListener("click", function () { speakRouteSteps(true); });
-      if (rt) rt.addEventListener("click", function () { speakRouteSteps(false); });
+      wireVoiceButtons();
     }
   });
 }
@@ -28595,7 +29364,7 @@ function calculateRoute(origin, dest, mode, announce) {
   var status = $("map-status");
   if (status) status.textContent = "Calculando rota " + modeLabel(mode) + " de " +
     origin.name + " até " + dest.name + "…";
-  var routePromise = fetchRoute(origin, dest, mode === "transit" ? "foot" : mode,
+  var routePromise = fetchRoute(origin, dest, mode,
     function (label, attempt, total) {
       if (status && attempt > 1) {
         status.textContent = "O serviço anterior não respondeu; tentando " +
@@ -28631,10 +29400,12 @@ function calculateRoute(origin, dest, mode, announce) {
         weatherCodeText(res[1].code) + "). Leve guarda-chuva e saia com folga.");
     }
     mapState.steps = res[0].steps;
+    enrichStepsWithRoads(res[0]);
     mapState.weather = res[1];
     mapState.arrived = false;
     mapState.offRouteCount = 0;
     mapState.liveRemaining = mapState.livePos ? liveRemainingInfo() : null;
+    if (!mapState.tracking) mapState.frameRouteOnce = true;
     mountNovaMap();
     renderRouteResult();
     renderLiveBar(mapState.tracking
@@ -28645,9 +29416,8 @@ function calculateRoute(origin, dest, mode, announce) {
       : "Rota pronta: ") + fmtDistance(res[0].distance) +
       ", cerca de " + fmtDuration(res[0].duration) + " " + modeLabel(mode) +
       " · fonte: " + (res[0].source || "OpenStreetMap") + "." +
-      (mode === "transit"
-        ? " Transporte público detalhado (linhas e horários) não vem na fonte gratuita — a rota desenhada aqui dentro é o caminho a pé até lá."
-        : "");
+      (mode === "transit" && res[0].transitNote
+        ? " " + res[0].transitNote : "");
     if (announce) {
       addMessage("mapa",
         (res[0].estimated
@@ -29691,13 +30461,24 @@ function initMapa() {
   /* Trocar 2D ao vivo / 3D ao vivo / vista da rua sem perder
      rota, posição, linha restante nem o acompanhamento. */
   function setMapView3d(on) {
-    if (on && streetState.open) {
+    if (streetState.open) {
       streetState.open = false;
       streetState.fakeFull = false;
       document.body.style.overflow = "";
       renderStreetView();
     }
-    if (mapState.view3d === on) { updateMap3DControls(); return; }
+    if (mapState.satellite) {
+      mapState.satellite = false;
+      var satBadge = $("map-sat-source");
+      if (satBadge) satBadge.hidden = true;
+      var satLoad = $("map-sat-loading");
+      if (satLoad) satLoad.hidden = true;
+    }
+    if (mapState.view3d === on) {
+      updateMap3DControls(); mountNovaMap();
+      if (!on) setTimeout(applyMap2D, 700);
+      return;
+    }
     mapState.view3d = on;
     /* Ao ligar o 3D, enquadra a rota inteira uma vez — depois, se
        estiver acompanhando ao vivo, o mapa volta a seguir a pessoa. */
@@ -29722,6 +30503,33 @@ function initMapa() {
   }
   $("map-mode-2d").addEventListener("click", function () { setMapView3d(false); });
   $("map-mode-3d").addEventListener("click", function () { setMapView3d(true); });
+  /* Ouvir bem visível, sempre no mesmo lugar: o toque aqui é o que
+     destrava o som no navegador, então a voz soa na hora. */
+  var hearRouteBtn = $("map-hear-route");
+  if (hearRouteBtn) hearRouteBtn.addEventListener("click", function () {
+    primeVoiceUnlock();
+    if (!mapState.route) {
+      showFeedback("Calcule uma rota primeiro: preencha o destino (nome curto já basta) e toque em Calcular rota e ouvir.", 8000);
+      setMapVoiceStatus("🔊 <strong>Ouvir a rota:</strong> calcule uma rota " +
+        "primeiro e depois toque neste botão — a voz do passo a passo " +
+        "começa na hora, destravada pelo seu toque.");
+      return;
+    }
+    speakRouteSteps(false);
+  });
+  var frameRouteBtn = $("map-frame-route");
+  if (frameRouteBtn) frameRouteBtn.addEventListener("click", function () {
+    if (!mapState.route) {
+      showFeedback("Calcule uma rota primeiro para enquadrar o caminho inteiro.", 8000);
+      return;
+    }
+    mapState.frameRouteOnce = true;
+    mountNovaMap();
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+    showFeedback("Rota inteira enquadrada: linha grossa com setas por " +
+      "cima de tudo, INÍCIO e DESTINO destacados.", 7000);
+  });
   $("map-street").addEventListener("click", function () {
     if (streetState.open) {
       streetState.open = false;
@@ -29786,7 +30594,7 @@ function initMapa() {
       credit: "Microsoft Bing", labels: false }
   ];
   function satelliteTileUrl(preset, center, zoom) {
-    var z = Math.max(12, Math.min(18, Math.round(zoom || 16)));
+    var z = Math.max(12, Math.min(19, Math.round(zoom || 16)));
     var lat = Math.max(-85, Math.min(85, center.lat));
     var x = Math.floor((center.lng + 180) / 360 * Math.pow(2, z));
     var latRad = lat * Math.PI / 180;
@@ -29833,7 +30641,7 @@ function initMapa() {
     badge.hidden = false;
     badge.textContent = "🛰️ " + mapState.satelliteSourceName +
       " · foto aérea de arquivo (não é ao vivo) · data da foto não " +
-      "informada pela fonte · zoom nítido até perto (nível 19 da fonte)" +
+      "informada pela fonte · zoom nítido até o nível 19; além disso a foto amplia e borra (limite da fonte gratuita)" +
       (mapState.satelliteLabels
         ? " · nomes de ruas/lugares, ícones e rota por cima."
         : " · ícones, nomes dos lugares e rota por cima.");
@@ -29844,9 +30652,9 @@ function initMapa() {
     var satText = $("map-sat-loading-text");
     if (mapState.satellite) {
       mapState.satellite = false;
-      satelliteBtn.setAttribute("aria-pressed", "false");
       if (satLoading) satLoading.hidden = true;
       renderSatelliteSource();
+      updateMap3DControls();
       mountNovaMap();
       showFeedback("Satélite desligado: mapa de ruas de volta, com os mesmos ícones tocáveis.", 8000);
       return;
@@ -29869,7 +30677,7 @@ function initMapa() {
     chain.then(function (chosen) {
       if (!chosen) {
         mapState.satellite = false;
-        satelliteBtn.setAttribute("aria-pressed", "false");
+        updateMap3DControls();
         if (satLoading) satLoading.hidden = true;
         renderSatelliteSource();
         mountNovaMap();
@@ -29880,10 +30688,27 @@ function initMapa() {
         return;
       }
       mapState.satellite = true;
+      mapState.view3d = false;
+      if (streetState.open) {
+        streetState.open = false;
+        streetState.fakeFull = false;
+        document.body.style.overflow = "";
+        renderStreetView();
+      }
       mapState.satelliteSource = chosen.preset;
       mapState.satelliteSourceName = chosen.name + " · fonte: " + chosen.credit;
       mapState.satelliteLabels = chosen.labels;
-      satelliteBtn.setAttribute("aria-pressed", "true");
+      updateMap3DControls();
+      /* Zoom além do nível 19 da fonte só amplia e borra: volto
+         para o zoom nítido máximo ao ligar o satélite. */
+      var satCenterNow = visibleMapCenter();
+      if (satCenterNow && satCenterNow.zoom > 19.2 && !mapState.route) {
+        mapState.centerOnce = { lat: satCenterNow.lat,
+          lng: satCenterNow.lng, zoom: 19 };
+      }
+      /* Ao ligar o satélite com rota calculada, enquadra a rota
+         inteira: linha grossa com setas, por cima de tudo. */
+      if (mapState.route) mapState.frameRouteOnce = true;
       mountNovaMap();
       renderSatelliteSource();
       var satTries = 0;
@@ -29903,8 +30728,11 @@ function initMapa() {
         "foto. " + (chosen.labels
           ? "Nomes de ruas/lugares vêm na foto; "
           : "A fonte reserva não traz nomes de ruas; ") +
-        "ícones dos estabelecimentos e a rota (linha rosa grossa) " +
-        "continuam por cima. Aproxime o zoom até perto; toque num " +
+        "ícones dos estabelecimentos ficam embaixo e a rota (linha " +
+        "rosa bem grossa, contorno preto e branco, setas de direção, " +
+        "INÍCIO e DESTINO destacados) vai por cima de tudo" +
+        (mapState.route ? ", enquadrada inteira na tela" : "") +
+        ". Aproxime o zoom até perto; toque num " +
         "ícone para ver foto e informações dele.";
       $("map-status").textContent = note;
       showFeedback(note, 9000);
@@ -29947,7 +30775,9 @@ function initMapa() {
     delete poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) +
       "|" + Math.round(anchor.radiusMeters || 1200)];
     searchArea.classList.remove("attention");
-    searchArea.textContent = "🔎 Pesquisar nesta área";
+    searchArea.disabled = true;
+    searchArea.textContent = "⏳ Pesquisando nesta área…";
+    mapState.searchAreaBusy = true;
     renderMapBase();
     ensureMapPois(anchor, true);
     $("map-status").textContent = "Pesquisando estabelecimentos nesta " +
@@ -29979,37 +30809,85 @@ function initMapa() {
   /* TODO estabelecimento tocável: tocar no nome desenhado pelo
      mapa-base (ex.: Porto Caires, Capim Santo) acha o lugar entre os
      estabelecimentos carregados e abre o mesmo cartão do ícone. */
-  var mapDownPos = null;
+  var mapDownPos = null, mapNameTapAt = 0;
   if (mapWrapEl) {
     mapWrapEl.addEventListener("pointerdown", function (e) {
       mapDownPos = { x: e.clientX, y: e.clientY };
-    }, { passive: true });
+    }, { passive: true, capture: true });
+    /* Fase de captura: o controle do mapa pode segurar o clique no
+       canvas; aqui o toque no nome desenhado sempre chega. */
     mapWrapEl.addEventListener("click", function (e) {
       if (e.target.closest(".maplibregl-marker, .maplibregl-ctrl, " +
           ".map-poi-card, button, a")) return;
       if (mapDownPos && Math.hypot(e.clientX - mapDownPos.x,
-          e.clientY - mapDownPos.y) > 10) return;
+          e.clientY - mapDownPos.y) > 12) return; /* foi arrastar */
       var host = $("map-canvas");
       if (!host) return;
+      /* Cartão aberto + toque fora = fechar (não abrir outro). */
+      var openCard = $("map-poi-card");
+      if (openCard && !openCard.hidden) { closePoiCard(); return; }
       visibleMapCenter();
       var fit = mapState._screenFit;
       if (!fit) return;
       var rect = host.getBoundingClientRect();
       var x = e.clientX - rect.left, y = e.clientY - rect.top;
       var point = { lat: fit.clat + (fit.cy - y) * fit.mpp / fit.ky,
-        lng: fit.clng - (fit.cx - x) * fit.mpp / fit.kx };
+        lng: fit.clng + (x - fit.cx) * fit.mpp / fit.kx };
       var pool = (mapState.allPois && mapState.allPois.length)
         ? mapState.allPois : (mapState.pois || []);
-      var best = null, bestM = Infinity;
+      /* Lugar exato pelo pixel tocado: o nome desenhado fica sobre o
+         ponto do lugar; tolerância em pixels, não em metros soltos
+         (era isso que abria o vizinho ou nada). */
+      var best = null, bestPx = Infinity;
       pool.forEach(function (poi) {
-        var d = haversineKm(point, poi) * 1000;
-        if (d < bestM) { bestM = d; best = poi; }
+        var px = fit.cx + (poi.lng - fit.clng) * fit.kx / fit.mpp;
+        var py = fit.cy - (poi.lat - fit.clat) * fit.ky / fit.mpp;
+        var d = Math.hypot(px - x, py - y);
+        if (d < bestPx) { bestPx = d; best = poi; }
       });
-      var tolerance = Math.max(60, fit.mpp * 46);
-      if (best && bestM <= tolerance) {
-        setTimeout(function () { openPoiCard(best); }, 90);
+      if (best && bestPx <= 64) {
+        setTimeout(function () { openPoiCard(best); }, 60);
+        return;
       }
-    });
+      /* Nome de lugar que não está na lista carregada (prédio, praça,
+         rua): identifico o ponto tocado na fonte aberta e abro o
+         cartão dele — nunca um vizinho qualquer. */
+      if (Date.now() - mapNameTapAt < 900) return;
+      mapNameTapAt = Date.now();
+      $("map-status").textContent = "Identificando o lugar tocado no mapa…";
+      fetchWithTimeout("https://nominatim.openstreetmap.org/reverse" +
+        "?format=jsonv2&zoom=18&accept-language=pt-BR&lat=" + point.lat +
+        "&lon=" + point.lng, 9000,
+        { referrerPolicy: "strict-origin-when-cross-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j) throw new Error("sem identificação");
+          var addr = j.address || {};
+          var name = j.name || addr.amenity || addr.building ||
+            addr.shop || addr.tourism || addr.leisure || addr.office ||
+            addr.road || "";
+          if (!name) {
+            $("map-status").textContent = "Toque num ícone ou no nome " +
+              "de um estabelecimento para ver foto e informações dele.";
+            return;
+          }
+          var street = [addr.road, addr.house_number].filter(Boolean).join(", ");
+          var area = addr.suburb || addr.neighbourhood || "";
+          if (norm(area) === "morro dos ingleses" &&
+              /paulista/i.test(street)) area = "Bela Vista";
+          var city = addr.city || addr.town || addr.municipality || "";
+          var asPoi = poiFromPlace({
+            name: name, lat: Number(j.lat) || point.lat,
+            lng: Number(j.lon) || point.lng,
+            address: [street, area, city].filter(Boolean).join(" · "),
+            fullName: j.display_name || name
+          });
+          if (asPoi) openPoiCard(asPoi);
+        }).catch(function () {
+          $("map-status").textContent = "Não consegui identificar esse " +
+            "ponto agora. Toque num ícone ou num lugar da lista abaixo.";
+        });
+    }, true);
   }
   $("map-rotate-left").addEventListener("click", function () {
     mapCameraKey("ArrowLeft", 37, 2);
@@ -30111,6 +30989,35 @@ function initMapa() {
     var renameRoute = e.target.closest("[data-map-rename-route]");
     var deleteRoute = e.target.closest("[data-map-delete-route]");
     var stepBtn = e.target.closest("[data-map-step]");
+    var sharePlace = e.target.closest("[data-map-share-place]");
+    var shareRoute = e.target.closest("[data-map-share-route]");
+    function shareMapText(title, text) {
+      if (navigator.share) {
+        navigator.share({ title: title, text: text }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showFeedback("Copiado para compartilhar: " + text, 9000);
+        }).catch(function () { showFeedback(text, 12000); });
+      } else showFeedback(text, 12000);
+    }
+    if (sharePlace) {
+      var sp = savedPlaces()[Number(sharePlace.getAttribute("data-map-share-place"))];
+      if (sp) shareMapText(sp.name, sp.name +
+        (sp.fullName && sp.fullName !== sp.name ? " — " + sp.fullName : "") +
+        " · https://www.openstreetmap.org/?mlat=" + sp.lat + "&mlon=" + sp.lng +
+        "#map=18/" + sp.lat + "/" + sp.lng);
+      return;
+    }
+    if (shareRoute) {
+      var sr = savedRoutes()[Number(shareRoute.getAttribute("data-map-share-route"))];
+      if (sr) shareMapText(sr.name, "Rota " + sr.name + ": " + sr.origin.name +
+        " → " + sr.dest.name + " (" + (sr.modeLabel || modeLabel(sr.mode)) + ")" +
+        " · https://www.openstreetmap.org/directions?engine=fossgis_osrm_" +
+        (sr.mode === "driving" ? "car" : sr.mode === "bike" ? "bike" : "foot") +
+        "&route=" + sr.origin.lat + "%2C" + sr.origin.lng +
+        "%3B" + sr.dest.lat + "%2C" + sr.dest.lng);
+      return;
+    }
     if (streetPlace) {
       var savedStreetPlace = savedPlaces()[Number(streetPlace.getAttribute("data-map-street-place"))];
       if (savedStreetPlace) openStreetView(savedStreetPlace, "Lugar salvo");
