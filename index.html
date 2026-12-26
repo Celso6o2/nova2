@@ -1047,6 +1047,36 @@
     padding:7px 8px;font:inherit;background:var(--surface);color:var(--text);min-height:40px}
   .poi-hours-row label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px}
   .poi-hours-row input[type="checkbox"]{width:20px;height:20px}
+  /* Contribuições bem visíveis no cartão + layout celular sem vão
+     branco e avisos pequenos/fecháveis nos cantos (centro livre). */
+  .poi-add-info-btn{flex:1 1 100%;justify-content:center;min-height:52px;
+    font-size:15.5px;font-weight:900}
+  .poi-contrib-local{border:1px solid var(--accent);background:var(--surface-alt);
+    border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.55;margin:0 0 10px}
+  .poi-add{border:2px solid var(--accent)}
+  .poi-add>summary{font-size:15.5px;font-weight:900;min-height:50px;
+    display:flex;align-items:center}
+  .map-emg-kind{font-weight:900}
+  #view-mapa .map-panel{margin-top:6px}
+  .map-topbar{margin-bottom:6px}
+  @media (max-width:860px){
+    .map-topbar{max-height:calc(100dvh - 72px);overflow-y:auto;
+      overscroll-behavior:contain}
+    #view-mapa #map-search-results{max-height:36dvh;overflow-y:auto;
+      overscroll-behavior:contain}
+    #view-mapa .fn-wrap{padding-bottom:10px}
+  }
+  .map-sat-loading{inset:auto;left:8px;bottom:8px;flex-direction:row;
+    gap:8px;padding:8px 12px;border-radius:999px;font-size:12.5px;
+    max-width:min(320px,calc(100% - 16px));text-align:left;
+    background:rgba(10,14,35,.9)}
+  .map-sat-loading .sat-spin{width:18px;height:18px;border-width:3px;flex-shrink:0}
+  .map-sat-source{left:8px;bottom:8px;max-width:min(300px,calc(100% - 16px));
+    font-size:11px;padding:6px 9px;cursor:pointer;opacity:.94}
+  .map-rain-badge{left:8px;top:52px;font-size:11.5px;padding:6px 10px;
+    max-width:min(300px,calc(100% - 16px));cursor:pointer;opacity:.94}
+  body.map-open .feedback{right:8px;width:min(300px,calc(100vw - 16px));
+    font-size:12.5px;max-height:18dvh;padding:10px 12px}
 
   /* Ícones tocáveis de estabelecimentos + cartão do lugar */
   .map-poi-icon{display:flex;flex-direction:column;align-items:center;gap:1px;
@@ -23244,6 +23274,14 @@ function streetEvaluateSequences(candidates, place) {
           else if (q.medianSharp > 0.055) score -= 80;
           else if (q.medianSharp > 0.045) score -= 40;
         }
+        /* A PRIMEIRA foto também conta: trajeto cuja foto inicial é
+           regular/borrada perde, mesmo com resolução grande. */
+        if (cand._sharp != null) {
+          if (cand._sharp < 0.028) score += 220;
+          else if (cand._sharp < 0.038) score += 140;
+          else if (cand._sharp < 0.045) score += 60;
+          else if (cand._sharp > 0.055) score -= 50;
+        }
         if (q.darkShare > 0.4) score += 140;
         else if (q.darkShare > 0.2) score += 55;
         if (q.walkLength < 5) score += 45;
@@ -23277,6 +23315,15 @@ function streetOrientWalk(walk, place) {
     }
     if (ph.tunnelRoad) score += 500;
     if (ph._lum != null && ph._lum < 0.18) score += 160;
+    /* Abrir numa foto nítida: foto inicial regular/borrada perde
+       para a vizinha nítida do mesmo trajeto, mesmo um pouco mais
+       longe da fachada. */
+    if (ph._sharp != null) {
+      if (ph._sharp < 0.028) score += 150;
+      else if (ph._sharp < 0.038) score += 95;
+      else if (ph._sharp < 0.045) score += 40;
+      else if (ph._sharp > 0.055) score -= 45;
+    }
     if (ph.sameRoadAsPlace) score -= 30;
     return score;
   }
@@ -23300,6 +23347,47 @@ function streetOrientWalk(walk, place) {
     }
   }
   return walk;
+}
+function streetPrepareStart(walk, place) {
+  if (!walk || !walk.photos || !walk.photos.length) {
+    return Promise.resolve(walk);
+  }
+  var near = walk.photos.filter(function (ph) {
+    var d = ph.dist != null ? ph.dist : haversineKm(place, ph) * 1000;
+    return d <= 125;
+  }).sort(function (a, b) {
+    var da = a.dist != null ? a.dist : haversineKm(place, a) * 1000;
+    var db = b.dist != null ? b.dist : haversineKm(place, b) * 1000;
+    return da - db;
+  }).slice(0, 10);
+  if (walk.photos[walk.index] &&
+      near.indexOf(walk.photos[walk.index]) < 0) {
+    near.push(walk.photos[walk.index]);
+  }
+  return Promise.all(near.map(function (ph) {
+    return streetProbeLuminance(ph);
+  })).then(function () {
+    var oriented = streetOrientWalk(walk, place);
+    var first = oriented.photos[oriented.index];
+    if (!first) return oriented;
+    /* Precarrega e decodifica a foto inicial inteira antes de
+       mostrar: nada de abrir "pronta" com foto borrada/progressiva. */
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish() { if (!done) { done = true; resolve(oriented); } }
+      var img = new Image();
+      img.decoding = "async";
+      try { img.fetchPriority = "high"; } catch (e) {}
+      streetState.preloaded[first.url] = img;
+      img.onload = function () {
+        if (img.decode) img.decode().then(finish).catch(finish);
+        else finish();
+      };
+      img.onerror = finish;
+      img.src = first.url;
+      setTimeout(finish, 7000);
+    });
+  }).catch(function () { return streetOrientWalk(walk, place); });
 }
 function streetTargets() {
   var targets = [];
@@ -25328,8 +25416,9 @@ function switchStreetStart(candidate, label) {
   streetState.viewFor = "";
   streetState.aheadKey = "";
   loadStreetWalk(candidate, streetState.place).then(function (rawWalk) {
+    return streetPrepareStart(rawWalk, streetState.place);
+  }).then(function (walk) {
     if (requestId !== streetState.requestId || !streetState.open) return;
-    var walk = streetOrientWalk(rawWalk, streetState.place);
     streetState.photos = walk.photos;
     streetState.index = walk.index;
     streetState.startIndex = walk.index;
@@ -25412,7 +25501,8 @@ function openStreetView(place, label, scroll) {
     }).then(function (chosen) {
       if (!chosen || requestId !== streetState.requestId ||
           !streetState.open) return false;
-      var walk = streetOrientWalk(chosen.walk, place);
+      return streetPrepareStart(chosen.walk, place).then(function (walk) {
+      if (requestId !== streetState.requestId || !streetState.open) return false;
       streetState.photos = walk.photos;
       streetState.index = walk.index;
       streetState.startIndex = walk.index;
@@ -25430,6 +25520,7 @@ function openStreetView(place, label, scroll) {
         ". O mapa acima aproximou do lugar e da foto. Arraste para " +
         "girar e clique no chão para andar — sem botão no meio.", 10000);
       return true;
+      });
     });
   });
 }
@@ -26057,7 +26148,12 @@ var NEAR_SELECTORS = {
   "farmacia": ['["amenity"="pharmacy"]'],
   "mercado": ['["shop"~"^(supermarket|convenience|grocery)$"]', '["amenity"="marketplace"]'],
   "posto de gasolina": ['["amenity"="fuel"]'],
-  "hospital": ['["amenity"~"^(hospital|clinic)$"]'],
+  /* Hospital de verdade: clínica comum NÃO entra aqui (era o erro:
+     clínica de reprodução virava "hospital mais próximo"). UPA/pronto-
+     socorro marcados como clinic pelo nome entram; clínica comum só
+     aparece na Emergência como reserva rotulada, sem hospital perto. */
+  "hospital": ['["amenity"="hospital"]', '["healthcare"="hospital"]',
+    '["amenity"="clinic"]["name"~"upa|pronto[- ]?(socorro|atendimento)|emerg",i]'],
   "banco": ['["amenity"="bank"]'],
   "restaurante": ['["amenity"="restaurant"]'],
   "padaria": ['["shop"="bakery"]'],
@@ -28354,7 +28450,6 @@ function openPoiClusterChooser(cluster) {
   card.hidden = false;
   card.scrollTop = 0;
   $("poi-close").addEventListener("click", closePoiCard);
-  renderPoiContrib(poi);
   card.querySelectorAll("[data-poi-choose]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var poi = items[Number(btn.getAttribute("data-poi-choose"))];
@@ -28461,10 +28556,21 @@ function openPoiCard(poi) {
     '<button type="button" class="chip-btn" id="poi-street">📷 Vista da rua</button>' +
     '<button type="button" class="chip-btn" id="poi-save">⭐ Salvar</button>' +
     '<button type="button" class="chip-btn" id="poi-share">↗ Compartilhar</button>' +
+    '<button type="button" class="chip-btn solid poi-add-info-btn" id="poi-add-info">➕ Adicionar informações — foto, telefone, WhatsApp, horário e avaliação</button>' +
     (poi.phone ? '<a class="chip-btn" href="tel:' + esc(poi.phone.replace(/[^\d+]/g, "")) + '">☎ Ligar</a>' : "") +
     '</div><div class="poi-contrib" id="poi-contrib"></div></div>';
   card.hidden = false;
   card.scrollTop = 0;
+  /* Contribuições dentro do cartão de qualquer estabelecimento:
+     sem esta chamada a seção nunca aparecia (erro do teste). */
+  renderPoiContrib(poi);
+  var addInfoBtn = $("poi-add-info");
+  if (addInfoBtn) addInfoBtn.addEventListener("click", function () {
+    var add = $("poi-add");
+    if (add) add.open = true;
+    var contrib = $("poi-contrib");
+    if (contrib) contrib.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("poi-close").addEventListener("click", closePoiCard);
   $("poi-street").addEventListener("click", function () {
     if (mapState.view3d) {
@@ -29451,7 +29557,12 @@ function updateRainLayer() {
   layer.hidden = !(mapState.rainOn && raining && !mapState.satellite);
   var badge = $("map-rain-badge");
   if (badge) {
-    badge.hidden = !mapState.weather;
+    badge.title = "Toque para fechar este aviso";
+    badge.onclick = function () {
+      badge.hidden = true;
+      mapState.rainBadgeClosed = true;
+    };
+    badge.hidden = !mapState.weather || !!mapState.rainBadgeClosed;
     if (mapState.weather) {
       badge.textContent = raining
         ? "🌧️ Chovendo no destino agora (" + weatherCodeText(mapState.weather.code) + ")" +
@@ -30903,6 +31014,26 @@ function routeToEmergencyPlace(place) {
     if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
   }).catch(function () {});
 }
+function emergencyCareKind(place) {
+  /* Hospital/UPA/pronto-socorro de verdade x clínica comum: nunca
+     rotulo clínica como hospital. */
+  var tags = (place && place.tags) || {};
+  var name = norm((place && place.name) || "");
+  var upaName = /\bupa\b|pronto[- ]?(socorro|atendimento)|emergencia/.test(name);
+  if (tags.amenity === "hospital" || tags.healthcare === "hospital" ||
+      tags.emergency === "yes" || upaName ||
+      (!tags.amenity && /\bhospital\b/.test(name))) {
+    return { real: true, label: "🏥 Hospital / UPA / pronto-socorro" };
+  }
+  if (tags.amenity === "clinic" || tags.amenity === "doctors" ||
+      (place && place.categoryKey === "clinic") ||
+      /clinica|consultorio|reproducao|fertilidade/.test(name)) {
+    return { real: false, label: "Clínica (não é hospital/UPA)" };
+  }
+  return { real: false,
+    label: ((place && place.category) || "Serviço de saúde") +
+      " (não confirmado como hospital/UPA)" };
+}
 function runEmergencySearch(type) {
   var cfg = EMERGENCY_TYPES[type] || EMERGENCY_TYPES.hospital;
   document.querySelectorAll("[data-emergency]").forEach(function (btn) {
@@ -30916,6 +31047,37 @@ function runEmergencySearch(type) {
     esc(emergencyBaseNote(anchor)) + "…</p>";
   return runNearSearch(cfg.what).then(function (results) {
     var base = mapState.nearAnchor || anchor;
+    results = results || [];
+    if (type !== "hospital") return { base: base, results: results, clinicOnly: false };
+    /* Emergência médica: só hospital/UPA/pronto-socorro de verdade
+       na frente, mais perto primeiro. Clínica comum só entra se não
+       houver nenhum hospital/UPA perto — e rotulada como clínica. */
+    var reals = results.filter(function (r) {
+      return emergencyCareKind(r).real;
+    }).sort(function (a, b) {
+      return (a.distanceMeters || 0) - (b.distanceMeters || 0);
+    });
+    if (reals.length) return { base: base, results: reals, clinicOnly: false };
+    return searchNearbyPlaces("clínica", base).then(function (clinics) {
+      var list = (clinics || []).concat(results).filter(function (r) {
+        return !emergencyCareKind(r).real;
+      }).sort(function (a, b) {
+        return (a.distanceMeters || 0) - (b.distanceMeters || 0);
+      });
+      var seen = {};
+      list = list.filter(function (r) {
+        var k = norm(r.name) + "|" + r.lat.toFixed(4) + "," + r.lng.toFixed(4);
+        if (seen[k]) return false;
+        seen[k] = 1;
+        return true;
+      }).slice(0, 8);
+      return { base: base, results: list, clinicOnly: list.length > 0 };
+    }).catch(function () {
+      return { base: base, results: [], clinicOnly: false };
+    });
+  }).then(function (found) {
+    var base = found.base, results = found.results;
+    var clinicOnly = found.clinicOnly;
     if (!results || !results.length) {
       if (box) box.innerHTML = '<div class="map-emg-nearest"><span class="emg-tag">' +
         cfg.icon + " " + esc(cfg.label) + '</span><h4>Não achei nenhum perto agora</h4>' +
@@ -30927,13 +31089,22 @@ function runEmergencySearch(type) {
       return results;
     }
     var nearest = results[0];
+    var kind = type === "hospital" ? emergencyCareKind(nearest) : null;
     var dist = nearest.distanceMeters != null
       ? fmtDistance(nearest.distanceMeters) : "";
     var phone = (nearest.phone || "").replace(/[^\d+]/g, "");
     if (box) {
-      box.innerHTML = '<div class="map-emg-nearest"><span class="emg-tag">🚨 ' +
-        esc(cfg.label) + " mais próximo</span><h4>" + cfg.icon + " " +
-        esc(nearest.name) + "</h4>" +
+      box.innerHTML = '<div class="map-emg-nearest"><span class="emg-tag">' +
+        (clinicOnly
+          ? "⚠️ Sem hospital/UPA perto — clínica mais perto (não é hospital)"
+          : "🚨 " + esc(cfg.label) + " mais próximo") +
+        "</span><h4>" + cfg.icon + " " + esc(nearest.name) + "</h4>" +
+        (kind ? '<p class="map-emg-kind">' + esc(kind.label) + "</p>" : "") +
+        (clinicOnly
+          ? "<p>Não achei hospital, UPA nem pronto-socorro perto nas fontes " +
+            "abertas. Abaixo vai a clínica mais perto, só como reserva — " +
+            "em emergência de verdade ligue <strong>192</strong>.</p>"
+          : "") +
         "<p><strong>" + esc(dist) + "</strong> · " + esc(emergencyBaseNote(base)) + "</p>" +
         (nearest.address ? "<p>" + esc(nearest.address) + "</p>" : "") +
         (nearest.hours ? "<p>🕐 " + esc(nearest.hours) + "</p>" : "") +
@@ -30947,8 +31118,10 @@ function runEmergencySearch(type) {
         (results.length > 1
           ? '<div class="map-emg-alts"><span class="hint" style="align-self:center">Outros perto:</span>' +
             results.slice(1, 4).map(function (r, i) {
+              var altKind = type === "hospital"
+                ? emergencyCareKind(r).label + " · " : "";
               return '<button type="button" class="chip-btn" data-emg-alt="' + (i + 1) + '">' +
-                esc(r.name) + (r.distanceMeters != null
+                esc(altKind + r.name) + (r.distanceMeters != null
                   ? " · " + esc(fmtDistance(r.distanceMeters)) : "") + "</button>";
             }).join("") + "</div>"
           : "") +
@@ -31317,7 +31490,13 @@ function renderPoiContrib(poi) {
       (whats && whats.by === me.id) ||
       Object.keys(data.socials).some(function (k) { return data.socials[k].by === me.id; });
     box.innerHTML =
-      "<h5>⭐ Avaliações e fotos de quem foi</h5>" +
+      "<h5>⭐ Avaliações, fotos e informações de quem foi</h5>" +
+      '<p class="poi-contrib-local">➕ Você pode adicionar <strong>foto</strong> (câmera ou galeria), ' +
+      "<strong>telefone, site, WhatsApp e redes sociais</strong> do estabelecimento, " +
+      "<strong>horário de funcionamento</strong>, <strong>avaliação até 6 estrelas</strong> e " +
+      "<strong>comentário</strong> — e responder outros usuários. " +
+      "💾 Por enquanto as contribuições ficam <strong>salvas só neste aparelho</strong> " +
+      "(ainda não ficam públicas para todo mundo).</p>" +
       '<div class="poi-rating-line">' +
       (rated.length
         ? '<span class="poi-stars">' + starsHtml(avg) + "</span><strong>" +
@@ -31343,7 +31522,7 @@ function renderPoiContrib(poi) {
       '<details class="poi-add" id="poi-add"' + (editingId || replyToId ? " open" : "") + ">" +
       "<summary>" + (editingId ? "✏️ Editando seu comentário"
         : replyToId ? "↩ Respondendo comentário"
-        : "➕ Adicionar foto, contato ou avaliação") + "</summary>" +
+        : "➕ Adicionar informações — foto, contato, horário e avaliação") + "</summary>" +
       '<label>Sua avaliação (até 6 estrelas)</label>' +
       '<div class="poi-star-pick" role="radiogroup" aria-label="Avaliação de 1 a 6 estrelas">' +
       [1,2,3,4,5,6].map(function (n) {
@@ -31395,7 +31574,7 @@ function renderPoiContrib(poi) {
       '<p class="poi-form-err" id="contrib-err" role="alert"></p>' +
       '<div class="poi-contact-row">' +
       '<button type="button" class="chip-btn solid" id="contrib-publish" style="min-height:48px;font-weight:800">' +
-      (editingId ? "Salvar edição" : replyToId ? "Publicar resposta" : "Publicar") + "</button>" +
+      (editingId ? "Salvar edição" : replyToId ? "Salvar resposta" : "💾 Salvar neste aparelho") + "</button>" +
       (editingId || replyToId
         ? '<button type="button" class="chip-btn" id="contrib-cancel">Cancelar</button>' : "") +
       "</div>" +
@@ -31611,7 +31790,7 @@ function renderPoiContrib(poi) {
         return;
       }
       pickedStars = 0;
-      persist("✅ Publicado no cartão do lugar.");
+      persist("✅ Salvo no cartão do lugar, só neste aparelho.");
     });
   }
   draw();
@@ -32046,12 +32225,14 @@ function initMapa() {
       badge.hidden = true; badge.textContent = ""; return;
     }
     badge.hidden = false;
+    badge.title = "Toque para fechar este aviso";
+    badge.onclick = function () { badge.hidden = true; };
     badge.textContent = "🛰️ " + mapState.satelliteSourceName +
       " · foto aérea de arquivo (não é ao vivo) · data da foto não " +
       "informada pela fonte · zoom nítido até o nível 19; além disso a foto amplia e borra (limite da fonte gratuita)" +
       (mapState.satelliteLabels
         ? " · nomes de ruas/lugares, ícones e rota por cima."
-        : " · ícones, nomes dos lugares e rota por cima.");
+        : " · ícones, nomes dos lugares e rota por cima.") + " ✕";
   }
   var satelliteBtn = $("map-satellite");
   if (satelliteBtn) satelliteBtn.addEventListener("click", function () {
