@@ -899,6 +899,155 @@
     font-weight:800;font-size:12.5px;min-height:40px;backdrop-filter:blur(4px);opacity:.94}
   .map-rain-badge{top:62px}
 
+
+  /* ===== Mapa profissional limpo: mapa quase tela toda, poucos
+     botões pequenos nos cantos, pouca escrita, painéis recolhíveis
+     fora do centro. Busca simples no topo; emergência em destaque. */
+  #view-mapa .fn-wrap{padding-top:8px}
+  @media (max-width:860px){#view-mapa .fn-wrap{padding-top:64px}}
+  .map-topbar{position:sticky;top:8px;z-index:30;background:var(--surface);
+    border:1px solid var(--border);border-radius:18px;padding:10px;
+    box-shadow:0 10px 30px rgba(10,14,35,.16);margin-bottom:8px}
+  @media (max-width:860px){.map-topbar{top:60px}}
+  .map-search-row{display:flex;gap:7px;align-items:center}
+  .map-search-row .map-search-field{flex:1;min-width:0;position:relative}
+  .map-search-row input{width:100%;border:1px solid var(--border);border-radius:999px;
+    padding:11px 16px;font:inherit;font-size:15.5px;background:var(--surface-alt);
+    color:var(--text);min-height:46px}
+  .map-icon-btn{flex:0 0 auto;width:46px;height:46px;min-height:46px;border-radius:999px;
+    border:1px solid var(--border);background:var(--surface);font-size:18px;
+    display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .map-icon-btn.solid{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .map-quick-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .map-quick{flex:1 1 0;min-width:0;justify-content:center;min-height:42px;padding:8px 4px;
+    font-size:clamp(12px,3.4vw,14px);font-weight:700;border-radius:999px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .map-quick[aria-expanded="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+  .map-quick.emergency{background:var(--danger);color:#fff;border-color:transparent;font-weight:800;flex:1.45 1 0}
+  .map-quick.emergency[aria-expanded="true"]{background:#991b1b;color:#fff}
+  .map-sheet{margin-top:10px;border-top:1px solid var(--border);padding-top:10px}
+  .map-sheet[hidden]{display:none}
+  .map-sheet .fn-examples{margin:0}
+  #view-mapa .fn-examples{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  #view-mapa .suggestion{min-height:40px;padding:7px 13px;font-size:13.5px;font-weight:600}
+  .map-route-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  @media (max-width:560px){.map-route-fields{grid-template-columns:1fr}}
+  .map-route-fields .field label{font-size:13px;font-weight:700;color:var(--dim)}
+  .map-route-fields input,.map-route-fields select{width:100%;border:1px solid var(--border);
+    border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;
+    background:var(--surface);color:var(--text);min-height:46px;margin-top:4px}
+  .map-sheet-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .map-sheet-actions .chip-btn{min-height:46px;font-weight:700}
+  #view-mapa #map-status{margin:8px 2px 0;font-size:13.5px;color:var(--dim);line-height:1.45}
+  #view-mapa #map-search-results{margin-top:6px}
+  /* Emergência: sempre o mais próximo da base (localização opcional) */
+  .map-emg-types{display:flex;flex-wrap:wrap;gap:7px}
+  .map-emg-type{flex:1 1 120px;justify-content:center;min-height:48px;font-weight:800;
+    font-size:14.5px;border-radius:14px}
+  .map-emg-type[aria-pressed="true"]{background:var(--danger);color:#fff;border-color:transparent}
+  .map-emg-calls{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .map-emg-calls a{flex:1 1 100px;justify-content:center;align-items:center;min-height:48px;font-weight:800;
+    text-decoration:none}
+  .map-emg-result{margin-top:10px}
+  .map-emg-nearest{border:2px solid var(--danger);border-radius:16px;padding:12px 14px;
+    background:var(--surface-alt)}
+  .map-emg-nearest .emg-tag{font-size:12px;font-weight:900;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--danger)}
+  .map-emg-nearest h4{margin:3px 0 2px;font-size:18px;line-height:1.25}
+  .map-emg-nearest p{margin:2px 0;font-size:14px;line-height:1.5;color:var(--dim)}
+  .map-emg-nearest p strong{color:var(--text)}
+  .map-emg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .map-emg-actions .chip-btn{min-height:48px;font-weight:800;text-decoration:none}
+  .map-emg-alts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .map-emg-alts button{min-height:42px;font-size:13.5px;font-weight:700}
+  /* Mapa grande + controles compactos fora do centro */
+  #view-mapa .map-panel{padding:6px;border-radius:18px}
+  #view-mapa #map-canvas{height:calc(100dvh - 215px);min-height:500px;max-height:1100px}
+  @media (max-width:560px){#view-mapa #map-canvas{height:calc(100dvh - 235px);min-height:430px}
+    #view-mapa .map-mode-btn{font-size:12.5px;padding:7px 2px}}
+  .map-wrap.map-fake-full #map-canvas{height:100dvh !important;max-height:none}
+  .map-wrap:fullscreen #map-canvas{height:100% !important;max-height:none}
+  #view-mapa .map-full-btn{min-height:38px;padding:6px 10px;font-size:12px}
+  #view-mapa .map-modes{display:flex;flex-wrap:nowrap;gap:5px;margin-top:7px;
+    background:var(--surface-alt);border-radius:999px;padding:4px}
+  #view-mapa #map-full-mode{flex:.45 1 0}
+  #view-mapa .map-mode-btn{flex:1 1 0;min-width:0;justify-content:center;min-height:40px;
+    padding:7px 4px;font-size:13.5px;font-weight:800;border-color:transparent;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #view-mapa .map-hear-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  #view-mapa .map-hear-btn{flex:1 1 150px;justify-content:center;min-height:44px;
+    font-size:14px;font-weight:800;padding:9px 12px;border-radius:999px}
+  #view-mapa .map-base{margin-top:8px;padding:8px 12px;font-size:13.5px;border-radius:12px}
+  #view-mapa .map-filters{margin-top:4px}
+  #view-mapa .map-filters .chip-btn,#view-mapa .map-filters select{min-height:42px;
+    padding:8px 12px;font-size:13.5px;font-weight:700}
+  .map-fold{margin-top:8px}
+  .map-fold>summary{cursor:pointer;font-weight:800;font-size:15.5px;padding:6px 2px;
+    list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+  .map-fold>summary::-webkit-details-marker{display:none}
+  .map-fold>summary::after{content:"▾";margin-left:auto;color:var(--dim);font-size:18px}
+  .map-fold[open]>summary::after{content:"▴"}
+  #view-mapa .map-near-list{margin-top:8px}
+  #view-mapa .map-near-item{min-height:62px}
+  #view-mapa .map-near-item img,#view-mapa .map-near-item .near-ico{width:48px;height:48px}
+  .map-src-note{font-size:13px;color:var(--dim);line-height:1.6}
+  @media (prefers-reduced-motion:reduce){.map-topbar{box-shadow:none}}
+
+
+  /* Cartão do lugar: contribuições dos usuários (foto/telefone/site/
+     WhatsApp/redes/avaliação até 6 estrelas/comentários encadeados) */
+  .poi-contrib{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
+  .poi-contrib h5{margin:0 0 8px;font-size:15px}
+  .poi-rating-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+  .poi-stars{color:#f59e0b;font-size:17px;letter-spacing:1px}
+  .poi-gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .poi-gallery figure{margin:0;position:relative;width:calc(33.333% - 6px)}
+  .poi-gallery img{width:100%;height:84px;object-fit:cover;border-radius:12px;display:block;cursor:pointer}
+  .poi-gallery .gal-del{position:absolute;top:4px;right:4px;width:30px;height:30px;min-height:30px;
+    border-radius:999px;background:rgba(10,14,35,.85);color:#fff;font-size:13px;padding:0}
+  .poi-contact-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .poi-contact-row .chip-btn{min-height:42px;font-weight:700;text-decoration:none;font-size:13.5px}
+  .poi-contrib-note{font-size:12.5px;color:var(--dim);line-height:1.5;margin:8px 0 0}
+  .poi-review{border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-top:9px}
+  .poi-review.reply{margin-left:22px;background:var(--surface-alt)}
+  .poi-review .rev-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+  .poi-review .rev-head strong{font-size:14px}
+  .poi-review .rev-id{color:var(--dim);font-size:12px}
+  .poi-review p{margin:5px 0 0;font-size:14.5px;line-height:1.55;overflow-wrap:anywhere}
+  .poi-review .rev-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .poi-review .rev-actions button{min-height:36px;padding:5px 11px;font-size:13px;font-weight:700}
+  .poi-review.hidden-rev{opacity:.75;font-size:13.5px;color:var(--dim)}
+  .poi-add{margin-top:12px;border:1px dashed var(--border);border-radius:14px;padding:4px 12px 12px}
+  .poi-add>summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:9px 0;min-height:42px}
+  .poi-add label{display:block;font-size:13px;font-weight:700;color:var(--dim);margin-top:10px}
+  .poi-add input[type="text"],.poi-add input[type="tel"],.poi-add input[type="url"],
+  .poi-add textarea{width:100%;border:1px solid var(--border);border-radius:12px;
+    padding:10px 12px;font:inherit;font-size:15px;background:var(--surface);
+    color:var(--text);margin-top:4px;min-height:46px}
+  .poi-star-pick{display:flex;gap:4px;margin-top:6px}
+  .poi-star-pick button{width:44px;height:44px;min-height:44px;font-size:24px;padding:0;
+    color:var(--dim);border-radius:12px}
+  .poi-star-pick button.on{color:#f59e0b}
+  .poi-photo-preview{margin-top:10px}
+  .poi-photo-preview img{width:100%;max-height:220px;object-fit:cover;border-radius:14px;display:block}
+  .poi-form-err{color:var(--danger);font-weight:700;font-size:13.5px;margin:8px 0 0}
+  .poi-consent{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.5;margin-top:12px}
+  .poi-consent input{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+  .poi-hours-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+  .poi-open-pill{font-weight:900;border-radius:999px;padding:4px 11px;font-size:13px}
+  .poi-open-pill.on{background:#dcfce7;color:#166534}
+  .poi-open-pill.off{background:#fee2e2;color:#991b1b}
+  .poi-hours-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  .poi-hours-table td{padding:4px 2px;border-top:1px solid var(--border)}
+  .poi-hours-table tr.today td{font-weight:900}
+  .poi-hours-edit{display:grid;gap:7px;margin-top:8px}
+  .poi-hours-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13.5px}
+  .poi-hours-row .day{flex:0 0 74px;font-weight:800}
+  .poi-hours-row input[type="time"]{border:1px solid var(--border);border-radius:10px;
+    padding:7px 8px;font:inherit;background:var(--surface);color:var(--text);min-height:40px}
+  .poi-hours-row label{display:inline-flex;gap:5px;align-items:center;margin:0;font-size:13px}
+  .poi-hours-row input[type="checkbox"]{width:20px;height:20px}
+
   /* Ícones tocáveis de estabelecimentos + cartão do lugar */
   .map-poi-icon{display:flex;flex-direction:column;align-items:center;gap:1px;
     transform:translateY(2px);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2191,18 +2340,62 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
 
   <div class="view" id="view-mapa" hidden>
     <main class="wrap fn-wrap">
-      <header class="fn-hero" style="--fn-a:#047857;--fn-b:#1d4ed8">
-        <div class="fn-hero-ico" aria-hidden="true">🗺️</div>
-        <div><h2>Mapa da Nova</h2>
-        <p>O mapa próprio da Nova 2: rota desenhada do começo ao fim, 2D e 3D ao vivo acompanhando você, vista da rua com foto real, chuva no destino, trânsito estimado com honestidade e seus lugares salvos no seu ID.</p>
-        <div class="fn-tags"><span>Rota a pé, carro, bike e transporte</span><span>2D ao vivo</span><span>3D ao vivo</span><span>Rua com foto real</span><span>Chuva e trânsito</span><span>Lugares salvos</span></div></div>
-      </header>
-      <div class="fn-steps">
-        <div class="fn-step"><strong><i>1</i>Busque ou fale</strong><p>Escreva o destino, toque num atalho de lugar perto ou fale o comando.</p></div>
-        <div class="fn-step"><strong><i>2</i>Calcule a rota</strong><p>A linha do caminho aparece no 2D e no 3D, com tempo, distância e passo a passo falado.</p></div>
-        <div class="fn-step"><strong><i>3</i>Acompanhe ao vivo</strong><p>Com a localização permitida, a linha anda com você e recalcula se sair do caminho.</p></div>
-      </div>
-      <div class="fn-examples"><span class="fn-ex-label">Perto de mim, sem endereço</span>
+      <section class="map-topbar" aria-label="Buscar no mapa">
+        <div class="map-search-row">
+          <div class="map-search-field">
+            <label class="sr-only" for="map-search">O que você procura? Nome curto já basta</label>
+            <input id="map-search" type="text" autocomplete="off" placeholder="🔎 Buscar: masp, farmácia, paulista…">
+          </div>
+          <button type="button" class="map-icon-btn solid" id="map-search-btn" aria-label="Buscar no mapa">🔍</button>
+          <button type="button" class="map-icon-btn" id="map-speak-command" aria-label="Falar comando">🎙️</button>
+          <button type="button" class="map-icon-btn" id="map-locate" aria-label="Minha localização (opcional)" title="Minha localização (opcional)">📍</button>
+        </div>
+        <div class="map-quick-row" role="group" aria-label="Atalhos do mapa">
+          <button type="button" class="chip-btn map-quick emergency" id="map-emergency-toggle" aria-expanded="false" aria-controls="map-emergency">🚨 Emergência</button>
+          <button type="button" class="chip-btn map-quick" id="map-route-toggle" aria-expanded="false" aria-controls="map-route-sheet">🧭 Rota</button>
+          <button type="button" class="chip-btn map-quick" id="map-near-toggle" aria-expanded="false" aria-controls="map-near-sheet" aria-label="Perto de mim">📍 Perto</button>
+          <button type="button" class="chip-btn map-quick" id="map-more-toggle" aria-expanded="false" aria-controls="map-more">☰ Mais</button>
+        </div>
+        <div class="map-sheet" id="map-emergency" hidden>
+          <div class="map-emg-types" role="group" aria-label="Tipo de emergência">
+            <button type="button" class="chip-btn map-emg-type" data-emergency="hospital" aria-pressed="false">🏥 Hospital / UPA</button>
+            <button type="button" class="chip-btn map-emg-type" data-emergency="farmacia" aria-pressed="false">💊 Farmácia</button>
+            <button type="button" class="chip-btn map-emg-type" data-emergency="policia" aria-pressed="false">🚓 Polícia</button>
+            <button type="button" class="chip-btn map-emg-type" data-emergency="bombeiros" aria-pressed="false">🚒 Bombeiros</button>
+          </div>
+          <div class="map-emg-result" id="map-emergency-result" role="status"></div>
+          <div class="map-emg-calls">
+            <a class="chip-btn danger-solid" href="tel:192">☎ SAMU 192</a>
+            <a class="chip-btn danger-solid" href="tel:190">☎ Polícia 190</a>
+            <a class="chip-btn danger-solid" href="tel:193">☎ Bombeiros 193</a>
+          </div>
+        </div>
+        <div class="map-sheet" id="map-route-sheet" hidden>
+          <div class="map-route-fields">
+            <div class="field">
+              <label for="map-origin">Origem (opcional)</label>
+              <input id="map-origin" type="text" autocomplete="off" placeholder="Vazio = onde você está / centro do mapa">
+            </div>
+            <div class="field">
+              <label for="map-dest">Destino (opcional)</label>
+              <input id="map-dest" type="text" autocomplete="off" placeholder="Nome curto já basta">
+            </div>
+            <div class="field">
+              <label for="map-mode">Como você vai?</label>
+              <select id="map-mode">
+                <option value="foot">A pé</option>
+                <option value="driving">De carro</option>
+                <option value="bike">De bicicleta</option>
+                <option value="transit">Transporte público (ônibus/metrô)</option>
+              </select>
+            </div>
+          </div>
+          <div class="map-sheet-actions">
+            <button type="button" class="chip-btn solid" id="map-route-btn">🧭 Calcular rota e ouvir</button>
+          </div>
+        </div>
+        <div class="map-sheet" id="map-near-sheet" hidden>
+          <div class="fn-examples" aria-label="Categorias perto de você, sem endereço">
         <button type="button" class="suggestion" data-map-near="farmácia">💊 Farmácia</button>
         <button type="button" class="suggestion" data-map-near="mercado">🛒 Mercado</button>
         <button type="button" class="suggestion" data-map-near="posto de gasolina">⛽ Posto</button>
@@ -2221,67 +2414,9 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <button type="button" class="suggestion" data-map-near="estação de metrô">🚇 Metrô</button>
         <button type="button" class="suggestion" data-map-near="hotel">🏨 Hotel</button>
         <button type="button" class="suggestion" data-map-near="estacionamento">🅿️ Estacionamento</button>
-      </div>
-
-      <section class="panel" aria-labelledby="map-search-title">
-        <h3 id="map-search-title">Buscar lugar</h3>
-        <div class="map-grid">
-          <div class="field">
-            <label for="map-search">O que você procura? (nome curto já basta)</label>
-            <input id="map-search" type="text" autocomplete="off" placeholder="Ex.: masp, farmácia, paulista, nome da loja…">
-          </div>
-          <div class="field">
-            <label for="map-mode">Como você vai?</label>
-            <select id="map-mode">
-              <option value="foot">A pé (caminhando)</option>
-              <option value="driving">De carro</option>
-              <option value="bike">De bicicleta</option>
-              <option value="transit">Transporte público (ônibus/metrô)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="map-origin">Origem (pode deixar vazio)</label>
-            <input id="map-origin" type="text" autocomplete="off" placeholder="Vazio = minha localização / centro do mapa">
-          </div>
-          <div class="field">
-            <label for="map-dest">Destino (pode deixar vazio)</label>
-            <input id="map-dest" type="text" autocomplete="off" placeholder="Vazio = ver lugares perto; ou nome curto">
           </div>
         </div>
-        <p class="hint"><strong>Nenhum campo é obrigatório.</strong> Ao abrir o mapa eu já procuro os <strong>estabelecimentos perto de você</strong> (com sua permissão de localização; sem ela, uso o centro visível do mapa ou o último lugar e digo qual foi). Nome curto, apelido, parte do nome, categoria ou rua curta já bastam — “masp”, “farmácia”, “paulista” — sem acento e com erro de digitação também. Eu pesquiso <strong>só o que você pedir</strong>, perto primeiro, e mostro as opções para você escolher.</p>
-        <div class="panel-actions">
-          <button type="button" class="chip-btn solid" id="map-search-btn">Buscar no mapa</button>
-          <button type="button" class="chip-btn" id="map-locate">📍 Minha localização</button>
-          <button type="button" class="chip-btn solid" id="map-route-btn">Calcular rota e ouvir</button>
-          <button type="button" class="chip-btn" id="map-speak-command">🎙️ Falar comando</button>
-        </div>
-        <div class="yt-results" id="map-search-results"></div>
-        <p class="hint" id="map-status" role="status">Ao abrir, já procuro estabelecimentos perto de você — sem precisar digitar endereço nenhum.</p>
-      </section>
-
-      <section class="panel map-panel" aria-labelledby="map-title">
-        <h3 id="map-title">Mapa ao vivo: 2D, 3D e vista da rua</h3>
-        <div class="map-wrap" id="map-wrap">
-          <div id="map-canvas" aria-label="Mapa interativo"></div>
-          <svg id="map-route-overlay" aria-hidden="true" focusable="false"></svg>
-          <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶ Tela cheia</button>
-          <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
-          <div class="map-rain-badge" id="map-rain-badge" hidden></div>
-          <div class="map-sat-loading" id="map-sat-loading" hidden role="status"><span class="sat-spin" aria-hidden="true"></span><span id="map-sat-loading-text">🛰️ Carregando a foto de satélite…<br>os ícones e a rota continuam aqui</span></div>
-          <div class="map-sat-source" id="map-sat-source" hidden role="status"></div>
-          <article class="map-poi-card" id="map-poi-card" hidden aria-live="polite"></article>
-        </div>
-        <div class="map-modes" role="group" aria-label="Modo de ver o mapa">
-          <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D ao vivo</button>
-          <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D ao vivo</button>
-          <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Vista da rua (foto real)</button>
-          <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite (opcional)</button>
-          <button type="button" class="chip-btn map-mode-btn" id="map-full-mode">⛶ Mapa em tela cheia</button>
-        </div>
-        <div class="map-hear-row">
-          <button type="button" class="chip-btn solid map-hear-btn" id="map-hear-route">🔊 Ouvir a rota (passo a passo)</button>
-          <button type="button" class="chip-btn map-hear-btn" id="map-frame-route">🗺️ Ver rota inteira enquadrada</button>
-        </div>
+        <div class="map-sheet" id="map-more" hidden>
         <div class="map-filters" role="group" aria-label="Filtrar lugares do mapa">
           <button type="button" class="chip-btn map-filter-btn" id="map-filter-open" aria-pressed="false">Aberto agora</button>
           <select id="map-filter-cat" aria-label="Categoria do lugar">
@@ -2297,33 +2432,64 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
           <button type="button" class="chip-btn map-filter-btn" id="map-filter-rated" aria-pressed="false">Com nota/preço na fonte</button>
           <button type="button" class="chip-btn" id="map-search-area">🔎 Pesquisar nesta área</button>
         </div>
-        <p class="map-base" id="map-base" role="status">📍 Procurando estabelecimentos perto de você, sem precisar endereço…</p>
-        <p class="hint" id="map-poi-hint">Estes são os estabelecimentos da área, do mais perto para o mais longe. Toque num <strong>ícone</strong>, no <strong>nome desenhado no mapa</strong> (ou num lugar da lista abaixo) para ver <strong>foto, descrição, horário, endereço e rota</strong> aqui mesmo. Moveu o mapa? Toque em <strong>Pesquisar nesta área</strong> para atualizar para a tela que você está vendo.</p>
-        <div class="map-near-list" id="map-near-list" aria-label="Lugares perto do ponto do mapa"></div>
         <div class="panel-actions">
           <button type="button" class="chip-btn" id="map-rotate-left" hidden>⟲ Girar</button>
           <button type="button" class="chip-btn" id="map-rotate-right" hidden>Girar ⟳</button>
           <button type="button" class="chip-btn" id="map-pitch-up" hidden>Inclinar mais</button>
           <button type="button" class="chip-btn" id="map-pitch-down" hidden>Inclinar menos</button>
           <button type="button" class="chip-btn" id="map-rain-toggle">Chuva: ligada</button>
-          <button type="button" class="chip-btn solid" id="map-track">▶ Acompanhar em tempo real</button>
         </div>
+        </div>
+        <div class="yt-results" id="map-search-results"></div>
+        <p class="hint" id="map-status" role="status">Procurando lugares perto de você — sem precisar endereço.</p>
+      </section>
+
+      <section class="panel map-panel" aria-labelledby="map-title">
+        <h3 id="map-title" class="sr-only">Mapa ao vivo: 2D, 3D, vista da rua e satélite opcional</h3>
+        <div class="map-wrap" id="map-wrap">
+          <div id="map-canvas" aria-label="Mapa interativo"></div>
+          <svg id="map-route-overlay" aria-hidden="true" focusable="false"></svg>
+          <button type="button" class="map-full-btn" id="map-full" aria-label="Mapa em tela cheia">⛶</button>
+          <div class="map-rain" id="map-rain" hidden aria-hidden="true"></div>
+          <div class="map-rain-badge" id="map-rain-badge" hidden></div>
+          <div class="map-sat-loading" id="map-sat-loading" hidden role="status"><span class="sat-spin" aria-hidden="true"></span><span id="map-sat-loading-text">🛰️ Carregando a foto de satélite…<br>os ícones e a rota continuam aqui</span></div>
+          <div class="map-sat-source" id="map-sat-source" hidden role="status"></div>
+          <article class="map-poi-card" id="map-poi-card" hidden aria-live="polite"></article>
+        </div>
+        <div class="map-modes" role="group" aria-label="Modo de ver o mapa">
+          <button type="button" class="chip-btn map-mode-btn" id="map-mode-2d" aria-pressed="true">🗺️ 2D</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-mode-3d" aria-pressed="false">🏙️ 3D</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-street" aria-pressed="false">📷 Rua</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-satellite" aria-pressed="false">🛰️ Satélite</button>
+          <button type="button" class="chip-btn map-mode-btn" id="map-full-mode" aria-label="Mapa em tela cheia">⛶</button>
+        </div>
+        <div class="map-hear-row">
+          <button type="button" class="chip-btn solid map-hear-btn" id="map-hear-route">🔊 Ouvir rota</button>
+          <button type="button" class="chip-btn map-hear-btn" id="map-frame-route">🗺️ Rota inteira</button>
+          <button type="button" class="chip-btn solid map-hear-btn" id="map-track">▶ Acompanhar</button>
+        </div>
+        <p class="map-base" id="map-base" role="status">📍 Procurando lugares perto de você…</p>
+        <details class="map-fold" id="map-near-details">
+          <summary>📍 Lugares perto — toque num ícone ou num lugar da lista</summary>
+        <div class="map-near-list" id="map-near-list" aria-label="Lugares perto do ponto do mapa"></div>
+        </details>
         <div class="map-live" id="map-live" hidden role="status"></div>
         <div class="map-live" id="map-track-help" hidden role="status"></div>
         <div class="map-live" id="map-voice-status" hidden role="status"></div>
-        <p class="hint" id="map-3d-hint" hidden>3D de verdade: prédios com altura bem visível (ampliada no desenho para enxergar o volume de longe) e mapa inclinado em perspectiva. Ao ligar o 3D, a <strong>rota inteira fica enquadrada</strong>, com a linha roxa do começo ao fim. Gire e incline com dois dedos, com o botão direito do mouse ou pelos botões Girar/Inclinar; aproxime o zoom para ver os prédios de perto.</p>
-        <p class="hint">A <strong>linha grossa com setas</strong> é o caminho até o destino — ela vai <strong>por cima de tudo</strong> (satélite, ruas, ícones e agrupamentos), com <strong>INÍCIO (A)</strong> e <strong>DESTINO (B)</strong> destacados. Toque em <strong>🗺️ Ver rota inteira enquadrada</strong> para ver o caminho todo, em <strong>🔊 Ouvir a rota</strong> para o passo a passo falado e em <strong>Acompanhar em tempo real</strong> (permitindo a localização) para sua posição andar no mapa (2D, 3D e junto da vista da rua), a linha restante encolher e a distância/tempo que faltam recalcularem — se você sair do caminho, eu recalculo a rota sozinha.</p>
+        <p class="hint" id="map-3d-hint" hidden>3D: gire e incline com dois dedos ou pelos botões em ☰ Mais.</p>
         <div class="street-view" id="street-view" hidden></div>
         <div id="map-result"></div>
         <ol class="map-steps" id="map-steps"></ol>
         <div id="map-safety"></div>
-        <p class="hint">Fontes gratuitas: ícones e dados dos estabelecimentos do OpenStreetMap, foto do lugar da Wikipédia/Wikimedia quando houver (senão, foto real da rua em frente, rotulada), busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), satélite com a melhor fonte gratuita completa (foto aérea real com nomes de ruas/lugares por cima; se falhar, reserva automática para outra fonte — foto de arquivo, nunca ao vivo, e a data só aparece quando a fonte informa), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, transporte público com linhas e horários programados do Transitous/MOTIS (fonte gratuita; se a região não tiver cobertura, digo na tela e mostro o caminho a pé e a estação mais perto, sem inventar linha), clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        <details class="map-fold"><summary>Fontes e limites</summary>
+          <p class="map-src-note">Fontes gratuitas: ícones e dados dos estabelecimentos do OpenStreetMap, foto do lugar da Wikipédia/Wikimedia quando houver (senão, foto real da rua em frente, rotulada), busca de lugares em mais de uma fonte gratuita com reservas automáticas (se uma não achar ou não responder, tento as outras e variações do nome), satélite com a melhor fonte gratuita completa (foto aérea real com nomes de ruas/lugares por cima; se falhar, reserva automática para outra fonte — foto de arquivo, nunca ao vivo, e a data só aparece quando a fonte informa), rota OSRM com reservas automáticas (Valhalla e BRouter) se um serviço falhar, transporte público com linhas e horários programados do Transitous/MOTIS (fonte gratuita; se a região não tiver cobertura, digo na tela e mostro o caminho a pé e a estação mais perto, sem inventar linha), clima Open-Meteo e foto real da rua do KartaView e do Panoramax (fontes abertas de fotos de rua) — quando não houver foto gratuita perto do ponto, eu aviso com honestidade em vez de fingir uma foto. A foto pode ser antiga: a data aparece junto dela. O trânsito aqui é estimativa por horário e distância, dita como estimativa — nunca como medição ao vivo inventada. Segurança sem inventar dado de crime: orientações gerais e honestas.</p>
+        </details>
       </section>
 
 
-      <section class="panel" aria-labelledby="car-title">
-        <h3 id="car-title">🚗 Meu carro (só o seu, com permissão)</h3>
-        <p><strong>Limite importante:</strong> a Nova 2 <strong>não localiza carro de terceiros pela placa</strong> nem mostra carro de outra pessoa andando ao vivo — isso seria rastrear alguém sem permissão e não existe fonte pública legal para isso. Aqui você cadastra o <strong>seu próprio carro</strong> (a placa é só a identificação dele) e conecta o <strong>seu rastreador/GPS</strong> ou compartilha a localização do <strong>celular que está no carro</strong>. Aí o mapa 2D/3D mostra seu carro andando, calcula rota até ele e ajuda em caso de roubo, orientando chamar a polícia sem confrontar criminoso.</p>
+      <details class="panel map-fold">
+        <summary id="car-title">🚗 Meu carro (só o seu, com permissão)</summary>
+        <p class="map-src-note">Só o <strong>seu</strong> carro, com o seu rastreador/GPS ou o celular dentro dele. A Nova 2 não localiza carro de terceiros pela placa.</p>
         <div class="map-grid">
           <div class="field">
             <label for="car-plate">Placa do seu carro</label>
@@ -2363,10 +2529,10 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
             <button type="button" class="chip-btn" id="car-theft-copy">Copiar localização para a polícia</button>
           </div>
         </div>
-      </section>
+      </details>
 
-      <section class="panel" aria-labelledby="map-save-title">
-        <h3 id="map-save-title">Salvar lugares e rotas (no seu ID)</h3>
+      <details class="panel map-fold">
+        <summary id="map-save-title">⭐ Lugares e rotas salvos</summary>
         <div class="map-grid">
           <div class="field">
             <label for="map-place-name">Nome para salvar o lugar</label>
@@ -2385,7 +2551,7 @@ const urlImagem = "https://nova2-server.celsoferreiraco9.workers.dev/imagem" +
         <div id="saved-places"></div>
         <h4>Rotas salvas</h4>
         <div id="saved-routes"></div>
-      </section>
+      </details>
     </main>
   </div>
 
@@ -13306,7 +13472,7 @@ function renderOptionAgentBar(tab) {
   var wrap = view.querySelector(".wrap") || view;
   var old = wrap.querySelector(".option-agent-bar");
   if (old) old.remove();
-  if (tab === "conversa" || AGENT_PAGES[tab]) return;
+  if (tab === "conversa" || tab === "mapa" || AGENT_PAGES[tab]) return;
   var bar = document.createElement("div");
   bar.className = "option-agent-bar";
   bar.innerHTML = avatarHtml(agent, 44) +
@@ -16053,11 +16219,11 @@ function speechChunks(text) {
   sentences.forEach(function (sentence) {
     var s = sentence.trim();
     if (!s) return;
-    if (s.length <= 175) { chunks.push(s); return; }
+    if (s.length <= 160) { chunks.push(s); return; }
     var clauses = s.split(/(?<=[,;:])\s+/);
     var current = "";
     clauses.forEach(function (clause) {
-      if ((current + " " + clause).length > 175 && current) {
+      if ((current + " " + clause).length > 160 && current) {
         chunks.push(current.trim()); current = clause;
       } else current = current ? current + " " + clause : clause;
       while (current.length > 190) {
@@ -16085,7 +16251,8 @@ function updateVoiceBar() {
   if (!bar) return;
   bar.hidden = !speech.speaking;
   $("voice-label").innerHTML = "<strong>Voz feminina humanizada</strong> " +
-    (speech.paused ? "pausada" : "falando…") +
+    (speech.paused ? "pausada"
+      : speech.started ? "falando…" : "preparando a voz…") +
     (speech.voiceName ? " · " + esc(speech.voiceName) : "");
   $("voice-pause").textContent = speech.paused ? "Continuar" : "Pausar";
 }
@@ -16127,9 +16294,12 @@ function toggleSpeechPause() {
   }
   updateVoiceBar();
 }
+/* Fontes da voz reserva conferidas respondendo áudio de verdade
+   (200 audio/mpeg) — três servidores, um atrás do outro. */
 var FALLBACK_TTS_HOSTS = [
   "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=",
-  "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl="
+  "https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=",
+  "https://translate.google.com.br/translate_tts?ie=UTF-8&client=tw-ob&tl="
 ];
 /* Um único elemento de áudio reserva, destravado no toque do
    usuário (primeVoiceUnlock toca um silêncio nele) e reusado em
@@ -16153,6 +16323,7 @@ function speakFallbackChunk(token) {
   var lang = speech.lang || "pt-BR";
   var host = FALLBACK_TTS_HOSTS[speech.fallbackHost % FALLBACK_TTS_HOSTS.length];
   var audio = fallbackAudioEl();
+  audio.muted = false;
   audio.volume = 1;
   audio.src = host + encodeURIComponent(lang) +
     "&q=" + encodeURIComponent(chunk.slice(0, 190));
@@ -16206,10 +16377,24 @@ function speakFallbackChunk(token) {
   audio.onended = next;
   audio.onerror = failOrRetry;
   audio.onplaying = function () {
-    speech.started = true;
+    voiceAudioUnlocked = true;
     speech.chunkStarted = true;
     if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
-    if (speech.onStarted) speech.onStarted("reserva");
+    if (speech.started) { updateVoiceBar(); return; }
+    /* Só digo "falando" quando o áudio anda de verdade: confiro o
+       tempo avançando. Se ficar parado (sem som), troco de fonte. */
+    var t0 = audio.currentTime || 0;
+    setTimeout(function () {
+      if (token !== speech.token || speech.started || advanced) return;
+      if ((audio.currentTime || 0) > t0 + 0.05 && !audio.paused) {
+        speech.started = true;
+        if (speech.onStarted) speech.onStarted("reserva");
+        updateVoiceBar();
+      } else {
+        try { audio.pause(); } catch (err) {}
+        failOrRetry();
+      }
+    }, 850);
     updateVoiceBar();
   };
   var playPromise = audio.play();
@@ -16257,10 +16442,21 @@ function speakDeviceChunk(token) {
     setTimeout(function () { speakDeviceChunk(token); }, prosody.pause);
   }
   utter.onstart = function () {
-    speech.started = true;
     speech.chunkStarted = true;
     if (speech.watchdog) { clearTimeout(speech.watchdog); speech.watchdog = null; }
-    if (speech.onStarted) speech.onStarted("aparelho");
+    if (speech.started) { updateVoiceBar(); return; }
+    setTimeout(function () {
+      if (token !== speech.token || speech.started || advanced) return;
+      if (window.speechSynthesis.speaking) {
+        speech.started = true;
+        if (speech.onStarted) speech.onStarted("aparelho");
+        updateVoiceBar();
+      } else {
+        /* Começou no papel, mas sem som: voz reserva no mesmo trecho. */
+        speech.index = 0;
+        speakFallbackChunk(token);
+      }
+    }, 700);
     updateVoiceBar();
   };
   utter.onend = next;
@@ -16402,6 +16598,7 @@ function initVoiceSettings() {
    aparelho e uma fala silenciosa de destrave. Sem isso, a voz que so
    comeca depois da rota calcular (async) e barrada pelo navegador. */
 var voicePrimedAt = 0;
+var voiceAudioUnlocked = false;
 var SILENT_WAV = "data:audio/wav;base64," +
   "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function primeVoiceUnlock() {
@@ -16412,13 +16609,17 @@ function primeVoiceUnlock() {
   /* Destrava o elemento da voz reserva tocando silêncio nele
      dentro do toque; o mesmo elemento fala depois sem novo toque.
      Nunca interrompe uma fala em andamento. */
-  if (!speech.speaking) {
+  if (!speech.speaking && !voiceAudioUnlocked) {
     try {
       var unlockAudio = fallbackAudioEl();
+      unlockAudio.muted = false;
       unlockAudio.volume = 0.01;
       unlockAudio.src = SILENT_WAV;
       var unlockPlay = unlockAudio.play();
-      if (unlockPlay && unlockPlay.catch) unlockPlay.catch(function () {});
+      if (unlockPlay && unlockPlay.then) {
+        unlockPlay.then(function () { voiceAudioUnlocked = true; })
+          .catch(function () {});
+      } else voiceAudioUnlocked = true;
     } catch (err) {}
   }
   if ("speechSynthesis" in window) {
@@ -16495,7 +16696,7 @@ function speakText(text, options) {
     } else begin();
   } else begin();
   if (!callState.active) {
-    showFeedback("Falando em voz feminina humanizada, na rota menos robótica — pause ou pare na barra acima da caixa de mensagem.", 5000);
+    showFeedback("Preparando a voz feminina humanizada, na rota menos robótica — pause ou pare na barra acima da caixa de mensagem.", 5000);
   }
 }
 
@@ -25264,6 +25465,10 @@ function geoFetchJson(url, ms) {
   });
 }
 var PLACE_ALIASES = {
+  "praca da se": "praca da se sao paulo",
+  "praca da se sao paulo": "praca da se sao paulo",
+  "estacao se": "estacao se metro sao paulo",
+  "metro se": "estacao se metro sao paulo",
   "masp": "museu de arte de sao paulo avenida paulista",
   "mercadao": "mercado municipal de sao paulo",
   "ibirapuera": "parque ibirapuera sao paulo",
@@ -25291,6 +25496,50 @@ var PLACE_STOP = { de: 1, da: 1, do: 1, das: 1, dos: 1, e: 1, em: 1,
   no: 1, na: 1, nos: 1, nas: 1, a: 1, o: 1, as: 1, os: 1, ao: 1, aos: 1,
   para: 1, pra: 1, ate: 1, com: 1, sem: 1, brasil: 1, brazil: 1,
   perto: 1, proximo: 1, proxima: 1, lado: 1, frente: 1, quero: 1 };
+/* Lugares conhecidos com ponto exato conferido no OpenStreetMap:
+   "Praça da Sé" nunca vira Praça João Mendes nem livraria vizinha. */
+var KNOWN_EXACT_PLACES = {
+  "praca da se": { name: "Praça da Sé", lat: -23.5503898, lng: -46.6330810,
+    fullName: "Praça da Sé, Sé, São Paulo, SP, 01001-000, Brasil",
+    address: "Praça da Sé · Sé · São Paulo", kind: "leisure",
+    kindDetail: "park", country: "BR" },
+  "praca da se sao paulo": { name: "Praça da Sé", lat: -23.5503898, lng: -46.6330810,
+    fullName: "Praça da Sé, Sé, São Paulo, SP, 01001-000, Brasil",
+    address: "Praça da Sé · Sé · São Paulo", kind: "leisure",
+    kindDetail: "park", country: "BR" },
+  "praca se": { name: "Praça da Sé", lat: -23.5503898, lng: -46.6330810,
+    fullName: "Praça da Sé, Sé, São Paulo, SP, 01001-000, Brasil",
+    address: "Praça da Sé · Sé · São Paulo", kind: "leisure",
+    kindDetail: "park", country: "BR" },
+  "estacao se": { name: "Estação Sé", lat: -23.5504428, lng: -46.6334463,
+    fullName: "Estação Sé, Rua Santa Teresa, Sé, São Paulo, SP, Brasil",
+    address: "Rua Santa Teresa · Sé · São Paulo", kind: "railway",
+    kindDetail: "station", country: "BR" },
+  "estacao da se": { name: "Estação Sé", lat: -23.5504428, lng: -46.6334463,
+    fullName: "Estação Sé, Rua Santa Teresa, Sé, São Paulo, SP, Brasil",
+    address: "Rua Santa Teresa · Sé · São Paulo", kind: "railway",
+    kindDetail: "station", country: "BR" },
+  "metro se": { name: "Estação Sé", lat: -23.5504428, lng: -46.6334463,
+    fullName: "Estação Sé, Rua Santa Teresa, Sé, São Paulo, SP, Brasil",
+    address: "Rua Santa Teresa · Sé · São Paulo", kind: "railway",
+    kindDetail: "station", country: "BR" },
+  "catedral da se": { name: "Catedral da Sé", lat: -23.5512688, lng: -46.6343705,
+    fullName: "Catedral Metropolitana de São Paulo, Praça da Sé, Sé, São Paulo, SP, Brasil",
+    address: "Praça da Sé · Sé · São Paulo", kind: "amenity",
+    kindDetail: "place_of_worship", country: "BR" }
+};
+function knownExactPlace(query, anchor) {
+  var q = norm(cleanPlaceQuery(String(query || "")))
+    .replace(/\s+/g, " ").trim();
+  var known = KNOWN_EXACT_PLACES[q];
+  if (!known && q === "se" && anchor &&
+      haversineKm(anchor, { lat: -23.5504, lng: -46.6331 }) < 80) {
+    known = KNOWN_EXACT_PLACES["praca da se"];
+  }
+  if (!known) return null;
+  return Object.assign({}, known, { exactKnown: true, _score: 999,
+    _coverage: 1 });
+}
 function cleanPlaceQuery(raw) {
   var q = String(raw || "").replace(/\s+/g, " ").trim()
     .replace(/[.!?]+$/, "").trim();
@@ -25391,6 +25640,17 @@ function placeScore(query, place, anchor) {
   }
   if (/\b(masp|museu)\b/.test(queryNorm) &&
       /(museum|museu|tourism)/.test(kindText)) score += 40;
+  /* Praça pedida pelo nome: outra praça ou comércio vizinho perde. */
+  if (/praca da se/.test(queryNorm)) {
+    if (nameNorm === "praca da se") score += 90;
+    else if (/joao mendes|livraria|shop|books/.test(nameNorm + " " + kindText)) score -= 120;
+    else if (/^praca\b/.test(nameNorm)) score -= 70;
+  }
+  if (/(estacao se|metro se)/.test(queryNorm)) {
+    if (/(station|subway|metro|estacao|railway)/.test(kindText) &&
+        /\bse\b/.test(nameNorm)) score += 90;
+    if (/(shop|books|livraria)/.test(kindText)) score -= 90;
+  }
   if (place.country === "BR") score += 14;
   else if (place.country) score -= 45;
   if (anchor && isFinite(place.lat) && isFinite(place.lng)) {
@@ -25676,6 +25936,15 @@ function geocodePlace(rawQuery, opts) {
   if (cached && Date.now() - cached.at < 5 * 60 * 1000) {
     return Promise.resolve(cached.results);
   }
+  var knownExact = knownExactPlace(query, anchor);
+  if (knownExact) {
+    knownExact.distanceMeters = anchor
+      ? haversineKm(anchor, knownExact) * 1000 : null;
+    var knownResult = [knownExact];
+    knownResult.approximate = false;
+    geoCache[cacheKey] = { at: Date.now(), results: knownResult };
+    return Promise.resolve(knownResult);
+  }
   var saved = savedPlaceMatches(query);
   var alias = PLACE_ALIASES[norm(query)] || "";
   if (!alias && norm(query) === "paulista" && anchor &&
@@ -25844,7 +26113,9 @@ var NEAR_SYNONYMS = {
   "metro": "estacao de metro", "estacao": "estacao de metro",
   "onibus": "ponto de onibus", "terminal": "ponto de onibus",
   "caixa": "caixa eletronico", "atm": "caixa eletronico",
-  "sorvete": "sorveteria", "hospedagem": "hotel", "pousada": "hotel"
+  "sorvete": "sorveteria", "hospedagem": "hotel", "pousada": "hotel",
+  "emergencia": "hospital", "socorro": "hospital", "samu": "hospital",
+  "delegacia": "policia", "incendio": "bombeiros", "pronto-socorro": "hospital"
 };
 /* Tira as palavras do pedido ("tem farmácia perto de mim?") e sobra
    só o que a pessoa quer. Se sobrar uma categoria (mesmo com erro de
@@ -26165,10 +26436,83 @@ function safetyAdvice(weather, mode) {
   tips.push("Honestidade: eu não tenho dado de crime em tempo real de graça, então não marco rua como “perigosa” sem fonte — estas são orientações gerais de segurança.");
   return tips;
 }
+function roadPhrase(name) {
+  /* Nome da via do jeito que se fala: "pela Avenida Paulista",
+     "pela Rua Augusta", "pela calçada", "pela faixa de pedestres".
+     Nunca "em a calçada" nem "na the crosswalk". */
+  var n = String(name || "").trim()
+    .replace(/\bthe crosswalk\b/gi, "a faixa de pedestres")
+    .replace(/\bcrosswalk\b/gi, "faixa de pedestres")
+    .replace(/\bthe sidewalk\b/gi, "a calçada")
+    .replace(/\bsidewalk\b/gi, "calçada")
+    .replace(/\bfootway\b/gi, "calçada")
+    .replace(/\bpedestrian (street|area|zone)\b/gi, "via de pedestres")
+    .replace(/^Av\.?\s+/i, "Avenida ")
+    .replace(/^R\.?\s+/i, "Rua ")
+    .replace(/^Pça\.?\s+/i, "Praça ")
+    .replace(/^Al\.?\s+/i, "Alameda ")
+    .replace(/^Rod\.?\s+/i, "Rodovia ")
+    .replace(/^Estr\.?\s+/i, "Estrada ")
+    .replace(/^Trav\.?\s+/i, "Travessa ")
+    .replace(/^Lg\.?\s+/i, "Largo ")
+    .replace(/\s+/g, " ").trim();
+  if (!n) return "";
+  if (/^a\s+/i.test(n)) return "pela " + n.slice(2);
+  if (/^o\s+/i.test(n)) return "pelo " + n.slice(2);
+  if (/^as\s+/i.test(n)) return "pelas " + n.slice(3);
+  if (/^os\s+/i.test(n)) return "pelos " + n.slice(3);
+  if (/^(calçada|faixa|via de pedestres|passarela|escada|ponte|travessia)/i.test(n)) {
+    return "pela " + n;
+  }
+  if (/^(caminho|beco|viaduto|túnel|tunel|largo)/i.test(n)) return "pelo " + n;
+  return "pela " + n;
+}
+function cleanStepText(text) {
+  /* Última passada em todo passo, venha de onde vier: português
+     natural, sem inglês solto e sem "em a calçada". */
+  var t = String(text || "").trim();
+  if (!t) return t;
+  t = t
+    .replace(/\bthe crosswalk\b/gi, "a faixa de pedestres")
+    .replace(/\bcrosswalk\b/gi, "faixa de pedestres")
+    .replace(/\bthe sidewalk\b/gi, "a calçada")
+    .replace(/\bsidewalk\b/gi, "calçada")
+    .replace(/\bfootway\b/gi, "calçada")
+    .replace(/\bpedestrian crossing\b/gi, "faixa de pedestres")
+    .replace(/\bpedestrian (street|area|zone)\b/gi, "via de pedestres")
+    .replace(/\bunderpass\b/gi, "passagem subterrânea")
+    .replace(/\boverpass\b/gi, "passarela")
+    .replace(/\bstairs\b/gi, "escada")
+    .replace(/\bescalator\b/gi, "escada rolante")
+    .replace(/\belevator\b/gi, "elevador")
+    .replace(/\bturn left\b/gi, "vire à esquerda")
+    .replace(/\bturn right\b/gi, "vire à direita")
+    .replace(/\bkeep left\b/gi, "mantenha-se à esquerda")
+    .replace(/\bkeep right\b/gi, "mantenha-se à direita")
+    .replace(/\bbear left\b/gi, "siga levemente à esquerda")
+    .replace(/\bbear right\b/gi, "siga levemente à direita")
+    .replace(/\bcontinue\b/gi, "continue")
+    .replace(/\bhead (north|south|east|west|northeast|northwest|southeast|southwest)\b/gi, "siga")
+    .replace(/\bonto\b/gi, "para")
+    .replace(/\bem a\s+/gi, "na ")
+    .replace(/\bem o\s+/gi, "no ")
+    .replace(/\bem as\s+/gi, "nas ")
+    .replace(/\bem os\s+/gi, "nos ")
+    .replace(/\bna a\s+/gi, "pela ")
+    .replace(/\bna o\s+/gi, "pelo ")
+    .replace(/\bpara a a\s+/gi, "para a ")
+    .replace(/\ba a\s+(calçada|faixa|rua|avenida|praça)/gi, "à $1")
+    .replace(/\bAv\.\s+/g, "Avenida ")
+    .replace(/\bPça\.\s+/g, "Praça ")
+    .replace(/\s+/g, " ").trim();
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (!/[.!?]$/.test(t)) t += ".";
+  return t;
+}
 function maneuverText(step) {
   var m = step.maneuver || {};
   var roadName = step.name || step.ref || "";
-  var road = roadName ? " na " + roadName : "";
+  var road = roadName ? " " + roadPhrase(roadName) : "";
   var dist = step.distance > 20 ? " por " + fmtDistance(step.distance) : "";
   var modifier = {
     left: "à esquerda", right: "à direita", "slight left": "levemente à esquerda",
@@ -26176,17 +26520,17 @@ function maneuverText(step) {
     "sharp right": "bem à direita", straight: "em frente", uturn: "retorno"
   }[m.modifier] || "";
   var compass = m.bearing_after != null
-    ? " para " + ["norte", "nordeste", "leste", "sudeste", "sul",
+    ? " para o " + ["norte", "nordeste", "leste", "sudeste", "sul",
         "sudoeste", "oeste", "noroeste"][
         Math.round(m.bearing_after / 45) % 8] : "";
   if (m.type === "depart") return "Comece seguindo" + compass + road + dist + ".";
   if (m.type === "arrive") return "Você chegou ao destino" +
     (modifier ? " (ele fica " + modifier + ")" : "") + ".";
   if (m.type === "turn") return "Vire " + modifier +
-    (road || " na próxima rua") + dist + ".";
+    (road ? " e siga" + road : " na próxima rua") + dist + ".";
   if (m.type === "continue" || m.type === "new name") return "Continue" +
     (road || " nesta rua") + dist + ".";
-  if (m.type === "merge") return "Entre na via" + road + dist + ".";
+  if (m.type === "merge") return "Entre" + (road || " na via") + dist + ".";
   if (m.type === "roundabout" || m.type === "rotary") return "Na rotatória, " +
     (m.exit ? "pegue a saída " + m.exit + " e " : "") + "siga" + road + dist + ".";
   if (m.type === "fork") return "Na bifurcação, mantenha " + modifier + road + dist + ".";
@@ -26267,39 +26611,80 @@ function decodePolyline6(str) {
 }
 function translateStepText(text) {
   var t = String(text || "").trim();
-  var rules = [
-    [/^Turn left onto (.+?)\.?$/i, "Vire à esquerda na $1."],
-    [/^Turn right onto (.+?)\.?$/i, "Vire à direita na $1."],
-    [/^Turn left\.?$/i, "Vire à esquerda."],
-    [/^Turn right\.?$/i, "Vire à direita."],
-    [/^Bear left onto (.+?)\.?$/i, "Siga levemente à esquerda na $1."],
-    [/^Bear right onto (.+?)\.?$/i, "Siga levemente à direita na $1."],
-    [/^Keep left onto (.+?)\.?$/i, "Mantenha-se à esquerda na $1."],
-    [/^Keep right onto (.+?)\.?$/i, "Mantenha-se à direita na $1."],
-    [/^Continue on (.+?)\.?$/i, "Continue na $1."],
-    [/^Continue straight\.?$/i, "Continue em frente."],
-    [/^Head (north|south|east|west|northeast|northwest|southeast|southwest) on (.+?)\.?$/i,
-      "Siga na $2."],
-    [/^Drive (north|south|east|west) on (.+?)\.?$/i, "Siga na $2."],
-    [/^Walk (north|south|east|west) on (.+?)\.?$/i, "Ande na $2."],
-    [/^Merge onto (.+?)\.?$/i, "Entre na $1."],
-    [/^Take the exit onto (.+?)\.?$/i, "Pegue a saída para a $1."],
-    [/^Exit the roundabout onto (.+?)\.?$/i, "Saia da rotatória na $1."],
-    [/^Enter the roundabout\.?$/i, "Entre na rotatória."],
-    [/^Make a U-turn\.?$/i, "Faça o retorno."],
-    [/^Your destination is on the left\.?$/i, "O destino fica do seu lado esquerdo."],
-    [/^Your destination is on the right\.?$/i, "O destino fica do seu lado direito."],
-    [/^Arrive at your destination\.?$/i, "Você chegou ao destino."],
-    [/^You have arrived at your destination\.?$/i, "Você chegou ao destino."]
-  ];
-  for (var i = 0; i < rules.length; i++) {
-    if (rules[i][0].test(t)) return t.replace(rules[i][0], rules[i][1]);
+  if (!t) return t;
+  var m;
+  function roadOf(name) {
+    var phrase = roadPhrase(name);
+    return phrase ? " e siga " + phrase : "";
   }
-  return t
-    .replace(/\bTurn left\b/g, "Vire à esquerda")
-    .replace(/\bTurn right\b/g, "Vire à direita")
-    .replace(/\bContinue\b/g, "Continue")
-    .replace(/\bonto\b/g, "na");
+  if ((m = t.match(/^use the crosswalk to cross (.+?)\.?$/i))) {
+    var crossName0 = m[1].replace(/^the\s+/i, "");
+    if (/^(rua|avenida|praça|alameda|rodovia|estrada|travessa)\b/i.test(crossName0)) {
+      crossName0 = "a " + crossName0;
+    }
+    return cleanStepText("Atravesse " + crossName0 +
+      " pela faixa de pedestres.");
+  }
+  if ((m = t.match(/^cross (.+?)\.?$/i))) {
+    var crossName = m[1].replace(/^the\s+/i, "");
+    if (/^(rua|avenida|praça|alameda|rodovia|estrada|travessa)\b/i.test(crossName)) {
+      crossName = "a " + crossName;
+    }
+    return cleanStepText("Atravesse " + crossName +
+      " pela faixa de pedestres.");
+  }
+  if ((m = t.match(/^turn (left|right) onto (.+?)\.?$/i))) {
+    return cleanStepText("Vire à " + (m[1].toLowerCase() === "left" ? "esquerda" : "direita") +
+      roadOf(m[2]) + ".");
+  }
+  if ((m = t.match(/^(bear|keep) (left|right) onto (.+?)\.?$/i))) {
+    return cleanStepText((m[1].toLowerCase() === "keep"
+      ? "Mantenha-se à " : "Siga levemente à ") +
+      (m[2].toLowerCase() === "left" ? "esquerda" : "direita") +
+      roadOf(m[3]) + ".");
+  }
+  if ((m = t.match(/^(continue|stay|follow) (?:straight )?(?:on )?(.+?)\.?$/i)) &&
+      !/^(straight|left|right)$/i.test(m[2])) {
+    return cleanStepText("Continue " + roadPhrase(m[2]) + ".");
+  }
+  if ((m = t.match(/^(head|drive|walk|go) (north|south|east|west|northeast|northwest|southeast|southwest)(?: on (.+?))?\.?$/i))) {
+    var dirs = { north: "o norte", south: "o sul", east: "o leste", west: "o oeste",
+      northeast: "o nordeste", northwest: "o noroeste",
+      southeast: "o sudeste", southwest: "o sudoeste" };
+    return cleanStepText("Siga para " + dirs[m[2].toLowerCase()] +
+      (m[3] ? " " + roadPhrase(m[3]) : "") + ".");
+  }
+  if ((m = t.match(/^merge onto (.+?)\.?$/i))) {
+    return cleanStepText("Entre " + roadPhrase(m[1]) + ".");
+  }
+  if ((m = t.match(/^take the (?:exit|ramp)(?: onto (.+?))?\.?$/i))) {
+    return cleanStepText("Pegue a saída" +
+      (m[1] ? " para " + m[1].replace(/^the\s+/i, "") : "") + ".");
+  }
+  if ((m = t.match(/^exit the roundabout onto (.+?)\.?$/i))) {
+    return cleanStepText("Saia da rotatória" + roadOf(m[1]) + ".");
+  }
+  if ((m = t.match(/^enter the roundabout(?: and take the (\d+)(?:st|nd|rd|th) exit)?\.?$/i))) {
+    return cleanStepText("Entre na rotatória" +
+      (m[1] ? " e pegue a saída " + m[1] : "") + ".");
+  }
+  var fixed = [
+    [/^turn left\.?$/i, "Vire à esquerda."],
+    [/^turn right\.?$/i, "Vire à direita."],
+    [/^continue straight\.?$/i, "Continue em frente."],
+    [/^make a u-turn\.?$/i, "Faça o retorno."],
+    [/^your destination is on the left\.?$/i, "O destino fica do seu lado esquerdo."],
+    [/^your destination is on the right\.?$/i, "O destino fica do seu lado direito."],
+    [/^(you have arrived at your destination|arrive at your destination|you have arrived)\.?$/i,
+      "Você chegou ao destino."],
+    [/^take the stairs\.?$/i, "Suba pela escada."],
+    [/^take the escalator\.?$/i, "Suba pela escada rolante."],
+    [/^take the elevator\.?$/i, "Pegue o elevador."]
+  ];
+  for (var i = 0; i < fixed.length; i++) {
+    if (fixed[i][0].test(t)) return fixed[i][1];
+  }
+  return cleanStepText(t);
 }
 function fetchValhallaRoute(origin, dest, mode) {
   var costing = mode === "driving" ? "auto" : mode === "bike" ? "bicycle" : "pedestrian";
@@ -26322,14 +26707,20 @@ function fetchValhallaRoute(origin, dest, mode) {
     }
     var coords = [], steps = [];
     trip.legs.forEach(function (leg) {
-      if (leg.shape) coords = coords.concat(decodePolyline6(leg.shape));
+      var legCoords = leg.shape ? decodePolyline6(leg.shape) : [];
+      var legStart = coords.length;
+      coords = coords.concat(legCoords);
       (leg.maneuvers || []).forEach(function (m) {
         var text = translateStepText(m.instruction || "");
         if (m.length > 0.05 && !/chegou|destino/i.test(text)) {
-          text += " (" + fmtDistance(m.length * 1000) + ")";
+          text = text.replace(/\.?\s*$/, "") +
+            " por " + fmtDistance(m.length * 1000) + ".";
         }
-        if (text) steps.push({ text: text, distance: (m.length || 0) * 1000,
-          lat: null, lng: null });
+        var at = legCoords[m.begin_shape_index != null
+          ? m.begin_shape_index : 0] || coords[legStart] || null;
+        if (text) steps.push({ text: cleanStepText(text),
+          distance: (m.length || 0) * 1000,
+          lat: at ? at[1] : null, lng: at ? at[0] : null });
       });
     });
     if (coords.length < 2) throw new Error("rota reserva incompleta");
@@ -26474,7 +26865,32 @@ function towardMeters(from, to, meters) {
   var len = Math.sqrt(dx * dx + dy * dy) || 1;
   return offsetMeters(from, dx / len * meters, dy / len * meters);
 }
-function annotateAccessSteps(route, origin, dest) {
+function extendRouteToExactEnds(route, origin, dest) {
+  /* A linha vai até o ponto exato marcado (B no MASP, B na Sé):
+     o roteador para no encaixe da rua/calçada, então o desenho é
+     completado até a origem e o destino de verdade. */
+  if (!route || !route.geometry || !route.geometry.coordinates) return route;
+  var coords = route.geometry.coordinates.slice();
+  function farM(c, place) {
+    return haversineKm({ lat: c[1], lng: c[0] }, place) * 1000;
+  }
+  if (origin && coords.length && farM(coords[0], origin) > 2) {
+    coords.unshift([origin.lng, origin.lat]);
+  }
+  if (dest && coords.length &&
+      farM(coords[coords.length - 1], dest) > 2) {
+    coords.push([dest.lng, dest.lat]);
+  }
+  route.geometry = { type: "LineString", coordinates: coords };
+  if (route.steps) {
+    route.steps.forEach(function (step) {
+      step.text = cleanStepText(step.text);
+    });
+  }
+  return route;
+}
+function annotateAccessSteps(route, origin, dest, exactOrigin, exactDest) {
+  extendRouteToExactEnds(route, exactOrigin || origin, exactDest || dest);
   if (!route || route._accessAnnotated) return route;
   route._accessAnnotated = true;
   route.steps = route.steps || [];
@@ -26582,6 +26998,10 @@ function parseTransitItinerary(it, origin, dest) {
   if (coords.length < 2) {
     coords = [[origin.lng, origin.lat], [dest.lng, dest.lat]];
   }
+  var lastLeg = legs[legs.length - 1];
+  var endLat = lastLeg.to && lastLeg.to.lat, endLng = lastLeg.to && lastLeg.to.lon;
+  var endDistanceMeters = (endLat != null && endLng != null)
+    ? haversineKm({ lat: endLat, lng: endLng }, dest) * 1000 : null;
   steps.push({ text: "Você chegou em " + dest.name + ".",
     distance: 0, lat: dest.lat, lng: dest.lng });
   return {
@@ -26591,6 +27011,7 @@ function parseTransitItinerary(it, origin, dest) {
     geometry: { type: "LineString", coordinates: coords },
     steps: steps, transitLegs: transitLegs, walkOnly: !hasTransit,
     transfers: it.transfers || 0,
+    endDistanceMeters: endDistanceMeters,
     source: "Transitous/MOTIS (linhas e horários programados, fonte gratuita)"
   };
 }
@@ -26608,8 +27029,17 @@ function fetchTransitRoute(origin, dest) {
       return parseTransitItinerary(it, origin, dest);
     }).filter(Boolean);
     if (!parsed.length) throw new Error("sem itinerário de transporte");
+    /* Itinerário que termina longe do destino exato (ex.: desce na
+       Liberdade para ir à Praça da Sé) perde para o que termina
+       na Sé; só fica se não houver nenhum que chegue perto. */
+    var arriving = parsed.filter(function (r) {
+      return r.endDistanceMeters == null || r.endDistanceMeters <= 900;
+    });
+    if (arriving.length) parsed = arriving;
     parsed.sort(function (a, b) {
       return (a.walkOnly ? 1 : 0) - (b.walkOnly ? 1 : 0) ||
+        ((a.endDistanceMeters || 0) > 450 ? 1 : 0) -
+          ((b.endDistanceMeters || 0) > 450 ? 1 : 0) ||
         a.duration - b.duration;
     });
     var main = parsed[0];
@@ -26645,14 +27075,14 @@ function fetchRoute(origin, dest, mode, onAttempt) {
         route.transitNote = "Linhas e horários programados da fonte " +
           "gratuita (Transitous/MOTIS) — confira no ponto, porque " +
           "atraso ao vivo nem sempre vem na fonte." + stationNote;
-        annotateAccessSteps(route, routeOrigin, routeDest);
+        annotateAccessSteps(route, routeOrigin, routeDest, origin, dest);
         return route;
       }
       if (route && route.walkOnly) {
         route.transitNote = "É tão perto que o melhor caminho de " +
           "transporte aqui é ir a pé — nenhum ônibus/metrô compensa " +
           "neste trecho." + stationNote;
-        annotateAccessSteps(route, routeOrigin, routeDest);
+        annotateAccessSteps(route, routeOrigin, routeDest, origin, dest);
         return route;
       }
       /* Sem cobertura/erro na fonte de transporte: caminho a pé
@@ -26710,7 +27140,7 @@ function fetchRoute(origin, dest, mode, onAttempt) {
       return r && r.distance > 0 && r.geometry &&
         r.geometry.coordinates.length > 1;
     });
-    if (!all.length) return annotateAccessSteps(estimatedRoute(routeOrigin, routeDest, mode), routeOrigin, routeDest);
+    if (!all.length) return annotateAccessSteps(estimatedRoute(routeOrigin, routeDest, mode), routeOrigin, routeDest, origin, dest);
     /* Coerência: caminho muito mais longo que a distância direta
        (ex.: Trianon-Masp → MASP dando volta pela Nove de Julho) perde
        para o caminho curto e direto, em qualquer modo. */
@@ -26746,9 +27176,9 @@ function fetchRoute(origin, dest, mode, onAttempt) {
     if (coherent.length) picked = coherent;
     main = picked[0];
     main.alternatives = picked.slice(1);
-    annotateAccessSteps(main, routeOrigin, routeDest);
+    annotateAccessSteps(main, routeOrigin, routeDest, origin, dest);
     (main.alternatives || []).forEach(function (alt) {
-      annotateAccessSteps(alt, routeOrigin, routeDest);
+      annotateAccessSteps(alt, routeOrigin, routeDest, origin, dest);
     });
     /* Rejeita volta muito maior que a distancia direta: tenta de novo
        com pontos de acesso na calcada/rua (deslocando origem/destino
@@ -26813,7 +27243,7 @@ function fetchRoute(origin, dest, mode, onAttempt) {
         bestExtra.accessNote = "Usei o ponto de acesso na calçada/rua " +
           "mais próxima da entrada/saída para não dar a volta longa " +
           "que o encaixe no centro do lugar causava.";
-        annotateAccessSteps(bestExtra, routeOrigin, routeDest);
+        annotateAccessSteps(bestExtra, routeOrigin, routeDest, origin, dest);
         bestExtra.alternatives = picked.filter(function (r) {
           return r.distance <= coherentLimit &&
             Math.abs(r.distance - bestExtra.distance) >= 60;
@@ -26916,6 +27346,11 @@ function routeFitView(host) {
     if (c[0] > maxLng) maxLng = c[0];
     if (c[1] < minLat) minLat = c[1];
     if (c[1] > maxLat) maxLat = c[1];
+  });
+  [mapState.origin, mapState.dest].forEach(function (place) {
+    if (!place) return;
+    minLng = Math.min(minLng, place.lng); maxLng = Math.max(maxLng, place.lng);
+    minLat = Math.min(minLat, place.lat); maxLat = Math.max(maxLat, place.lat);
   });
   if (mapState.livePos) {
     minLng = Math.min(minLng, mapState.livePos.lng);
@@ -27289,11 +27724,8 @@ function renderMapBase() {
   var el = $("map-base");
   if (!el) return;
   var base = poiAnchor();
-  el.innerHTML = "📍 Estabelecimentos perto de: <strong>" + esc(base.name) +
-    "</strong> — sem precisar digitar endereço." +
-    (mapState.baseNote ? " " + esc(mapState.baseNote) : "") +
-    " Quer outro lugar? Busque pelo nome curto ou categoria, toque numa " +
-    "categoria acima, ou mova o mapa e toque em <strong>Pesquisar nesta área</strong>.";
+  el.innerHTML = "📍 Perto de: <strong>" + esc(base.name) + "</strong>" +
+    (mapState.baseNote ? " · " + esc(mapState.baseNote) : "");
 }
 /* Centro que a pessoa está vendo agora, mesmo depois de arrastar ou
    dar zoom: calculado da posição na tela dos ícones conhecidos
@@ -27427,29 +27859,25 @@ var poiCache = {};
 function fetchMapPois(anchor) {
   /* Raio contido: 4 km no centro denso fazia a consulta passar de
      50 s. 1,6 km cobre a tela e responde rápido. */
-  var radius = Math.min(1600, Math.round(anchor.radiusMeters || 1200));
+  var radius = Math.min(1000, Math.round(anchor.radiusMeters || 900));
   var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) + "|" + radius;
   var cached = poiCache[key];
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
     return Promise.resolve(cached.pois);
   }
   if (cached && cached.promise) return cached.promise;
-  var query = "[out:json][timeout:12];(" +
+  var query = "[out:json][timeout:8];(" +
     "nwr[amenity][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[shop][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[tourism][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[leisure][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    "nwr[office][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    "nwr[healthcare][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[railway=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
     "nwr[public_transport=station][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    "nwr[craft][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    "nwr[historic][name](around:" + radius + "," + anchor.lat + "," + anchor.lng + ");" +
-    ");out center 350;";
+    ");out center 220;";
   var endpoints = ["https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter"];
   function tryEndpoint(idx) {
-    return fetchWithTimeout(endpoints[idx], 11000, {
+    return fetchWithTimeout(endpoints[idx], 8000, {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: "data=" + encodeURIComponent(query)
@@ -27487,11 +27915,21 @@ function fetchMapPois(anchor) {
      lugares vence (antes era um depois do outro, somando esperas). */
   var promise = new Promise(function (resolve) {
     var pending = endpoints.length, settled = false;
+    /* Teto curto: área densa não fica "pesquisando" para sempre.
+       Sem resposta em 7 s, devolve vazio e a tela oferece tentar
+       de novo/cancelar — nunca trava. */
+    var deadline = setTimeout(function () {
+      if (!settled) { settled = true; var empty = []; empty.timedOut = true; resolve(empty); }
+    }, 7000);
     endpoints.forEach(function (_, idx) {
       tryEndpoint(idx).then(function (pois) {
         if (settled) return;
-        if (pois && pois.length) { settled = true; resolve(pois); return; }
-        if (--pending <= 0) { settled = true; resolve([]); }
+        if (pois && pois.length) {
+          settled = true; clearTimeout(deadline); resolve(pois); return;
+        }
+        if (--pending <= 0) {
+          settled = true; clearTimeout(deadline); resolve([]);
+        }
       });
     });
   }).then(function (pois) {
@@ -27555,18 +27993,23 @@ function renderPoiNearList() {
   });
   if (!pois.length) {
     box.innerHTML = mapState.poisLoading
-      ? '<p class="hint" style="margin:0">Procurando estabelecimentos perto de ' +
-        esc(poiAnchor().name) + '…</p>'
+      ? '<p class="hint" style="margin:0">⏳ ' +
+        esc(mapState.poisLoadingText ||
+          ("Procurando estabelecimentos perto de " + poiAnchor().name + "…")) +
+        (mapState.poiProgressSecs != null
+          ? " (" + mapState.poiProgressSecs + " s)" : "") +
+        '</p><div class="panel-actions"><button type="button" ' +
+        'class="chip-btn" id="poi-cancel-search">✕ Cancelar esta busca</button></div>'
       : (mapState.pois && mapState.pois.length
         ? '<p class="hint" style="margin:0">Nenhum lugar passou no filtro escolhido. Tire o filtro ou toque em <strong>Pesquisar nesta área</strong>.</p>'
         : '<p class="hint" style="margin:0">Não achei estabelecimentos perto de ' +
           esc(poiAnchor().name) + ' nas fontes abertas agora. Mova o mapa e toque em ' +
           '<strong>Pesquisar nesta área</strong>, ou busque só pelo nome curto/categoria.</p>');
+    var cancelBtn0 = $("poi-cancel-search");
+    if (cancelBtn0) cancelBtn0.addEventListener("click", cancelPoiSearch);
     return;
   }
-  box.innerHTML = (mapState.poisLoading
-      ? '<p class="hint" style="margin:0">⏳ Atualizando os lugares desta área… a lista abaixo é a anterior até a nova chegar.</p>'
-      : "") + pois.slice(0, 24).map(function (poi, idx) {
+  box.innerHTML = pois.slice(0, 24).map(function (poi, idx) {
     var info = poiHoursInfo(poi.hours);
     var openText = info && info.holidayUnknown
       ? " · 🟡 feriado hoje (" + info.holiday + "): horário a confirmar"
@@ -27592,6 +28035,8 @@ function renderPoiNearList() {
       if (poi) openPoiCard(poi);
     });
   });
+  var cancelBtn = $("poi-cancel-search");
+  if (cancelBtn) cancelBtn.addEventListener("click", cancelPoiSearch);
 }
 /* Foto do lugar nas fontes abertas: imagem indicada no mapa,
    Wikimedia/Wikipédia do próprio lugar, ou artigo perto com o mesmo
@@ -27909,6 +28354,7 @@ function openPoiClusterChooser(cluster) {
   card.hidden = false;
   card.scrollTop = 0;
   $("poi-close").addEventListener("click", closePoiCard);
+  renderPoiContrib(poi);
   card.querySelectorAll("[data-poi-choose]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var poi = items[Number(btn.getAttribute("data-poi-choose"))];
@@ -28016,7 +28462,7 @@ function openPoiCard(poi) {
     '<button type="button" class="chip-btn" id="poi-save">⭐ Salvar</button>' +
     '<button type="button" class="chip-btn" id="poi-share">↗ Compartilhar</button>' +
     (poi.phone ? '<a class="chip-btn" href="tel:' + esc(poi.phone.replace(/[^\d+]/g, "")) + '">☎ Ligar</a>' : "") +
-    "</div></div>";
+    '</div><div class="poi-contrib" id="poi-contrib"></div></div>';
   card.hidden = false;
   card.scrollTop = 0;
   $("poi-close").addEventListener("click", closePoiCard);
@@ -28193,42 +28639,107 @@ function poiFromPlace(place) {
   }
   return poi;
 }
+function cancelPoiSearch() {
+  mapState.poiRequestId = (mapState.poiRequestId || 0) + 1;
+  mapState.poisLoading = false;
+  mapState.poisLoadingText = "";
+  mapState.poiProgressSecs = null;
+  if (mapState.poiProgressTimer) {
+    clearInterval(mapState.poiProgressTimer);
+    mapState.poiProgressTimer = null;
+  }
+  if (mapState.searchAreaBusy) {
+    mapState.searchAreaBusy = false;
+    var saBtn = $("map-search-area");
+    if (saBtn) {
+      saBtn.disabled = false;
+      saBtn.textContent = "🔎 Pesquisar nesta área";
+    }
+  }
+  $("map-status").textContent = "Busca nesta área cancelada. " +
+    "Mova o mapa e toque em Pesquisar nesta área quando quiser, " +
+    "ou busque só pelo nome curto/categoria — endereço não precisa.";
+  renderPoiNearList();
+}
 function ensureMapPois(anchor, force) {
   mapState.poiBase = anchor;
   renderMapBase();
   var key = anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) + "|" +
-    Math.round(anchor.radiusMeters || 1200);
-  if (!force && mapState.poiAnchorKey === key && mapState.pois) {
+    Math.round(Math.min(1000, anchor.radiusMeters || 900));
+  if (!force && mapState.poiAnchorKey === key && mapState.pois &&
+      mapState.pois.length) {
     renderPoiNearList();
     return;
   }
+  var requestId = (mapState.poiRequestId || 0) + 1;
+  mapState.poiRequestId = requestId;
   mapState.poiAnchorKey = key;
+  /* Área/base nova: lista antiga sai na hora, entra o progresso. */
+  mapState.pois = [];
+  mapState.allPois = [];
   mapState.poisLoading = true;
+  mapState.poisLoadingText = "Pesquisando estabelecimentos nesta área, " +
+    "perto de " + anchor.name + "…";
+  mapState.poiProgressSecs = 0;
+  if (mapState.poiProgressTimer) clearInterval(mapState.poiProgressTimer);
+  var startedAt = Date.now();
+  mapState.poiProgressTimer = setInterval(function () {
+    if (mapState.poiRequestId !== requestId || !mapState.poisLoading) {
+      clearInterval(mapState.poiProgressTimer);
+      mapState.poiProgressTimer = null;
+      return;
+    }
+    mapState.poiProgressSecs = Math.round((Date.now() - startedAt) / 1000);
+    renderPoiNearList();
+    if (mapState.searchAreaBusy) {
+      var saBtn = $("map-search-area");
+      if (saBtn) saBtn.textContent = "✕ Cancelar busca (" +
+        mapState.poiProgressSecs + " s)";
+    }
+  }, 1000);
   renderPoiNearList();
-  fetchMapPois(anchor).then(function (pois) {
+  function finishBusy() {
+    if (mapState.poiProgressTimer) {
+      clearInterval(mapState.poiProgressTimer);
+      mapState.poiProgressTimer = null;
+    }
+    mapState.poiProgressSecs = null;
     if (mapState.searchAreaBusy) {
       mapState.searchAreaBusy = false;
       var saBtn = $("map-search-area");
-      if (saBtn) { saBtn.disabled = false;
-        saBtn.textContent = "🔎 Pesquisar nesta área"; }
+      if (saBtn) {
+        saBtn.disabled = false;
+        saBtn.textContent = "🔎 Pesquisar nesta área";
+      }
     }
+  }
+  fetchMapPois(anchor).then(function (pois) {
+    if (mapState.poiRequestId !== requestId) return; /* cancelada/trocada */
+    finishBusy();
     if (mapState.poiAnchorKey !== key) return;
     mapState.pois = pois;
     mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
     renderPoiNearList();
     renderMapBase();
-    /* Ícones entram no mapa; quando a base foi automática (abertura,
-       área visível, categoria), o mapa centra nela uma vez. */
+    if (pois.timedOut && !pois.length) {
+      $("map-status").textContent = "A fonte de estabelecimentos " +
+        "demorou demais nesta área e eu parei a busca para não " +
+        "travar. Toque em Pesquisar nesta área para tentar de novo, " +
+        "ou busque só pelo nome curto/categoria.";
+    }
     if (mapState.centerOnPois && !mapState.route) {
       mapState.centerOnce = mapState.centerOnce ||
         { lat: anchor.lat, lng: anchor.lng, zoom: mapState.viewZoom || 15.6 };
       mapState.centerOnPois = false;
     }
     if (!mapState.poiOpen) mountNovaMap();
-    /* Fotos da lista: artigos perto com nome igual ao do lugar. */
     poiWikiNearbyList(anchor, pois);
   }).catch(function () {
+    if (mapState.poiRequestId !== requestId) return;
+    finishBusy();
     mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
     renderPoiNearList();
   });
 }
@@ -28250,7 +28761,7 @@ function poiWikiNearbyList(anchor, pois) {
         })[0];
         if (page) { poi.photoUrl = page.thumbnail.source; changed = true; }
       });
-      if (changed) renderPoiNearList();
+      if (changed && mapState.pois === pois) renderPoiNearList();
     }).catch(function () {});
 }
 function placesFitView(places, host) {
@@ -28448,7 +28959,16 @@ function routeOverlayDraw() {
   var liveInfo = mapState.livePos ? liveRemainingInfo() : null;
   var shown = liveInfo
     ? remainingRouteCoords(coords, liveInfo.projection, mapState.livePos)
-    : coords;
+    : coords.slice();
+  if (!liveInfo && mapState.origin && shown.length &&
+      haversineKm({ lat: shown[0][1], lng: shown[0][0] }, mapState.origin) * 1000 > 2) {
+    shown.unshift([mapState.origin.lng, mapState.origin.lat]);
+  }
+  if (mapState.dest && shown.length &&
+      haversineKm({ lat: shown[shown.length - 1][1],
+        lng: shown[shown.length - 1][0] }, mapState.dest) * 1000 > 2) {
+    shown.push([mapState.dest.lng, mapState.dest.lat]);
+  }
   var sig = Math.round(fit.hostRect.width) + "x" +
     Math.round(fit.hostRect.height) + "|" +
     fit.sig.map(function (p) {
@@ -28741,7 +29261,18 @@ function mountNovaMap() {
     }
     var shownCoords = liveInfo
       ? remainingRouteCoords(routeCoords, liveInfo.projection, mapState.livePos)
-      : routeCoords;
+      : routeCoords.slice();
+    if (!liveInfo && mapState.origin && shownCoords.length &&
+        haversineKm({ lat: shownCoords[0][1], lng: shownCoords[0][0] },
+          mapState.origin) * 1000 > 2) {
+      shownCoords.unshift([mapState.origin.lng, mapState.origin.lat]);
+    }
+    if (mapState.dest && shownCoords.length &&
+        haversineKm({ lat: shownCoords[shownCoords.length - 1][1],
+          lng: shownCoords[shownCoords.length - 1][0] },
+          mapState.dest) * 1000 > 2) {
+      shownCoords.push([mapState.dest.lng, mapState.dest.lat]);
+    }
     overlays.push({
       id: "nova-route",
       data: { type: "Feature", properties: {},
@@ -29002,26 +29533,27 @@ function elevationHtml(route) {
 function enrichStepsWithRoads(route) {
   var todo = (route.steps || []).filter(function (step) {
     return step.lat != null && step.distance > 40 &&
-      !/\bna\b|\bpela\b|\bno\b|estação|destino/i.test(step.text);
+      !/(avenida|rua|praça|alameda|rodovia|estrada|travessa|largo|estação|destino|chegou)/i
+        .test(step.text);
   }).slice(0, 8);
-  if (!todo.length) return;
-  Promise.all(todo.map(function (step) {
+  if (!todo.length) return Promise.resolve(false);
+  return Promise.all(todo.map(function (step) {
     return fetchWithTimeout("https://nominatim.openstreetmap.org/reverse" +
       "?format=jsonv2&zoom=17&accept-language=pt-BR&lat=" + step.lat +
-      "&lon=" + step.lng, 7000,
+      "&lon=" + step.lng, 5000,
       { referrerPolicy: "strict-origin-when-cross-origin" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var road = j && j.address && j.address.road;
         if (road && step.text.indexOf(road) < 0) {
-          step.text = step.text.replace(/\.?\s*$/, "") +
-            " (na " + road + ").";
+          step.text = cleanStepText(step.text.replace(/\.?\s*$/, "") +
+            ", seguindo " + roadPhrase(road) + ".");
           return true;
         }
         return false;
       }).catch(function () { return false; });
   })).then(function (changed) {
-    if (!changed.some(Boolean) || mapState.route !== route) return;
+    if (!changed.some(Boolean) || mapState.route !== route) return false;
     var stepsBox = $("map-steps");
     if (stepsBox) {
       stepsBox.innerHTML = mapState.steps.map(function (step, idx) {
@@ -29029,6 +29561,7 @@ function enrichStepsWithRoads(route) {
           "<span><strong>" + (idx + 1) + ".</strong> " + esc(step.text) + "</span></button></li>";
       }).join("");
     }
+    return true;
   });
 }
 function renderRouteResult() {
@@ -29297,10 +29830,10 @@ function speakRouteSteps(forceFallback) {
     if (fb) fb.addEventListener("click", function () { speakRouteSteps(true); });
     if (rt) rt.addEventListener("click", function () { speakRouteSteps(false); });
   }
-  setMapVoiceStatus("🔊 <strong>Falando o passo a passo…</strong> " +
+  setMapVoiceStatus("🔊 <strong>Preparando a voz do passo a passo…</strong> " +
     (forceFallback
-      ? "Voz reserva ligada. Se ainda não ouvir, confira o volume do aparelho e toque em Ouvir agora."
-      : "Se a voz do aparelho não soar em poucos segundos, troco sozinha para a voz reserva — ou toque em Ouvir agora.") +
+      ? "Voz reserva ligada (fonte conferida). Assim que o som começar, aviso aqui. Se não ouvir, confira o volume e toque em Ouvir agora."
+      : "Assim que o som começar, aviso aqui. Se a voz do aparelho não soar em poucos segundos, troco sozinha para a voz reserva — ou toque em Ouvir agora.") +
     voiceButtonsHtml());
   wireVoiceButtons();
   /* Se nada soar em poucos segundos, avisa já com o botão Ouvir
@@ -29370,7 +29903,20 @@ function renderRouteError(origin, dest, mode, message) {
       .then(function () { speakRouteSteps(); }).catch(function () {});
   });
 }
+function clearStalePoiList(loadingText) {
+  /* Trocar de rota/busca/categoria apaga a lista anterior na hora:
+     nada de estacionamento velho aparecendo na rota nova. */
+  mapState.pois = [];
+  mapState.allPois = [];
+  mapState.searchResults = [];
+  mapState.poiAnchorKey = "";
+  mapState.poisLoading = !!loadingText;
+  mapState.poisLoadingText = loadingText || "";
+  renderMapSearchResults([], "");
+  renderPoiNearList();
+}
 function calculateRoute(origin, dest, mode, announce) {
+  clearStalePoiList("Calculando a rota e procurando os lugares perto do destino…");
   mapState.origin = origin; mapState.dest = dest; mapState.mode = mode;
   mapState.lastPlace = dest;
   mapState.poiBase = dest;
@@ -29386,13 +29932,19 @@ function calculateRoute(origin, dest, mode, announce) {
   var status = $("map-status");
   if (status) status.textContent = "Calculando rota " + modeLabel(mode) + " de " +
     origin.name + " até " + dest.name + "…";
-  var routePromise = fetchRoute(origin, dest, mode,
+  var routePromise0 = fetchRoute(origin, dest, mode,
     function (label, attempt, total) {
       if (status && attempt > 1) {
         status.textContent = "O serviço anterior não respondeu; tentando " +
           label + " (" + attempt + " de " + total + ")…";
       }
     });
+  var routePromise = routePromise0.then(function (route) {
+    return Promise.race([
+      enrichStepsWithRoads(route).catch(function () { return false; }),
+      new Promise(function (resolve) { setTimeout(resolve, 1600); })
+    ]).then(function () { return route; });
+  });
   return Promise.all([
     routePromise.then(function (route) {
       return fetchRouteElevation(route).then(function (elevation) {
@@ -29422,7 +29974,9 @@ function calculateRoute(origin, dest, mode, announce) {
         weatherCodeText(res[1].code) + "). Leve guarda-chuva e saia com folga.");
     }
     mapState.steps = res[0].steps;
-    enrichStepsWithRoads(res[0]);
+    res[0].steps.forEach(function (step) {
+      step.text = cleanStepText(step.text);
+    });
     mapState.weather = res[1];
     mapState.arrived = false;
     mapState.offRouteCount = 0;
@@ -30127,7 +30681,7 @@ function showAreaEstablishments(note) {
   mapState.centerOnPois = true;
   mapState.baseNote = note || "Você não digitou endereço nenhum, então " +
     "mostro os estabelecimentos da área visível do mapa.";
-  renderMapSearchResults([], "");
+  clearStalePoiList("Procurando os estabelecimentos desta área…");
   $("map-status").textContent = "Sem endereço nenhum: mostrando os " +
     "estabelecimentos perto de " + anchor.name + ", do mais perto para o " +
     "mais longe. Toque num ícone para ver foto e informações.";
@@ -30139,6 +30693,7 @@ function showAreaEstablishments(note) {
   return Promise.resolve([]);
 }
 function runNearSearch(what) {
+  clearStalePoiList("Procurando " + what + " perto daqui…");
   var category = nearCategoryOf(what) || norm(what);
   var label = nearCategoryLabel(category);
   if ($("map-search")) $("map-search").value = label;
@@ -30170,6 +30725,8 @@ function runNearSearch(what) {
     });
   }).then(function (found) {
     var anchor = found.anchor, results = found.results;
+    mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
     mapState.searchResults = results;
     if (results.length) {
       renderMapSearchResults(results,
@@ -30200,6 +30757,9 @@ function runNearSearch(what) {
     mountNovaMap();
     return results;
   }).catch(function () {
+    mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
+    renderPoiNearList();
     $("map-status").textContent = "A busca de " + label +
       " não respondeu agora. Tente de novo em instantes.";
     return [];
@@ -30208,6 +30768,7 @@ function runNearSearch(what) {
 function searchMapQuery(rawQuery) {
   var query = cleanPlaceQuery(String(rawQuery || ""));
   if (!query) return showAreaEstablishments();
+  clearStalePoiList("Procurando só “" + query + "”…");
   var category = nearCategoryOf(query);
   if (category) return runNearSearch(nearCategoryLabel(category));
   var anchor = mapState.route ? mapAnchorPlace() : poiAnchor();
@@ -30231,12 +30792,20 @@ function searchMapQuery(rawQuery) {
         matched.push(place);
       }
     });
-    /* Perto primeiro, ordenado por distância — só o que foi pedido. */
+    /* Nome exato primeiro (Praça da Sé é a Praça da Sé, não o
+       vizinho mais perto); depois cobertura do nome e distância. */
     matched.sort(function (a, b) {
-      return a.distanceMeters - b.distanceMeters;
+      var ea = (a.exactKnown || norm(a.name) === norm(query)) ? 0 : 1;
+      var eb = (b.exactKnown || norm(b.name) === norm(query)) ? 0 : 1;
+      return ea - eb ||
+        mapNameCoverage(query, b) - mapNameCoverage(query, a) ||
+        a.distanceMeters - b.distanceMeters;
     });
     matched = matched.slice(0, 8);
+    mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
     if (!matched.length) {
+      renderPoiNearList();
       var approx = (both[1] || []).slice(0, 6);
       renderMapNotFound(query, approx);
       $("map-status").textContent = approx.length
@@ -30280,13 +30849,829 @@ function searchMapQuery(rawQuery) {
     }
     return matched;
   }).catch(function () {
+    mapState.poisLoading = false;
+    mapState.poisLoadingText = "";
+    renderPoiNearList();
     renderMapNotFound(query, []);
     $("map-status").textContent = "A busca não respondeu agora. Confira a " +
       "internet e toque em Buscar no mapa de novo — ou use uma categoria perto.";
     return [];
   });
 }
+
+/* Mapa profissional limpo: painéis recolhíveis fora do centro e
+   emergência sempre indicando o local MAIS PRÓXIMO da base.
+   Base = sua localização se liberada; senão centro visível/último
+   lugar (dito na tela). Localização e endereço nunca obrigatórios. */
+var EMERGENCY_TYPES = {
+  hospital: { what: "hospital", icon: "🏥", label: "Hospital / UPA / pronto-socorro",
+    call: "192", callLabel: "☎ SAMU 192" },
+  farmacia: { what: "farmácia", icon: "💊", label: "Farmácia",
+    call: "", callLabel: "" },
+  policia: { what: "polícia", icon: "🚓", label: "Polícia",
+    call: "190", callLabel: "☎ Polícia 190" },
+  bombeiros: { what: "bombeiros", icon: "🚒", label: "Bombeiros",
+    call: "193", callLabel: "☎ Bombeiros 193" }
+};
+function emergencyBaseNote(anchor) {
+  if (anchor && /localiza|posição ao vivo|sua posição/i.test(anchor.name || "")) {
+    return "mais perto de você (sua localização)";
+  }
+  return "mais perto de " + ((anchor && anchor.name) || "centro visível do mapa") +
+    " — sem sua localização; toque em 📍 para usar onde você está (opcional)";
+}
+function routeToEmergencyPlace(place) {
+  primeVoiceUnlock();
+  var mode = ($("map-mode") && $("map-mode").value) || mapState.mode || "foot";
+  var dest = { name: place.name, lat: place.lat, lng: place.lng,
+    address: place.address || "", hours: place.hours || "", phone: place.phone || "" };
+  var anchor = poiAnchor();
+  var originPromise = mapState.livePos
+    ? Promise.resolve({ name: "Minha localização",
+        lat: mapState.livePos.lat, lng: mapState.livePos.lng })
+    : mapState.origin && haversineKm(mapState.origin, place) > 0.03
+      ? Promise.resolve(mapState.origin)
+      : currentLocation().catch(function () {
+          return { name: anchor.name, lat: anchor.lat, lng: anchor.lng };
+        });
+  originPromise.then(function (origin) {
+    syncMapFields(origin, dest, mode);
+    closePoiCard();
+    return calculateRoute(origin, dest, mode, false);
+  }).then(function () {
+    var canvas = $("map-canvas");
+    if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+  }).catch(function () {});
+}
+function runEmergencySearch(type) {
+  var cfg = EMERGENCY_TYPES[type] || EMERGENCY_TYPES.hospital;
+  document.querySelectorAll("[data-emergency]").forEach(function (btn) {
+    btn.setAttribute("aria-pressed",
+      btn.getAttribute("data-emergency") === type ? "true" : "false");
+  });
+  var box = $("map-emergency-result");
+  var anchor = mapState.route ? mapAnchorPlace() : poiAnchor();
+  if (box) box.innerHTML = '<p class="hint" style="margin:0">' + cfg.icon +
+    " Procurando " + esc(cfg.label.toLowerCase()) + " " +
+    esc(emergencyBaseNote(anchor)) + "…</p>";
+  return runNearSearch(cfg.what).then(function (results) {
+    var base = mapState.nearAnchor || anchor;
+    if (!results || !results.length) {
+      if (box) box.innerHTML = '<div class="map-emg-nearest"><span class="emg-tag">' +
+        cfg.icon + " " + esc(cfg.label) + '</span><h4>Não achei nenhum perto agora</h4>' +
+        "<p>Procurei " + esc(emergencyBaseNote(base)) +
+        " nas fontes abertas e não veio resultado — não vou inventar um lugar." +
+        (cfg.call ? " Em emergência de verdade, ligue já:" : "") + "</p>" +
+        (cfg.call ? '<div class="map-emg-actions"><a class="chip-btn danger-solid" href="tel:' +
+          cfg.call + '">' + cfg.callLabel + "</a></div>" : "") + "</div>";
+      return results;
+    }
+    var nearest = results[0];
+    var dist = nearest.distanceMeters != null
+      ? fmtDistance(nearest.distanceMeters) : "";
+    var phone = (nearest.phone || "").replace(/[^\d+]/g, "");
+    if (box) {
+      box.innerHTML = '<div class="map-emg-nearest"><span class="emg-tag">🚨 ' +
+        esc(cfg.label) + " mais próximo</span><h4>" + cfg.icon + " " +
+        esc(nearest.name) + "</h4>" +
+        "<p><strong>" + esc(dist) + "</strong> · " + esc(emergencyBaseNote(base)) + "</p>" +
+        (nearest.address ? "<p>" + esc(nearest.address) + "</p>" : "") +
+        (nearest.hours ? "<p>🕐 " + esc(nearest.hours) + "</p>" : "") +
+        '<div class="map-emg-actions">' +
+        '<button type="button" class="chip-btn solid" id="emg-route">🧭 Rota até aqui</button>' +
+        (phone ? '<a class="chip-btn" href="tel:' + esc(phone) + '">☎ Ligar</a>' : "") +
+        (cfg.call ? '<a class="chip-btn danger-solid" href="tel:' + cfg.call + '">' +
+          cfg.callLabel + "</a>" : "") +
+        '<button type="button" class="chip-btn" id="emg-card">ℹ️ Foto e informações</button>' +
+        "</div>" +
+        (results.length > 1
+          ? '<div class="map-emg-alts"><span class="hint" style="align-self:center">Outros perto:</span>' +
+            results.slice(1, 4).map(function (r, i) {
+              return '<button type="button" class="chip-btn" data-emg-alt="' + (i + 1) + '">' +
+                esc(r.name) + (r.distanceMeters != null
+                  ? " · " + esc(fmtDistance(r.distanceMeters)) : "") + "</button>";
+            }).join("") + "</div>"
+          : "") +
+        "</div>";
+      var routeBtn = $("emg-route");
+      if (routeBtn) routeBtn.addEventListener("click", function () {
+        routeToEmergencyPlace(nearest);
+      });
+      var cardBtn = $("emg-card");
+      if (cardBtn) cardBtn.addEventListener("click", function () {
+        var poi = nearest.isPoi ? nearest : poiFromPlace(nearest);
+        if (poi) openPoiCard(poi);
+        var canvas = $("map-canvas");
+        if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      box.querySelectorAll("[data-emg-alt]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var place = results[Number(btn.getAttribute("data-emg-alt"))];
+          if (!place) return;
+          markMapPlace(place, "dest");
+          var poi = place.isPoi ? place : poiFromPlace(place);
+          if (poi) openPoiCard(poi);
+          var canvas = $("map-canvas");
+          if (canvas) canvas.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+    /* Indica no mapa e abre o cartão (foto/info/descrição) do mais próximo. */
+    markMapPlace(nearest, "dest");
+    var asPoi = nearest.isPoi ? nearest : poiFromPlace(nearest);
+    if (asPoi) setTimeout(function () { openPoiCard(asPoi); }, 80);
+    return results;
+  }).catch(function () {
+    if (box) box.innerHTML = '<p class="hint" style="margin:0">A busca não respondeu agora.' +
+      (cfg.call ? ' Em emergência, ligue <a href="tel:' + cfg.call + '">' +
+        cfg.callLabel.replace("☎ ", "") + "</a>." : " Tente de novo.") + "</p>";
+    return [];
+  });
+}
+
+/* ===== Contribuições no cartão do lugar =====
+   Foto (câmera/galeria, com prévia), telefone, site, WhatsApp e redes
+   sociais do ESTABELECIMENTO, avaliação até 6 estrelas e comentários
+   encadeados por ID, com editar/apagar o próprio e denunciar abuso.
+   Salva tentando o servidor gratuito da Nova 2 (rota /memoria); se ele
+   não responder, fica só neste aparelho — e a tela diz isso, sem
+   fingir que ficou público. Nada pessoal é publicado sem a pessoa
+   digitar e confirmar que é contato público do estabelecimento. */
+var CONTRIB_KEY = "nova2-lugar-contrib-v1";
+function contribPlaceKey(poi) {
+  if (poi.osmId) return "osm:" + poi.osmId;
+  return "geo:" + norm(poi.name) + "|" + poi.lat.toFixed(4) + "," + poi.lng.toFixed(4);
+}
+function contribMe() {
+  return state.profile
+    ? { id: state.profile.id, name: state.profile.name || "Usuário Nova 2" }
+    : { id: "SEM-ID", name: "Usuário Nova 2" };
+}
+function contribLoadLocal() {
+  try { return JSON.parse(window.localStorage.getItem(CONTRIB_KEY) || "{}") || {}; }
+  catch (err) { return {}; }
+}
+function contribSaveLocal(all) {
+  try { window.localStorage.setItem(CONTRIB_KEY, JSON.stringify(all)); return true; }
+  catch (err) { return false; }
+}
+function contribEmpty() {
+  return { photos: [], phone: null, site: null, whatsapp: null,
+    socials: {}, reviews: [], hours: null };
+}
+var CONTRIB_DAYS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"];
+var CONTRIB_DAY_LABELS = { seg: "Segunda", ter: "Terça", qua: "Quarta",
+  qui: "Quinta", sex: "Sexta", sab: "Sábado", dom: "Domingo" };
+function contribSafeId(v) {
+  var id = String(v || "");
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? id : null;
+}
+function contribSafePhoto(v) {
+  var url = String(v || "");
+  return /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url) &&
+    url.length < 900000 ? url : null;
+}
+function contribSafeTime(v) {
+  var t = String(v || "");
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : null;
+}
+/* Tudo que vem do servidor/outro usuário passa por aqui antes de
+   virar HTML: foto só data:image válida, ids só [A-Za-z0-9_-],
+   telefone só dígitos, site/redes revalidados, estrelas 0-6. */
+function contribSanitize(src) {
+  var out = contribEmpty();
+  if (!src || typeof src !== "object") return out;
+  (Array.isArray(src.photos) ? src.photos : []).slice(0, 24).forEach(function (ph) {
+    if (!ph) return;
+    var id = contribSafeId(ph.id), url = contribSafePhoto(ph.dataUrl);
+    if (id && url) out.photos.push({ id: id, by: String(ph.by || "").slice(0, 40),
+      dataUrl: url, at: Number(ph.at) || 0 });
+  });
+  (Array.isArray(src.reviews) ? src.reviews : []).slice(0, 200).forEach(function (rv) {
+    if (!rv) return;
+    var id = contribSafeId(rv.id);
+    if (!id) return;
+    out.reviews.push({ id: id, by: String(rv.by || "").slice(0, 40),
+      name: String(rv.name || "Usuário Nova 2").slice(0, 60),
+      stars: Math.max(0, Math.min(6, Math.round(Number(rv.stars) || 0))),
+      text: String(rv.text || "").slice(0, 600),
+      parentId: contribSafeId(rv.parentId),
+      at: Number(rv.at) || 0, editedAt: Number(rv.editedAt) || 0,
+      reports: (Array.isArray(rv.reports) ? rv.reports : [])
+        .map(function (x) { return String(x).slice(0, 40); }).slice(0, 100) });
+  });
+  ["phone", "whatsapp"].forEach(function (k) {
+    var c = src[k];
+    if (c && /^\d{12,13}$/.test(String(c.digits || ""))) {
+      var v = validBrPhone(String(c.digits));
+      if (v) out[k] = { digits: v.digits, pretty: v.pretty,
+        by: String(c.by || "").slice(0, 40), at: Number(c.at) || 0 };
+    }
+  });
+  if (src.site && validSiteUrl(String(src.site.url || ""))) {
+    out.site = { url: validSiteUrl(String(src.site.url)),
+      by: String(src.site.by || "").slice(0, 40), at: Number(src.site.at) || 0 };
+  }
+  Object.keys(SOCIAL_DEFS).forEach(function (k) {
+    var soc = src.socials && src.socials[k];
+    if (!soc) return;
+    var v = validSocial(k, String(soc.handle || ""));
+    if (v) out.socials[k] = { handle: v.handle, url: v.url,
+      by: String(soc.by || "").slice(0, 40), at: Number(soc.at) || 0 };
+  });
+  if (src.hours && src.hours.days) {
+    var days = {}, any = false;
+    CONTRIB_DAYS.forEach(function (d) {
+      var day = src.hours.days[d];
+      if (!day) return;
+      var open = contribSafeTime(day.open), close = contribSafeTime(day.close);
+      days[d] = { closed: !!day.closed, allDay: !!day.allDay,
+        open: open || "08:00", close: close || "18:00" };
+      any = true;
+    });
+    if (any) out.hours = { days: days,
+      holiday: String(src.hours.holiday || "").slice(0, 160),
+      by: String(src.hours.by || "").slice(0, 40), at: Number(src.hours.at) || 0 };
+  }
+  return out;
+}
+function contribHoursStatus(hours) {
+  if (!hours || !hours.days) return null;
+  var now = new Date();
+  var keys = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+  var todayKey = keys[now.getDay()];
+  var day = hours.days[todayKey];
+  if (!day) return null;
+  if (day.closed) return { open: false, todayKey: todayKey,
+    text: "Fechado hoje (" + CONTRIB_DAY_LABELS[todayKey] + ")" };
+  if (day.allDay) return { open: true, todayKey: todayKey, text: "Aberto 24h hoje" };
+  var mins = now.getHours() * 60 + now.getMinutes();
+  var o = day.open.split(":"), c = day.close.split(":");
+  var openM = Number(o[0]) * 60 + Number(o[1]);
+  var closeM = Number(c[0]) * 60 + Number(c[1]);
+  var isOpen = closeM > openM ? (mins >= openM && mins < closeM)
+    : (mins >= openM || mins < closeM); /* vira a madrugada */
+  return { open: isOpen, todayKey: todayKey,
+    text: "Hoje " + day.open + "–" + day.close +
+      (isOpen ? " · fecha às " + day.close : " · abre às " + day.open) };
+}
+function contribGet(poi) {
+  var all = contribLoadLocal();
+  return contribSanitize(all[contribPlaceKey(poi)]);
+}
+function contribSet(poi, data) {
+  var all = contribLoadLocal();
+  all[contribPlaceKey(poi)] = data;
+  return contribSaveLocal(all);
+}
+function contribServerKey(poi) {
+  var raw = "nova2-lugar:" + contribPlaceKey(poi);
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw))
+      .then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+      }).catch(function () { return raw; });
+  }
+  return Promise.resolve(raw);
+}
+function contribMerge(a, b) {
+  var out = contribEmpty();
+  [contribSanitize(a), contribSanitize(b)].forEach(function (src) {
+    if (!src) return;
+    (src.photos || []).forEach(function (ph) {
+      if (!out.photos.some(function (x) { return x.id === ph.id; })) out.photos.push(ph);
+    });
+    (src.reviews || []).forEach(function (rv) {
+      var i = out.reviews.findIndex(function (x) { return x.id === rv.id; });
+      if (i < 0) out.reviews.push(rv);
+      else if ((rv.editedAt || rv.at || 0) > (out.reviews[i].editedAt || out.reviews[i].at || 0)) out.reviews[i] = rv;
+    });
+    ["phone", "site", "whatsapp"].forEach(function (k) {
+      if (src[k] && (!out[k] || (src[k].at || 0) > (out[k].at || 0))) out[k] = src[k];
+    });
+    if (src.hours && (!out.hours || (src.hours.at || 0) > (out.hours.at || 0))) {
+      out.hours = src.hours;
+    }
+    Object.keys(src.socials || {}).forEach(function (k) {
+      if (src.socials[k] && (!out.socials[k] ||
+          (src.socials[k].at || 0) > (out.socials[k].at || 0))) out.socials[k] = src.socials[k];
+    });
+  });
+  out.photos.sort(function (x, y) { return (x.at || 0) - (y.at || 0); });
+  out.reviews.sort(function (x, y) { return (x.at || 0) - (y.at || 0); });
+  return out;
+}
+function contribSync(poi, data, statusEl) {
+  /* Sem API pública com autenticação no servidor gratuito, publicar
+     num registro compartilhado deixaria qualquer pessoa apagar ou
+     falsificar contribuições alheias. Então fica só neste aparelho,
+     dito com honestidade, até existir rota segura no servidor. */
+  if (statusEl) statusEl.textContent =
+    "💾 Salvo só neste aparelho por enquanto — o servidor gratuito ainda não tem " +
+    "publicação segura com login, então não vou fingir que ficou público.";
+  return Promise.resolve(false);
+}
+function contribFetchServer(poi) {
+  return contribServerKey(poi).then(function (key) {
+    return fetchWithTimeout(NOVA2_SERVER + "/memoria/" + encodeURIComponent(key), 12000);
+  }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { return j && j.data ? j.data : null; })
+    .catch(function () { return null; });
+}
+function validBrPhone(raw) {
+  var d = String(raw || "").replace(/\D/g, "");
+  if (d.length >= 12 && d.slice(0, 2) === "55") d = d.slice(2);
+  if (d.length !== 10 && d.length !== 11) return null;
+  var ddd = Number(d.slice(0, 2));
+  if (ddd < 11 || ddd > 99) return null;
+  if (d.length === 11 && d.charAt(2) !== "9") return null;
+  var pretty = "(" + d.slice(0, 2) + ") " +
+    (d.length === 11 ? d.slice(2, 7) + "-" + d.slice(7) : d.slice(2, 6) + "-" + d.slice(6));
+  return { digits: "55" + d, pretty: pretty };
+}
+function validSiteUrl(raw) {
+  var v = String(raw || "").trim();
+  if (!v) return null;
+  if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+  try {
+    var u = new URL(v);
+    if (!/^https?:$/.test(u.protocol)) return null;
+    if (u.hostname.indexOf(".") < 0 || /\s/.test(u.hostname)) return null;
+    return u.href;
+  } catch (err) { return null; }
+}
+var SOCIAL_DEFS = {
+  instagram: { label: "Instagram", icon: "📸",
+    url: function (v) { return "https://www.instagram.com/" + v.replace(/^@/, "").replace(/\/$/, "") + "/"; },
+    clean: function (v) { return v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, "").replace(/[/?#].*$/, ""); } },
+  facebook: { label: "Facebook", icon: "👍",
+    url: function (v) { return "https://www.facebook.com/" + v.replace(/^@/, ""); },
+    clean: function (v) { return v.replace(/^https?:\/\/(www\.)?facebook\.com\//i, "").replace(/[/?#].*$/, ""); } },
+  tiktok: { label: "TikTok", icon: "🎵",
+    url: function (v) { return "https://www.tiktok.com/@" + v.replace(/^@/, ""); },
+    clean: function (v) { return v.replace(/^https?:\/\/(www\.)?tiktok\.com\/@?/i, "").replace(/[/?#].*$/, ""); } },
+  youtube: { label: "YouTube", icon: "▶️",
+    url: function (v) { return "https://www.youtube.com/@" + v.replace(/^@/, ""); },
+    clean: function (v) { return v.replace(/^https?:\/\/(www\.)?youtube\.com\/@?/i, "").replace(/[/?#].*$/, ""); } }
+};
+function validSocial(kind, raw) {
+  var def = SOCIAL_DEFS[kind];
+  if (!def) return null;
+  var v = def.clean(String(raw || "").trim());
+  if (!/^[A-Za-z0-9._-]{2,60}$/.test(v)) return null;
+  return { handle: v, url: def.url(v) };
+}
+function starsHtml(n) {
+  var full = Math.round(Math.max(0, Math.min(6, n)));
+  return "★".repeat(full) + "☆".repeat(6 - full);
+}
+function contribOpenInside(url) {
+  /* Abre dentro da Nova (navegador interno), sem sair à toa. */
+  closePoiCard();
+  setTab("navegador");
+  browserNavigate(url);
+}
+function renderPoiContrib(poi) {
+  var box = $("poi-contrib");
+  if (!box) return;
+  var me = contribMe();
+  var data = contribGet(poi);
+  var editingId = null, replyToId = null, pickedStars = 0, pendingPhoto = null;
+
+  function visibleReviews() {
+    return data.reviews.filter(function (rv) { return !rv.parentId; });
+  }
+  function repliesOf(id) {
+    return data.reviews.filter(function (rv) { return rv.parentId === id; });
+  }
+  function reviewHtml(rv, isReply) {
+    var mine = rv.by === me.id;
+    var reportedByMe = (rv.reports || []).indexOf(me.id) >= 0;
+    if (reportedByMe && !mine) {
+      return '<div class="poi-review' + (isReply ? " reply" : "") + ' hidden-rev">' +
+        "🚫 Comentário oculto por você (denunciado). " +
+        '<button type="button" class="chip-btn" data-rev-unhide="' + rv.id + '">Mostrar</button></div>';
+    }
+    var when = rv.at ? new Date(rv.at).toLocaleDateString("pt-BR") : "";
+    return '<div class="poi-review' + (isReply ? " reply" : "") + '">' +
+      '<div class="rev-head"><strong>' + esc(rv.name || "Usuário Nova 2") + "</strong>" +
+      '<span class="rev-id">ID ' + esc(String(rv.by || "").slice(0, 8)) + "</span>" +
+      (rv.stars ? '<span class="poi-stars" aria-label="' + rv.stars + ' de 6 estrelas">' +
+        starsHtml(rv.stars) + "</span>" : "") +
+      '<span class="rev-id">' + esc(when) + (rv.editedAt ? " · editado" : "") + "</span></div>" +
+      (rv.text ? "<p>" + esc(rv.text) + "</p>" : "") +
+      '<div class="rev-actions">' +
+      '<button type="button" class="chip-btn" data-rev-reply="' + rv.id + '">↩ Responder</button>' +
+      (mine
+        ? '<button type="button" class="chip-btn" data-rev-edit="' + rv.id + '">✏️ Editar</button>' +
+          '<button type="button" class="chip-btn" data-rev-del="' + rv.id + '">🗑 Apagar</button>'
+        : '<button type="button" class="chip-btn" data-rev-report="' + rv.id + '">🚩 Denunciar</button>') +
+      "</div></div>" +
+      repliesOf(rv.id).map(function (r) { return reviewHtml(r, true); }).join("");
+  }
+  function draw(statusMsg) {
+    var rated = data.reviews.filter(function (rv) { return rv.stars && !rv.parentId; });
+    var avg = rated.length
+      ? rated.reduce(function (a, rv) { return a + rv.stars; }, 0) / rated.length : 0;
+    var phone = data.phone, site = data.site, whats = data.whatsapp;
+    var contactBtns = "";
+    if (phone) contactBtns += '<a class="chip-btn" href="tel:+' + esc(phone.digits) +
+      '">☎ ' + esc(phone.pretty) + "</a>";
+    if (whats) contactBtns += '<button type="button" class="chip-btn" data-open-inside="https://wa.me/' +
+      esc(whats.digits) + '">💬 WhatsApp</button>';
+    if (site) contactBtns += '<button type="button" class="chip-btn" data-open-inside="' +
+      esc(site.url) + '">🌐 Site do lugar</button>';
+    Object.keys(SOCIAL_DEFS).forEach(function (k) {
+      var soc = data.socials[k];
+      if (soc) contactBtns += '<button type="button" class="chip-btn" data-open-inside="' +
+        esc(soc.url) + '">' + SOCIAL_DEFS[k].icon + " " + SOCIAL_DEFS[k].label + "</button>";
+    });
+    var hoursStatus = contribHoursStatus(data.hours);
+    var hoursHtml = "";
+    if (data.hours) {
+      hoursHtml = '<div class="poi-hours-line">' +
+        (hoursStatus
+          ? '<span class="poi-open-pill ' + (hoursStatus.open ? "on" : "off") + '">' +
+            (hoursStatus.open ? "🟢 Aberto agora" : "🔴 Fechado agora") + "</span><span>" +
+            esc(hoursStatus.text) + "</span>"
+          : "<span>🕐 Horário adicionado por usuário</span>") +
+        (data.hours.holiday ? "<span>🎉 Feriado: " + esc(data.hours.holiday) + "</span>" : "") +
+        "</div>" +
+        '<details><summary style="cursor:pointer;font-weight:700;font-size:13.5px;padding:6px 0">Ver horário da semana</summary>' +
+        '<table class="poi-hours-table">' + CONTRIB_DAYS.map(function (d) {
+          var day = data.hours.days[d];
+          var txt = !day ? "—" : day.closed ? "Fechado"
+            : day.allDay ? "24 horas" : day.open + " – " + day.close;
+          return '<tr' + (hoursStatus && hoursStatus.todayKey === d ? ' class="today"' : "") +
+            "><td>" + CONTRIB_DAY_LABELS[d] + "</td><td>" + esc(txt) + "</td></tr>";
+        }).join("") + "</table></details>" +
+        (data.hours.by === me.id
+          ? '<p class="poi-contrib-note">Horário adicionado por você · ' +
+            '<button type="button" class="chip-btn" id="contrib-del-hours" ' +
+            'style="min-height:34px;padding:4px 10px">🗑 Apagar meu horário</button></p>'
+          : '<p class="poi-contrib-note">Horário adicionado por usuário da Nova 2 — confira antes de ir.</p>');
+    }
+    var ownContact = (phone && phone.by === me.id) || (site && site.by === me.id) ||
+      (whats && whats.by === me.id) ||
+      Object.keys(data.socials).some(function (k) { return data.socials[k].by === me.id; });
+    box.innerHTML =
+      "<h5>⭐ Avaliações e fotos de quem foi</h5>" +
+      '<div class="poi-rating-line">' +
+      (rated.length
+        ? '<span class="poi-stars">' + starsHtml(avg) + "</span><strong>" +
+          avg.toFixed(1).replace(".", ",") + "/6</strong><span>" + rated.length +
+          " avaliação(ões) de usuários da Nova 2</span>"
+        : "<span>Ainda sem avaliação de usuários — seja a primeira pessoa.</span>") +
+      "</div>" +
+      (data.photos.length
+        ? '<div class="poi-gallery">' + data.photos.map(function (ph) {
+            return '<figure><img src="' + ph.dataUrl + '" alt="Foto do lugar enviada por usuário" data-gal="' +
+              ph.id + '">' + (ph.by === me.id
+                ? '<button type="button" class="gal-del" data-gal-del="' + ph.id +
+                  '" aria-label="Apagar minha foto">✕</button>' : "") + "</figure>";
+          }).join("") + "</div>"
+        : "") +
+      hoursHtml +
+      (contactBtns ? '<div class="poi-contact-row">' + contactBtns + "</div>" +
+        '<p class="poi-contrib-note">Contato adicionado por usuário da Nova 2' +
+        (ownContact ? ' · <button type="button" class="chip-btn" id="contrib-del-contact" ' +
+          'style="min-height:34px;padding:4px 10px">🗑 Apagar meu contato</button>' : "") +
+        "</p>" : "") +
+      visibleReviews().map(function (rv) { return reviewHtml(rv, false); }).join("") +
+      '<details class="poi-add" id="poi-add"' + (editingId || replyToId ? " open" : "") + ">" +
+      "<summary>" + (editingId ? "✏️ Editando seu comentário"
+        : replyToId ? "↩ Respondendo comentário"
+        : "➕ Adicionar foto, contato ou avaliação") + "</summary>" +
+      '<label>Sua avaliação (até 6 estrelas)</label>' +
+      '<div class="poi-star-pick" role="radiogroup" aria-label="Avaliação de 1 a 6 estrelas">' +
+      [1,2,3,4,5,6].map(function (n) {
+        return '<button type="button" data-star="' + n + '" class="' +
+          (n <= pickedStars ? "on" : "") + '" aria-label="' + n + ' estrela(s)">' +
+          (n <= pickedStars ? "★" : "☆") + "</button>";
+      }).join("") + "</div>" +
+      '<label for="contrib-text">Comentário sobre o lugar</label>' +
+      '<textarea id="contrib-text" rows="3" maxlength="600" placeholder="Como foi? Atendimento, preço, dica…"></textarea>' +
+      '<label>Foto do lugar (câmera ou galeria)</label>' +
+      '<div class="poi-contact-row">' +
+      '<button type="button" class="chip-btn" id="contrib-photo-cam">📷 Tirar foto</button>' +
+      '<button type="button" class="chip-btn" id="contrib-photo-gal">🖼️ Da galeria</button></div>' +
+      '<input type="file" id="contrib-file-cam" accept="image/*" capture="environment" hidden>' +
+      '<input type="file" id="contrib-file-gal" accept="image/*" hidden>' +
+      '<div class="poi-photo-preview" id="contrib-preview"></div>' +
+      '<label for="contrib-phone">Telefone do estabelecimento (opcional)</label>' +
+      '<input type="tel" id="contrib-phone" placeholder="(11) 99999-9999" autocomplete="off">' +
+      '<label for="contrib-whats">WhatsApp do estabelecimento (opcional)</label>' +
+      '<input type="tel" id="contrib-whats" placeholder="(11) 99999-9999" autocomplete="off">' +
+      '<label for="contrib-site">Site do estabelecimento (opcional)</label>' +
+      '<input type="url" id="contrib-site" placeholder="www.exemplo.com.br" autocomplete="off">' +
+      Object.keys(SOCIAL_DEFS).map(function (k) {
+        return '<label for="contrib-soc-' + k + '">' + SOCIAL_DEFS[k].icon + " " +
+          SOCIAL_DEFS[k].label + ' do estabelecimento (opcional)</label>' +
+          '<input type="text" id="contrib-soc-' + k + '" placeholder="@usuario" autocomplete="off">';
+      }).join("") +
+      '<label>Horário de funcionamento (opcional, por dia)</label>' +
+      '<div class="poi-hours-edit">' + CONTRIB_DAYS.map(function (d) {
+        var cur = data.hours && data.hours.days[d];
+        return '<div class="poi-hours-row"><span class="day">' + CONTRIB_DAY_LABELS[d] + "</span>" +
+          '<label><input type="checkbox" id="hours-open-' + d + '"' +
+            (cur && !cur.closed ? " checked" : "") + "> Aberto</label>" +
+          '<input type="time" id="hours-from-' + d + '" value="' +
+            esc(cur ? cur.open : "08:00") + '" aria-label="Abre às">' +
+          "<span>às</span>" +
+          '<input type="time" id="hours-to-' + d + '" value="' +
+            esc(cur ? cur.close : "18:00") + '" aria-label="Fecha às">' +
+          '<label><input type="checkbox" id="hours-24-' + d + '"' +
+            (cur && cur.allDay ? " checked" : "") + "> 24h</label></div>";
+      }).join("") + "</div>" +
+      '<label for="contrib-holiday">Feriado (opcional)</label>' +
+      '<input type="text" id="contrib-holiday" maxlength="160" ' +
+      'placeholder="Ex.: feriado abre 9h–13h / fechado em feriado" value="' +
+      esc(data.hours ? data.hours.holiday : "") + '">' +
+      '<label class="poi-consent"><input type="checkbox" id="contrib-consent">' +
+      "<span>Confirmo que telefone/WhatsApp/site/redes são <strong>contatos públicos do " +
+      "estabelecimento</strong>, não dados pessoais meus ou de outra pessoa.</span></label>" +
+      '<p class="poi-form-err" id="contrib-err" role="alert"></p>' +
+      '<div class="poi-contact-row">' +
+      '<button type="button" class="chip-btn solid" id="contrib-publish" style="min-height:48px;font-weight:800">' +
+      (editingId ? "Salvar edição" : replyToId ? "Publicar resposta" : "Publicar") + "</button>" +
+      (editingId || replyToId
+        ? '<button type="button" class="chip-btn" id="contrib-cancel">Cancelar</button>' : "") +
+      "</div>" +
+      '<p class="poi-contrib-note" id="contrib-status" role="status">' + esc(statusMsg || "") + "</p>" +
+      "</details>";
+    bind();
+  }
+  function fail(msg) {
+    var err = $("contrib-err");
+    if (err) err.textContent = msg;
+  }
+  function persist(statusMsg) {
+    var localOk = contribSet(poi, data);
+    draw(statusMsg || (localOk ? "💾 Salvo neste aparelho…"
+      : "⚠️ Não coube neste aparelho (foto grande?)."));
+    contribSync(poi, data, $("contrib-status"));
+  }
+  function bind() {
+    box.querySelectorAll("[data-open-inside]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        contribOpenInside(btn.getAttribute("data-open-inside"));
+      });
+    });
+    box.querySelectorAll("[data-gal]").forEach(function (img) {
+      img.addEventListener("click", function () {
+        var photoBox = $("poi-photo-box");
+        if (photoBox) {
+          photoBox.innerHTML = '<img src="' + img.src + '" alt="Foto do lugar enviada por usuário">' +
+            '<span class="poi-photo-tag">📸 Foto enviada por usuário da Nova 2</span>';
+          photoBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    });
+    box.querySelectorAll("[data-gal-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        data.photos = data.photos.filter(function (ph) {
+          return ph.id !== btn.getAttribute("data-gal-del");
+        });
+        persist("🗑 Sua foto foi apagada.");
+      });
+    });
+    var delHours = $("contrib-del-hours");
+    if (delHours) delHours.addEventListener("click", function () {
+      data.hours = null;
+      persist("🗑 Seu horário foi apagado do cartão.");
+    });
+    var delContact = $("contrib-del-contact");
+    if (delContact) delContact.addEventListener("click", function () {
+      ["phone", "site", "whatsapp"].forEach(function (k) {
+        if (data[k] && data[k].by === me.id) data[k] = null;
+      });
+      Object.keys(data.socials).forEach(function (k) {
+        if (data.socials[k].by === me.id) delete data.socials[k];
+      });
+      persist("🗑 Seu contato foi apagado do cartão.");
+    });
+    box.querySelectorAll("[data-star]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pickedStars = Number(btn.getAttribute("data-star"));
+        var keepText = ($("contrib-text") || {}).value || "";
+        draw(); $("contrib-text").value = keepText;
+        var add = $("poi-add"); if (add) add.open = true;
+      });
+    });
+    function pickPhoto(inputId) {
+      var input = $(inputId);
+      if (!input) return;
+      input.onchange = function () {
+        var file = input.files && input.files[0];
+        if (!file) return;
+        if (!/^image\//.test(file.type)) { fail("Escolha uma imagem."); return; }
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+          var scale = Math.min(1, 1024 / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          pendingPhoto = canvas.toDataURL("image/jpeg", 0.82);
+          URL.revokeObjectURL(url);
+          var prev = $("contrib-preview");
+          if (prev) prev.innerHTML = '<img src="' + pendingPhoto +
+            '" alt="Prévia da foto que você vai publicar">' +
+            '<p class="poi-contrib-note">Prévia pronta — toque em Publicar para enviar, ' +
+            'ou escolha outra foto.</p>';
+        };
+        img.onerror = function () { fail("Não consegui ler essa foto."); };
+        img.src = url;
+      };
+      input.click();
+    }
+    var cam = $("contrib-photo-cam"), gal = $("contrib-photo-gal");
+    if (cam) cam.addEventListener("click", function () { pickPhoto("contrib-file-cam"); });
+    if (gal) gal.addEventListener("click", function () { pickPhoto("contrib-file-gal"); });
+    box.querySelectorAll("[data-rev-reply]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        replyToId = btn.getAttribute("data-rev-reply"); editingId = null; pickedStars = 0;
+        draw();
+        var t = $("contrib-text"); if (t) t.focus();
+      });
+    });
+    box.querySelectorAll("[data-rev-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var rv = data.reviews.find(function (x) { return x.id === btn.getAttribute("data-rev-edit"); });
+        if (!rv) return;
+        editingId = rv.id; replyToId = null; pickedStars = rv.stars || 0;
+        draw(); $("contrib-text").value = rv.text || "";
+        $("contrib-text").focus();
+      });
+    });
+    box.querySelectorAll("[data-rev-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-rev-del");
+        data.reviews = data.reviews.filter(function (rv) {
+          return rv.id !== id && rv.parentId !== id;
+        });
+        persist("🗑 Seu comentário foi apagado.");
+      });
+    });
+    box.querySelectorAll("[data-rev-report]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var rv = data.reviews.find(function (x) { return x.id === btn.getAttribute("data-rev-report"); });
+        if (!rv) return;
+        rv.reports = rv.reports || [];
+        if (rv.reports.indexOf(me.id) < 0) rv.reports.push(me.id);
+        persist("🚩 Denúncia registrada e comentário oculto para você.");
+      });
+    });
+    box.querySelectorAll("[data-rev-unhide]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var rv = data.reviews.find(function (x) { return x.id === btn.getAttribute("data-rev-unhide"); });
+        if (rv) rv.reports = (rv.reports || []).filter(function (id) { return id !== me.id; });
+        contribSet(poi, data); draw();
+      });
+    });
+    var cancel = $("contrib-cancel");
+    if (cancel) cancel.addEventListener("click", function () {
+      editingId = null; replyToId = null; pickedStars = 0; pendingPhoto = null; draw();
+    });
+    var publish = $("contrib-publish");
+    if (publish) publish.addEventListener("click", function () {
+      var text = ($("contrib-text").value || "").trim();
+      var phoneRaw = $("contrib-phone").value.trim();
+      var whatsRaw = $("contrib-whats").value.trim();
+      var siteRaw = $("contrib-site").value.trim();
+      var socialRaw = {};
+      Object.keys(SOCIAL_DEFS).forEach(function (k) {
+        socialRaw[k] = $("contrib-soc-" + k).value.trim();
+      });
+      var hasContact = phoneRaw || whatsRaw || siteRaw ||
+        Object.keys(socialRaw).some(function (k) { return socialRaw[k]; });
+      if (hasContact && !$("contrib-consent").checked) {
+        fail("Confirme que são contatos públicos do estabelecimento (não dados pessoais).");
+        return;
+      }
+      var phone = phoneRaw ? validBrPhone(phoneRaw) : null;
+      if (phoneRaw && !phone) { fail("Telefone inválido — use DDD + número, ex.: (11) 99999-9999."); return; }
+      var whats = whatsRaw ? validBrPhone(whatsRaw) : null;
+      if (whatsRaw && !whats) { fail("WhatsApp inválido — use DDD + número com 9 dígitos."); return; }
+      var site = siteRaw ? validSiteUrl(siteRaw) : null;
+      if (siteRaw && !site) { fail("Site inválido — confira o endereço, ex.: www.exemplo.com.br"); return; }
+      var socials = {};
+      for (var k in socialRaw) {
+        if (!socialRaw[k]) continue;
+        var soc = validSocial(k, socialRaw[k]);
+        if (!soc) { fail(SOCIAL_DEFS[k].label + " inválido — use só o @usuario."); return; }
+        socials[k] = soc;
+      }
+      if (/(https?:\/\/|www\.)\S+/i.test(text)) {
+        fail("Comentário sem links, por segurança. Site vai no campo próprio.");
+        return;
+      }
+      var didSomething = false, now = Date.now();
+      if (editingId) {
+        var rv = data.reviews.find(function (x) { return x.id === editingId; });
+        if (rv) { rv.text = text; rv.stars = pickedStars || rv.stars; rv.editedAt = now; }
+        editingId = null; didSomething = true;
+      } else if (text || pickedStars) {
+        data.reviews.push({ id: "rv" + now + Math.random().toString(36).slice(2, 7),
+          by: me.id, name: me.name, stars: replyToId ? 0 : pickedStars, text: text,
+          parentId: replyToId || null, at: now, reports: [] });
+        replyToId = null; didSomething = true;
+      }
+      if (pendingPhoto) {
+        data.photos.push({ id: "ph" + now + Math.random().toString(36).slice(2, 7),
+          by: me.id, dataUrl: pendingPhoto, at: now });
+        pendingPhoto = null; didSomething = true;
+      }
+      if (phone) { data.phone = { digits: phone.digits, pretty: phone.pretty, by: me.id, at: now }; didSomething = true; }
+      if (whats) { data.whatsapp = { digits: whats.digits, pretty: whats.pretty, by: me.id, at: now }; didSomething = true; }
+      if (site) { data.site = { url: site, by: me.id, at: now }; didSomething = true; }
+      Object.keys(socials).forEach(function (k2) {
+        data.socials[k2] = { handle: socials[k2].handle, url: socials[k2].url, by: me.id, at: now };
+        didSomething = true;
+      });
+      var hoursDays = {}, hoursAny = false;
+      CONTRIB_DAYS.forEach(function (d) {
+        var isOpen = $("hours-open-" + d).checked;
+        var allDay = $("hours-24-" + d).checked;
+        hoursDays[d] = { closed: !isOpen && !allDay, allDay: allDay,
+          open: contribSafeTime($("hours-from-" + d).value) || "08:00",
+          close: contribSafeTime($("hours-to-" + d).value) || "18:00" };
+        if (isOpen || allDay) hoursAny = true;
+      });
+      var holidayText = $("contrib-holiday").value.trim();
+      if (hoursAny || holidayText) {
+        data.hours = { days: hoursDays, holiday: holidayText, by: me.id, at: now };
+        didSomething = true;
+      }
+      if (!didSomething) {
+        fail("Escolha as estrelas, escreva um comentário, adicione foto, contato ou horário.");
+        return;
+      }
+      pickedStars = 0;
+      persist("✅ Publicado no cartão do lugar.");
+    });
+  }
+  draw();
+  /* Sem leitura de registro público sem autenticação (ver contribSync). */
+}
+
+function initMapPro() {
+  if (initMapPro.done) return;
+  initMapPro.done = true;
+  var sheets = [
+    ["map-emergency-toggle", "map-emergency"],
+    ["map-route-toggle", "map-route-sheet"],
+    ["map-near-toggle", "map-near-sheet"],
+    ["map-more-toggle", "map-more"]
+  ];
+  function closeSheets(exceptId) {
+    sheets.forEach(function (pair) {
+      if (pair[1] === exceptId) return;
+      var sheet = $(pair[1]), btn = $(pair[0]);
+      if (sheet) sheet.hidden = true;
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  sheets.forEach(function (pair) {
+    var btn = $(pair[0]), sheet = $(pair[1]);
+    if (!btn || !sheet) return;
+    btn.addEventListener("click", function () {
+      var willOpen = sheet.hidden;
+      closeSheets(pair[1]);
+      sheet.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen && pair[1] === "map-emergency") {
+        /* Abriu Emergência: já indica o hospital/UPA mais próximo. */
+        runEmergencySearch("hospital");
+      }
+      if (willOpen && pair[1] === "map-more") {
+        sheet.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      if (willOpen && pair[1] === "map-route-sheet") {
+        var dest = $("map-dest");
+        if (dest) dest.focus();
+      }
+    });
+  });
+  document.querySelectorAll("[data-emergency]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      runEmergencySearch(btn.getAttribute("data-emergency"));
+    });
+  });
+  /* Categoria escolhida: fecha o painel e abre a lista de lugares. */
+  document.querySelectorAll("[data-map-near]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      closeSheets(null);
+      var details = $("map-near-details");
+      if (details) details.open = true;
+    });
+  });
+}
 function initMapa() {
+  initMapPro();
   renderSavedMapItems();
   attachPlaceSuggest("map-search", "search");
   attachPlaceSuggest("map-origin", "origin");
@@ -30785,6 +32170,7 @@ function initMapa() {
     applyPoiFilters();
   });
   if (searchArea) searchArea.addEventListener("click", function () {
+    if (mapState.searchAreaBusy) { cancelPoiSearch(); return; }
     /* A área é a tela que a pessoa deixou depois de arrastar/zoom. */
     var anchor = visibleMapCenter() || poiAnchor();
     mapState.poiBase = anchor;
@@ -30794,11 +32180,9 @@ function initMapa() {
       zoom: anchor.zoom || mapState.viewZoom || 15.6 };
     mapState.baseNote = "Área visível que você deixou na tela.";
     mapState.poiAnchorKey = "";
-    delete poiCache[anchor.lat.toFixed(3) + "," + anchor.lng.toFixed(3) +
-      "|" + Math.round(anchor.radiusMeters || 1200)];
     searchArea.classList.remove("attention");
-    searchArea.disabled = true;
-    searchArea.textContent = "⏳ Pesquisando nesta área…";
+    searchArea.disabled = false;
+    searchArea.textContent = "✕ Cancelar busca (0 s)";
     mapState.searchAreaBusy = true;
     renderMapBase();
     ensureMapPois(anchor, true);
